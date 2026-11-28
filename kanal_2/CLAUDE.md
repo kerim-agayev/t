@@ -109,7 +109,7 @@ uv venv -p 3.13 && uv pip install -r requirements.txt     # bir kez
 
 ## Durum
 - **Video 1** (`001-first-number/`, 2026-11-28): final üretildi (6:41); kullanıcı izleyip yayınlayacak. `video.mp4` depoya girmez.
-- **Sıradaki video 2:** ayrıntılı görev metni `VIDEO_2_PROMPT.md`.
+- **Video 2** (`002-planes/`, 2026-11-28): final üretildi (7:12, kapak A); kullanıcı izleyip yayınlayacak. `eleven.py`: `SESLE` ile sese altyazıdan farklı yazılış (yıl Almanca okunuyordu).
 - Denetim araçları `araclar/`: ses ve final kontrolü (whisper), uyku engelli final render, PDF metni.
 
 ## Motor

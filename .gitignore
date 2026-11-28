@@ -26,3 +26,19 @@ kanal_3/*/onizleme.png
 kanal_2/*/video.mp4
 kanal_2/*/onizleme/
 kanal_2/*/ses_ornek/
+kanal_4/*/media/
+kanal_4/*/taslak.mp4
+kanal_4/*/onizleme.png
+# kanal 4: video ve yeniden üretilebilir önizlemeler depoya girmez
+kanal_4/*/video.mp4
+kanal_4/*/onizleme/
+# kanal 5: ucuncu taraf skill ve eklentiler, video ve onizlemeler depoya girmez
+kanal_5/.claude/skills/
+kanal_5/.vendor/
+kanal_5/*/video.mp4
+kanal_5/*/stills/
+kanal_5/stil-ornek/stills/
+# videolar GitHub'a gonderilmez (izlenmekte olan eski dosyalari etkilemez)
+*.mp4
+*.mov
+*.webm

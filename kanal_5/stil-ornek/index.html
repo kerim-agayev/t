@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stil ornekleri: Roma vinci</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  canvas { display: block; }
+  .yazi { position: absolute; pointer-events: none; font-family: Georgia, "Times New Roman", serif; }
+  #baslik { left: 4vw; top: 5vh; font-size: 5.4vh; line-height: 1.12; max-width: 40vw; }
+  #altbaslik { left: 4vw; top: 20vh; font: 600 2.2vh "Segoe UI", sans-serif; letter-spacing: .22em; }
+  #etiket { right: 4vw; bottom: 5vh; font: 600 2.1vh "Segoe UI", sans-serif; letter-spacing: .12em; padding: 1vh 1.6vh; border: .25vh solid; border-radius: .6vh; }
+  .not { font: 600 2.5vh "Segoe UI", sans-serif; padding: .8vh 1.4vh; border-radius: .6vh; white-space: nowrap; }
+  svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<script type="module">
+// Gorsel tarz denemesi (arastirilmis yeniden kurgu DEGIL): ayni vinc, uc tarz. ?stil=atolye | gunisigi | plan
+import { THREE, createStage, installTimeline, rng } from './lib/stage.js';
+
+const STIL = new URLSearchParams(location.search).get('stil') || 'atolye';
+const S = {
+  atolye:   { bg: 0x0c0a09, ahsap: 0x8a5a2e, tas: 0xb8ab97, halat: 0xd9bd85, vurgu: 0xff9a2e, yazi: '#f6ead8', ikincil: '#ffb55c', kutu: 'rgba(20,14,10,.85)', bloom: { strength: .55, radius: .5, threshold: .92 } },
+  gunisigi: { bg: 0xcfe2ee, ahsap: 0x9a6a38, tas: 0xd8cbb0, halat: 0x7d5f35, vurgu: 0xd8431f, yazi: '#2a2118', ikincil: '#b23a17', kutu: 'rgba(255,250,240,.93)', bloom: null },
+  plan:     { bg: 0x0a2744, ahsap: 0x2a78b8, tas: 0x1c5788, halat: 0xbfe3ff, vurgu: 0xffa23a, yazi: '#e8f6ff', ikincil: '#ffa23a', kutu: 'rgba(6,28,52,.9)', bloom: null },
+}[STIL];
+
+const stage = createStage({ background: S.bg, fov: 34, envIntensity: STIL === 'gunisigi' ? .45 : .22, bloom: S.bloom, exposure: 1.0 });
+const { scene, camera, renderer } = stage;
+const rand = rng(5);
+
+function doku(taban, cizgi, adet, uzun) {
+  const k = document.createElement('canvas'); k.width = k.height = 512;
+  const g = k.getContext('2d'); g.fillStyle = taban; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < adet; i++) {
+    g.globalAlpha = .05 + rand() * .22; g.fillStyle = rand() < .5 ? cizgi : '#ffffff';
+    if (uzun) g.fillRect(rand() * 512, rand() * 512, 1 + rand() * 2.5, 40 + rand() * 260);
+    else g.fillRect(rand() * 512, rand() * 512, 1 + rand() * 4, 1 + rand() * 4);
+  }
+  const t = new THREE.CanvasTexture(k); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const hex = (c) => '#' + c.toString(16).padStart(6, '0');
+function mat(renk, tur = 'duz', ek = {}) {
+  if (STIL === 'plan') return new THREE.MeshBasicMaterial({ color: renk, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+  const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .78, metalness: 0, ...ek });
+  if (tur === 'ahsap') m.map = doku(hex(renk), '#2a1606', 700, true);
+  else if (tur === 'tas') { m.map = doku(hex(renk), '#4a4034', 5000, false); m.roughness = .95; }
+  else m.color.set(renk);
+  return m;
+}
+const M = { ahsap: mat(S.ahsap, 'ahsap'), tas: mat(S.tas, 'tas'), halat: mat(S.halat), metal: mat(STIL === 'plan' ? 0x1b5686 : 0x4a443c, 'duz', { metalness: .7, roughness: .45 }) };
+const vurguMat = STIL === 'plan' ? new THREE.MeshBasicMaterial({ color: S.vurgu })
+  : new THREE.MeshStandardMaterial({ color: S.vurgu, emissive: S.vurgu, emissiveIntensity: STIL === 'atolye' ? .75 : .18, roughness: .4, metalness: .3 });
+
+const dunya = new THREE.Group(); scene.add(dunya);
+function ekle(geo, m, x = 0, y = 0, z = 0, ata = dunya, kenar = true) {
+  const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = STIL !== 'plan'; ata.add(o);
+  if (STIL === 'plan' && kenar) o.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 28), new THREE.LineBasicMaterial({ color: m === vurguMat ? 0xffe0b0 : 0x8fd0ff })));
+  return o;
+}
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function cubuk(a, b, r, m, ata = dunya, r2 = r, dilim = 14) {
+  const d = b.clone().sub(a), o = ekle(new THREE.CylinderGeometry(r2, r, d.length(), dilim), m, 0, 0, 0, ata, r > .07);
+  o.position.copy(a).addScaledVector(d, .5); o.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); return o;
+}
+const kutu = (w, h, d, m, x, y, z, ata) => ekle(new THREE.BoxGeometry(w, h, d), m, x, y, z, ata);
+
+// ---- zemin ----
+if (STIL === 'atolye') {
+  ekle(new THREE.CylinderGeometry(8.6, 8.6, .5, 72), mat(0x4a2f1c, 'ahsap'), 0, -.27, 0);
+  ekle(new THREE.TorusGeometry(8.6, .09, 10, 120), M.metal, 0, -.03, 0).rotation.x = Math.PI / 2;
+} else if (STIL === 'gunisigi') {
+  const z = ekle(new THREE.CircleGeometry(120, 80), mat(0xc9ae82, 'tas'), 0, -.02, 0); z.rotation.x = -Math.PI / 2; z.material.map.repeat.set(24, 24);
+  for (let i = 0; i < 6; i++) { const x = -15 + i * 4.2; cubuk(V(x, 0, -17), V(x, 7.5 - (i % 3) * 1.6, -17), .62, M.tas, dunya, .52, 22); kutu(1.7, .45, 1.7, M.tas, x, .22, -17); }
+  kutu(26, 1.2, 1.4, M.tas, -4.5, .6, -19.5);
+  scene.fog = new THREE.Fog(S.bg, 30, 75);
+} else {
+  const g = new THREE.GridHelper(40, 40, 0x3c7fb5, 0x1c4f7c); scene.add(g);
+}
+for (let i = 0; i < 9; i++) {
+  const o = kutu(.9 + rand() * .5, .55 + rand() * .3, .8 + rand() * .3, M.tas, 4.4 + (i % 3) * 1.25 + rand() * .2, .34, -3.4 + Math.floor(i / 3) * 1.15);
+  o.rotation.y = (rand() - .5) * .3;
+}
+
+// ---- vinc ----
+const tepe = V(2.7, 8.2, 0);
+for (const z of [-1.15, 1.15]) cubuk(V(0, 0, z), V(tepe.x, tepe.y + .35, z * .14), .2, M.ahsap, dunya, .13);
+for (const k of [.16, .46, .76]) { const z = 1.15 * (1 - .86 * k); cubuk(V(tepe.x * k, 8.55 * k, -z - .1), V(tepe.x * k, 8.55 * k, z + .1), .085, M.ahsap); }
+for (const z of [-2.6, 2.6]) { cubuk(tepe, V(-6.1, .15, z), .028, M.halat); cubuk(V(-6.1, 0, z), V(-6.3, .75, z), .13, M.ahsap); }
+
+const AKS = V(.72, 2.25, 0);
+cubuk(V(AKS.x, AKS.y, -1.35), V(AKS.x, AKS.y, 2.55), .13, M.ahsap);
+cubuk(V(AKS.x, AKS.y, -.45), V(AKS.x, AKS.y, .45), .3, M.ahsap, dunya, .3, 24);          // sarim tamburu
+for (const z of [-1.2, 2.5]) { cubuk(V(AKS.x - .75, 0, z), V(AKS.x, AKS.y, z), .11, M.ahsap); cubuk(V(AKS.x + .75, 0, z), V(AKS.x, AKS.y, z), .11, M.ahsap); }
+const tekerlek = new THREE.Group(); tekerlek.position.set(AKS.x, AKS.y, 1.8); dunya.add(tekerlek);
+const R = 1.95;
+for (const z of [-.45, .45]) {
+  ekle(new THREE.TorusGeometry(R, .085, 12, 72), M.ahsap, 0, 0, z, tekerlek);
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; cubuk(V(0, 0, z), V(Math.cos(a) * R, Math.sin(a) * R, z), .055, M.ahsap, tekerlek, .055, 8); }
+}
+for (let i = 0; i < 30; i++) { const a = i / 30 * Math.PI * 2; const o = kutu(.3, .06, .98, M.ahsap, Math.cos(a) * (R - .03), Math.sin(a) * (R - .03), 0, tekerlek); o.rotation.z = a + Math.PI / 2; }
+
+function insan(x, y, z, renk, adim = 0, olcek = 1) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(olcek); dunya.add(g);
+  const c = mat(STIL === 'plan' ? 0x2a6ea0 : renk), ten = mat(STIL === 'plan' ? 0x2a6ea0 : 0xb98362);
+  const s = Math.sin(adim) * .26;
+  for (const [kz, i] of [[-.12, 1], [.12, -1]]) { cubuk(V(i * s, 0, kz), V(0, .72, kz), .06, ten, g, .085, 8); cubuk(V(-i * s * .8, .85, kz * 2.3), V(.06, 1.35, kz * 1.7), .045, ten, g, .06, 8); }
+  cubuk(V(0, .66, 0), V(.07, 1.4, 0), .24, c, g, .17, 14);
+  ekle(new THREE.SphereGeometry(.17, 18, 14), ten, .09, 1.62, 0, g, false);
+  return g;
+}
+const yuruyen = insan(AKS.x + .35, AKS.y - R + .08, 1.8, 0x8b2f22, 1.1);
+insan(4.0, 0, 2.2, 0x6d6a4a, .5); insan(-3.2, 0, 3.1, 0x2f5a72, .9);
+
+// ---- makaralar, halat ve yuk ----
+function makara(y, buyuk) {
+  const g = new THREE.Group(); g.position.set(tepe.x + .12, y, 0); dunya.add(g);
+  kutu(.27, buyuk ? .95 : .75, .16, M.ahsap, 0, 0, -.2, g); kutu(.27, buyuk ? .95 : .75, .16, M.ahsap, 0, 0, .2, g);
+  const teker = [buyuk ? .2 : .17, -.2].map((dy) => { const d = ekle(new THREE.CylinderGeometry(.22, .22, .17, 28), vurguMat, 0, dy, 0, g); d.rotation.x = Math.PI / 2; return d; });
+  return { g, teker };
+}
+const ust = makara(7.65, true), alt = makara(5.0, false);
+cubuk(tepe.clone().add(V(0, .1, 0)), V(tepe.x + .12, 8.1, 0), .05, M.halat);
+cubuk(V(AKS.x - .02, AKS.y + .3, 0), V(tepe.x - .12, 7.95, 0), .032, M.halat);
+const ipler = [-.17, 0, .17].map((dx) => ekle(new THREE.CylinderGeometry(.027, .027, 1, 8), STIL === 'atolye' ? vurguMat : M.halat, tepe.x + .12 + dx, 0, 0, dunya, false));
+const yuk = new THREE.Group(); dunya.add(yuk);
+kutu(1.55, 1.0, 1.1, M.tas, 0, 0, 0, yuk);
+for (const x of [-.55, .55]) cubuk(V(x, .5, 0), V(0, 1.35, 0), .03, M.halat, yuk);
+
+// ---- isik ----
+if (STIL !== 'plan') {
+  const gun = STIL === 'gunisigi';
+  scene.add(new THREE.HemisphereLight(gun ? 0xdfeeff : 0x33415e, gun ? 0xa88a5e : 0x120a06, gun ? 1.15 : .55));
+  const ana = new THREE.DirectionalLight(gun ? 0xfff0d4 : 0xffc98a, gun ? 2.5 : 3.1);
+  ana.position.set(gun ? 9 : -7, 14, 9); ana.castShadow = true; ana.shadow.mapSize.set(2048, 2048); ana.shadow.bias = -.0004; ana.shadow.normalBias = .02;
+  Object.assign(ana.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 45 }); scene.add(ana);
+  if (!gun) { const kenar = new THREE.DirectionalLight(0x5b86ff, .8); kenar.position.set(8, 5, -9); scene.add(kenar); }
+}
+
+// ---- ekran yazilari ----
+function div(id, html, stil = {}) { const d = document.createElement('div'); d.id = id; d.className = 'yazi'; d.innerHTML = html; Object.assign(d.style, stil); document.body.appendChild(d); return d; }
+div('baslik', 'How did Romans<br>lift huge stones?', { color: S.yazi });
+div('altbaslik', 'STYLE TEST · ' + { atolye: 'A  WORKSHOP', gunisigi: 'B  SITE IN DAYLIGHT', plan: 'C  BLUEPRINT' }[STIL], { color: S.ikincil });
+div('etiket', 'RECONSTRUCTION SKETCH', { color: S.ikincil, background: S.kutu, borderColor: S.ikincil });
+const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); document.body.appendChild(svg);
+const notlar = [['pulley blocks', () => alt.g.position.clone().add(V(.35, 0, 0)), [.69, .40]], ['treadwheel', () => V(AKS.x - 1.35, AKS.y + 1.2, 2.3), [.09, .50]]].map(([ad, nokta, yer]) => {
+  const d = div('', ad, { left: yer[0] * 100 + 'vw', top: yer[1] * 100 + 'vh', color: S.yazi, background: S.kutu }); d.classList.add('not');
+  const c = document.createElementNS(svg.namespaceURI, 'line'), n = document.createElementNS(svg.namespaceURI, 'circle');
+  c.setAttribute('stroke', S.ikincil); c.setAttribute('stroke-width', '2.5'); n.setAttribute('fill', S.ikincil); n.setAttribute('r', '5'); svg.append(c, n);
+  return { d, c, n, nokta, yer };
+});
+
+function update(t) {
+  const kalk = Math.min(1.5, t * .45);
+  const yAlt = 4.35 + kalk;
+  alt.g.position.y = yAlt; yuk.position.set(tepe.x + .12, yAlt - 1.85, 0);
+  const a = yAlt + .35, b = 7.25;
+  ipler.forEach((ip) => { ip.position.y = (a + b) / 2; ip.scale.y = b - a; });
+  tekerlek.rotation.z = -t * .5;
+  yuruyen.position.y = AKS.y - R + .08 + Math.abs(Math.sin(t * 4)) * .04;
+  const aci = .42 + t * .015;
+  camera.position.set(Math.sin(aci) * 24, 8.2, Math.cos(aci) * 24);
+  camera.lookAt(-.6, 4.0, 0);
+  camera.updateMatrixWorld();
+  for (const n of notlar) {
+    const p = n.nokta().project(camera), x = (p.x + 1) / 2 * innerWidth, y = (1 - p.y) / 2 * innerHeight;
+    const r = n.d.getBoundingClientRect();
+    n.c.setAttribute('x1', n.yer[0] < .5 ? r.right : r.left); n.c.setAttribute('y1', r.top + r.height / 2);
+    n.c.setAttribute('x2', x); n.c.setAttribute('y2', y); n.n.setAttribute('cx', x); n.n.setAttribute('cy', y);
+  }
+}
+installTimeline({ duration: 4, update, render: stage.render });
+</script>
+</body>
+</html>

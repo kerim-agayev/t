@@ -14,6 +14,7 @@ sys.path[:0] = [str(Path(__file__).parent), str(klasor)]
 import sahneler  # noqa: E402
 
 TEXT, DUYGU = sahneler.TEXT, getattr(sahneler, "DUYGU", {})
+SESLE = getattr(sahneler, "SESLE", {})     # sese altyazıdan farklı yazılış gönder (okunuş düzeltmesi): {"Sahne_n": "..."}
 
 key, ses = os.environ.get("ELEVENLABS_API_KEY"), os.environ.get("ELEVENLABS_VOICE_ID")
 if not key or not ses:
@@ -24,7 +25,7 @@ kayit = hedef / "eleven.json"
 yapilan = json.loads(kayit.read_text()) if kayit.exists() else {}
 satir = [(f"{ad}_{i}.mp3", s, DUYGU.get(f"{ad}_{i}", "")) for ad, v in TEXT.items() for i, s in enumerate(v)]
 for n, (dosya, s, duygu) in enumerate(satir):
-    soylenen = f"{duygu} {s}".strip()
+    soylenen = f"{duygu} {SESLE.get(dosya[:-4], s)}".strip()
     iz = hashlib.sha1(f"{ses}|eleven_v4|{soylenen}".encode()).hexdigest()
     if yapilan.get(dosya) == iz and (hedef / dosya).exists():
         continue

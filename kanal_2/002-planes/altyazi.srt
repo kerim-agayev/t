@@ -1,0 +1,255 @@
+1
+00:00:00,000 --> 00:00:06,609
+This plane just made it home. Each red dot is a hole. I made up the dots, to give you a puzzle.
+
+2
+00:00:06,900 --> 00:00:14,946
+You may armor only one area. A, the wings. B, the body. C, the engines.
+
+3
+00:00:15,233 --> 00:00:20,641
+Armor is heavy, so you get just one. Choose now, and remember your letter.
+
+4
+00:00:26,233 --> 00:00:32,999
+You may know the famous answer. But what's real, what was added, and can a picture even answer it?
+
+5
+00:00:33,866 --> 00:00:39,822
+Here's how it's often told. It's World War Two, and planes come home full of holes.
+
+6
+00:00:40,100 --> 00:00:46,526
+Officers want armor where the holes are. Then Abraham Wald, a mathematician, speaks up.
+
+7
+00:00:46,800 --> 00:00:52,364
+Put it where the holes aren't, he says. Planes hit there are the ones you never see.
+
+8
+00:00:52,633 --> 00:00:56,604
+In some versions, extra engine armor appears from then on.
+
+9
+00:00:56,900 --> 00:00:59,329
+So let's open the file.
+
+10
+00:01:00,199 --> 00:01:08,088
+The man was real. Wald left Austria in 1938, and during the war worked in a statistics group at Columbia.
+
+11
+00:01:08,366 --> 00:01:15,132
+In 1943, he wrote memos on judging how vulnerable planes are, from the damage on survivors.
+
+12
+00:01:15,399 --> 00:01:20,310
+A US naval research center reprinted all eight memos in 1980.
+
+13
+00:01:20,599 --> 00:01:28,567
+Inside: equations, tables, examples. No meeting with officers, no famous reply, no picture of a plane.
+
+14
+00:01:28,866 --> 00:01:37,225
+The famous red-dot plane is modern. Cameron Moll says he drew an early version around 2005, with fictitious dots.
+
+15
+00:01:38,799 --> 00:01:41,646
+So was it all invented? No.
+
+16
+00:01:41,932 --> 00:01:47,418
+W. Allen Wallis, who had led Wald's research group, looked back in 1980.
+
+17
+00:01:47,799 --> 00:01:54,068
+The military, he wrote, was inclined to protect the parts showing the most hits on returning planes.
+
+18
+00:01:54,365 --> 00:02:00,896
+Wald, he added, assumed on good evidence that combat hits were spread evenly over the planes.
+
+19
+00:02:01,165 --> 00:02:05,371
+A memory from decades later, but from someone close to the work.
+
+20
+00:02:05,665 --> 00:02:07,938
+So what did Wald actually do?
+
+21
+00:02:08,831 --> 00:02:15,519
+One memo works an example Wald calls hypothetical: practice numbers, not war records.
+
+22
+00:02:15,865 --> 00:02:22,552
+400 planes fly out. 359 come back, so 41 are lost.
+
+23
+00:02:22,831 --> 00:02:30,877
+The returning planes carry 202 hits. Engines make up about 27 percent of the area facing enemy fire.
+
+24
+00:02:31,165 --> 00:02:37,695
+If shots land by size, and engine hits are nothing special, engines should show about 54.
+
+25
+00:02:37,965 --> 00:02:39,689
+They show 39.
+
+26
+00:02:39,965 --> 00:02:48,167
+From the returning planes' hit counts, plus the 41 lost, he finds a plane survives a hit about 85 percent of the time.
+
+27
+00:02:48,465 --> 00:02:56,667
+Scale that by the shortfall, 39 instead of 54, and surviving an engine hit drops to about 61 percent.
+
+28
+00:02:56,965 --> 00:03:02,999
+For a fuselage hit, his figure is about 95. A number, not just a gap.
+
+29
+00:03:03,298 --> 00:03:09,907
+The sum assumes untouched planes always return, and earlier hits don't change the risk of the next one.
+
+30
+00:03:10,198 --> 00:03:16,885
+A later memo, on other practice data, says vulnerability findings can guide where armor goes.
+
+31
+00:03:17,765 --> 00:03:22,206
+Now the catch. Suppose the returning planes have clean engines.
+
+32
+00:03:22,498 --> 00:03:27,096
+Maybe an engine hit is so deadly that no plane hit there gets home.
+
+33
+00:03:27,365 --> 00:03:30,290
+Or maybe nothing ever hits the engines at all.
+
+34
+00:03:30,565 --> 00:03:36,756
+Wald wrote that returning planes alone cannot give you both where hits land and how deadly they are.
+
+35
+00:03:37,031 --> 00:03:44,032
+So for each part, he took it as known where shots land: from how guns spread fire, or from dummy bullets.
+
+36
+00:03:44,331 --> 00:03:48,459
+My own toy model: 12 planes, each hit once.
+
+37
+00:03:48,731 --> 00:03:54,139
+Shots spread evenly: four hit the wings, four the body, and four the engines.
+
+38
+00:03:54,431 --> 00:03:59,917
+Now take away the ones that fall: three with engine hits, and one with a body hit.
+
+39
+00:04:00,231 --> 00:04:06,031
+The eight that return show four wing holes, three body holes, and one engine hole.
+
+40
+00:04:06,298 --> 00:04:11,549
+Now bring back the four that never came home. Three were hit in the engines.
+
+41
+00:04:13,031 --> 00:04:18,099
+So did the armor go on, and save planes in that war? Slow down here.
+
+42
+00:04:18,398 --> 00:04:25,634
+In 1984, Marc Mangel and Francisco Samaniego wrote that Wald's work was used in World War Two.
+
+43
+00:04:25,931 --> 00:04:30,686
+In the same journal issue, answering people who asked, they were more careful.
+
+44
+00:04:30,965 --> 00:04:37,391
+We do not know whether it was used then, they wrote, though it was produced early enough to be available.
+
+45
+00:04:37,665 --> 00:04:45,554
+They did report a later use: in Vietnam, a study using his methods led to changes that helped the A-4 survive.
+
+46
+00:04:46,431 --> 00:04:53,432
+The trap is far older than planes. Over two thousand years ago, Cicero told of a man called Diagoras.
+
+47
+00:04:53,731 --> 00:05:00,575
+A friend points to pictures from people who made vows in storms and got home safe. Surely the gods care?
+
+48
+00:05:00,864 --> 00:05:07,212
+Yes, says Diagoras, because there are no pictures anywhere of those who were wrecked and drowned.
+
+49
+00:05:08,097 --> 00:05:17,501
+Money hides it too. One study followed 2,071 diversified American stock funds from 1962 to 1995.
+
+50
+00:05:17,797 --> 00:05:23,597
+By the end, 725 were gone, mostly merged or shut down.
+
+51
+00:05:23,864 --> 00:05:29,507
+The vanished funds had done worse than the survivors, by about 4 percentage points a year.
+
+52
+00:05:29,797 --> 00:05:37,686
+Judge by survivors alone, over more than 15 years, and yearly results look too good, by about 1 percentage point.
+
+53
+00:05:38,564 --> 00:05:47,655
+Now you decide. In 1987, two vets reported on 132 cats brought to a New York hospital after high falls.
+
+54
+00:05:47,931 --> 00:05:55,637
+Injuries rose with height up to about seven floors. Above that, they stopped rising, and fractures got rarer.
+
+55
+00:05:55,931 --> 00:06:05,021
+A: after falling a while, cats relax and spread out. B: the worst cases never reached the vet. Pick one.
+
+56
+00:06:09,297 --> 00:06:15,253
+The vets suggested A, and called it speculation. Later critics suggested B.
+
+57
+00:06:15,531 --> 00:06:22,061
+A doctor there disputed B. This study can't settle it: cats never brought in aren't in it.
+
+58
+00:06:22,331 --> 00:06:30,376
+And a 2004 study of 119 cats found more severe injuries in falls from seven floors or higher.
+
+59
+00:06:31,264 --> 00:06:38,343
+Back to your letter. C is the famous answer, and in Wald's practice numbers, engines were most vulnerable too.
+
+60
+00:06:38,631 --> 00:06:46,102
+But I left out a fourth answer: I can't tell yet. How many never came back? Where do shots land?
+
+61
+00:06:46,397 --> 00:06:50,760
+From my invented dots alone, none of your letters can be proven right.
+
+62
+00:06:51,031 --> 00:06:57,065
+So keep this: before you trust what you see, ask who never made it into the picture.
+
+63
+00:06:57,364 --> 00:07:01,962
+Which letter did you pick, and what would you ask now? Tell me below.
+
+64
+00:07:02,231 --> 00:07:10,903
+Next time: three doors, one car. You pick, and a host who knows where it is always opens another, empty door. Switch?
