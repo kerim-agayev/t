@@ -42,3 +42,12 @@ kanal_5/stil-ornek/stills/
 *.mp4
 *.mov
 *.webm
+kanal_6/.claude/skills/
+kanal_6/.vendor/
+# kanal 5 ve 6: yeniden uretilebilir ses, medya ve onizlemeler depoya girmez
+kanal_5/*/media/
+kanal_5/*/onizleme/
+kanal_5/*/ses_taslak/
+kanal_6/*/media/
+kanal_6/*/onizleme/
+kanal_6/*/ses_taslak/

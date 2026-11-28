@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;height:100%;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.js","three/addons/":"./lib/three/addons/"}}</script>
+</head>
+<body>
+<script type="module">
+import { THREE, sahneKur, zamanlayici, seg } from './lib/stage.js';
+import { parca, doku } from './lib/katman.js';
+import { arayuz } from './lib/ui.js';
+import { cozumle, TAU } from './lib/kinematik.js';
+import { disliGeo, silindirGeo } from './lib/disli3d.js';
+
+const zaman = await (await fetch('zaman.json')).json();
+const st = sahneKur();
+const ui = arayuz({ zaman, camera: st.camera });
+const m = 3;
+const tanim = {
+  miller: { a: { x: -45, y: 0 }, b: { x: -45 + m * (20 + 40) / 2, y: 0 } },
+  disliler: { k: { mil: 'a', z: 20, m }, b: { mil: 'b', z: 40, m } },
+  baglar: [['dis', 'k', 'b']],
+};
+const tahta = doku(3, '#4a2d18', ['#2a1606', '#6b4526', '#3b230f'], { adet: 900, uzun: true });
+tahta.repeat.set(2, 2);
+const masa = new THREE.Mesh(new THREE.BoxGeometry(600, 400, 20), new THREE.MeshStandardMaterial({ map: tahta, roughness: 0.75 }));
+masa.position.z = -22; masa.receiveShadow = true; st.scene.add(masa);
+const disliler = {};
+for (const [ad, d] of Object.entries(tanim.disliler)) {
+  const p = parca(disliGeo(d.z, d.m, 6, { kol: ad === 'b' ? 4 : 0, delik: 3.5 }), 'kanit');
+  st.scene.add(p); disliler[ad] = p;
+  const mil = parca(silindirGeo(3.4, 18), 'kanit'); mil.position.set(tanim.miller[d.mil].x, tanim.miller[d.mil].y, -4); st.scene.add(mil);
+}
+const c = zaman.cumleler;
+function guncelle(t) {
+  const giris = TAU * Math.max(0, t - 0.2) / ((c[1].son - c[1].bas) / 2);
+  const s = cozumle(tanim, { a: giris });
+  for (const [ad, d] of Object.entries(tanim.disliler)) {
+    const M = tanim.miller[d.mil];
+    disliler[ad].position.set(M.x, M.y, 0);
+    disliler[ad].rotation.z = s.disli[ad];
+  }
+  const v = seg(t, c[0].bas, 0.6) * (1 - seg(t, c[1].bas, 0.6));
+  disliler.k.userData.ayarla({ vurgu: v });
+  st.camera.position.set(40 * seg(t, 0, zaman.sure), -190, 245);
+  st.camera.lookAt(0, -12, 0);
+  st.camera.updateMatrixWorld();
+  ui.baslat(t);
+  ui.yazi('b', 'Pipeline test', { x: 0.04, y: 0.1, hiza: 'sol', sinif: 'baslik' });
+  ui.etiket('k', '20 teeth', new THREE.Vector3(-45, 22, 4), { x: 0.14, y: 0.34, katman: 'cizim' });
+  ui.etiket('bb', '40 teeth', new THREE.Vector3(45, 45, 4), { x: 0.84, y: 0.3, katman: 'cizim' });
+  ui.katmanlar(['cizim']);
+  ui.bitir();
+}
+zamanlayici({ sure: zaman.sure, guncelle, ciz: st.ciz });
+</script>
+</body>
+</html>

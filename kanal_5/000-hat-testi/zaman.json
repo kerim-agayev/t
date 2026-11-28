@@ -1,0 +1,31 @@
+{
+ "kip": "taslak",
+ "sure": 10.933333,
+ "sahneler": [
+  {
+   "ad": "Test",
+   "bas": 0.0,
+   "son": 10.933333
+  }
+ ],
+ "cumleler": [
+  {
+   "id": "Test_0",
+   "sahne": "Test",
+   "i": 0,
+   "bas": 0.45,
+   "son": 3.88,
+   "ara": 0,
+   "metin": "This small wheel has twenty teeth, and the big one has forty."
+  },
+  {
+   "id": "Test_1",
+   "sahne": "Test",
+   "i": 1,
+   "bas": 4.18,
+   "son": 8.71,
+   "ara": 0,
+   "metin": "So when the small one turns twice, the big one turns exactly once."
+  }
+ ]
+}

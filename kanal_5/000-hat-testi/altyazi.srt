@@ -1,0 +1,7 @@
+1
+00:00:00,450 --> 00:00:03,880
+This small wheel has twenty teeth, and the big one has forty.
+
+2
+00:00:04,180 --> 00:00:08,710
+So when the small one turns twice, the big one turns exactly once.
