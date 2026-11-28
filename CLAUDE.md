@@ -5,7 +5,7 @@ Bu depo 2026-11-26/27 çalışmasının tamamı. Başka bilgisayardaki Claude Co
 ## Amaç ve kullanıcı tercihleri
 - Hedef: YouTube kanalı. **Tarz ve niş seçildi (2026-11-27), aşağıdaki "Kanal" bölümü.** Önceki klasörler deneme çalışmaları.
 - Kullanıcıyla Türkçe ve **kısa** cevap. **En az token** ile en iyi sonuç. Video dili İngilizce.
-- Büyük işten önce tek kare / önizleme sayfası ile onay al; render'ı arka planda çalıştır, yoklama; gereksiz alt ajan ve görsel kontrolü yok.
+- Büyük işten önce tek kare / önizleme sayfası ile onay al; render'ı arka planda çalıştır, yoklama; gereksiz alt ajan ve görsel kontrolü yok (katı kurallardaki denetimler gereklidir).
 - API anahtarlarını dosyaya veya commit'e yazma (**bu depo herkese açık**).
 
 ## Evde sıfırdan başlama (git clone sonrası)
@@ -25,6 +25,7 @@ Sonra Claude Code'u `t/` klasöründe aç ve yaz: ne istiyorsan (ses değiştirm
 - **Kanal 5 = `kanal_5/`**: tarihin zekice makineleri, Three.js ile 3D; 50 konu ve talimatlar `kanal_5/CLAUDE.md`.
 - **Kanal 6 = `kanal_6/`**: her gün gördüğün şeyler neden böyle (Vox tarzı kolaj, ElevenLabs, 5-10 dk); onaylı 50 konu `kanal_6/CLAUDE.md`, video 1 görevi `kanal_6/VIDEO_1_PROMPT.md`.
 - Klasörler birbirinin dosyasını değiştirmez.
+- **Katı kurallar (doğru bilgi, ses-görüntü uyumu, gömülü altyazı yok, haklar, onay):** her kanalın `CLAUDE.md` başında, kanal 1 için `kanal/CLAUDE.md`. Video işine başlamadan o dosyayı oku; istisnasız uygula.
 
 ## Kanal
 - **Marka:** ad "Chalk Orbit" (öneri; müsaitliği kontrol edilmedi). `kanal/marka/profil_800.png` ve `banner_2560x1440.png` yüklemeye hazır (kaynak görseller ChatGPT üretimi, aynı klasörde).

@@ -67,14 +67,14 @@ Kurallar:
 - **Taşıyıcı:** levhanın kendisi; renk ve şekil dönüşümü sahneleri birbirine bağlar.
 - **Slayt gösterisi olmasın:** durağan kart ve yan yana düzen sahnelerin en çok üçte biri; art arda iki sahne aynı düzen ve aynı hareketle olmasın; bilerek konan mola dışında yaklaşık 4 saniyeden uzun olaysız an olmasın (zaman çizelgesinden betikle ölç).
 - **Dürüstlük damgası (her belge ve görselde):** `original document` · `recreation` · `popular explanation` (belgesiz veya tartışmalı).
-- **Yazı:** az; ekrandaki büyük yazı anlatımı tekrarlamasın. Altyazı alt ortada, o bölge boş kalsın. Telefon boyutunda okunmalı.
+- **Yazı:** az; ekrandaki büyük yazı anlatımı tekrarlamasın. **Görüntüye altyazı yazılmaz** (yalnız `altyazi.srt`); alt %15'e önemli içerik koyma. Telefon boyutunda okunmalı.
 - **Hareket planı** sahne tablosunda her cümle için: düzen, hareket, kullanılan görsel, damga.
 - **3 stil karesi:** aynı sahne üç palet ve yazı düzeniyle (ör. `?stil=a|b|c`), diğer kanallardan farklı. Birini öner, bütün kareleri onunla yap; tema tek dosyada olsun ki değiştirirsem ucuz olsun.
 
 ## 6. Üretim hattı (kur ve küçük bir testle kanıtla)
 - `t/kanal_5/araclar/` içindeki `zaman.py`, `kare.py`, `video.py`, `eleven.py`, `render.mjs`, `render.LICENSE` dosyalarını `t/kanal_6/araclar/` içine kopyala. Bu hat başka bir oturumda yeni kuruldu: **okumadan güvenme, test et.** Bilinen sorun (29.11): `eleven.py` video klasörünü kendi klasörüne göre çözüyor; `araclar/` içinde `parent.parent` olmalı. Klasör yoksa `kanal_5/.claude/skills/cinematic-3d-video/scripts/render.mjs` dosyasından başlayıp araçları yaz.
 - Sahne tek HTML (2B; DOM, SVG veya canvas). Sözleşme: `window.__ready`, `window.__duration`, `window.seek(t)`. `seek` **eşzamanlı** çizmeli (renderer döndürdüğü sözü beklemiyor): bütün görsel ve fontlar `__ready` öncesi yüklenip çözülmüş olmalı. Render sunucusunun kökü video klasörü: her şey içinde, internetten yükleme yok.
-- `kare.py` yerleşim denetimi sayfanın `console.error("YERLESIM t=... ...")` yazmasına dayanır: yazı yazıya veya kenara biniyor mu, altyazı bölgesi dolu mu denetimini sahneye sen ekle. Denetimin bilerek bozulmuş bir karede uyardığını kanıtla.
+- `kare.py` yerleşim denetimi sayfanın `console.error("YERLESIM t=... ...")` yazmasına dayanır: yazı yazıya veya kenara biniyor mu, alt %15'te önemli içerik var mı denetimini sahneye sen ekle. Denetimin bilerek bozulmuş bir karede uyardığını kanıtla.
 - `sahneler.py`: `TEXT`, `DUYGU`, `SESLE`, `SAHNE`, `META`, gerekirse `ARA` (**adlar bilerek aynı**).
 - Zaman çizelgesi cümle seslerinden (`zaman.py`: `zaman.json`, `altyazi.srt`, anlatım sesi). Onaydan önce ücretsiz taslak sesle (edge-tts).
 - Her kare `t`'nin saf fonksiyonu; rastgelelik yalnız tohumlu. Halftone, yırtık kenar ve greni her karede filtreyle hesaplama; bir kez PNG olarak üret (zayıf bilgisayar).

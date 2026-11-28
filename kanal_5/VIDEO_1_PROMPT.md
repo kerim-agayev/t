@@ -55,7 +55,7 @@ Kurallar:
 ## 5. Üretim hattı (bu kanalda henüz yok; kur ve küçük bir testle kanıtla)
 `001-antikythera/` içinde her şey kendi kendine yeter (render sunucusunun kökü sahne klasörüdür; `lib/` ve `zaman.json` içeride olmalı).
 - `sahneler.py`: `TEXT`, `DUYGU`, `SESLE`, `SAHNE`, `META` (**ad bilerek aynı**: `eleven.py` ve ses denetimi az değişiklikle çalışır).
-- Zaman çizelgesi: cümle seslerinin süresinden `zaman.json` (başlangıç, süre, aralar, geri sayım). Sahne `window.seek(t)` bunu okur; ekran altyazısı ve `altyazi.srt` aynı dosyadan. Onaydan önce süre tahmini için ücretsiz taslak ses (edge-tts).
+- Zaman çizelgesi: cümle seslerinin süresinden `zaman.json` (başlangıç, süre, aralar, geri sayım). Sahne `window.seek(t)` bunu okur; `altyazi.srt` aynı dosyadan (**görüntüye altyazı yazılmaz**, `ui.js` içinde kapat). Onaydan önce süre tahmini için ücretsiz taslak ses (edge-tts).
 - Anlatım izi: cümle sesleri çizelgeye göre tek ses dosyasında birleştirilir, `loudnorm` ile yaklaşık -16 LUFS.
 - Kare aracı: video üretmeden her cümlenin sonundaki kare + önizleme sayfaları + **otomatik yerleşim denetimi** (yazı yazıya veya kenara biniyor mu, etiket kadraj dışında mı).
 - Dişli doğruluk testi: modeldeki diş sayılarından oranları hesaplayan ve anlatılan döngülerle karşılaştıran küçük bir betik. Ekrandaki dönüş bu hesaptan gelsin; göstermelik dönme yok. Dişler birbirine geçmeli (modül ve merkez uzaklığı tutarlı), iç içe geçme olmamalı.
