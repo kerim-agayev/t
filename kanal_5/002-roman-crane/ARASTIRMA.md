@@ -1,6 +1,6 @@
 # Araştırma: Roma vinci
 
-Erişim tarihi: **2026-11-29**. Henüz **bağımsız denetim yapılmadı** (senaryo yazılınca yapılacak).
+Erişim tarihi: **2026-11-29**. Senaryo yazımında K1-K3, K5, K7, K8, K11, K13 metinleri yeniden indirilip okundu. Bağımsız denetim sonuçları aşağıda.
 
 Düzeyler: **birincil** = antik metin (çeviri veya Latince) veya hakemli makale açılıp ilgili bölümü okundu · **yazar** = yazarın kendi önerisi / yeniden kurgusu (okundu, bağımsız doğrulanmadı) · **ikincil** = derleme, kurum veya ansiklopedi sayfası · **özet** = yalnız özet, künye veya arama özeti.
 
@@ -16,14 +16,15 @@ Düzeyler: **birincil** = antik metin (çeviri veya Latince) veya hakemli makale
 | K6 | Pierattini 2019, "Interpreting rope channels", *ABSA* 114, [Cambridge sayfası](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/842D9141067E239A94BB72446FA5CA73/S0068245419000030a.pdf/interpreting_rope_channels_lifting_setting_and_the_birth_of_greek_monumental_architecture.pdf) | özet | yalnız özet |
 | K7 | Vatikan Müzeleri, [Haterii mezarı](https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-gregoriano-profano/Mausoleo-degli-Haterii.html) | ikincil (kurum) | sayfa metni |
 | K8 | J. Coulston, Trajan's Column Project, [St Andrews](https://arts.st-andrews.ac.uk/trajans-column/the-project/description-and-condition-of-trajans-column/) | ikincil (uzman) | yapı ve ağırlıklar |
-| K9 | Lancaster 1999, "Building Trajan's Column", *AJA* 103:419-439, [doi](https://doi.org/10.2307/506969) | **özet, makale okunmadı** (yayıncı ve academia.edu 403) | arama özetindeki abstract; künye Crossref |
+| K9 | Lancaster 1999, "Building Trajan's Column", *AJA* 103:419-439, [doi](https://doi.org/10.2307/506969); özet [OpenAlex kaydı](https://api.openalex.org/works/doi:10.2307/506969) | **özet** (yayıncı özeti okundu; makale okunmadı, yayıncı ve academia.edu 403) | özetin tamamı; künye Crossref |
 | K10 | [Engineering Rome: Trajan's Column](https://engineeringrome.org/trajans-column/) (öğrenci sayfası, Lancaster aktarımı) | ikincil, zayıf | kaldırma bölümü |
 | K11 | [Roman monolith](https://en.wikipedia.org/wiki/Roman_monolith) | ikincil | başlık 53,3 t, ≈34 m (Lancaster'a atıf) |
-| K12 | [Trajan sütunu adanışı, arama özeti](https://penelope.uchicago.edu/encyclopaedia_romana/imperialfora/trajan/column.html) | özet | MS 113 Mayıs |
+| K12 | [Encyclopaedia Romana, Trajan sütunu](https://penelope.uchicago.edu/encyclopaedia_romana/imperialfora/trajan/column.html) | ikincil | adanış tarihi: Mayıs MS 113 |
 | K13 | [Lewis (lifting appliance)](https://en.wikipedia.org/wiki/Lewis_(lifting_appliance)) | ikincil | Romalılar lewis kullandı |
 | K14 | Ceccarelli 2020, *Advances in Historical Studies*, [SCIRP](https://www.scirp.org/html/1-2810374_104668.htm) (yayıncı kalitesi tartışmalı) | yazar | tasarım ve prototip bölümleri |
 | K15 | [Treadwheel crane](https://en.wikipedia.org/wiki/Treadwheel_crane) | ikincil | yalnız yön bulma; rakamları kullanılmayacak |
 | K16 | Mekanik Türk (köprü): [Britannica](https://www.britannica.com/story/the-mechanical-turk-ai-marvel-or-parlor-trick), [Wikipedia](https://en.wikipedia.org/wiki/Mechanical_Turk) | özet | arama özeti: 1770, içeride gizli oyuncu |
+| K17 | [Different Visions, "Gypsum and mortar"](https://differentvisions.org/gypsum-and-mortar/): J. Trimble 2018, s. 338'den doğrudan alıntı (Trimble'ın bölümü okunmadı); aynı atıf [Wikipedia](https://en.wikipedia.org/wiki/Tomb_of_the_Haterii) | ikincil | Haterii bölümü ve dipnot 47-48 |
 
 ## İddialar
 
@@ -43,12 +44,18 @@ Düzeyler: **birincil** = antik metin (çeviri veya Latince) veya hakemli makale
 | Dört adam, kollu çıkrık (≈1:10), altı makara: en fazla ≈6 t (kuramsal; sürtünme düşürür). Varsayım: iki adam ≈50 kg sürekli kuvvet | K5 s.12-13 | yazar (hesap) | "on paper" |
 | Çark veya dişli çıkrıkla 20-30 t kaldırılabilirdi | K5 s.13 | yazar (tahmin) | "one scholar estimates" |
 | Haterii kabartması **kelimesi kelimesine** okunursa: koldan 5 halat (5 makara), çark çapı aks çapının 12 katı, 7 adam; kişi başı 50 kg ile kuramsal ≈21 t | K5 dipnot 73 | yazar | sürtünme "substantially" düşürür; kabartma ölçekli çizim değil |
-| Haterii: inşaatçı ailenin mezarı, via Labicana, MS 2. yy başı; solda büyük bir çarkla çalışan vinç; Müze çarkı "kölelerin" çevirdiğini söylüyor | K7 | ikincil (kurum) | "The Vatican Museums describe the workers as slaves." Tek görüntü, her vinçte kim yürüdü göstermez. Wikipedia kabartmadaki işçilerde azatlı başlığı (pileus) anar (ikincil, kaynağı denetlenmedi): videoya girmez |
+| Haterii: inşaatçı ailenin mezarı, via Labicana, MS 2. yy başı; solda büyük bir çarkla çalışan vinç; Müze çarkı "kölelerin" çevirdiğini söylüyor | K7 | ikincil (kurum) | "The Vatican Museums say slaves." Tek görüntü |
+| Trimble: vinçteki işçilerin birkaçı azatlılık başlığı (pileus) takıyor; vasiyetle azat edilmiş olabilirler | K17 | ikincil (doğrudan alıntı) | sesde "several wear the cap of freed slaves"; kartta "may have been freed" |
+| Wikipedia mezarı c. MS 100-120'ye, treadwheel sayfası 1. yy sonuna koyar; Müze "2. yy başı" | K7, K15, K17 | ikincil | Müze tarihi kullanıldı |
 | Haterii çarkında kaç kişi: kaynaklar farklı (K5: 7 adam; BAR arama özeti: 5 işçi) | K5, K7 | tartışmalı | sayı "Coulton counts seven" diye |
-| Trajan Sütunu MS 113'te adandı | K12 | özet | |
+| Trajan Sütunu MS 113'te adandı | K12 | ikincil | |
 | Gövde tamburları ≈29-33 t; başlık + balkon tek blok ≈56 t (K11: 53,3 t) | K8, K11 | ikincil | "more than 50 tons" |
 | Başlık ≈34 m'ye kaldırıldı | K11 | ikincil | "about 34 meters"; blok üst yüzü / alt yüzü ayrımı yazılmasın |
-| Lancaster'ın **varsayımsal** yeniden kurgusu: kaldırma düzeneği, kereste, halat ve ırgat (capstan) taşıma gücü hesabına dayanır; bloklar kaldırılmadan önce güçlendirilmiş tonozlar üzerinden taşındı | K9 | özet | "one study proposes"; kule ayrıntısı yalnız K10, K15 (ikincil). 8 ırgat sayısı **kullanılmayacak** |
+| Lancaster **varsayımsal** ("hypothetical") bir kaldırma düzeneği önerir; karşılaştırma, antik metinler ve kereste, halat, ırgat taşıma gücü hesabına dayanır; bloklar önce güçlendirilmiş tonozlar üzerinden taşındı | K9 | özet | "a possible lifting device, partly by calculating…"; kule ayrıntısı yalnız K10 (öğrenci sayfası), videoya "tower" diye girmez |
+| Lancaster'ın özeti: 29 blok **25-77 t**, en yükseği **38,4 m**'ye; K8: tamburlar ≈29-33 t, başlık ≈56 t; en ağır (77 t) blok kaide (K10), yükseğe kaldırılmadı | K9, K8, K10 | özet / ikincil | rakamlar kaynaktan kaynağa değişiyor; videoda yalnız tambur ≈30 t, başlık >50 t, ≈34 m |
+| Dört adam sırıkla ≈450 kg taşıyabilir | K5 dipnot 15 | yazar (tahmin) | "Coulton reckons" |
+| Rampanın taşıyabileceği ağırlığın sınırı yok, vincin var; ramp kurulup sökülür, her seferinde yeniden | K5 s.13 (dergi sayfası) | birincil (yazarın yorumu) | |
+| Coulton: vincin gelişiyle (c. MÖ 515) küçük blok tercihi başlar | K5 s.14-17 | yazar (sav) | "Coulton argues" |
 | Romalılar lewis (taş deliğine giren demir kıskaç) kullandı | K13, K5 s.8 (Yunan örnekleri) | ikincil | |
 | İmparatorluk döneminde çok ağır bloklar: Baalbek'te 60 t'a varan arşitrav | K5 s.16 | birincil (yazar) | isteğe bağlı |
 | Ceccarelli ekibi 4 m çarklı tam boy prototip kurdu; 12 t güvenli yük için **tasarlandı** | K14 | yazar | yük deneyi sonucu görülmedi; "lifted 12 tons" **denmeyecek** |
@@ -83,3 +90,10 @@ Düzeyler: **birincil** = antik metin (çeviri veya Latince) veya hakemli makale
 10. Bildiklerimiz / tahminlerimiz, kim yürüdü, tahmin cevabı C, izleyiciye soru, köprü: Mekanik Türk.
 
 **Video 1'den yeni görsel fikir:** iki canlı gösterge (kuvvet terazisi + mesafe şeridi), insan figürüyle ölçek, her makara eklenince halat kollarının tek tek yanması.
+
+## Denetim 1 (2026-11-29)
+- **Kendi turum:** Limit_3 ve Limit_4 sıkılaştırıldı.
+- **Bağımsız denetçi (alt ajan):** 2 hata, 7 yanıltıcı, 5 küçük bulgu. Düzeltilenler: ırgat halatı tamburun üstüne (ters tork); Stone_3 "small crane" -> "winch crane"; katman rozetleri (Hook_2, Limit); "3 pulleys, not 6" notu; Known_0'da çıkrık ve ırgat gösterimi; Wheel_0/1 sadeleştirme notu; Known_4'e ikinci okuma; Limit_3 yeniden yazıldı ve "two cranes together could lift more" notu; Pulleys_7; Known_1 ikiye bölündü; Close_2; rampada merdane; Wheel_4 tablo satırı; Wheel_11 notu.
+- Denetçinin açamadıkları: Lancaster makalesi, kabartma görseli ve akademik yorumları, Pierattini tam metni, Britannica.
+- **2. tur:** Known_4 yeniden yazıldı (Trimble alıntısı doğrulandı); halat şeritlerinin akış yönü ve ırgatın dönüş hızı hesaba bağlandı; Known_0'a sadeleştirme notu. Diğer değişen cümlelerde sorun bulunmadı.
+- **3. tur (kareler ve Known_4):** sayı, ad, yön hatası bulunmadı; 2 yanıltıcı, 4 küçük bulgu düzeltildi: Known_4 üç cümleye bölündü ("o kabartmadaki vinç", Trimble: "may have been freed [by will]", "one carving can't speak for every crane"), Wheel_4 kamerası (5 kol sayılsın), "carved caps are not drawn" notu, levyede eller, TABLO Hook_3 / Older_0 / Older_3. **Bu son değişiklikler yalnız Claude tarafından kontrol edildi.**

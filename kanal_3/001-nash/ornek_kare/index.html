@@ -62,11 +62,12 @@ function kapak(tur, x, y, s) {
   if (tur === 'C') { yazi('9 → 0', 960, 430, 520, INK, 700); jeton(1240, 860, 105, SEN); kume(430, 850, 9, ESKI, 55, false); yazi('MOVE ALONE?', 960, 120, 170, SEN, 700); }
   g.restore();
 }
-window.__duration = 4;
+window.__duration = 5;
 window.seek = (t) => {
   g.setTransform(1, 0, 0, 1, 0, 0);
   const n = Math.floor(t);
-  if (n === 0) kanca('A'); else if (n === 1) kanca('B'); else if (n === 2) tablo();
+  if (n === 4) kapak('A', 0, 0, 1); // yayın kapağı
+  else if (n === 0) kanca('A'); else if (n === 1) kanca('B'); else if (n === 2) tablo();
   else { g.fillStyle = '#222'; g.fillRect(0, 0, 1920, 1080); [['A', 20, 20], ['B', 980, 20], ['C', 500, 550]].forEach(([k, x, y]) => { kapak(k, x, y, .48); kutu(x + 12, y + 440, 66, 66, 12, '#fff', 3); yazi(k, x + 45, y + 475, 46, INK, 700); }); }
 };
 window.seek(0); window.__ready = true;

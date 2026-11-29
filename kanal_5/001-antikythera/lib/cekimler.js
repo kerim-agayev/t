@@ -83,7 +83,7 @@ export const CEKIM = {
       if (c.p > 0.42) { kart(e, 'aparca', '<b>27</b> in Fragment A', 0.84, 0.09, { tur: 'secili', opak: adim(c.p, 0.42, 0.5) }); }
       e.yazi('butun', 'drawn whole · many survive only in part', { x: 0.045, y: 0.8, hiza: 'sol', sinif: 'not dip' });
       if (c.p > 0.72) for (const [ad, h, y] of [['o1', 'B', 0.29], ['q1', 'C', 0.46], ['r1', 'D', 0.61]]) e.etiket('p' + ad, 'Fragment ' + h, c.sergiNokta(ad), { x: 0.925, y, katman: 'kanit', opak: adim(c.p, 0.72, 0.8) }); } },
-  Evidence_2: { cam: [32, 14, 850, -24, -16, 7],g: { ...YUZ, kutu: 1 }, hiz: 0.012, sur: -2,
+  Evidence_2: { cam: [32, 14, 850, 0, -16, -8], g: { ...YUZ, kutu: 1 }, hiz: 0.012, sur: -2,
     ui: (c, e) => { baslik(e, 'kutu', 'About the size of a shoebox', 0.1); e.etiket('boy', '≈ 31.5 cm', c.dunya(95, 60, 41), { x: 0.2, y: 0.4, katman: 'kurgu', opak: adim(c.p, 0.35, 0.5) }); e.etiket('en', '≈ 19 cm', c.dunya(20, 157, 41), { x: 0.74, y: 0.13, katman: 'kurgu', opak: adim(c.p, 0.35, 0.5) }); e.etiket('der', '≈ 10 cm', c.dunya(95, -157, -9), { x: 0.74, y: 0.6, katman: 'kurgu', opak: adim(c.p, 0.35, 0.5) }); kunye(e, 'belirsiz', 'original size is uncertain', 0.19); } },
   Evidence_3: { cam: [0, 6, 470, 0, -4, 0], g: { yumru: 1, disli: 1 }, tara: (c) => yumusak(adim(c.p, 0.12, 0.72)), yumruKucuk: 0, sol: false,
     ui: (c, e) => { kunye(e, 'ct', '2005 · 3D X-ray scan');

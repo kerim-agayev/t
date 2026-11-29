@@ -1,0 +1,379 @@
+1
+00:00:00,300 --> 00:00:03,505
+Picture ten friends who all use the same chat app.
+
+2
+00:00:04,005 --> 00:00:08,757
+A new app appears, and in our little model, every friend you reach there counts double.
+
+3
+00:00:09,257 --> 00:00:11,152
+Yet not one of them moves.
+
+4
+00:00:12,052 --> 00:00:14,870
+In this model, they aren't lazy or confused.
+
+5
+00:00:15,370 --> 00:00:19,710
+By the end of this video, you'll be able to explain why, with a single question.
+
+6
+00:00:20,810 --> 00:00:24,244
+Take a guess. Then let's start with something even smaller.
+
+7
+00:00:25,344 --> 00:00:28,450
+Two people walk toward each other on a narrow path.
+
+8
+00:00:28,950 --> 00:00:33,182
+Each of them keeps to one side: their own left, or their own right.
+
+9
+00:00:33,682 --> 00:00:41,082
+If both keep left, they pass. If both keep right, they pass. If they differ, they bump into each other.
+
+10
+00:00:41,582 --> 00:00:45,078
+Now say both keep right, and ask one walker this.
+
+11
+00:00:45,578 --> 00:00:51,085
+If the other person stays the same, would you do better by switching only your own side?
+
+12
+00:00:52,185 --> 00:00:54,944
+No. Switching alone means a collision.
+
+13
+00:00:55,444 --> 00:00:57,195
+The other walker says no too.
+
+14
+00:00:57,695 --> 00:01:01,448
+Try both keeping left: again, two noes.
+
+15
+00:01:01,948 --> 00:01:09,357
+So, if nobody chooses at random, there are two resting points here, and at either one, neither walker wants to leave alone.
+
+16
+00:01:09,857 --> 00:01:13,584
+Hold on to that question, because it's the key to everything that follows.
+
+17
+00:01:14,484 --> 00:01:17,328
+Back to our ten friends, all on the old app.
+
+18
+00:01:17,828 --> 00:01:23,668
+Every friend you can reach there is worth one point. You reach nine, so you get nine.
+
+19
+00:01:24,168 --> 00:01:27,528
+On the new app, every friend you reach is worth two.
+
+20
+00:01:28,028 --> 00:01:30,227
+Now you switch, alone.
+
+21
+00:01:30,727 --> 00:01:37,128
+Each friend there is worth more, but there are no friends there. Nine points drop to zero.
+
+22
+00:01:38,228 --> 00:01:43,716
+So your answer is no. And since everyone is in your position, all ten answer no.
+
+23
+00:01:44,216 --> 00:01:47,125
+Now imagine all ten are on the new app instead.
+
+24
+00:01:47,625 --> 00:01:49,718
+Each of you gets eighteen points.
+
+25
+00:01:50,218 --> 00:01:55,183
+Would you go back alone? Eighteen would drop to zero. Ten noes again.
+
+26
+00:01:55,683 --> 00:01:57,924
+But what if some friends have already moved?
+
+27
+00:01:58,424 --> 00:02:03,449
+With one friend on the new app, switching gets you two points, while staying gets you eight.
+
+28
+00:02:03,949 --> 00:02:06,287
+With two, it's four against seven.
+
+29
+00:02:06,787 --> 00:02:09,690
+With three, it's six against six, a tie.
+
+30
+00:02:10,190 --> 00:02:14,541
+With four, it's eight against five, and now switching wins.
+
+31
+00:02:15,641 --> 00:02:22,557
+So the new app doesn't need everyone first. In this model, once four others are there, it pays to join them.
+
+32
+00:02:23,057 --> 00:02:26,763
+Starting from zero, though, nobody gains by going first.
+
+33
+00:02:27,663 --> 00:02:29,738
+Now put the two pictures side by side.
+
+34
+00:02:30,238 --> 00:02:34,195
+With everyone on the old app, each friend has nine points.
+
+35
+00:02:34,695 --> 00:02:37,807
+With everyone on the new app, each would have eighteen.
+
+36
+00:02:38,307 --> 00:02:42,343
+If all ten moved together, every single one would be better off.
+
+37
+00:02:42,843 --> 00:02:45,533
+But the question never asks about moving together.
+
+38
+00:02:46,033 --> 00:02:50,298
+It asks about you, moving alone, while everyone else stays put.
+
+39
+00:02:50,798 --> 00:02:58,398
+So each person can be making their best choice, given what the others do, and all of them can still end up in the worse place.
+
+40
+00:02:59,898 --> 00:03:03,876
+A resting point like this has a name: a Nash equilibrium.
+
+41
+00:03:04,776 --> 00:03:09,102
+It's a set of choices where no one can do better by changing only their own.
+
+42
+00:03:09,602 --> 00:03:14,242
+Everyone on the old app is one. Everyone on the new app is another.
+
+43
+00:03:14,742 --> 00:03:18,977
+So equilibrium doesn't mean best, and there can be more than one.
+
+44
+00:03:19,477 --> 00:03:24,972
+The name comes from John Nash, who arrived at Princeton as a doctoral student in 1948.
+
+45
+00:03:25,472 --> 00:03:30,521
+In 1950, he published a note barely a page long that defined this idea.
+
+46
+00:03:31,021 --> 00:03:39,521
+It showed that every game with a limited number of players and options has at least one such point, as long as players may also choose at random.
+
+47
+00:03:40,021 --> 00:03:46,944
+In 1994, Nash shared the Nobel memorial prize in economics with John Harsanyi and Reinhard Selten.
+
+48
+00:03:48,044 --> 00:03:50,598
+Now it's your turn, with a new game.
+
+49
+00:03:51,098 --> 00:03:55,611
+You're in a group, and everyone secretly picks a whole number from 1 to 7.
+
+50
+00:03:56,111 --> 00:03:58,204
+Your pay starts at 60 cents.
+
+51
+00:03:58,704 --> 00:04:03,436
+You gain 20 cents for every point of the lowest number anyone in the group picks.
+
+52
+00:04:03,936 --> 00:04:07,536
+And you lose 10 cents for every point of your own number.
+
+53
+00:04:08,036 --> 00:04:11,725
+So if everyone picks 7, each person gets a dollar thirty.
+
+54
+00:04:12,225 --> 00:04:15,914
+Is that an equilibrium? Pause the video and ask the question.
+
+55
+00:04:18,214 --> 00:04:22,121
+Drop to 6 by yourself, and the lowest number becomes 6.
+
+56
+00:04:22,621 --> 00:04:30,830
+You save 10 cents but lose 20, and dropping further only loses more. So the answer is no, and all sevens holds.
+
+57
+00:04:31,330 --> 00:04:34,570
+Now everyone picks 1, and each gets 70 cents.
+
+58
+00:04:35,070 --> 00:04:39,301
+Would you do better by raising your number alone? Pause again.
+
+59
+00:04:41,601 --> 00:04:45,670
+No. The lowest is still 1, and you just pay more.
+
+60
+00:04:46,170 --> 00:04:48,004
+So that's an equilibrium too.
+
+61
+00:04:48,504 --> 00:04:53,803
+In fact, whenever everyone matches, on any number from 1 to 7, it holds.
+
+62
+00:04:54,303 --> 00:05:04,543
+And if your number is above the group's lowest, you'd gain by coming down to it. So if nobody picks at random, this game has exactly seven equilibria.
+
+63
+00:05:05,043 --> 00:05:08,893
+Real people played this game. Where would you expect them to end up?
+
+64
+00:05:10,693 --> 00:05:17,769
+Economists John Van Huyck, Raymond Battalio and Richard Beil ran it with university students, for real money.
+
+65
+00:05:18,269 --> 00:05:24,829
+They ran 7 experiments, with 107 students in total, in groups of 14 to 16.
+
+66
+00:05:25,329 --> 00:05:27,181
+They weren't allowed to negotiate.
+
+67
+00:05:27,681 --> 00:05:31,832
+After each round, the only thing announced to the group was the lowest number.
+
+68
+00:05:32,332 --> 00:05:37,676
+In the first round, 33 students picked 7, and only 2 picked 1.
+
+69
+00:05:38,576 --> 00:05:41,248
+This version of the game went on for 10 rounds.
+
+70
+00:05:41,748 --> 00:05:46,319
+By round 10, the lowest number was 1 in all seven groups.
+
+71
+00:05:47,419 --> 00:05:52,131
+And 77 of the 107 students were now picking 1 themselves.
+
+72
+00:05:53,431 --> 00:06:02,949
+Not everyone, but most. A dollar thirty each, every round, had been possible, and the groups had slid toward the equilibrium that pays the least.
+
+73
+00:06:03,449 --> 00:06:11,449
+In this game, one low number cuts everyone's pay. Picking high is only worth it if all the others pick high too.
+
+74
+00:06:11,949 --> 00:06:18,109
+This is one study from 1990, with students. It doesn't show that groups always end up there.
+
+75
+00:06:19,209 --> 00:06:24,721
+So can a whole group jump from one equilibrium to another? Remember our two walkers.
+
+76
+00:06:25,221 --> 00:06:32,048
+Think of a road the same way: all left holds, all right holds, and switching alone is dangerous.
+
+77
+00:06:32,548 --> 00:06:35,836
+Until 1967, Sweden drove on the left.
+
+78
+00:06:36,336 --> 00:06:39,106
+Neighbouring Norway and Finland drove on the right.
+
+79
+00:06:39,606 --> 00:06:44,903
+In a 1955 advisory vote, about 83 percent said no to switching.
+
+80
+00:06:45,403 --> 00:06:48,886
+In 1963, parliament decided to switch anyway.
+
+81
+00:06:49,386 --> 00:06:53,549
+Then came Sunday, the 3rd of September, 1967.
+
+82
+00:06:54,049 --> 00:06:58,837
+General traffic was banned from 1 to 6 in the morning, and longer in some cities.
+
+83
+00:06:59,337 --> 00:07:07,336
+At 4:50, the vehicles still allowed on the road stopped and carefully crossed over. After 5, they drove on the right.
+
+84
+00:07:08,236 --> 00:07:11,671
+Hundreds of thousands of road signs had to change.
+
+85
+00:07:12,171 --> 00:07:19,826
+Nobody had to move alone: the law, years of preparation, and one shared date and time moved everyone together.
+
+86
+00:07:20,926 --> 00:07:27,306
+Now, the limits. The question tells you whether a set of choices holds, but not which one you'll get.
+
+87
+00:07:27,806 --> 00:07:34,811
+And sometimes no fixed choice holds. Take two coins: I win if they match, you win if they differ.
+
+88
+00:07:35,311 --> 00:07:38,522
+Whatever the two coins show, one of us wants to flip.
+
+89
+00:07:39,022 --> 00:07:43,910
+The way out is to choose at random, and that's why Nash's guarantee needs chance.
+
+90
+00:07:44,410 --> 00:07:49,846
+Real people also have habits, costs and reasons that our ten friends leave out.
+
+91
+00:07:50,346 --> 00:07:51,922
+But the question is yours now.
+
+92
+00:07:52,422 --> 00:07:58,694
+For each person, ask: if everyone else stays the same, would you gain by changing alone?
+
+93
+00:07:59,194 --> 00:08:04,185
+If every answer is no, you've found a Nash equilibrium, even if it's a bad one.
+
+94
+00:08:05,485 --> 00:08:10,959
+What might people around you change together, but never alone? Tell me in the comments.
+
+95
+00:08:11,859 --> 00:08:14,867
+Next time: where does new money come from?
