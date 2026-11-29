@@ -1,0 +1,222 @@
+{
+ "Hook_0": {
+  "duzen": "foto",
+  "hareket": "yaklaşma+çizim"
+ },
+ "Hook_1": {
+  "duzen": "levha",
+  "hareket": "boya+zaman çizgisi"
+ },
+ "Hook_2": {
+  "duzen": "belge",
+  "hareket": "kapak düşmesi"
+ },
+ "Hook_3": {
+  "duzen": "kart",
+  "hareket": "sırayla gelme"
+ },
+ "Hook_4": {
+  "duzen": "kart",
+  "hareket": "geri sayım"
+ },
+ "Chaos_0": {
+  "duzen": "foto",
+  "hareket": "geri çekilme"
+ },
+ "Chaos_1": {
+  "duzen": "alıntı",
+  "hareket": "kayarak giriş"
+ },
+ "Chaos_2": {
+  "duzen": "harita",
+  "hareket": "parçaların ayrılması"
+ },
+ "Trip_0": {
+  "duzen": "harita",
+  "hareket": "eyalet vurgusu"
+ },
+ "Trip_1": {
+  "duzen": "harita",
+  "hareket": "kamera yaklaşması"
+ },
+ "Trip_2": {
+  "duzen": "yan-yana",
+  "hareket": "sırayla belirme"
+ },
+ "Trip_3": {
+  "duzen": "levha",
+  "hareket": "eleme"
+ },
+ "Shape_0": {
+  "duzen": "levha",
+  "hareket": "kenar sayma"
+ },
+ "Shape_1": {
+  "duzen": "şema",
+  "hareket": "basamak"
+ },
+ "Shape_2": {
+  "duzen": "yan-yana",
+  "hareket": "karşılaştırma"
+ },
+ "Shape_3": {
+  "duzen": "şema",
+  "hareket": "kesme"
+ },
+ "Shape_4": {
+  "duzen": "şema",
+  "hareket": "seçme"
+ },
+ "Shape_5": {
+  "duzen": "gece",
+  "hareket": "far ışığı"
+ },
+ "Code_0": {
+  "duzen": "belge",
+  "hareket": "kapak ve dilimler"
+ },
+ "Code_1": {
+  "duzen": "foto",
+  "hareket": "kesme kalkışı"
+ },
+ "Code_2": {
+  "duzen": "belge",
+  "hareket": "fosforlu"
+ },
+ "Code_3": {
+  "duzen": "belge+numune",
+  "hareket": "fosforlu"
+ },
+ "Code_4": {
+  "duzen": "yan-yana",
+  "hareket": "ok ve çarpı"
+ },
+ "Yellow_0": {
+  "duzen": "yan-yana",
+  "hareket": "kayarak giriş"
+ },
+ "Yellow_1": {
+  "duzen": "gece",
+  "hareket": "karartma"
+ },
+ "Yellow_2": {
+  "duzen": "gece",
+  "hareket": "yol akışı"
+ },
+ "Yellow_3": {
+  "duzen": "belge",
+  "hareket": "renk doldurma"
+ },
+ "Night_0": {
+  "duzen": "gece",
+  "hareket": "halka"
+ },
+ "Night_1": {
+  "duzen": "gece",
+  "hareket": "bant"
+ },
+ "Night_2": {
+  "duzen": "belge",
+  "hareket": "fosforlu"
+ },
+ "Night_3": {
+  "duzen": "gece-şema",
+  "hareket": "solma"
+ },
+ "Night_4": {
+  "duzen": "belge",
+  "hareket": "dizilme"
+ },
+ "Night_5": {
+  "duzen": "gece",
+  "hareket": "düğmeler"
+ },
+ "Night_6": {
+  "duzen": "belge",
+  "hareket": "fosforlu kayma"
+ },
+ "Turn_0": {
+  "duzen": "levha",
+  "hareket": "boya (zirve)"
+ },
+ "Turn_1": {
+  "duzen": "belge",
+  "hareket": "kamera yaklaşması"
+ },
+ "Turn_2": {
+  "duzen": "kart",
+  "hareket": "solma"
+ },
+ "Turn_3": {
+  "duzen": "belge+zaman",
+  "hareket": "geri ok"
+ },
+ "Turn_4": {
+  "duzen": "belge",
+  "hareket": "satır satır"
+ },
+ "Turn_5": {
+  "duzen": "zaman",
+  "hareket": "iğneler"
+ },
+ "Why_0": {
+  "duzen": "harita",
+  "hareket": "belge ve numune"
+ },
+ "Why_1": {
+  "duzen": "şema",
+  "hareket": "dönme"
+ },
+ "Why_2": {
+  "duzen": "gece-şema",
+  "hareket": "farın açılması"
+ },
+ "Why_3": {
+  "duzen": "şema",
+  "hareket": "ışık yanması"
+ },
+ "Why_4": {
+  "duzen": "yan-yana",
+  "hareket": "çarpılama"
+ },
+ "Why_5": {
+  "duzen": "belge+levha",
+  "hareket": "fosforlu"
+ },
+ "Why_6": {
+  "duzen": "levha",
+  "hareket": "boya"
+ },
+ "World_0": {
+  "duzen": "levha",
+  "hareket": "küre çizimi"
+ },
+ "World_1": {
+  "duzen": "kart",
+  "hareket": "boş yuvalar"
+ },
+ "World_2": {
+  "duzen": "yan-yana",
+  "hareket": "çizim"
+ },
+ "World_3": {
+  "duzen": "foto",
+  "hareket": "kesme kalkışı"
+ },
+ "Close_0": {
+  "duzen": "foto",
+  "hareket": "geri çekilme"
+ },
+ "Close_1": {
+  "duzen": "foto",
+  "hareket": "simge"
+ },
+ "Close_2": {
+  "duzen": "kart",
+  "hareket": "çerçeve çizimi"
+ },
+ "Close_3": {
+  "duzen": "şema",
+  "hareket": "tuşlar"
+ }
+}

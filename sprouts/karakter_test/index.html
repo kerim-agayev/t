@@ -1,0 +1,160 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>@font-face{font-family:El;src:url(yazi.ttf)}html,body{margin:0;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const G = 1024, Y = 1536, S = .665, OX = 300, OY = 30;
+const ctx = document.getElementById('c').getContext('2d');
+const tuval = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+const sinir = (v) => Math.max(0, Math.min(1, v));
+const yum = (t, a, b) => { const p = sinir((t - a) / (b - a)); return p * p * (3 - 2 * p); };
+const cokgen = (g, p) => { g.beginPath(); p.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](q[0], q[1])); g.closePath(); };
+let tohum = 7; const rast = () => (tohum = (tohum * 16807) % 2147483647) / 2147483647;
+
+const BAS = [[300,0],[610,0],[610,285],[512,318],[512,328],[518,340],[516,355],[506,366],[485,374],[462,369],[439,357],[422,344],[415,332],[418,325],[400,318],[370,300],[300,262]];
+const EL = [[694,507],[758,460],[764,438],[785,378],[802,348],[836,352],[834,396],[927,392],[959,411],[959,440],[905,479],[851,508],[792,519],[742,576],[725,593],[704,592],[686,572],[681,548],[686,526]];
+const GOZ = [[[466,156],[479,161],[486,173],[487,185],[481,196],[470,201],[457,197],[449,187],[447,174],[453,161]],
+             [[519,149],[528,154],[533,165],[534,180],[528,190],[519,191],[512,183],[508,171],[508,158],[513,151]]];
+
+async function kur() {
+  const yukle = async (u) => { const i = new Image(); i.src = u; await i.decode(); return i; };
+  const [resim, sira, veri] = await Promise.all([yukle('karakter.png'), yukle('sira.png'), fetch('veri.json').then(r => r.json())]);
+  await document.fonts.load('100px El');
+  const oku = (img) => { const c = tuval(G, Y), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0); return g.getImageData(0, 0, G, Y).data; };
+  const rd = oku(resim), sd = oku(sira);
+  const zaman = new Int32Array(G * Y), cizgi = new ImageData(G, Y);
+  for (let i = 0, j = 0; i < G * Y; i++, j += 4) {
+    zaman[i] = sd[j] * 256 + sd[j + 1];
+    const l = .299 * rd[j] + .587 * rd[j + 1] + .114 * rd[j + 2];
+    cizgi.data[j] = cizgi.data[j + 1] = cizgi.data[j + 2] = Math.min(255, l);
+  }
+  const cizim = tuval(G, Y), cg = cizim.getContext('2d');
+  // gövde: baş ve el çıkarılmış; baş ve el ayrı katman
+  const govde = tuval(G, Y), gg = govde.getContext('2d');
+  gg.drawImage(resim, 0, 0); gg.fillStyle = '#fff'; for (const p of [BAS, EL]) { cokgen(gg, p); gg.fill(); }
+  const katman = (p) => { const c = tuval(G, Y), g = c.getContext('2d'); cokgen(g, p); g.clip(); g.drawImage(resim, 0, 0); return c; };
+  const bas = katman(BAS), el = katman(EL), basAn = tuval(G, Y), bg = basAn.getContext('2d');
+  const kisi = tuval(G, Y), kg = kisi.getContext('2d');
+  const boya = tuval(G, Y), bo = boya.getContext('2d'), maske = tuval(G, Y), mg = maske.getContext('2d');
+  // kâğıt (bir kez)
+  const kagit = tuval(1920, 1080), pg = kagit.getContext('2d');
+  pg.fillStyle = '#fbf8f1'; pg.fillRect(0, 0, 1920, 1080);
+  for (let i = 0; i < 26000; i++) { pg.fillStyle = `rgba(120,100,70,${.02 + rast() * .05})`; pg.fillRect(rast() * 1920, rast() * 1080, 1 + rast() * 2, 1); }
+  const v = pg.createRadialGradient(960, 500, 300, 960, 540, 1200); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(90,70,40,.10)');
+  pg.fillStyle = v; pg.fillRect(0, 0, 1920, 1080);
+
+  function goz(g, kapali) {
+    if (kapali < .02) return;
+    for (const p of GOZ) {
+      const xs = p.map(q => q[0]), ys = p.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      const kenar = y0 + (y1 - y0) * .68 * kapali, mx = (x0 + x1) / 2;
+      g.save(); cokgen(g, p); g.clip();
+      g.fillStyle = '#eeeeee'; g.beginPath(); g.moveTo(x0 - 3, y0 - 3); g.lineTo(x1 + 3, y0 - 3); g.lineTo(x1 + 3, kenar); g.quadraticCurveTo(mx, kenar + 11 * kapali, x0 - 3, kenar); g.fill();
+      if (kapali > .85) g.fillRect(x0 - 3, kenar - 2, x1 - x0 + 6, y1 - kenar + 6);
+      g.restore();
+      g.strokeStyle = '#17130f'; g.lineWidth = 3.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0 + 2, kenar); g.quadraticCurveTo(mx, kenar + 11 * kapali, x1 - 2, kenar); g.stroke();
+    }
+  }
+  const dondur = (g, img, x, y, aci) => { g.save(); g.translate(x, y); g.rotate(aci * Math.PI / 180); g.translate(-x, -y); g.drawImage(img, 0, 0); g.restore(); };
+
+  function canli(t) {
+    const kirp = Math.max(...[5.35, 8.75].map(a => sinir(1 - Math.abs(t - a) / .13) * 1.5));
+    const gec = yum(t, 4.5, 5.1);
+    const egim = gec * (2.2 * Math.sin((t - 4.5) * 1.7)) - 2.0 * yum(t, 7.4, 7.9) * (1 - yum(t, 9.2, 9.8));
+    const el_ = gec * 1.6 * Math.sin((t - 4.5) * 2.3) - 7 * yum(t, 6.8, 7.5) + 2.5 * yum(t, 7.55, 7.75) * (1 - yum(t, 7.75, 8.1));
+    bg.clearRect(0, 0, G, Y); bg.drawImage(bas, 0, 0); goz(bg, Math.min(1, kirp));
+    kg.globalCompositeOperation = 'source-over'; kg.drawImage(govde, 0, 0);
+    kg.globalCompositeOperation = 'darken'; dondur(kg, basAn, 468, 355, egim); dondur(kg, el, 704, 558, el_);
+    return kisi;
+  }
+  function cizimAsamasi(p) {
+    const sinirT = p * 60100, d = cizgi.data;
+    for (let i = 0; i < zaman.length; i++) d[i * 4 + 3] = zaman[i] <= sinirT ? 255 : 0;
+    cg.putImageData(cizgi, 0, 0); return cizim;
+  }
+  function boyaAsamasi(p) {                       // renk, çapraz fırça darbeleriyle gelir
+    mg.clearRect(0, 0, G, Y); mg.lineCap = 'round'; mg.lineWidth = 175; mg.strokeStyle = '#000';
+    const N = 15; let k = p * N;
+    for (let i = 0; i < N && k > 0; i++, k--) {
+      const y = -60 + i * 125, u = Math.min(1, k), a = i % 2 ? [1180, y - 40] : [-160, y + 130], b = i % 2 ? [-160, y + 130] : [1180, y - 40];
+      mg.beginPath(); mg.moveTo(a[0], a[1]); mg.lineTo(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u); mg.stroke();
+    }
+    bo.globalCompositeOperation = 'source-over'; bo.clearRect(0, 0, G, Y); bo.drawImage(resim, 0, 0);
+    bo.globalCompositeOperation = 'destination-in'; bo.drawImage(maske, 0, 0); return boya;
+  }
+
+  // el çizimi yardımcıları (sahne koordinatı)
+  function yol(noktalar, p, kalin = 7, renk = '#17130f') {
+    if (p <= 0) return;
+    const L = [0]; for (let i = 1; i < noktalar.length; i++) L.push(L[i - 1] + Math.hypot(noktalar[i][0] - noktalar[i - 1][0], noktalar[i][1] - noktalar[i - 1][1]));
+    const hedef = L[L.length - 1] * p; ctx.strokeStyle = renk; ctx.lineWidth = kalin; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(...noktalar[0]);
+    for (let i = 1; i < noktalar.length; i++) {
+      if (L[i] <= hedef) ctx.lineTo(...noktalar[i]);
+      else { const u = sinir((hedef - L[i - 1]) / (L[i] - L[i - 1])); ctx.lineTo(noktalar[i - 1][0] + (noktalar[i][0] - noktalar[i - 1][0]) * u, noktalar[i - 1][1] + (noktalar[i][1] - noktalar[i - 1][1]) * u); break; }
+    }
+    ctx.stroke();
+  }
+  const yay = (x, y, r, a, b, n = 40, e = 2.2) => Array.from({ length: n + 1 }, (_, i) => { const q = a + (b - a) * i / n; return [x + (r + e * Math.sin(q * 5)) * Math.cos(q), y + (r + e * Math.cos(q * 4)) * Math.sin(q)]; });
+
+  function ampul(t) {
+    const x = 1075, y = 215, p = yum(t, 6.95, 7.55), pat = yum(t, 7.55, 7.8);
+    if (p <= 0) return;
+    const k = 1 + .18 * Math.sin(Math.PI * sinir((t - 7.55) / .35)) + .008 * Math.sin(t * 6) * pat;
+    ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.translate(-x, -y);
+    if (pat > 0) {
+      const g = ctx.createRadialGradient(x, y, 20, x, y, 190); g.addColorStop(0, `rgba(255,208,40,${.55 * pat})`); g.addColorStop(1, 'rgba(255,208,40,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 190, 0, 7); ctx.fill();
+      ctx.fillStyle = `rgba(255,207,36,${pat})`; ctx.beginPath(); ctx.arc(x, y, 76, 0, 7); ctx.fill();
+    }
+    const cam = [...yay(x, y, 78, 2.1, 2 * Math.PI + 1.04, 60), [x + 30, y + 92], [x - 30, y + 92], [x + Math.cos(2.1) * 78, y + Math.sin(2.1) * 78]];
+    yol(cam, p, 7);
+    [[104, 30], [124, 26], [143, 14]].forEach(([dy, w], i) => yol([[x - w, y + dy], [x, y + dy + 3], [x + w, y + dy - 2]], yum(p, .6 + i * .12, .76 + i * .12), 7));
+    yol([[x - 22, y + 62], [x - 16, y + 4], [x - 5, y + 22], [x + 5, y + 4], [x + 16, y + 22], [x + 22, y + 2], [x + 18, y + 62]], yum(p, .55, 1), 4.5);
+    for (let i = 0; i < 7; i++) { const a = Math.PI * (1 + i / 6); yol([[x + Math.cos(a) * 108, y + Math.sin(a) * 108], [x + Math.cos(a) * 150, y + Math.sin(a) * 150]], yum(t, 7.58 + i * .025, 7.78 + i * .025), 7); }
+    ctx.restore();
+  }
+  function yazi(t) {
+    const satir = (m, y, a, b, boy) => {
+      const p = yum(t, a, b); if (p <= 0) return;
+      ctx.font = `${boy}px El`; ctx.textAlign = 'left'; const w = ctx.measureText(m).width, x = 1405 - w / 2;
+      ctx.save(); ctx.beginPath(); ctx.rect(x - 10, y - boy, (w + 20) * p, boy * 1.35); ctx.clip(); ctx.fillStyle = '#17130f'; ctx.fillText(m, x, y); ctx.restore();
+    };
+    satir('Wait...', 505, 7.95, 8.35, 120);
+    satir('what if?', 655, 8.4, 8.95, 168);
+    yol([[1160, 705], [1260, 718], [1400, 712], [1530, 698], [1655, 702]], yum(t, 8.95, 9.35), 13, '#3f8a4a');
+    yol([[1190, 300], [1285, 318], [1345, 372]], yum(t, 7.8, 8.05), 6);
+    yol([[1318, 366], [1348, 376], [1347, 343]], yum(t, 8.0, 8.15), 6);
+  }
+  function kalem(t, p) {
+    if (t > 3.45) return;
+    let i = veri.yol.findIndex(q => q[0] > p); if (i < 0) i = veri.yol.length - 1;
+    let x = 0, y = 0, n = 0; for (let k = Math.max(0, i - 4); k <= Math.min(veri.yol.length - 1, i + 3); k++) { x += veri.yol[k][1]; y += veri.yol[k][2]; n++; }
+    const X = OX + x / n * S + 5 * Math.sin(t * 38), Yy = OY + y / n * S + 4 * Math.cos(t * 31), g = yum(t, 3.15, 3.45);
+    ctx.save(); ctx.translate(X + 260 * g, Yy + 200 * g); ctx.rotate(.62); ctx.globalAlpha = (1 - g) * yum(t, 0, .2);
+    ctx.lineWidth = 4; ctx.strokeStyle = '#17130f'; ctx.fillStyle = '#17130f';
+    cokgen(ctx, [[0, 0], [11, -30], [-11, -30]]); ctx.fill();
+    ctx.fillStyle = '#e9dcc3'; ctx.beginPath(); ctx.roundRect(-14, -190, 28, 160, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#3f8a4a'; ctx.beginPath(); ctx.roundRect(-14, -190, 28, 46, 8); ctx.fill(); ctx.stroke(); ctx.restore();
+  }
+  const KAMERA = [[0, 640, 300, 1.75], [1.1, 660, 380, 1.55], [3.35, 900, 540, 1], [4.5, 900, 540, 1.02], [5.25, 615, 235, 1.95], [6.3, 622, 238, 2.05], [7.15, 960, 540, 1], [10, 975, 530, 1.045]];
+  function kamera(t) {
+    let i = 0; while (i < KAMERA.length - 2 && t > KAMERA[i + 1][0]) i++;
+    const a = KAMERA[i], b = KAMERA[i + 1], u = yum(t, a[0], b[0]);
+    const z = a[3] + (b[3] - a[3]) * u, kis = (v, y) => Math.max(y / 2 / z, Math.min(y - y / 2 / z, v));
+    return [kis(a[1] + (b[1] - a[1]) * u, 1920), kis(a[2] + (b[2] - a[2]) * u, 1080), z];
+  }
+  window.__duration = 10;
+  window.seek = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(kagit, 0, 0);
+    const [cx, cy, z] = kamera(t); ctx.setTransform(z, 0, 0, z, 960 - cx * z, 540 - cy * z);
+    const nefes = 1 + .0035 * Math.sin(t * 2.6) * yum(t, 4.6, 5.4), taban = OY + 1500 * S;
+    const p = sinir((t - .15) / 3.1);
+    const ciz = (img) => { ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(img, OX, taban - 1500 * S * nefes, G * S, Y * S * nefes); ctx.globalCompositeOperation = 'source-over'; };
+    if (t < 3.3) ciz(cizimAsamasi(p));
+    else if (t < 4.55) { kg.globalCompositeOperation = 'source-over'; kg.clearRect(0, 0, G, Y); kg.drawImage(cizimAsamasi(1), 0, 0); kg.drawImage(boyaAsamasi(yum(t, 3.3, 4.5)), 0, 0); ciz(kisi); }
+    else ciz(canli(t));
+    ampul(t); yazi(t); kalem(t, p);
+  };
+  window.seek(0); window.__ready = true;
+}
+kur();
+</script>

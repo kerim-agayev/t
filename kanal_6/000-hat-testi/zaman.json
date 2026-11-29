@@ -1,0 +1,31 @@
+{
+ "kip": "taslak",
+ "sure": 12.133333,
+ "sahneler": [
+  {
+   "ad": "Test",
+   "bas": 0.0,
+   "son": 12.133333
+  }
+ ],
+ "cumleler": [
+  {
+   "id": "Test_0",
+   "sahne": "Test",
+   "i": 0,
+   "bas": 0.45,
+   "son": 4.75,
+   "ara": 0,
+   "metin": "This is a pipeline test, with one red octagon on a sheet of paper."
+  },
+  {
+   "id": "Test_1",
+   "sahne": "Test",
+   "i": 1,
+   "bas": 5.05,
+   "son": 9.88,
+   "ara": 0,
+   "metin": "In the second sentence, the same sign turns yellow, and the test is over."
+  }
+ ]
+}

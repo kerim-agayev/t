@@ -45,7 +45,10 @@ Bağımsız kanal; diğer kanal klasörlerini değiştirme. Ortak tercihler kök
 - **Niş seçildi (kullanıcı):** A, tarihin zekice makineleri 3D'de çalışırken (antik çağ - 1900).
 - 50 video listesi aşağıda. **Video 1 = #1 Antikythera**; görev metni **`VIDEO_1_PROMPT.md`**. Diğer sıra ve başlıklar taslak.
 - **Görsel tarz seçildi (kullanıcı): A, atölye** (örnek: `stil-ornek/`, `?stil=atolye`).
-- Üretilen: yalnız 5 sn kurulum denemesi (`001-deneme/`). Henüz gerçek video yok.
+- Üretilen: 5 sn kurulum denemesi (`001-deneme/`). Henüz gerçek video yok.
+- **Video 1 (`001-antikythera/`): 1. onay bekliyor.** Araştırma, senaryo, metin, kareler, kapak ve paket hazır; iki bağımsız denetim yapıldı. Ses ve video üretilmedi. Kullanıcı kapak 3'ü seçti.
+- Render yeri (kullanıcı, 2026-11-29): video 1 finali bu bilgisayarda (komutu kullanıcı kendi terminalinde çalıştırır); sonraki videolar işyerindeki RTX 3060'lı bilgisayarda.
+- Hat: `araclar/zaman.py` → `araclar/kare.py` (`kapak`, `--denetim`) → `araclar/belge.py` → `araclar/video.py` (`--olc`, `--aralik`). `araclar/eleven.py` kanal 4 kopyası; klasör yolu düzeltildi, henüz çalıştırılmadı.
 
 ## Niş ve vaat (öneriler, onaylanmadı)
 - **İzleyici:** "bunu o zaman nasıl yapmışlar?" diye merak eden, mühendislik eğitimi olmayan İngilizce izleyici.

@@ -3,6 +3,7 @@
 (kanal_5/ içinde) .venv/Scripts/python -u araclar/video.py <klasör> taslak|final [--boy 1920x1080] [--fps 30]
                   [--sahne Ad ...]   yalnız bu sahneleri yeniden üret (diğerleri media/<kip>/ içinden alınır)
                   [--olc Ad]         tek sahneyi üret, süreyi ölç, birleştirme
+                  [--aralik a b]     hareket testi: yalnız a..b saniyeleri, sessiz -> onizleme/hareket_testi.mp4
 taslak: 640x360, 15 fps -> taslak.mp4 · final: 1920x1080, 30 fps -> video.mp4"""
 import ctypes
 import json
@@ -33,6 +34,17 @@ if kip == "final" and zaman["kip"] != "final":
     sys.exit("zaman.json taslak sesten; önce: zaman.py <klasör> final")
 medya = klasor / "media" / f"{kip}_{boy}_{fps}"
 medya.mkdir(parents=True, exist_ok=True)
+
+if "--aralik" in a:
+    t0, t1 = (float(x) for x in a[a.index("--aralik") + 1:a.index("--aralik") + 3])
+    cikti = klasor / "onizleme/hareket_testi.mp4"
+    cikti.parent.mkdir(exist_ok=True)
+    bas = time.time()
+    subprocess.run(["node", str(KOK / "araclar/render.mjs"), str(klasor / "index.html"), "--out", str(cikti),
+                    "--start", f"{t0}", "--end", f"{t1}", "--fps", str(fps), "--width", w, "--height", h,
+                    "--crf", "23", "--preset", "veryfast", "--timeout", "180"], check=True)
+    print("OK", cikti, f"{(time.time() - bas):.0f} sn")
+    sys.exit()
 
 if sys.platform == "win32":
     ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)  # iş bitene dek uyuma

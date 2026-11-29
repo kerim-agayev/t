@@ -1,0 +1,11 @@
+{"ses": "en-US-AndrewNeural", "hiz": "+0%", "sure": 30, "cumleler": [
+ {"id": "gel", "metin": "Hold on, I'm coming!", "once": 0.5, "sonra": 1.7},
+ {"id": "resim", "metin": "A little while ago, I was just one flat picture.", "once": 0.2, "sonra": 0.3},
+ {"id": "kirp", "metin": "Now I can blink.", "once": 0.3, "sonra": 0.7},
+ {"id": "konus", "metin": "I can talk.", "once": 0.1, "sonra": 0.3},
+ {"id": "fikir", "metin": "And I can show you a good idea.", "once": 0.3, "sonra": 0.8},
+ {"id": "yuru", "metin": "I can even walk. It still looks a little funny, though.", "once": 0.3, "sonra": 0.8},
+ {"id": "dost", "metin": "Meet my simple friend. Plain code draws him.", "once": 0.2, "sonra": 0.8},
+ {"id": "poz", "metin": "Give me a few more poses, and I will get much better.", "once": 0.2, "sonra": 0.4},
+ {"id": "veda", "metin": "See you!", "once": 0.2, "sonra": 1.8}
+]}

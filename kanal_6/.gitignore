@@ -1,0 +1,10 @@
+# Kanal 6: depoya girmeyecekler
+.venv/
+.claude/skills/
+__pycache__/
+*.mp4
+*.wav
+*/media/
+*/ses/
+*/ses_taslak/
+*/onizleme/

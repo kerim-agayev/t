@@ -41,12 +41,15 @@ Bu klasör **kanal 1'den bağımsız**. Evdeki Claude yalnız `kanal_2/` içinde
 - Anahtar yalnız `t/.env` içinde. Video dosyası GitHub'a gönderilmez. Commit ve push yalnız istenince.
 - Bu bilgisayarda aynı anda tek ağır iş; başka oturumun süreçlerine ve kanal klasörlerine dokunma.
 
+## Karakter gerekiyorsa (kullanıcı, 2026-11-29)
+`../.claude/skills/cizgi-karakter/SKILL.md` (basit kod figürü veya canlandırılan ayrıntılı karakter). **Kullanıp kullanmayacağına videoyu yapan oturum karar verir:** her videoda zorunlu değil; varsayılan basit figür, ayrıntılı karakter yalnız gereken sahnelerde. Görsel gerekiyorsa kullanıcıya prompt ver.
+
 ## Niş ve tarz (kullanıcı seçti, 2026-11-27)
 - **Niş:** İngilizce **"zihnin tuzakları"**: psikoloji deneyleri, sosyoloji, felsefe. Defterde anlatım.
 - **İzleyici:** kendi kararlarını ve toplumu merak eden, ders almamış İngilizce izleyici.
 - **Vaat:** her videoda izleyici önce kendi cevabını verir, sonra şaşırır veya fikrini sınar.
 - **Süre:** 5-10 dk. Şimdilik yalnız uzun video.
-- **Tarz:** `kalem.py` defter ve gece zemini, kalemle çizme ve yazma. Basit çöp adam, simge, kart, tablo, grafik; **ayrıntılı yüz ve çizer kalitesinde karakter hedefleme** (bu hatta ulaşılamadı). Her video öncekilerden farklı ve daha iyi olsun; kanal 1 ile aynı renk ve yazı düzeni olmasın (ilk videoda kullanıcıya 2-3 örnek kare seçtir).
+- **Tarz:** `kalem.py` defter ve gece zemini, kalemle çizme ve yazma. Basit çöp adam, simge, kart, tablo, grafik; ayrıntılı karakter kodla çizilmez (ulaşılamadı); gerekiyorsa `cizgi-karakter` skill'i. Her video öncekilerden farklı ve daha iyi olsun; kanal 1 ile aynı renk ve yazı düzeni olmasın (ilk videoda kullanıcıya 2-3 örnek kare seçtir).
 - **Ad adayları (müsaitliği bakılmadı):** Mind Margins, The Thinking Notebook, Pencil Paradox.
 
 - **Marka (hazır):** `marka/profil_800.png` ve `marka/banner_2560x1440.png` ("Mind Margins", slogan "What would you really do?"; kaynak görseller Gemini üretimi, aynı klasörde). Renkler: kâğıt #F5EEDB, mürekkep #1F2A44, turkuaz #1F8A80, mandalina #F28C28.

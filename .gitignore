@@ -51,3 +51,14 @@ kanal_5/*/ses_taslak/
 kanal_6/*/media/
 kanal_6/*/onizleme/
 kanal_6/*/ses_taslak/
+# karakter testi: yeniden uretilebilir ciktilar ve kopyalar depoya girmez (kaynak: karakterler/)
+sprouts/karakter_test/**/stills/
+sprouts/karakter_test/**/ses_taslak/
+sprouts/karakter_test/**/ses.wav
+sprouts/karakter_test/**/sira.png
+sprouts/karakter_test/**/veri.json
+sprouts/karakter_test/**/yazi.ttf
+sprouts/karakter_test/**/karakter.png
+sprouts/karakter_test/**/render.log
+sprouts/karakter_test/yuru/karakter.js
+sprouts/karakter_test/yuru/karakter.json

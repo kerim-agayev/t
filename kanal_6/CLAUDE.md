@@ -47,6 +47,9 @@ Bağımsız kanal; diğer kanal klasörlerini değiştirme. Ortak tercihler kök
 - **50 video listesi onaylandı (kullanıcı).** Video 1 = #1 dur levhası; görev metni **`VIDEO_1_PROMPT.md`**.
 - Henüz video veya örnek kare yok.
 
+## Karakter gerekiyorsa (kullanıcı, 2026-11-29)
+`../.claude/skills/cizgi-karakter/SKILL.md` (basit kod figürü veya canlandırılan ayrıntılı karakter). **Kullanıp kullanmayacağına videoyu yapan oturum karar verir:** her videoda zorunlu değil; varsayılan basit figür, ayrıntılı karakter yalnız gereken sahnelerde. Görsel gerekiyorsa kullanıcıya prompt ver. Bu kanalda ana görsel dil kolajdır; çizgi karakter ancak kolajla uyuşuyorsa.
+
 ## Niş ve vaat (öneriler, onaylanmadı)
 - **İzleyici:** her gün gördüğü şeyi hiç sorgulamamış, meraklı İngilizce izleyici.
 - **Vaat:** "Bunu her gün görüyorsun; sonunda neden böyle olduğunu ve neyin hâlâ bilinmediğini anlatabileceksin."

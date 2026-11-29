@@ -36,7 +36,7 @@ export function doku(tohum, taban, lekeler, { adet = 2600, boy = [2, 26], uzun =
 let bellek = null;
 function dokular() {
   if (bellek) return bellek;
-  const bronz = doku(7, '#b4874c', ['#7a5526', '#d9b27a', '#8c6a35', '#5f7a5a', '#e0bd85'], { adet: 1500, boy: [3, 34], alfa: [0.05, 0.22] });
+  const bronz = doku(7, '#bf945a', ['#8a6634', '#e3c08a', '#9c7840', '#6d8a68', '#eccd98', '#7a5c30'], { adet: 1300, boy: [3, 40], alfa: [0.05, 0.22] });
   bronz.repeat.set(0.021, 0.021);
   return (bellek = { bronz });
 }
@@ -59,6 +59,19 @@ function kenarlar(geo, mat, aci) {
   return c;
 }
 
+/** Tahmin katmanında tek kesik çember (xy düzleminde). */
+export function kesikCember(r, kalin = 2.4) {
+  const n = 160, p = [];
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, b = (i + 1) / n * Math.PI * 2; p.push(r * Math.cos(a), r * Math.sin(a), 0, r * Math.cos(b), r * Math.sin(b), 0); }
+  const mat = cizgiMat(RENK.tahminCizgi, kalin, true);
+  const c = new LineSegments2(new LineSegmentsGeometry().setPositions(p), mat);
+  c.computeLineDistances();
+  c.renderOrder = 4;
+  const asil = mat.color.clone(), turuncu = new THREE.Color(RENK.turuncu);
+  c.userData = { katman: 'tahmin', ayarla({ opaklik = 1, vurgu = 0, solgun = 0 } = {}) { c.visible = opaklik > 0.004; mat.color.copy(asil).lerp(turuncu, vurgu); mat.opacity = 0.95 * opaklik * (1 - 0.75 * solgun); } };
+  return c;
+}
+
 /**
  * Katmanlı parça: Group döner. userData.ayarla({opaklik, vurgu}) her karede çağrılabilir (t'nin saf fonksiyonu).
  * opaklik 0..1 görünürlük, vurgu 0..1 turuncu parlama.
@@ -67,8 +80,9 @@ export function parca(geo, katman = 'kanit', { aci = 32, kesikOlcek = 1, doluMat
   const grup = new THREE.Group();
   let yuz, cizgi = null, taban;
   if (katman === 'kanit') {
-    yuz = doluMat ? doluMat.clone() : new THREE.MeshStandardMaterial({ color: 0xffffff, map: dokular().bronz, metalness: 0.82, roughness: 0.43 });
-    taban = { opak: 1 };
+    yuz = doluMat ? doluMat.clone() : new THREE.MeshStandardMaterial({ color: 0xffffff, map: dokular().bronz, metalness: 0.86, roughness: 0.37 });
+    taban = { opak: 1, cizgi: 0.55 };
+    cizgi = cizgiMat(0xffe6bd, 0.9, false);
   } else if (katman === 'kurgu') {
     yuz = new THREE.MeshStandardMaterial({ color: RENK.kurguYuz, metalness: 0.15, roughness: 0.35, transparent: true, depthWrite: false });
     cizgi = cizgiMat(RENK.kurguCizgi, 1.5, false);
@@ -93,23 +107,26 @@ export function parca(geo, katman = 'kanit', { aci = 32, kesikOlcek = 1, doluMat
   let son = '';
   grup.userData = {
     katman, yuz, cizgi,
-    ayarla({ opaklik = 1, vurgu = 0 } = {}) {
-      const iz = `${opaklik.toFixed(3)}|${vurgu.toFixed(3)}`;
+    ayarla({ opaklik = 1, vurgu = 0, solgun = 0 } = {}) {
+      const iz = `${opaklik.toFixed(3)}|${vurgu.toFixed(3)}|${solgun.toFixed(3)}`;
       if (iz === son) return;
       son = iz;
       grup.visible = opaklik > 0.004;
-      yuz.color.copy(asil).lerp(turuncu, vurgu * (katman === 'kanit' ? 0.85 : 0.95));
+      yuz.color.copy(asil).multiplyScalar(1 - 0.74 * solgun).lerp(turuncu, vurgu * (katman === 'kanit' ? 0.85 : 0.95));
       if (katman === 'kanit') {
-        yuz.emissive.copy(turuncu).multiplyScalar(vurgu * 0.38);
+        cizgi.color.copy(asilCizgi).lerp(turuncu, vurgu);
+        cizgi.opacity = taban.cizgi * opaklik * (1 - 0.8 * solgun);
+        yuz.emissive.copy(turuncu).multiplyScalar(vurgu * 0.30);
+        yuz.envMapIntensity = 1 - 0.7 * solgun;
         const saydam = opaklik < 0.999;
         if (yuz.transparent !== saydam) { yuz.transparent = saydam; yuz.needsUpdate = true; }
         yuz.opacity = opaklik;
         m.castShadow = golge && opaklik > 0.5;
       } else {
         if (yuz.emissive) yuz.emissive.copy(turuncu).multiplyScalar(vurgu * 0.35);
-        yuz.opacity = (taban.opak + vurgu * (katman === 'kurgu' ? 0.26 : 0.12)) * opaklik;
+        yuz.opacity = (taban.opak + vurgu * (katman === 'kurgu' ? 0.26 : 0.12)) * opaklik * (1 - 0.75 * solgun);
         cizgi.color.copy(asilCizgi).lerp(turuncu, vurgu);
-        cizgi.opacity = taban.cizgi * opaklik;
+        cizgi.opacity = taban.cizgi * opaklik * (1 - 0.72 * solgun);
       }
     },
   };

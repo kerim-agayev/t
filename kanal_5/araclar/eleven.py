@@ -1,4 +1,4 @@
-"""python eleven.py <video-klasörü>  -> sahneler.TEXT'i ElevenLabs ile ses/<Sahne>_<n>.mp3 olarak yazar (üstüne).
+"""(kanal_5/ içinde) python araclar/eleven.py <video-klasörü>  -> sahneler.TEXT'i ElevenLabs ile ses/<Sahne>_<n>.mp3 olarak yazar (üstüne).
 Ortam: ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID. Model eleven_v4; duygu etiketleri sahneler.DUYGU
 (yalnız sese gider, altyazıda görünmez). Üretilen satırlar ses/eleven.json'a işlenir; tekrar çalıştırınca kredi harcamaz."""
 import hashlib
@@ -9,7 +9,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-klasor = (Path(__file__).parent / sys.argv[1]).resolve()
+klasor = (Path(__file__).resolve().parent.parent / sys.argv[1]).resolve()
 sys.path[:0] = [str(Path(__file__).parent), str(klasor)]
 import sahneler  # noqa: E402
 

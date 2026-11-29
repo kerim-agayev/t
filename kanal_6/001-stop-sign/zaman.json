@@ -1,0 +1,558 @@
+{
+ "kip": "taslak",
+ "sure": 355.0,
+ "sahneler": [
+  {
+   "ad": "Hook",
+   "bas": 0.0,
+   "son": 26.733333
+  },
+  {
+   "ad": "Chaos",
+   "bas": 26.733333,
+   "son": 43.2
+  },
+  {
+   "ad": "Trip",
+   "bas": 43.2,
+   "son": 71.933333
+  },
+  {
+   "ad": "Shape",
+   "bas": 71.933333,
+   "son": 112.266667
+  },
+  {
+   "ad": "Code",
+   "bas": 112.266667,
+   "son": 141.0
+  },
+  {
+   "ad": "Yellow",
+   "bas": 141.0,
+   "son": 167.733333
+  },
+  {
+   "ad": "Night",
+   "bas": 167.733333,
+   "son": 214.2
+  },
+  {
+   "ad": "Turn",
+   "bas": 214.2,
+   "son": 258.8
+  },
+  {
+   "ad": "Why",
+   "bas": 258.8,
+   "son": 306.733333
+  },
+  {
+   "ad": "World",
+   "bas": 306.733333,
+   "son": 332.4
+  },
+  {
+   "ad": "Close",
+   "bas": 332.4,
+   "son": 355.0
+  }
+ ],
+ "cumleler": [
+  {
+   "id": "Hook_0",
+   "sahne": "Hook",
+   "i": 0,
+   "bas": 0.45,
+   "son": 4.6,
+   "ara": 0,
+   "metin": "You know this shape: eight sides, bright red, one word."
+  },
+  {
+   "id": "Hook_1",
+   "sahne": "Hook",
+   "i": 1,
+   "bas": 4.9,
+   "son": 9.27,
+   "ara": 0,
+   "metin": "But for almost thirty years, the standard American stop sign was yellow."
+  },
+  {
+   "id": "Hook_2",
+   "sahne": "Hook",
+   "i": 2,
+   "bas": 9.57,
+   "son": 13.68,
+   "ara": 0,
+   "metin": "So why yellow? Make a guess before we open the old rulebooks."
+  },
+  {
+   "id": "Hook_3",
+   "sahne": "Hook",
+   "i": 3,
+   "bas": 13.98,
+   "son": 22.04,
+   "ara": 0,
+   "metin": "A: nobody had thought of red. B: red paint kept fading. C: red was too hard to see at night."
+  },
+  {
+   "id": "Hook_4",
+   "sahne": "Hook",
+   "i": 4,
+   "bas": 22.34,
+   "son": 23.31,
+   "ara": 3.0,
+   "metin": "Pick your letter now."
+  },
+  {
+   "id": "Chaos_0",
+   "sahne": "Chaos",
+   "i": 0,
+   "bas": 27.1083,
+   "son": 32.0983,
+   "ara": 0,
+   "metin": "Go back to the 1910s, years before there was a national rulebook for road signs."
+  },
+  {
+   "id": "Chaos_1",
+   "sahne": "Chaos",
+   "i": 1,
+   "bas": 32.3983,
+   "son": 37.7283,
+   "ara": 0,
+   "metin": "Federal highway history puts the first stop sign in Detroit, in 1915."
+  },
+  {
+   "id": "Chaos_2",
+   "sahne": "Chaos",
+   "i": 2,
+   "bas": 38.0283,
+   "son": 42.7683,
+   "ara": 0,
+   "metin": "And one historian of these rules found little coordination from one place to the next."
+  },
+  {
+   "id": "Trip_0",
+   "sahne": "Trip",
+   "i": 0,
+   "bas": 43.575,
+   "son": 51.675,
+   "ara": 0,
+   "metin": "In 1922, three men from Minnesota, Wisconsin and Indiana toured several states, hunting for a common system."
+  },
+  {
+   "id": "Trip_1",
+   "sahne": "Trip",
+   "i": 1,
+   "bas": 51.975,
+   "son": 58.475,
+   "ara": 0,
+   "metin": "In 1923, a regional group of state highway departments heard their findings and agreed on a plan."
+  },
+  {
+   "id": "Trip_2",
+   "sahne": "Trip",
+   "i": 2,
+   "bas": 58.775,
+   "son": 65.275,
+   "ara": 0,
+   "metin": "A circle meant a railroad crossing. An octagon meant stop. Diamonds and squares asked for caution."
+  },
+  {
+   "id": "Trip_3",
+   "sahne": "Trip",
+   "i": 3,
+   "bas": 65.575,
+   "son": 71.555,
+   "ara": 0,
+   "metin": "And the color? Not yellow, and not red. In that plan, signs were black on white."
+  },
+  {
+   "id": "Shape_0",
+   "sahne": "Shape",
+   "i": 0,
+   "bas": 72.3083,
+   "son": 78.6783,
+   "ara": 0,
+   "metin": "So why eight sides? You'll often hear this: the more sides a sign has, the greater the danger."
+  },
+  {
+   "id": "Shape_1",
+   "sahne": "Shape",
+   "i": 1,
+   "bas": 78.9783,
+   "son": 86.6183,
+   "ara": 0,
+   "metin": "The circle, with endless sides, marks railroads. Next comes the eight-sided stop. Then the diamond, with four."
+  },
+  {
+   "id": "Shape_2",
+   "sahne": "Shape",
+   "i": 2,
+   "bas": 86.9183,
+   "son": 93.1183,
+   "ara": 0,
+   "metin": "But a square has four sides too, and it got a different job. Counting sides can't tell those two apart."
+  },
+  {
+   "id": "Shape_3",
+   "sahne": "Shape",
+   "i": 3,
+   "bas": 93.4183,
+   "son": 101.9083,
+   "ara": 0,
+   "metin": "The ranking itself is documented. One historian says circles and octagons got the top spots partly for wasting the most material."
+  },
+  {
+   "id": "Shape_4",
+   "sahne": "Shape",
+   "i": 4,
+   "bas": 102.2083,
+   "son": 104.8783,
+   "ara": 0,
+   "metin": "They would also be the shapes installed least often."
+  },
+  {
+   "id": "Shape_5",
+   "sahne": "Shape",
+   "i": 5,
+   "bas": 105.1783,
+   "son": 111.8383,
+   "ara": 0,
+   "metin": "And since signs were barely lit, the idea was that drivers could read the shape when they couldn't read the words."
+  },
+  {
+   "id": "Code_0",
+   "sahne": "Code",
+   "i": 0,
+   "bas": 112.6417,
+   "son": 120.9217,
+   "ara": 0,
+   "metin": "Color is where it gets strange. In December 1924, a national street and highway safety conference met in Washington."
+  },
+  {
+   "id": "Code_1",
+   "sahne": "Code",
+   "i": 1,
+   "bas": 121.2217,
+   "son": 124.7317,
+   "ara": 0,
+   "metin": "Its chairman was the Secretary of Commerce, Herbert Hoover."
+  },
+  {
+   "id": "Code_2",
+   "sahne": "Code",
+   "i": 2,
+   "bas": 125.0317,
+   "son": 129.4617,
+   "ara": 0,
+   "metin": "The conference recommended a color code, and in it, red meant stop."
+  },
+  {
+   "id": "Code_3",
+   "sahne": "Code",
+   "i": 3,
+   "bas": 129.7617,
+   "son": 135.4617,
+   "ara": 0,
+   "metin": "It called for white lettering on red, and for red stop signs at the entrances to through highways."
+  },
+  {
+   "id": "Code_4",
+   "sahne": "Code",
+   "i": 4,
+   "bas": 135.7617,
+   "son": 140.6117,
+   "ara": 0,
+   "metin": "That is today's color scheme, thirty years early. So cross out answer A."
+  },
+  {
+   "id": "Yellow_0",
+   "sahne": "Yellow",
+   "i": 0,
+   "bas": 141.375,
+   "son": 146.025,
+   "ara": 0,
+   "metin": "But a few weeks earlier, the state highway officials had made a different choice."
+  },
+  {
+   "id": "Yellow_1",
+   "sahne": "Yellow",
+   "i": 1,
+   "bas": 146.325,
+   "son": 151.705,
+   "ara": 0,
+   "metin": "According to one historian, they rejected red and green signs as too hard to see at night."
+  },
+  {
+   "id": "Yellow_2",
+   "sahne": "Yellow",
+   "i": 2,
+   "bas": 152.005,
+   "son": 158.595,
+   "ara": 0,
+   "metin": "Signs back then usually had no lighting and no reflectors. After dark, only headlights lit them up."
+  },
+  {
+   "id": "Yellow_3",
+   "sahne": "Yellow",
+   "i": 3,
+   "bas": 158.895,
+   "son": 167.325,
+   "ara": 0,
+   "metin": "In 1927, the first national manual, written for rural highways, showed it: a yellow octagon with a black STOP."
+  },
+  {
+   "id": "Night_0",
+   "sahne": "Night",
+   "i": 0,
+   "bas": 168.1083,
+   "son": 173.2583,
+   "ara": 0,
+   "metin": "But black on yellow had its own night problem: the black letters couldn't be made to glow."
+  },
+  {
+   "id": "Night_1",
+   "sahne": "Night",
+   "i": 1,
+   "bas": 173.5583,
+   "son": 179.5983,
+   "ara": 0,
+   "metin": "So some signs got a black band across the middle, with STOP in white. That made three colors."
+  },
+  {
+   "id": "Night_2",
+   "sahne": "Night",
+   "i": 2,
+   "bas": 179.8983,
+   "son": 185.8883,
+   "ara": 0,
+   "metin": "In 1930, a national manual for city streets recommended red letters on yellow instead."
+  },
+  {
+   "id": "Night_3",
+   "sahne": "Night",
+   "i": 3,
+   "bas": 186.1883,
+   "son": 193.9783,
+   "ara": 0,
+   "metin": "Why not white on red? At night, it said, the red wasn't clearly visible, and lit letters showed white, not red."
+  },
+  {
+   "id": "Night_4",
+   "sahne": "Night",
+   "i": 4,
+   "bas": 194.2783,
+   "son": 202.7983,
+   "ara": 0,
+   "metin": "In 1935, the first manual for both city streets and highways kept stop signs yellow, with black or red letters."
+  },
+  {
+   "id": "Night_5",
+   "sahne": "Night",
+   "i": 5,
+   "bas": 203.0983,
+   "son": 207.3783,
+   "ara": 0,
+   "metin": "On signs lit by reflectors, little red ones were meant to spell out STOP."
+  },
+  {
+   "id": "Night_6",
+   "sahne": "Night",
+   "i": 6,
+   "bas": 207.6783,
+   "son": 213.7983,
+   "ara": 0,
+   "metin": "The same manual said government tests had confirmed that black on yellow was the best color combination."
+  },
+  {
+   "id": "Turn_0",
+   "sahne": "Turn",
+   "i": 0,
+   "bas": 214.575,
+   "son": 223.025,
+   "ara": 0,
+   "metin": "Then, in September 1954, a short update to the national manual turned the stop sign red, with white letters."
+  },
+  {
+   "id": "Turn_1",
+   "sahne": "Turn",
+   "i": 1,
+   "bas": 223.325,
+   "son": 229.915,
+   "ara": 0,
+   "metin": "It also explained the yellow. That choice, it said, is generally understood to rest largely on one thing."
+  },
+  {
+   "id": "Turn_2",
+   "sahne": "Turn",
+   "i": 2,
+   "bas": 230.215,
+   "son": 235.665,
+   "ara": 0,
+   "metin": "By that account, there were no red pigments that wouldn't fade in the open. That's answer B."
+  },
+  {
+   "id": "Turn_3",
+   "sahne": "Turn",
+   "i": 3,
+   "bas": 235.965,
+   "son": 244.315,
+   "ara": 0,
+   "metin": "But notice those words: generally understood. This is 1954, explaining a decision made decades earlier."
+  },
+  {
+   "id": "Turn_4",
+   "sahne": "Turn",
+   "i": 4,
+   "bas": 244.615,
+   "son": 249.635,
+   "ara": 0,
+   "metin": "The earlier reasons we saw are about something else: what a driver could actually see."
+  },
+  {
+   "id": "Turn_5",
+   "sahne": "Turn",
+   "i": 5,
+   "bas": 249.935,
+   "son": 258.425,
+   "ara": 0,
+   "metin": "Both may have mattered. In the period documents I opened, C appears in 1930, and B not until 1954."
+  },
+  {
+   "id": "Why_0",
+   "sahne": "Why",
+   "i": 0,
+   "bas": 259.175,
+   "son": 265.875,
+   "ara": 0,
+   "metin": "California hadn't waited. It had solved the durability problem with porcelain enamel and used red for years."
+  },
+  {
+   "id": "Why_1",
+   "sahne": "Why",
+   "i": 1,
+   "bas": 266.175,
+   "son": 273.345,
+   "ara": 0,
+   "metin": "By 1954, dependable red finishes had arrived, and highway departments appeared to be leaning toward red."
+  },
+  {
+   "id": "Why_2",
+   "sahne": "Why",
+   "i": 2,
+   "bas": 273.645,
+   "son": 279.545,
+   "ara": 0,
+   "metin": "A federal history adds that the new fade-resistant finishes could also provide visibility at night."
+  },
+  {
+   "id": "Why_3",
+   "sahne": "Why",
+   "i": 3,
+   "bas": 279.845,
+   "son": 287.285,
+   "ara": 0,
+   "metin": "Red also matched the red traffic light. Stop signs still had to be lit or reflective, at least in their letters."
+  },
+  {
+   "id": "Why_4",
+   "sahne": "Why",
+   "i": 4,
+   "bas": 287.585,
+   "son": 294.575,
+   "ara": 0,
+   "metin": "Yellow was dropped, along with the versions with contrasting bands. Extra messages like STATE HIGHWAY were banned."
+  },
+  {
+   "id": "Why_5",
+   "sahne": "Why",
+   "i": 5,
+   "bas": 294.875,
+   "son": 302.275,
+   "ara": 0,
+   "metin": "Here's the twist. That same update added a new sign to the national manual: yield. And yield was yellow."
+  },
+  {
+   "id": "Why_6",
+   "sahne": "Why",
+   "i": 6,
+   "bas": 302.575,
+   "son": 306.355,
+   "ara": 0,
+   "metin": "Yield didn't change to red and white until 1971."
+  },
+  {
+   "id": "World_0",
+   "sahne": "World",
+   "i": 0,
+   "bas": 307.1083,
+   "son": 310.4183,
+   "ara": 0,
+   "metin": "So is the red octagon universal? Not quite."
+  },
+  {
+   "id": "World_1",
+   "sahne": "World",
+   "i": 1,
+   "bas": 310.7183,
+   "son": 317.8383,
+   "ara": 0,
+   "metin": "A United Nations treaty on road signs, from 1968, offered countries two designs for stop."
+  },
+  {
+   "id": "World_2",
+   "sahne": "World",
+   "i": 2,
+   "bas": 318.1383,
+   "son": 325.2083,
+   "ara": 0,
+   "metin": "One is a red octagon with white lettering. The other is a circle with a red border and a triangle inside."
+  },
+  {
+   "id": "World_3",
+   "sahne": "World",
+   "i": 3,
+   "bas": 325.5083,
+   "son": 332.0183,
+   "ara": 0,
+   "metin": "And Japan's stop sign is neither: a red triangle pointing down. Newer ones add the word STOP."
+  },
+  {
+   "id": "Close_0",
+   "sahne": "Close",
+   "i": 0,
+   "bas": 332.775,
+   "son": 337.925,
+   "ara": 0,
+   "metin": "So back to the sign on your corner. The red you obey without thinking had to win twice."
+  },
+  {
+   "id": "Close_1",
+   "sahne": "Close",
+   "i": 1,
+   "bas": 338.225,
+   "son": 341.765,
+   "ara": 0,
+   "metin": "People had to be able to see it. And the color had to last."
+  },
+  {
+   "id": "Close_2",
+   "sahne": "Close",
+   "i": 2,
+   "bas": 342.065,
+   "son": 347.315,
+   "ara": 0,
+   "metin": "What everyday object do you think used to look completely different? Tell me in the comments."
+  },
+  {
+   "id": "Close_3",
+   "sahne": "Close",
+   "i": 3,
+   "bas": 347.615,
+   "son": 352.765,
+   "ara": 0,
+   "metin": "Next time: the keyboard under your fingers. Was it really built to slow you down?"
+  }
+ ]
+}

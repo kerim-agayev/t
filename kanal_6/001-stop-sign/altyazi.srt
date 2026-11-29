@@ -1,0 +1,219 @@
+1
+00:00:00,450 --> 00:00:04,600
+You know this shape: eight sides, bright red, one word.
+
+2
+00:00:04,900 --> 00:00:09,270
+But for almost thirty years, the standard American stop sign was yellow.
+
+3
+00:00:09,570 --> 00:00:13,680
+So why yellow? Make a guess before we open the old rulebooks.
+
+4
+00:00:13,980 --> 00:00:22,040
+A: nobody had thought of red. B: red paint kept fading. C: red was too hard to see at night.
+
+5
+00:00:22,340 --> 00:00:23,310
+Pick your letter now.
+
+6
+00:00:27,108 --> 00:00:32,098
+Go back to the 1910s, years before there was a national rulebook for road signs.
+
+7
+00:00:32,398 --> 00:00:37,728
+Federal highway history puts the first stop sign in Detroit, in 1915.
+
+8
+00:00:38,028 --> 00:00:42,768
+And one historian of these rules found little coordination from one place to the next.
+
+9
+00:00:43,575 --> 00:00:51,675
+In 1922, three men from Minnesota, Wisconsin and Indiana toured several states, hunting for a common system.
+
+10
+00:00:51,975 --> 00:00:58,475
+In 1923, a regional group of state highway departments heard their findings and agreed on a plan.
+
+11
+00:00:58,775 --> 00:01:05,275
+A circle meant a railroad crossing. An octagon meant stop. Diamonds and squares asked for caution.
+
+12
+00:01:05,575 --> 00:01:11,555
+And the color? Not yellow, and not red. In that plan, signs were black on white.
+
+13
+00:01:12,308 --> 00:01:18,678
+So why eight sides? You'll often hear this: the more sides a sign has, the greater the danger.
+
+14
+00:01:18,978 --> 00:01:26,618
+The circle, with endless sides, marks railroads. Next comes the eight-sided stop. Then the diamond, with four.
+
+15
+00:01:26,918 --> 00:01:33,118
+But a square has four sides too, and it got a different job. Counting sides can't tell those two apart.
+
+16
+00:01:33,418 --> 00:01:41,908
+The ranking itself is documented. One historian says circles and octagons got the top spots partly for wasting the most material.
+
+17
+00:01:42,208 --> 00:01:44,878
+They would also be the shapes installed least often.
+
+18
+00:01:45,178 --> 00:01:51,838
+And since signs were barely lit, the idea was that drivers could read the shape when they couldn't read the words.
+
+19
+00:01:52,642 --> 00:02:00,922
+Color is where it gets strange. In December 1924, a national street and highway safety conference met in Washington.
+
+20
+00:02:01,222 --> 00:02:04,732
+Its chairman was the Secretary of Commerce, Herbert Hoover.
+
+21
+00:02:05,032 --> 00:02:09,462
+The conference recommended a color code, and in it, red meant stop.
+
+22
+00:02:09,762 --> 00:02:15,462
+It called for white lettering on red, and for red stop signs at the entrances to through highways.
+
+23
+00:02:15,762 --> 00:02:20,612
+That is today's color scheme, thirty years early. So cross out answer A.
+
+24
+00:02:21,375 --> 00:02:26,025
+But a few weeks earlier, the state highway officials had made a different choice.
+
+25
+00:02:26,325 --> 00:02:31,705
+According to one historian, they rejected red and green signs as too hard to see at night.
+
+26
+00:02:32,005 --> 00:02:38,595
+Signs back then usually had no lighting and no reflectors. After dark, only headlights lit them up.
+
+27
+00:02:38,895 --> 00:02:47,325
+In 1927, the first national manual, written for rural highways, showed it: a yellow octagon with a black STOP.
+
+28
+00:02:48,108 --> 00:02:53,258
+But black on yellow had its own night problem: the black letters couldn't be made to glow.
+
+29
+00:02:53,558 --> 00:02:59,598
+So some signs got a black band across the middle, with STOP in white. That made three colors.
+
+30
+00:02:59,898 --> 00:03:05,888
+In 1930, a national manual for city streets recommended red letters on yellow instead.
+
+31
+00:03:06,188 --> 00:03:13,978
+Why not white on red? At night, it said, the red wasn't clearly visible, and lit letters showed white, not red.
+
+32
+00:03:14,278 --> 00:03:22,798
+In 1935, the first manual for both city streets and highways kept stop signs yellow, with black or red letters.
+
+33
+00:03:23,098 --> 00:03:27,378
+On signs lit by reflectors, little red ones were meant to spell out STOP.
+
+34
+00:03:27,678 --> 00:03:33,798
+The same manual said government tests had confirmed that black on yellow was the best color combination.
+
+35
+00:03:34,575 --> 00:03:43,025
+Then, in September 1954, a short update to the national manual turned the stop sign red, with white letters.
+
+36
+00:03:43,325 --> 00:03:49,915
+It also explained the yellow. That choice, it said, is generally understood to rest largely on one thing.
+
+37
+00:03:50,215 --> 00:03:55,665
+By that account, there were no red pigments that wouldn't fade in the open. That's answer B.
+
+38
+00:03:55,965 --> 00:04:04,315
+But notice those words: generally understood. This is 1954, explaining a decision made decades earlier.
+
+39
+00:04:04,615 --> 00:04:09,635
+The earlier reasons we saw are about something else: what a driver could actually see.
+
+40
+00:04:09,935 --> 00:04:18,425
+Both may have mattered. In the period documents I opened, C appears in 1930, and B not until 1954.
+
+41
+00:04:19,175 --> 00:04:25,875
+California hadn't waited. It had solved the durability problem with porcelain enamel and used red for years.
+
+42
+00:04:26,175 --> 00:04:33,345
+By 1954, dependable red finishes had arrived, and highway departments appeared to be leaning toward red.
+
+43
+00:04:33,645 --> 00:04:39,545
+A federal history adds that the new fade-resistant finishes could also provide visibility at night.
+
+44
+00:04:39,845 --> 00:04:47,285
+Red also matched the red traffic light. Stop signs still had to be lit or reflective, at least in their letters.
+
+45
+00:04:47,585 --> 00:04:54,575
+Yellow was dropped, along with the versions with contrasting bands. Extra messages like STATE HIGHWAY were banned.
+
+46
+00:04:54,875 --> 00:05:02,275
+Here's the twist. That same update added a new sign to the national manual: yield. And yield was yellow.
+
+47
+00:05:02,575 --> 00:05:06,355
+Yield didn't change to red and white until 1971.
+
+48
+00:05:07,108 --> 00:05:10,418
+So is the red octagon universal? Not quite.
+
+49
+00:05:10,718 --> 00:05:17,838
+A United Nations treaty on road signs, from 1968, offered countries two designs for stop.
+
+50
+00:05:18,138 --> 00:05:25,208
+One is a red octagon with white lettering. The other is a circle with a red border and a triangle inside.
+
+51
+00:05:25,508 --> 00:05:32,018
+And Japan's stop sign is neither: a red triangle pointing down. Newer ones add the word STOP.
+
+52
+00:05:32,775 --> 00:05:37,925
+So back to the sign on your corner. The red you obey without thinking had to win twice.
+
+53
+00:05:38,225 --> 00:05:41,765
+People had to be able to see it. And the color had to last.
+
+54
+00:05:42,065 --> 00:05:47,315
+What everyday object do you think used to look completely different? Tell me in the comments.
+
+55
+00:05:47,615 --> 00:05:52,765
+Next time: the keyboard under your fingers. Was it really built to slow you down?

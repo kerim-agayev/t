@@ -48,8 +48,9 @@ export function cozumle(tanim, girisler) {
     const aC = C ? (milAci[C] ?? 0) : 0;
     if (milAci[A.mil] === undefined) throw new Error(`süren mil çözülmedi: ${A.mil} (${a} -> ${b})`);
     // süren dişlinin ve iki eksenin taşıyıcı çerçevesindeki değerleri
-    const yerel = (M, ad) => (M.tasiyici ? [M.x, M.y] : (C && ad === C ? [0, 0] : (C ? null : [M.x, M.y])));
-    const pA = yerel(mA, A.mil), pB = yerel(mB, B.mil);
+    // taşıyıcı çerçevesinde sabit mil yalnız taşıyıcıyla eşeksenliyse kullanılabilir (merkez [0,0])
+    const yerel = (M) => (M.tasiyici || !C ? [M.x, M.y] : (Math.hypot(M.x - miller[C].x, M.y - miller[C].y) < 1e-6 ? [0, 0] : null));
+    const pA = yerel(mA), pB = yerel(mB);
     if (!pA || !pB) throw new Error(`taşıyıcılı bağda sabit mil taşıyıcıyla eşeksenli olmalı: ${a} -> ${b}`);
     const tA = mutlak(a) - aC;
     let tB;

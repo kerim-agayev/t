@@ -1,0 +1,97 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { yukle, tuval, yum, sinir, yol, yay, basitFigur } from './karakter.js';
+const ctx = document.getElementById('c').getContext('2d');
+const k = await yukle();
+const sahne = await (await fetch('sahne.json')).json();
+const c = Object.fromEntries(sahne.cumleler.map((q) => [q.id, q]));
+const S = .55, Z = 905, ORTA = 760;
+let tohum = 11; const rast = () => (tohum = (tohum * 16807) % 2147483647) / 2147483647;
+const kagit = tuval(1920, 1080), pg = kagit.getContext('2d');
+pg.fillStyle = '#fbf8f1'; pg.fillRect(0, 0, 1920, 1080);
+for (let i = 0; i < 24000; i++) { pg.fillStyle = `rgba(120,100,70,${.02 + rast() * .05})`; pg.fillRect(rast() * 1920, rast() * 1080, 1 + rast() * 2, 1); }
+
+function dekor() {
+  yol(ctx, Array.from({ length: 25 }, (_, i) => [-40 + i * 84, Z + 4 + 3 * Math.sin(i * 1.7)]), 1, 5);
+  for (const [x, y, b] of [[230, 62, .75], [1660, 52, .6]]) yol(ctx, [...yay(x, y, 46 * b, 2.4, 5.1, 12), ...yay(x + 62 * b, y - 18 * b, 56 * b, 3.6, 6, 14), ...yay(x + 128 * b, y + 4 * b, 40 * b, 4.7, 7.2, 12), [x - 30 * b, y + 34 * b]], 1, 5);
+}
+function saksi() {                                   // ön planda: karakter arkasından geçer
+  for (const dx of [-42, 0, 40]) { yol(ctx, [[150, Z - 70], [150 + dx, Z - 150 - (dx ? 0 : 30)]], 1, 5); ctx.fillStyle = '#6fae62'; ctx.beginPath(); ctx.ellipse(150 + dx, Z - 168 - (dx ? 0 : 30), 17, 30, dx / 80, 0, 7); ctx.fill(); ctx.stroke(); }
+  ctx.fillStyle = '#d9663c'; ctx.beginPath(); ctx.moveTo(112, Z - 72); ctx.lineTo(188, Z - 72); ctx.lineTo(174, Z); ctx.lineTo(126, Z); ctx.closePath(); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#17130f'; ctx.stroke();
+}
+// yürüyüş parçaları: [başlangıç, bitiş, x0, x1]; faz yoldan hesaplanır, ayak kaymaz
+const YURU = [[0, 4.4, -170, ORTA], [15.2, 17.1, ORTA, 1150], [17.5, 19.3, 1150, ORTA], [27.35, 30.2, ORTA, 150]];
+function konum(t) {
+  let x = -170, guc = 0, faz = 0, ayna = false;
+  for (const [a, b, x0, x1] of YURU) {
+    if (t < a) break;
+    const u = sinir((t - a) / (b - a)), e = u < .85 ? u / .925 : 1 - (1 - u) * (1 - u) / (.15 * 1.85);   // sonda yavaşlar
+    x = x0 + (x1 - x0) * e; ayna = x1 < x0;
+    faz = Math.PI * Math.abs(x - x0) / (2 * k.ADIM * S);
+    guc = u < 1 ? yum(t, a, a + .25) * (1 - yum(t, b - .3, b)) : 0;
+    if (u >= 1 && t > b + .12 && b < 25) ayna = false;
+  }
+  return { x, guc, faz, ayna };
+}
+function cerceve(t) {
+  const p = yum(t, c.resim.bas + .2, c.resim.bas + 1.3), son = yum(t, c.resim.son + .1, c.resim.son + .5);
+  if (p <= 0 || son >= 1) return;
+  ctx.save(); ctx.translate(ORTA, 500); ctx.scale(1 + son * .5, 1 + son * .5); ctx.translate(-ORTA, -500); ctx.globalAlpha = 1 - son;
+  yol(ctx, [[505, 78], [1030, 70], [1040, 935], [498, 928], [505, 78]], p, 12);
+  if (p > .8) for (const [x, y, a] of [[505, 80, -.7], [1030, 72, .7]]) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = 'rgba(240,205,90,.85)'; ctx.fillRect(-55, -20, 110, 40); ctx.restore(); }
+  ctx.restore();
+}
+function ampul(t) {
+  const x = 1135, y = 205, a = c.fikir.bas + .55, p = yum(t, a, a + .55), pat = yum(t, a + .55, a + .8), son = yum(t, 14.5, 14.9);
+  if (p <= 0 || son >= 1) return;
+  ctx.save(); ctx.globalAlpha = 1 - son;
+  if (pat > 0) { ctx.fillStyle = `rgba(255,207,36,${pat})`; ctx.beginPath(); ctx.arc(x, y, 70, 0, 7); ctx.fill(); }
+  yol(ctx, [...yay(x, y, 72, 2.1, 2 * Math.PI + 1.04, 60), [x + 28, y + 86], [x - 28, y + 86], [x - 36, y + 62]], p, 7);
+  [[98, 28], [116, 24], [133, 13]].forEach(([dy, w], i) => yol(ctx, [[x - w, y + dy], [x + w, y + dy - 2]], yum(p, .6 + i * .1, .8 + i * .1), 7));
+  for (let i = 0; i < 7; i++) { const q = Math.PI * (1 + i / 6); yol(ctx, [[x + Math.cos(q) * 100, y + Math.sin(q) * 100], [x + Math.cos(q) * 140, y + Math.sin(q) * 140]], yum(t, a + .6 + i * .03, a + .8 + i * .03), 7); }
+  ctx.restore();
+}
+function pozKartlari(t) {
+  const cikis = yum(t, 27.1, 27.5);
+  ['walk', 'think', 'wow!'].forEach((ad, i) => {
+    const a = c.poz.bas + .15 + i * .55, p = yum(t, a, a + .5); if (p <= 0 || cikis >= 1) return;
+    const x = 1090 + i * 245, y = 170 + (i % 2) * 40; ctx.save(); ctx.globalAlpha = 1 - cikis; ctx.setLineDash([18, 12]);
+    yol(ctx, [[x, y], [x + 200, y - 4], [x + 204, y + 270], [x - 3, y + 266], [x, y]], p, 5); ctx.setLineDash([]);
+    if (p > .7) { ctx.fillStyle = '#17130f'; ctx.textAlign = 'center'; ctx.font = '150px El'; ctx.fillStyle = '#c9bfae'; ctx.fillText('?', x + 100, y + 175); ctx.fillStyle = '#17130f'; ctx.font = '56px El'; ctx.fillText(ad, x + 100, y + 245); }
+    ctx.restore();
+  });
+}
+const KAMERA = [[0, 960, 540, 1], [7.55, 960, 540, 1], [8.25, 775, 240, 2.35], [11.15, 775, 245, 2.45], [11.8, 960, 540, 1], [30, 960, 540, 1]];
+function kamera(t) {
+  let i = 0; while (i < KAMERA.length - 2 && t > KAMERA[i + 1][0]) i++;
+  const a = KAMERA[i], b = KAMERA[i + 1], u = yum(t, a[0], b[0]), z = a[3] + (b[3] - a[3]) * u;
+  const kis = (v, y) => Math.max(y / 2 / z, Math.min(y - y / 2 / z, v));
+  return [kis(a[1] + (b[1] - a[1]) * u, 1920), kis(a[2] + (b[2] - a[2]) * u, 1080), z];
+}
+window.__duration = sahne.sure;
+window.seek = (t) => {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.drawImage(kagit, 0, 0);
+  const [cx, cy, z] = kamera(t); ctx.setTransform(z, 0, 0, z, 960 - cx * z, 540 - cy * z);
+  dekor();
+  const { x, guc, faz, ayna } = konum(t);
+  const durgun = t > c.resim.bas && t < c.resim.son + .15;          // "düz resim" derken kıpırdamaz
+  const kirp = Math.max(...[2.9, c.kirp.bas + .55, c.kirp.bas + 1.0, c.kirp.son + .45, 14.4, 21.4, 25.2].map((a) => sinir(1.5 - Math.abs(t - a) / .085)));
+  const fikirde = yum(t, c.fikir.bas, c.fikir.bas + .6) * (1 - yum(t, 14.5, 15.1));
+  const dostta = yum(t, c.dost.bas, c.dost.bas + .6) * (1 - yum(t, 26.6, 27.2));
+  const canli = durgun ? 0 : 1 - guc;
+  const poz = k.poz({
+    kirp: durgun ? 0 : kirp, ag: sahne.agiz[Math.min(sahne.agiz.length - 1, Math.floor(t * 30))],
+    basAci: canli * (1.6 * Math.sin(t * 2.1)) - 2 * fikirde + 2.5 * dostta + guc * 1.2 * Math.sin(faz * 2),
+    elAci: canli * 1.4 * Math.sin(t * 2.7) - 8 * fikirde - 3 * dostta + guc * 7 * Math.sin(faz), faz, guc });
+  const nefes = 1 + (durgun ? 0 : .003 * Math.sin(t * 2.6));
+  ctx.save(); ctx.translate(0, Z); ctx.scale(1, nefes); ctx.translate(0, -Z); k.yerlestir(ctx, poz, x, Z, S, { ayna }); ctx.restore();
+  saksi(); cerceve(t); ampul(t); pozKartlari(t);
+  if (t > c.konus.bas && t < c.konus.son + .3) for (let i = 0; i < 3; i++) yol(ctx, yay(800, 222, 52 + i * 22, -.45, .45, 10, 0), yum(t, c.konus.bas + i * .12, c.konus.bas + .3 + i * .12), 4);
+  const dp = yum(t, c.dost.bas - .1, c.dost.bas + 1.3);
+  basitFigur(ctx, 1500, Z, 380, { p: dp, salla: t > c.dost.bas + 1.45 && (t < c.poz.bas || t > c.veda.bas - .2) ? t : null });
+};
+window.seek(0); window.__ready = true;
+</script>

@@ -1,4 +1,5 @@
-// Ekran katmanı (HTML): yazılar, çizgili etiketler, sağ altta katman göstergesi, altyazı, yerleşim denetimi.
+// Ekran katmanı (HTML): yazılar, çizgili etiketler, sağda katman göstergesi, yerleşim denetimi.
+// Görüntüye altyazı yazılmaz (kanal kuralı); alt %15 boş kalır, altyazi.srt ayrı yüklenir.
 // Her karede baslat(t) → yazi/etiket/katmanlar çağrıları → bitir(). Çağrılmayan öğe gizlenir.
 import * as THREE from 'three';
 
@@ -8,36 +9,38 @@ const CSS = `
 #ui svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .baslik{font-family:Georgia,"Times New Roman",serif;font-size:6.6vh;line-height:1.14;text-shadow:0 .25vh 1.4vh rgba(0,0,0,.85)}
 .orta{font-family:Georgia,serif;font-size:4.7vh;line-height:1.2;text-shadow:0 .25vh 1.4vh rgba(0,0,0,.9)}
-.kunye{font-weight:600;font-size:2.7vh;letter-spacing:.2em;color:#ffb55c;text-transform:uppercase;text-shadow:0 .2vh 1vh #000}
+.kunye{font-weight:600;font-size:3.1vh;letter-spacing:.2em;color:#ffb55c;text-transform:uppercase;text-shadow:0 .2vh 1vh #000}
 .buyuk{font-family:Georgia,serif;font-size:15vh;line-height:1;color:#ffb55c;text-shadow:0 .3vh 2vh rgba(0,0,0,.9)}
-.not{font-size:3.1vh;line-height:1.3;text-shadow:0 .2vh 1vh #000}
-.kart{font-family:Georgia,serif;font-size:3.9vh;line-height:1.35;padding:1.8vh 2.6vh;background:rgba(18,13,9,.9);border-radius:1vh;border:.22vh solid #6c5638;white-space:nowrap}
+.not{font-size:3.4vh;line-height:1.3;text-shadow:0 .2vh 1vh #000}
+.kart{font-family:Georgia,serif;font-size:4.2vh;line-height:1.35;padding:1.8vh 2.6vh;background:rgba(18,13,9,.9);border-radius:1vh;border:.22vh solid #6c5638;white-space:nowrap}
 .kart b{color:#ffb55c;font-weight:normal}
-.kart small{display:block;font-family:"Segoe UI",sans-serif;font-size:2.5vh;color:#cdbb9f;margin-top:.5vh}
+.kart small{display:block;font-family:"Segoe UI",sans-serif;font-size:2.8vh;color:#cdbb9f;margin-top:.5vh}
 .kart.kurgu{border-color:#9fc4e6}
 .kart.tahmin{border-style:dashed;border-color:#f2e6c9}
 .kart.secili{border-color:#ff8c1f;background:rgba(80,40,8,.92)}
-.etiket{font-weight:600;font-size:3.1vh;line-height:1.25;padding:.9vh 1.6vh;background:rgba(18,13,9,.9);border-radius:.8vh;border:.28vh solid #c99a58;white-space:nowrap}
-.etiket small{display:block;font-weight:400;font-size:2.3vh;color:#cdbb9f}
+.etiket{font-weight:600;font-size:3.4vh;line-height:1.25;padding:.9vh 1.6vh;background:rgba(18,13,9,.9);border-radius:.8vh;border:.28vh solid #c99a58;white-space:nowrap}
+.etiket small{display:block;font-weight:400;font-size:2.5vh;color:#cdbb9f}
 .etiket.kurgu{border-color:#9fc4e6}
 .etiket.tahmin{border-style:dashed;border-color:#f2e6c9}
 .etiket.cizim{border-color:#8d8378}
 .etiket.sicak{border-color:#ff8c1f;box-shadow:0 0 1.6vh rgba(255,140,31,.45)}
-#goster{position:absolute;right:1.4vw;bottom:2.6vh;display:flex;flex-direction:column;gap:.9vh;align-items:stretch;width:16.4vw}
-#goster div{display:flex;align-items:center;gap:1vh;background:rgba(18,13,9,.9);border-radius:.7vh;padding:.7vh 1vh;font-weight:700;font-size:1.95vh;letter-spacing:.07em}
-#goster i{width:3vh;height:2.2vh;border-radius:.4vh;box-sizing:border-box;flex:none}
-#goster small{display:block;font-weight:400;letter-spacing:0;font-size:1.75vh;color:#cdbb9f;white-space:nowrap}
-#altyazi{left:50%;bottom:2.6vh;transform:translateX(-50%);width:max-content;max-width:62vw;text-align:center;text-wrap:balance;font-weight:600;font-size:3.9vh;line-height:1.32;padding:1vh 2vh;background:rgba(8,6,4,.78);border-radius:1vh;color:#fff8ec}
+.dip{background:rgba(18,13,9,.84);padding:.5vh 1.2vh;border-radius:.6vh}
+.kapakyazi{font-family:"Segoe UI Black","Arial Black",Arial,sans-serif;font-weight:900;font-size:15.5vh;line-height:1.02;letter-spacing:-.01em;color:#fff;text-shadow:0 .5vh 0 #000,0 0 3vh #000,0 0 6vh rgba(0,0,0,.9)}
+.kapakyazi b{color:#ff9a2e;font-weight:900}
+#goster{position:absolute;right:1.6vw;bottom:16.5vh;display:flex;flex-direction:column;gap:.9vh;align-items:stretch;width:19vw}
+#goster div{display:flex;align-items:center;gap:1vh;background:rgba(18,13,9,.9);border-radius:.7vh;padding:.7vh 1.1vh;font-weight:700;font-size:2.4vh;letter-spacing:.05em}
+#goster i{width:3.4vh;height:2.5vh;border-radius:.4vh;box-sizing:border-box;flex:none}
+#goster small{display:block;font-weight:400;letter-spacing:0;font-size:2.0vh;color:#cdbb9f;white-space:nowrap}
 `;
 
 const KATMAN = {
   kanit: ['EVIDENCE', 'survives · our drawing', 'background:linear-gradient(135deg,#e0b878,#8a6430);border:.2vh solid #e0b878'],
-  kurgu: ['RECONSTRUCTION', 'published model', 'background:rgba(159,196,230,.28);border:.28vh solid #bfe0ff'],
-  tahmin: ['GUESS', 'debated or lost', 'border:.28vh dashed #f2e6c9'],
+  kurgu: ['RECONSTRUCTION', 'from published work', 'background:rgba(159,196,230,.28);border:.28vh solid #bfe0ff'],
+  tahmin: ['GUESS', 'debated or conjectural', 'border:.28vh dashed #f2e6c9'],
   cizim: ['ILLUSTRATION', 'to explain an idea', 'background:#5d554c;border:.2vh solid #8d8378'],
 };
 
-export function arayuz({ zaman, camera }) {
+export function arayuz({ camera }) {
   const stil = document.createElement('style');
   stil.textContent = CSS;
   document.head.appendChild(stil);
@@ -50,11 +53,6 @@ export function arayuz({ zaman, camera }) {
   const goster = document.createElement('div');
   goster.id = 'goster';
   kok.appendChild(goster);
-  const alt = document.createElement('div');
-  alt.id = 'altyazi';
-  alt.className = 'o';
-  kok.appendChild(alt);
-
   const denetim = new URLSearchParams(location.search).has('denetim');
   const ogeler = new Map();
   let t = 0, kullanilan = new Set(), cizgiler = [], disarida = [];
@@ -115,10 +113,6 @@ export function arayuz({ zaman, camera }) {
 
     bitir() {
       for (const [id, o] of ogeler) if (!kullanilan.has(id)) o.d.style.display = 'none';
-      const c = zaman.cumleler.find((s) => t >= s.bas - 0.04 && t <= s.son + 0.22);
-      alt.style.display = c ? '' : 'none';
-      if (c && alt.dataset.k !== c.id) { alt.textContent = c.metin; alt.dataset.k = c.id; }
-
       while (svg.firstChild) svg.firstChild.remove();
       const parcalar = [];
       for (const l of cizgiler) {
@@ -141,7 +135,7 @@ export function arayuz({ zaman, camera }) {
         for (const [k, v] of Object.entries({ cx: l.x, cy: l.y, r: 6.5 * innerHeight / 1080, fill: renk, stroke: '#000', 'stroke-width': 2, opacity: l.opak })) n.setAttribute(k, v);
         svg.appendChild(n);
         parcalar.push({ id: l.id, ax, ay, bx: l.x, by: l.y, opak: l.opak });
-        if (l.opak > 0.5 && (l.x < innerWidth * 0.02 || l.x > innerWidth * 0.98 || l.y < innerHeight * 0.02 || l.y > innerHeight * 0.98 || l.z > 1)) disarida.push(l.id);
+        if (l.opak > 0.5 && (l.x < innerWidth * 0.02 || l.x > innerWidth * 0.98 || l.y < innerHeight * 0.02 || l.y > innerHeight * 0.86 || l.z > 1)) disarida.push(l.id);
       }
       if (denetim) denetle(parcalar);
     },
@@ -156,12 +150,12 @@ export function arayuz({ zaman, camera }) {
       if (r.width) kutular.push({ id, r, grup });
     };
     for (const [id, o] of ogeler) if (kullanilan.has(id)) ekle(id, o.d, o.grup);
-    ekle('altyazi', alt, null);
     for (const d of goster.children) ekle('goster:' + d.dataset.k, d, 'goster');
     const rapor = (m) => console.error(`YERLESIM t=${t.toFixed(2)} ${m}`);
     for (let i = 0; i < kutular.length; i++) {
       const a = kutular[i];
-      if (a.r.left < W * 0.008 || a.r.right > W * 0.992 || a.r.top < H * 0.008 || a.r.bottom > H * 0.992) rapor(`kenar: ${a.id}`);
+      if (a.r.left < W * 0.008 || a.r.right > W * 0.992 || a.r.top < H * 0.008) rapor(`kenar: ${a.id}`);
+      if (a.r.bottom > H * 0.852) rapor(`alt %15 bölgesinde: ${a.id}`);
       for (let j = i + 1; j < kutular.length; j++) {
         const b = kutular[j];
         if (a.grup && a.grup === b.grup) continue;

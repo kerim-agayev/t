@@ -21,17 +21,21 @@ export function sahneKur({ bg = 0x0e0b09, fov = 30, bloom = { strength: 0.42, ra
   document.body.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(bg);
+  { const k = document.createElement('canvas'); k.width = 256; k.height = 144;
+    const g = k.getContext('2d'), r = g.createRadialGradient(128, 62, 6, 128, 72, 160);
+    r.addColorStop(0, '#4a3526'); r.addColorStop(0.45, '#291c14'); r.addColorStop(1, '#0b0806');
+    g.fillStyle = r; g.fillRect(0, 0, 256, 144);
+    const t = new THREE.CanvasTexture(k); t.colorSpace = THREE.SRGBColorSpace; scene.background = t; }
   scene.fog = new THREE.Fog(bg, 900, 2400);
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.38;
+  scene.environmentIntensity = 0.62;
 
   const camera = new THREE.PerspectiveCamera(fov, w / h, 4, 4000);
 
   // ışık: sıcak ana (gölgeli), serin kenar, hafif dolgu. Birim milimetre.
   scene.add(new THREE.HemisphereLight(0x6b7690, 0x1a0f08, 0.55));
-  const ana = new THREE.DirectionalLight(0xffcf98, 2.7);
+  const ana = new THREE.DirectionalLight(0xffd7a6, 2.7);
   ana.position.set(-320, 520, 380);
   ana.castShadow = true;
   ana.shadow.mapSize.set(2048, 2048);
@@ -40,7 +44,7 @@ export function sahneKur({ bg = 0x0e0b09, fov = 30, bloom = { strength: 0.42, ra
   ana.shadow.radius = 3;
   Object.assign(ana.shadow.camera, { left: -420, right: 420, top: 420, bottom: -420, near: 100, far: 1400 });
   scene.add(ana);
-  const kenar = new THREE.DirectionalLight(0x6f93ff, 1.25);
+  const kenar = new THREE.DirectionalLight(0x9db0e0, 0.9);
   kenar.position.set(420, 190, -380);
   scene.add(kenar);
   const dolgu = new THREE.DirectionalLight(0xfff1de, 0.55);

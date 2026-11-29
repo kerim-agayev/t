@@ -1,0 +1,35 @@
+1
+00:00:00,705 --> 00:00:02,174
+Hold on, I'm coming!
+
+2
+00:00:04,851 --> 00:00:07,453
+A little while ago, I was just one flat picture.
+
+3
+00:00:08,299 --> 00:00:09,193
+Now I can blink.
+
+4
+00:00:10,321 --> 00:00:10,998
+I can talk.
+
+5
+00:00:11,843 --> 00:00:13,570
+And I can show you a good idea.
+
+6
+00:00:15,120 --> 00:00:18,105
+I can even walk. It still looks a little funny, though.
+
+7
+00:00:19,514 --> 00:00:22,110
+Meet my simple friend. Plain code draws him.
+
+8
+00:00:23,519 --> 00:00:26,142
+Give me a few more poses, and I will get much better.
+
+9
+00:00:26,988 --> 00:00:27,463
+See you!

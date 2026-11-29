@@ -41,6 +41,9 @@ Bu klasör üçüncü, bağımsız kanal. `kanal/` ve `kanal_2/` dosyalarını d
 - Anahtar yalnız `t/.env` içinde. Video dosyası GitHub'a gönderilmez. Commit ve push yalnız istenince.
 - Bu bilgisayarda aynı anda tek ağır iş; başka oturumun süreçlerine ve kanal klasörlerine dokunma.
 
+## Karakter gerekiyorsa (kullanıcı, 2026-11-29)
+`../.claude/skills/cizgi-karakter/SKILL.md` (basit kod figürü veya canlandırılan ayrıntılı karakter). **Kullanıp kullanmayacağına videoyu yapan oturum karar verir:** her videoda zorunlu değil; varsayılan basit figür, ayrıntılı karakter yalnız gereken sahnelerde. Görsel gerekiyorsa kullanıcıya prompt ver.
+
 ## Niş ve vaat (2026-11-27)
 - **Niş:** oyun teorisi, ekonomi, istatistik, fizik/biyoloji, bilgisayar: **kulağa zor gelen ama küçük bir modelle kolaylaşan** fikirler.
 - **İzleyici:** meraklı, ders almamış veya derste anlamamış İngilizce izleyici.

@@ -33,11 +33,11 @@ def an(c):
     return round(min(c["son"] + min(c.get("ara", 0), 0.1) - 0.05, zaman["sure"] - 0.05), 2)
 
 
-def ciz(anlar, cikis):
+def ciz(anlar, cikis, sorgu="denetim=1"):
     cikis.mkdir(parents=True, exist_ok=True)
     r = subprocess.run(["node", str(KOK / "araclar/render.mjs"), str(klasor / "index.html"), "--stills",
                         ",".join(f"{t:.2f}" for t in anlar), "--out", str(cikis), "--width", w, "--height", h,
-                        "--query", "denetim=1", "--timeout", "180"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+                        "--query", sorgu, "--timeout", "180"], capture_output=True, text=True, encoding="utf-8", errors="replace")
     sorun = sorted(set(re.findall(r"YERLESIM [^\n]*", r.stderr)))
     hata = [x for x in r.stderr.splitlines() if re.search(r"\[page error\]|\[load failed\]|^Error", x)]
     if r.returncode or hata:
@@ -51,7 +51,25 @@ def dosya(cikis, t):
 
 
 secim = [a for a in args if not a.startswith("--")]
-if secim and secim[0].startswith("t="):
+if secim == ["kapak"]:                      # 1280x720 kapak adayları -> kapak/kapak_N.png
+    w, h, sorun = "1280", "720", []
+    for n in (1, 2, 3):
+        gecici = klasor / f"onizleme/kapak{n}"
+        sorun += ciz([0.5], gecici, f"denetim=1&kapak={n}")
+        (klasor / "kapak").mkdir(exist_ok=True)
+        shutil.copyfile(dosya(gecici, 0.5), klasor / f"kapak/kapak_{n}.png")
+        print(klasor / f"kapak/kapak_{n}.png")
+    anlar = [0.5] * 3
+elif "--denetim" in args:                   # geçişler dahil yerleşim denetimi (görüntü saklanmaz)
+    w, h = "640", "360"
+    anlar = [round(i * 0.5, 2) for i in range(int(zaman["sure"] * 2))]
+    gecici = klasor / "onizleme/denetim"
+    sorun = []
+    for k in range(0, len(anlar), 100):
+        sorun += ciz(anlar[k:k + 100], gecici)
+        shutil.rmtree(gecici, ignore_errors=True)
+        print(f"  {min(k + 100, len(anlar))}/{len(anlar)}", flush=True)
+elif secim and secim[0].startswith("t="):
     anlar = [float(x) for x in secim[0][2:].split(",")]
     cikis = klasor / "onizleme/anlar"
     sorun = ciz(anlar, cikis)

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#d9d0bf}canvas{display:block;width:100vw;height:100vh}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+// Hat testi sahnesi: window.__ready / __duration / seek(t) sozlesmesi, eszamanli cizim.
+const zaman = await (await fetch('zaman.json')).json();
+const c = document.getElementById('c');
+c.width = innerWidth; c.height = innerHeight;
+const g = c.getContext('2d');
+const ikinci = zaman.cumleler[1];
+function sekizgen(x, y, r, renk) {
+  g.beginPath();
+  for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; g.lineTo(x + r * Math.cos(a), y + r * Math.sin(a)); }
+  g.closePath(); g.fillStyle = renk; g.fill();
+}
+window.seek = (t) => {
+  const s = c.width / 1920;
+  g.setTransform(s, 0, 0, s, 0, 0);
+  g.fillStyle = '#d9d0bf'; g.fillRect(0, 0, 1920, 1080);
+  const q = Math.floor(t * 12) / 12;
+  const gir = Math.min(1, q / 0.6);
+  sekizgen(960, 480 + (1 - gir) * 700, 300, q >= ikinci.bas + 0.8 ? '#f2c230' : '#b8232a');
+  g.fillStyle = '#161616'; g.font = '700 90px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('STOP', 960, 480 + (1 - gir) * 700);
+  g.font = '700 56px Arial'; g.fillText('PIPELINE TEST  t=' + t.toFixed(2), 960, 90);
+};
+window.__duration = zaman.sure;
+window.seek(0);
+window.__ready = true;
+</script>
+</body>
+</html>

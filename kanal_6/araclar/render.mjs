@@ -30,6 +30,7 @@
  *   --root dir                   folder served to the page (default: the scene's folder)
  *   --query "a=1&b"              append a query string to the scene URL (the page can read it from location.search)
  *   --verbose                    print the page's console.log output as well
+ *   --dry                        with --stills: only call seek(t) for each time, capture nothing (layout checks)
  *   --blur 8 --shutter 0.5       motion blur: average N sub-frames spread over a shutter of 0.5 frame
  *   --alpha                      transparent background; out must end in .webm (VP9) or .mov (ProRes 4444)
  *   --workers 4                  render with N parallel Chrome instances (big win on software WebGL / many cores)
@@ -455,6 +456,7 @@ async function main() {
       fs.mkdirSync(out, { recursive: true });
       const files = [];
       for (const t of stills) {
+        if (o.dry) { await evaluate(probe.S, `window.seek(${t})`); continue; }
         const file = path.join(out, `frame_${t.toFixed(2).padStart(6, '0')}s.png`);
         fs.writeFileSync(file, await grab(probe.S, t));
         files.push(file);

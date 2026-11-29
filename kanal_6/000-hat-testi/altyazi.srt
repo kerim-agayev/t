@@ -1,0 +1,7 @@
+1
+00:00:00,450 --> 00:00:04,750
+This is a pipeline test, with one red octagon on a sheet of paper.
+
+2
+00:00:05,050 --> 00:00:09,880
+In the second sentence, the same sign turns yellow, and the test is over.
