@@ -40,7 +40,7 @@ Düzeyler: **birincil** = hakemli makale veya eki açılıp ilgili bölümü oku
 | b1'in bir turu bir yıl | K2 | birincil (model) | "Researchers read" |
 | 64/38 × 48/24 × 127/32 = 254/19; 19 yılda 254 yıldız ayı | K1, K2; `disli_test.mjs` | birincil + hesap | |
 | Pim-yuva: iki 50 dişli çark, eksen kaçıklığı ≈ 1,1 mm; e3 üzerinde ≈ 9 yılda döner | K1, K2 | birincil | |
-| Bu düzenek Hipparkhos'un (İÖ 146-128) Ay kuramıyla uyuşur; açı değeri onun iki parametresinden farklıdır ve o eksantrik/episikl modelini ilk kullanan değildir | K1 | birincil (yazar yorumu) | "matches ... linked to", "wasn't first with such geometry" |
+| Bu düzenek Hipparkhos'un (İÖ 146-128) Ay kuramıyla uyuşur; açı değeri onun iki parametresinden farklıdır ve o eksantrik/episikl modelini ilk kullanan değildir | K1 | birincil (yazar yorumu) | "echoes ... linked to", "wasn't first to model the sky with circles" |
 | Metonik sarmal: 235 ay, 5 tur, 19 yıl; kayan pimli ibre | K1 | birincil | |
 | Ay adları Korint takvim ailesinden | K4, K4e | özet + birincil | |
 | Oyun kadranında ibre dört yılda bir tur (saat yönünün tersine); 1 İsthmia, Olimpiya · 2 Nemea, Naa · 3 İsthmia, Pythia · 4 Nemea, Halieia (Rodos) | K4e §3.5; K6 Tablo 4 | birincil | 4. yılın ikinci adı 2008'de okunamamıştı, K6'da veriliyor |
@@ -57,9 +57,9 @@ Düzeyler: **birincil** = hakemli makale veya eki açılıp ilgili bölümü oku
 | Dişler üçgen; ölçülen hâliyle eşit aralıklı değil; üçgen biçimin tek başına etkisi ihmal edilebilir | K8 | yazar | "as measured today"; ekranda "shape alone has a tiny effect" |
 | Edmunds'un ölçtüğü hatalarla 30 deneme, %90 sıkışma | K8 | yazar (ön baskı) | Edmunds 2011 asıl metni okunamadı |
 | Yazarlar: ya hiç çalışmadı ya hatalar abartılı; korozyon ve tarama çözünürlüğü | K8 sonuç | yazar | |
-| Ön halkada Mısır ay adları var (365 günlük yıl okuması); altındaki delik sayımı ≈354-355 verir, Woan & Bayley modelinde 365 olası değil | K6 §2; K9; K5 | tartışmalı | ikisi de ekranda; ses "recent hole counts suggest about 354" |
+| Ön halkada Mısır ay adları var (365 günlük yıl okuması); altındaki delik sayımı ≈354-355 verir, Woan & Bayley modelinde 365 olası değil | K6 §2; K9; K5 | tartışmalı | ikisi de ekranda; ses "recent counts ... suggest about 354 or 355" |
 | Tarih: takvim başlangıcı İÖ 205 savı; tasarım ≈ İÖ 60'a kadar geç olabilir; harf biçimi 150-100 (2006); batık ≈ İÖ 60±10 | K6, K1, K5 | tartışmalı | aralık olarak |
-| Arşimet: 2008 eki, bu tür Ay modelinin İÖ 2. yy'dan önce görülmediğini, Arşimet'ten (ö. 212) sonra olduğunu savunur; aynı metin atölye geleneğinin sürmüş olabileceğini söyler. Freeth 2014 ise episikl kuramını Apollonios'a (ö. ≈190) bağlar | K4e §3.4; K7 | tartışmalı | "A 2008 study argued" |
+| Arşimet: 2008 eki, bu tür Ay modelinin İÖ 2. yy'dan önce görülmediğini, Arşimet'ten (ö. 212) sonra olduğunu savunur; aynı metin atölye geleneğinin sürmüş olabileceğini söyler. Freeth 2014 ise episikl kuramını Apollonios'a (ö. ≈190) bağlar | K4e §3.4; K7 | tartışmalı | "A 2008 study said" |
 | Yapan bilinmiyor | K4e, K5 | | |
 
 ## Videoya girmeyenler / bilinmeyenler

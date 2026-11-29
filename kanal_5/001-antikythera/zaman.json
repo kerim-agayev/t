@@ -1,61 +1,61 @@
 {
- "kip": "taslak",
- "sure": 413.8,
+ "kip": "final",
+ "sure": 422.333333,
  "sahneler": [
   {
    "ad": "Hook",
    "bas": 0.0,
-   "son": 34.866667
+   "son": 37.066667
   },
   {
    "ad": "Computer",
-   "bas": 34.866667,
-   "son": 62.133333
+   "bas": 37.066667,
+   "son": 64.866667
   },
   {
    "ad": "Evidence",
-   "bas": 62.133333,
-   "son": 104.466667
+   "bas": 64.866667,
+   "son": 107.6
   },
   {
    "ad": "Gears",
-   "bas": 104.466667,
-   "son": 133.6
+   "bas": 107.6,
+   "son": 137.533333
   },
   {
    "ad": "Moon",
-   "bas": 133.6,
-   "son": 172.4
+   "bas": 137.533333,
+   "son": 177.266667
   },
   {
    "ad": "Wobble",
-   "bas": 172.4,
-   "son": 216.866667
+   "bas": 177.266667,
+   "son": 223.266667
   },
   {
    "ad": "Calendar",
-   "bas": 216.866667,
-   "son": 244.0
+   "bas": 223.266667,
+   "son": 250.0
   },
   {
    "ad": "Eclipse",
-   "bas": 244.0,
-   "son": 278.266667
+   "bas": 250.0,
+   "son": 285.333333
   },
   {
    "ad": "Planets",
-   "bas": 278.266667,
-   "son": 325.066667
+   "bas": 285.333333,
+   "son": 331.533333
   },
   {
    "ad": "Debate",
-   "bas": 325.066667,
-   "son": 383.4
+   "bas": 331.533333,
+   "son": 389.466667
   },
   {
    "ad": "Close",
-   "bas": 383.4,
-   "son": 413.8
+   "bas": 389.466667,
+   "son": 422.333333
   }
  ],
  "cumleler": [
@@ -64,7 +64,7 @@
    "sahne": "Hook",
    "i": 0,
    "bas": 0.45,
-   "son": 6.58,
+   "son": 6.93,
    "ara": 0,
    "metin": "In 1900, sponge divers found an ancient shipwreck off the small Greek island of Antikythera."
   },
@@ -72,8 +72,8 @@
    "id": "Hook_1",
    "sahne": "Hook",
    "i": 1,
-   "bas": 6.88,
-   "son": 12.51,
+   "bas": 7.23,
+   "son": 13.27,
    "ara": 0,
    "metin": "Its cargo held fine statues and glass. It also held corroded lumps of bronze."
   },
@@ -81,8 +81,8 @@
    "id": "Hook_2",
    "sahne": "Hook",
    "i": 2,
-   "bas": 12.81,
-   "son": 20.55,
+   "bas": 13.57,
+   "son": 21.06,
    "ara": 0,
    "metin": "In 1902, at a museum in Athens, one find was noticed among the unsorted pieces. It had gear wheels."
   },
@@ -90,8 +90,8 @@
    "id": "Hook_3",
    "sahne": "Hook",
    "i": 3,
-   "bas": 20.85,
-   "son": 28.19,
+   "bas": 21.36,
+   "son": 30.19,
    "ara": 0,
    "metin": "What was it? A, a clock. B, a tool for steering ships. C, a model of the sky."
   },
@@ -99,8 +99,8 @@
    "id": "Hook_4",
    "sahne": "Hook",
    "i": 4,
-   "bas": 28.49,
-   "son": 31.09,
+   "bas": 30.49,
+   "son": 33.24,
    "ara": 3.4,
    "metin": "Pick one now, and keep your answer in mind."
   },
@@ -108,8 +108,8 @@
    "id": "Computer_0",
    "sahne": "Computer",
    "i": 0,
-   "bas": 35.2417,
-   "son": 38.1017,
+   "bas": 37.4417,
+   "son": 40.5817,
    "ara": 0,
    "metin": "You may have heard it called the world's first computer."
   },
@@ -117,8 +117,8 @@
    "id": "Computer_1",
    "sahne": "Computer",
    "i": 1,
-   "bas": 38.4017,
-   "son": 44.3817,
+   "bas": 40.8817,
+   "son": 46.9217,
    "ara": 0,
    "metin": "In 1959, Derek de Solla Price published an article called An Ancient Greek Computer."
   },
@@ -126,8 +126,8 @@
    "id": "Computer_2",
    "sahne": "Computer",
    "i": 2,
-   "bas": 44.6817,
-   "son": 50.8717,
+   "bas": 47.2217,
+   "son": 53.1717,
    "ara": 0,
    "metin": "But you can't program it. It's closer to a calculator made of wheels, probably turned by hand."
   },
@@ -135,8 +135,8 @@
    "id": "Computer_3",
    "sahne": "Computer",
    "i": 3,
-   "bas": 51.1717,
-   "son": 58.0617,
+   "bas": 53.4717,
+   "son": 60.4917,
    "ara": 0,
    "metin": "Nor can anyone show it was first. Work this refined suggests that earlier, simpler devices existed."
   },
@@ -144,8 +144,8 @@
    "id": "Computer_4",
    "sahne": "Computer",
    "i": 4,
-   "bas": 58.3617,
-   "son": 61.7217,
+   "bas": 60.7917,
+   "son": 64.4317,
    "ara": 0,
    "metin": "So set the label aside. What was actually found?"
   },
@@ -153,8 +153,8 @@
    "id": "Evidence_0",
    "sahne": "Evidence",
    "i": 0,
-   "bas": 62.5083,
-   "son": 67.9283,
+   "bas": 65.2417,
+   "son": 70.7617,
    "ara": 0,
    "metin": "Today it is in 82 pieces, and perhaps only a third of the original survives."
   },
@@ -162,8 +162,8 @@
    "id": "Evidence_1",
    "sahne": "Evidence",
    "i": 1,
-   "bas": 68.2283,
-   "son": 75.3183,
+   "bas": 71.0617,
+   "son": 78.4117,
    "ara": 0,
    "metin": "Among them are 30 bronze gear wheels. 27 sit packed inside the largest piece, called Fragment A."
   },
@@ -171,8 +171,8 @@
    "id": "Evidence_2",
    "sahne": "Evidence",
    "i": 2,
-   "bas": 75.6183,
-   "son": 79.1583,
+   "bas": 78.7117,
+   "son": 81.9417,
    "ara": 0,
    "metin": "The whole case was probably about the size of a shoebox."
   },
@@ -180,8 +180,8 @@
    "id": "Evidence_3",
    "sahne": "Evidence",
    "i": 3,
-   "bas": 79.4583,
-   "son": 86.1983,
+   "bas": 82.2417,
+   "son": 88.9917,
    "ara": 0,
    "metin": "In 2005, a team took 3D X-ray scans, and found thousands of letters hidden inside."
   },
@@ -189,8 +189,8 @@
    "id": "Evidence_4",
    "sahne": "Evidence",
    "i": 4,
-   "bas": 86.4983,
-   "son": 90.8283,
+   "bas": 89.2917,
+   "son": 93.6417,
    "ara": 0,
    "metin": "The scans also helped them work out tooth counts, even on broken wheels."
   },
@@ -198,8 +198,8 @@
    "id": "Evidence_5",
    "sahne": "Evidence",
    "i": 5,
-   "bas": 91.1283,
-   "son": 97.6883,
+   "bas": 93.9417,
+   "son": 100.5017,
    "ara": 0,
    "metin": "From now on, watch the colors. Solid bronze means a part that survives, redrawn by us."
   },
@@ -207,8 +207,8 @@
    "id": "Evidence_6",
    "sahne": "Evidence",
    "i": 6,
-   "bas": 97.9883,
-   "son": 104.0283,
+   "bas": 100.8017,
+   "son": 107.1817,
    "ara": 0,
    "metin": "Pale blue means a published reconstruction. Dashed lines mean a guess, or something still debated."
   },
@@ -216,8 +216,8 @@
    "id": "Gears_0",
    "sahne": "Gears",
    "i": 0,
-   "bas": 104.8417,
-   "son": 110.1717,
+   "bas": 107.975,
+   "son": 113.855,
    "ara": 0,
    "metin": "Here's the one trick behind it all. Take a wheel with 20 teeth, driving one with 40."
   },
@@ -225,8 +225,8 @@
    "id": "Gears_1",
    "sahne": "Gears",
    "i": 1,
-   "bas": 110.4717,
-   "son": 114.0117,
+   "bas": 114.155,
+   "son": 118.035,
    "ara": 0,
    "metin": "Each tooth of the small wheel pushes along one tooth of the big one."
   },
@@ -234,8 +234,8 @@
    "id": "Gears_2",
    "sahne": "Gears",
    "i": 2,
-   "bas": 114.3117,
-   "son": 118.4017,
+   "bas": 118.335,
+   "son": 122.665,
    "ara": 0,
    "metin": "So when the small wheel goes around twice, the big one goes around once."
   },
@@ -243,8 +243,8 @@
    "id": "Gears_3",
    "sahne": "Gears",
    "i": 3,
-   "bas": 118.7017,
-   "son": 122.3317,
+   "bas": 122.965,
+   "son": 126.355,
    "ara": 0,
    "metin": "Chain several pairs together, and their ratios multiply."
   },
@@ -252,8 +252,8 @@
    "id": "Gears_4",
    "sahne": "Gears",
    "i": 4,
-   "bas": 122.6317,
-   "son": 126.7117,
+   "bas": 126.655,
+   "son": 130.915,
    "ara": 0,
    "metin": "So if you can count the teeth, you can work out what a machine was calculating."
   },
@@ -261,8 +261,8 @@
    "id": "Gears_5",
    "sahne": "Gears",
    "i": 5,
-   "bas": 127.0117,
-   "son": 133.1717,
+   "bas": 131.215,
+   "son": 137.135,
    "ara": 0,
    "metin": "On a broken wheel, researchers fit evenly spaced teeth to what remains, and estimate the total."
   },
@@ -270,8 +270,8 @@
    "id": "Moon_0",
    "sahne": "Moon",
    "i": 0,
-   "bas": 133.975,
-   "son": 139.515,
+   "bas": 137.9083,
+   "son": 143.8683,
    "ara": 0,
    "metin": "Now the real thing. Researchers read one turn of this big four-spoked wheel as one year."
   },
@@ -279,8 +279,8 @@
    "id": "Moon_1",
    "sahne": "Moon",
    "i": 1,
-   "bas": 139.815,
-   "son": 148.645,
+   "bas": 144.1683,
+   "son": 152.8183,
    "ara": 0,
    "metin": "Follow one path: 64 teeth drive 38, then 48 drive 24, then 127 drive 32."
   },
@@ -288,8 +288,8 @@
    "id": "Moon_2",
    "sahne": "Moon",
    "i": 2,
-   "bas": 148.945,
-   "son": 155.925,
+   "bas": 153.1183,
+   "son": 160.5383,
    "ara": 0,
    "metin": "Multiply those ratios, and the last wheel turns exactly 254 times in 19 years."
   },
@@ -297,8 +297,8 @@
    "id": "Moon_3",
    "sahne": "Moon",
    "i": 3,
-   "bas": 156.225,
-   "son": 163.855,
+   "bas": 160.8383,
+   "son": 168.5283,
    "ara": 0,
    "metin": "In 19 years, the Moon circles the sky, against the stars, almost exactly 254 times."
   },
@@ -306,8 +306,8 @@
    "id": "Moon_4",
    "sahne": "Moon",
    "i": 4,
-   "bas": 164.155,
-   "son": 172.005,
+   "bas": 168.8283,
+   "son": 176.8683,
    "ara": 0,
    "metin": "And that odd wheel with 127 teeth? It's half of 254. The astronomy is in the tooth counts."
   },
@@ -315,8 +315,8 @@
    "id": "Wobble_0",
    "sahne": "Wobble",
    "i": 0,
-   "bas": 172.775,
-   "son": 177.675,
+   "bas": 177.6417,
+   "son": 182.4317,
    "ara": 0,
    "metin": "But the real Moon doesn't move evenly. It speeds up, then slows down."
   },
@@ -324,8 +324,8 @@
    "id": "Wobble_1",
    "sahne": "Wobble",
    "i": 1,
-   "bas": 177.975,
-   "son": 183.495,
+   "bas": 182.7317,
+   "son": 188.5817,
    "ara": 0,
    "metin": "The answer here: two wheels with 50 teeth each, on axles that don't quite line up."
   },
@@ -333,8 +333,8 @@
    "id": "Wobble_2",
    "sahne": "Wobble",
    "i": 2,
-   "bas": 183.795,
-   "son": 186.645,
+   "bas": 188.8817,
+   "son": 192.0417,
    "ara": 0,
    "metin": "A pin on one wheel fits into a slot on the other."
   },
@@ -342,8 +342,8 @@
    "id": "Wobble_3",
    "sahne": "Wobble",
    "i": 3,
-   "bas": 186.945,
-   "son": 192.855,
+   "bas": 192.3417,
+   "son": 198.0617,
    "ara": 0,
    "metin": "Their centers are only about a millimeter apart, so the pin slides along the slot as they turn."
   },
@@ -351,8 +351,8 @@
    "id": "Wobble_4",
    "sahne": "Wobble",
    "i": 4,
-   "bas": 193.155,
-   "son": 198.415,
+   "bas": 198.3617,
+   "son": 203.8517,
    "ara": 0,
    "metin": "One wheel turns steadily. Its partner runs a little ahead, then a little behind."
   },
@@ -360,8 +360,8 @@
    "id": "Wobble_5",
    "sahne": "Wobble",
    "i": 5,
-   "bas": 198.715,
-   "son": 203.205,
+   "bas": 204.1517,
+   "son": 209.1017,
    "ara": 0,
    "metin": "Both ride on a far bigger wheel, which goes around about once in nine years."
   },
@@ -369,8 +369,8 @@
    "id": "Wobble_6",
    "sahne": "Wobble",
    "i": 6,
-   "bas": 203.505,
-   "son": 208.725,
+   "bas": 209.4017,
+   "son": 215.0117,
    "ara": 0,
    "metin": "That slowly shifts where in the sky the Moon moves fastest, just as the real Moon does."
   },
@@ -378,8 +378,8 @@
    "id": "Wobble_7",
    "sahne": "Wobble",
    "i": 7,
-   "bas": 209.025,
-   "son": 216.485,
+   "bas": 215.3117,
+   "son": 222.8317,
    "ara": 0,
    "metin": "It echoes a Moon theory linked to Hipparchus, second century BC, though he wasn't first to model the sky with circles."
   },
@@ -387,8 +387,8 @@
    "id": "Calendar_0",
    "sahne": "Calendar",
    "i": 0,
-   "bas": 217.2417,
-   "son": 225.5617,
+   "bas": 223.6417,
+   "son": 231.7417,
    "ara": 0,
    "metin": "Turn it over. A spiral of five turns counts 235 lunar months, a calendar spanning 19 years."
   },
@@ -396,8 +396,8 @@
    "id": "Calendar_1",
    "sahne": "Calendar",
    "i": 1,
-   "bas": 225.8617,
-   "son": 231.1417,
+   "bas": 232.0417,
+   "son": 237.3417,
    "ara": 0,
    "metin": "A sliding pin rides in the groove, so the pointer finds the right month on the right turn."
   },
@@ -405,8 +405,8 @@
    "id": "Calendar_2",
    "sahne": "Calendar",
    "i": 2,
-   "bas": 231.4417,
-   "son": 236.3817,
+   "bas": 237.6417,
+   "son": 242.4817,
    "ara": 0,
    "metin": "The month names belong to a calendar family from the city of Corinth and its colonies."
   },
@@ -414,8 +414,8 @@
    "id": "Calendar_3",
    "sahne": "Calendar",
    "i": 3,
-   "bas": 236.6817,
-   "son": 243.6117,
+   "bas": 242.7817,
+   "son": 249.5817,
    "ara": 0,
    "metin": "On a small dial, a pointer circles once in four years, marking athletic games, including the Olympics."
   },
@@ -423,8 +423,8 @@
    "id": "Eclipse_0",
    "sahne": "Eclipse",
    "i": 0,
-   "bas": 244.375,
-   "son": 252.195,
+   "bas": 250.375,
+   "son": 258.075,
    "ara": 0,
    "metin": "Below is a second spiral, with 223 months. After that span, similar eclipses come around again."
   },
@@ -432,8 +432,8 @@
    "id": "Eclipse_1",
    "sahne": "Eclipse",
    "i": 1,
-   "bas": 252.495,
-   "son": 257.565,
+   "bas": 258.375,
+   "son": 263.735,
    "ara": 0,
    "metin": "Marks in some months say an eclipse of the Moon or the Sun is possible, and give an hour."
   },
@@ -441,8 +441,8 @@
    "id": "Eclipse_2",
    "sahne": "Eclipse",
    "i": 2,
-   "bas": 257.865,
-   "son": 266.675,
+   "bas": 264.035,
+   "son": 273.025,
    "ara": 0,
    "metin": "Remember the huge wheel carrying the pin and slot? Researchers estimate it had 223 teeth. One wheel, two jobs."
   },
@@ -450,8 +450,8 @@
    "id": "Eclipse_3",
    "sahne": "Eclipse",
    "i": 3,
-   "bas": 266.975,
-   "son": 272.475,
+   "bas": 273.325,
+   "son": 279.395,
    "ara": 0,
    "metin": "But each 223-month round ends about 8 hours past a whole number of days."
   },
@@ -459,8 +459,8 @@
    "id": "Eclipse_4",
    "sahne": "Eclipse",
    "i": 4,
-   "bas": 272.775,
-   "son": 277.875,
+   "bas": 279.695,
+   "son": 284.915,
    "ara": 0,
    "metin": "So a little three-part dial says whether to add nothing, 8 hours, or 16."
   },
@@ -468,8 +468,8 @@
    "id": "Planets_0",
    "sahne": "Planets",
    "i": 0,
-   "bas": 278.6417,
-   "son": 287.2717,
+   "bas": 285.7083,
+   "son": 293.7283,
    "ara": 0,
    "metin": "Writing on the front mentions long planet cycles: 462 years for Venus, and 442 for Saturn."
   },
@@ -477,8 +477,8 @@
    "id": "Planets_1",
    "sahne": "Planets",
    "i": 1,
-   "bas": 287.5717,
-   "son": 291.5517,
+   "bas": 294.0283,
+   "son": 297.9383,
    "ara": 0,
    "metin": "But the gearing that would have moved the planets is almost entirely gone."
   },
@@ -486,8 +486,8 @@
    "id": "Planets_2",
    "sahne": "Planets",
    "i": 2,
-   "bas": 291.8517,
-   "son": 301.0417,
+   "bas": 298.2383,
+   "son": 307.2283,
    "ara": 0,
    "metin": "In 2021, a University College London team proposed a front display: Earth and Moon at the center, ringed by Sun and planets."
   },
@@ -495,8 +495,8 @@
    "id": "Planets_3",
    "sahne": "Planets",
    "i": 3,
-   "bas": 301.3417,
-   "son": 309.2617,
+   "bas": 307.5283,
+   "son": 315.8083,
    "ara": 0,
    "metin": "Its authors say it matches clues on the big wheel and in the writing. In it, a surviving 63-tooth wheel serves Venus."
   },
@@ -504,8 +504,8 @@
    "id": "Planets_4",
    "sahne": "Planets",
    "i": 4,
-   "bas": 309.5617,
-   "son": 315.7717,
+   "bas": 316.1083,
+   "son": 322.3883,
    "ara": 0,
    "metin": "It's clever, and it's still a proposal. Others have built it differently. So we draw it dashed."
   },
@@ -513,8 +513,8 @@
    "id": "Planets_5",
    "sahne": "Planets",
    "i": 5,
-   "bas": 316.0717,
-   "son": 319.1417,
+   "bas": 322.6883,
+   "son": 325.6483,
    "ara": 5.5,
    "metin": "Now turn the input, and watch it all move together."
   },
@@ -522,8 +522,8 @@
    "id": "Debate_0",
    "sahne": "Debate",
    "i": 0,
-   "bas": 325.4417,
-   "son": 332.2517,
+   "bas": 331.9083,
+   "son": 338.8183,
    "ara": 0,
    "metin": "But could the real one turn smoothly? Its teeth are triangles and, as measured today, unevenly spaced."
   },
@@ -531,8 +531,8 @@
    "id": "Debate_1",
    "sahne": "Debate",
    "i": 1,
-   "bas": 332.5517,
-   "son": 339.6817,
+   "bas": 339.1183,
+   "son": 345.9083,
    "ara": 0,
    "metin": "In 2025, two researchers in Argentina simulated it, using errors measured on the surviving wheels."
   },
@@ -540,8 +540,8 @@
    "id": "Debate_2",
    "sahne": "Debate",
    "i": 2,
-   "bas": 339.9817,
-   "son": 344.0917,
+   "bas": 346.2083,
+   "son": 350.7683,
    "ara": 0,
    "metin": "With those errors, their virtual machine jammed in nine runs out of ten."
   },
@@ -549,8 +549,8 @@
    "id": "Debate_3",
    "sahne": "Debate",
    "i": 3,
-   "bas": 344.3917,
-   "son": 349.5217,
+   "bas": 351.0683,
+   "son": 356.3783,
    "ara": 0,
    "metin": "Their own warning: corrosion and scan limits may make the errors look worse than they were."
   },
@@ -558,8 +558,8 @@
    "id": "Debate_4",
    "sahne": "Debate",
    "i": 4,
-   "bas": 349.8217,
-   "son": 355.0317,
+   "bas": 356.6783,
+   "son": 362.3083,
    "ara": 0,
    "metin": "Their paper is a preprint. How well the machine ran when new is still an open question."
   },
@@ -567,17 +567,17 @@
    "id": "Debate_5",
    "sahne": "Debate",
    "i": 5,
-   "bas": 355.3317,
-   "son": 366.0817,
+   "bas": 362.6083,
+   "son": 372.5983,
    "ara": 0,
-   "metin": "Debated too: the Egyptian month ring. Recent counts of the holes under it suggest about 354 or 355, not 365."
+   "metin": "Also debated: the Egyptian month ring. Recent counts of the holes under it suggest about 354 or 355, not 365."
   },
   {
    "id": "Debate_6",
    "sahne": "Debate",
    "i": 6,
-   "bas": 366.3817,
-   "son": 373.1617,
+   "bas": 372.8983,
+   "son": 379.5583,
    "ara": 0,
    "metin": "And its age: estimates run from the late 200s BC to about 60 BC, near the sinking."
   },
@@ -585,8 +585,8 @@
    "id": "Debate_7",
    "sahne": "Debate",
    "i": 7,
-   "bas": 373.4617,
-   "son": 382.9617,
+   "bas": 379.8583,
+   "son": 389.0883,
    "ara": 0,
    "metin": "Who built it? Unknown. Archimedes? A 2008 study said this Moon model came after him, though his workshop may have lived on."
   },
@@ -594,8 +594,8 @@
    "id": "Close_0",
    "sahne": "Close",
    "i": 0,
-   "bas": 383.775,
-   "son": 388.395,
+   "bas": 389.8417,
+   "son": 395.0817,
    "ara": 0,
    "metin": "So, your guess. The evidence points to C: a model of the sky."
   },
@@ -603,8 +603,8 @@
    "id": "Close_1",
    "sahne": "Close",
    "i": 1,
-   "bas": 388.695,
-   "son": 396.465,
+   "bas": 395.3817,
+   "son": 403.3717,
    "ara": 0,
    "metin": "Turn its input, and its dials answer: Moon, calendar, eclipses. Most likely a hand did the turning."
   },
@@ -612,8 +612,8 @@
    "id": "Close_2",
    "sahne": "Close",
    "i": 2,
-   "bas": 396.765,
-   "son": 401.285,
+   "bas": 403.6717,
+   "son": 408.9017,
    "ara": 0,
    "metin": "That's the wonder: ideas about the heavens, turned into teeth you can count."
   },
@@ -621,8 +621,8 @@
    "id": "Close_3",
    "sahne": "Close",
    "i": 3,
-   "bas": 401.585,
-   "son": 406.735,
+   "bas": 409.2017,
+   "son": 414.5017,
    "ara": 0,
    "metin": "If divers found one missing piece, would you pick the planet gears, or the maker's name?"
   },
@@ -630,8 +630,8 @@
    "id": "Close_4",
    "sahne": "Close",
    "i": 4,
-   "bas": 407.035,
-   "son": 410.955,
+   "bas": 414.8017,
+   "son": 419.5217,
    "ara": 0.6,
    "metin": "Next time: how did Romans lift huge stones without any engine?"
   }

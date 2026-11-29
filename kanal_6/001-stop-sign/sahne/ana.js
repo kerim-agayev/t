@@ -26,9 +26,12 @@ function sozBul(metin, d) {
     return (i / metin.length) * d * 0.96;
   };
 }
-const sabit = C.map((c) => {
+const sabit = C.map((c, i) => {
   const d = c.son - c.bas, soz = sozBul(c.metin, d), p = S[c.id];
-  return { d, soz, o: p ? p.olay({ d, soz, ara: c.ara }) : [0] };
+  const o = p ? p.olay({ d, soz, ara: c.ara }) : [0];
+  // kesmede boş ekran kalmasın: sahnenin ilk öğesi geçişle birlikte gelmeye başlar
+  if (i && o[0] < 0.6) o[0] = Math.min(o[0], kesme[i] - c.bas - 0.1);
+  return { d, soz, o };
 });
 
 function baglam(i, t) {
@@ -91,7 +94,7 @@ window.seek = (t) => {
 const bildirilen = new Set();
 function bildir(t, id, mesaj) { const a = id + mesaj; if (bildirilen.has(a)) return; bildirilen.add(a); console.error(`YERLESIM t=${t.toFixed(2)} ${id} ${mesaj}`); }
 function denetle(t, id, oturmus) {
-  const K = G.kayit.filter((k) => k.alfa > 0.25 && !k.oynak);
+  const K = G.kayit.filter((k) => k.alfa > 0.25 && !k.oynak && k.tur !== 'tam');
   const yazilar = K.filter((k) => k.tur === 'yazi');
   for (const k of K) {
     const [x0, y0, x1, y1] = k.kutu, ad = k.ad.slice(0, 40);
@@ -137,6 +140,15 @@ if (denetim) {        // olaysız an ve düzen tekrarı denetimi
   }
   console.log(`olay sayisi ${olaylar.length}, en uzun olaysiz aralik ${enUzun.toFixed(2)} sn`);
   window.__enUzun = enUzun;
+  // geçiş anında boş ekran: damga dışında görünen hiçbir öğe yok mu? (perde geçişinde perde açıldıktan sonra bakılır)
+  C.forEach((c, i) => {
+    if (!i) return;
+    for (const dt of S[c.id]?.gecis === 'perde' ? [0.36, 0.5] : [0.02, 0.18, 0.35]) {
+      window.seek(kesme[i] + dt);
+      const gorunen = G.kayit.filter((k) => k.alfa > 0.25 && !String(k.grup).startsWith('damga') && k.kutu[2] > 60 && k.kutu[0] < 1860 && k.kutu[3] > 60 && k.kutu[1] < 1020);
+      if (!gorunen.length) { console.error(`YERLESIM t=${(kesme[i] + dt).toFixed(2)} ${c.id} bos gecis karesi (+${dt} sn)`); break; }
+    }
+  });
   C.forEach((c, i) => {
     if (!i) return;
     const a = plan[C[i - 1].id], b = plan[c.id];

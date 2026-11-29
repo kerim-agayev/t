@@ -7,6 +7,8 @@ Bu depo 2026-11-26/27 çalışmasının tamamı. Başka bilgisayardaki Claude Co
 - Kullanıcıyla Türkçe ve **kısa** cevap. **En az token** ile en iyi sonuç. Video dili İngilizce.
 - Büyük işten önce tek kare / önizleme sayfası ile onay al; render'ı arka planda çalıştır, yoklama; gereksiz alt ajan ve görsel kontrolü yok (katı kurallardaki denetimler gereklidir).
 - API anahtarlarını dosyaya veya commit'e yazma (**bu depo herkese açık**).
+- **Görsel üretimi (kullanıcı, 2026-11-29):** karakter ve benzeri yapay zekâ görsellerini kullanıcı kendisi üretir; oturum İngilizce prompt ve dosya adı verir. Ücretli görsel API'si istenmeden kullanılmaz (`.claude/skills/cizgi-karakter/SKILL.md`).
+- **Biten videolar (kullanıcı, 2026-11-29; tüm kanallar):** final denetimlerinden sonra videoyu Masaüstündeki `videolar/kanal N/` klasörüne `NN - kisa ingilizce ad.mp4` adıyla **kopyala** (asıl dosya kanal klasöründe kalır); boyutu/içeriği doğrula ve teslimde yolu yaz. Video yeniden üretilirse kopyayı da güncelle. Masaüstünde `videolar` klasörü yoksa (başka bilgisayar) kullanıcıya sor.
 
 ## Evde sıfırdan başlama (git clone sonrası)
 Gerekenler (PATH'te): [uv](https://docs.astral.sh/uv/), ffmpeg, internet; Windows (Segoe Print yazı tipi). Blender yalnız 3D sahne gerekirse.
@@ -240,3 +242,6 @@ Windows 11, i5-12400F, RTX 3060, Python 3.14, Node 26, ffmpeg 9.1, Edge 158, Ble
 ## Bekleyen fikirler
 - Sıradaki bölüm adayı: "Beynin seni kandırdığı 5 yol" (5-10 dk, her yanlılık bir bölüm, bölüm bölüm render).
 - Blender ile karaktersiz anime gece manzarası veya oyuncak dünyası animasyonu (güçlü bilgisayar gerekir).
+
+## Oturum devri (kullanıcı, 2026-11-29; tüm kanallar)
+Oturum şişmesin: aşama bitince, ağır aşama başlamadan veya konuşma uzayınca **kendin** `.claude/skills/oturum-devri/SKILL.md` skill'ini uygula: kanal klasörüne `DEVAM.md` yaz, kullanıcıya `/clear` sonrası yapıştıracağı promptu ver. Klasörde `DEVAM.md` varsa işe onu okuyarak başla.

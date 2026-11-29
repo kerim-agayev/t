@@ -1,6 +1,6 @@
 # Seslendirme metni: The 2,000-Year-Old Computer From a Shipwreck
 
-Model `eleven_v4`. Gönderilecek metin yaklaşık **6164 karakter** (5915 metin + 249 etiket). 23/64 cümlede duygu etiketi; etiket altyazıda görünmez. `→` ile gösterilen satır motora gönderilen okunuştur (sayılar yazıyla).
+Model `eleven_v4`. Gönderilecek metin yaklaşık **6165 karakter** (5916 metin + 249 etiket). 23/64 cümlede duygu etiketi; etiket altyazıda görünmez. `→` ile gösterilen satır motora gönderilen okunuştur (sayılar yazıyla).
 
 ## What was it?
 
@@ -111,8 +111,8 @@ Model `eleven_v4`. Gönderilecek metin yaklaşık **6164 karakter** (5915 metin 
 3. With those errors, their virtual machine jammed in nine runs out of ten.
 4. Their own warning: corrosion and scan limits may make the errors look worse than they were.
 5. `[thoughtful]` Their paper is a preprint. How well the machine ran when new is still an open question.
-6. Debated too: the Egyptian month ring. Recent counts of the holes under it suggest about 354 or 355, not 365.
-   → Debated too: the Egyptian month ring. Recent counts of the holes under it suggest about three hundred and fifty-four or fifty-five, not three hundred and sixty-five.
+6. Also debated: the Egyptian month ring. Recent counts of the holes under it suggest about 354 or 355, not 365.
+   → Also debated: the Egyptian month ring. Recent counts of the holes under it suggest about three hundred and fifty-four or fifty-five, not three hundred and sixty-five.
 7. And its age: estimates run from the late 200s BC to about 60 BC, near the sinking.
    → And its age: estimates run from the late two hundreds B C to about sixty B C, near the sinking.
 8. Who built it? Unknown. Archimedes? A 2008 study said this Moon model came after him, though his workshop may have lived on.

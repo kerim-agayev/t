@@ -58,6 +58,29 @@ export async function baslat() {
   const L0 = (() => { let en = -1, lam = 0; const P = 1 / (239 / 223 * 235 / 19); for (let i = 0; i < 3000; i++) { const y = i / 3000 * P, h = 1e-6, v = (ayBoylam(y + h) - ayBoylam(y - h)) / (2 * h); if (v > en) { en = v; lam = ayBoylam(y); } } return ((lam % 1) + 1) % 1; })();
   const hizAralik = [12.0, 15.09];
 
+  // oyun ve exeligmos ibrelerinin gösterdiği açı (derece, 0..360)
+  const kadranAci = (kadran, K) => {
+    const a = kadran === 'oyun' ? 180 - (-90 + (K.mil.o - sifir.mil.o) / D2R) : 60 - (K.mil.i - sifir.mil.i) / D2R + 60;
+    return ((a % 360) + 360) % 360;
+  };
+  /** {kadran, bas, enAz, hedef: [[p, açı]]} -> [[p, ilerlenen yıl]]; ibre hep ileri döner */
+  function duraklar(d, yil0) {
+    let hiz = kadranAci(d.kadran, coz(yil0 + 0.5)) - kadranAci(d.kadran, coz(yil0));
+    hiz = ((((hiz + 180) % 360) + 360) % 360 - 180) / 0.5;                       // derece / yıl (işaretli)
+    const tur = 360 / Math.abs(hiz), N = [[d.bas, 0]];
+    let y = 0, onceki = null;
+    for (const [p, hedef] of d.hedef) {
+      if (hedef !== onceki) {
+        let git = (hedef - kadranAci(d.kadran, coz(yil0 + y))) / hiz;
+        git = ((git % tur) + tur) % tur;
+        if (onceki === null) while (git < d.enAz) git += tur;
+        y += git;
+      }
+      N.push([p, y]); onceki = hedef;
+    }
+    return N;
+  }
+
   // ---------------------------------------------------------- çizelge
   const kapak = new URLSearchParams(location.search).get('kapak');
   if (kapak) CEKIM.Kapak = KAPAK[kapak];
@@ -70,11 +93,18 @@ export async function baslat() {
   let yilTop = 0.37, dersTop = 0, simTop = 0;
   for (const s of S) {
     s.yil0 = yilTop; s.ders0 = dersTop; s.sim0 = simTop;
-    yilTop += s.d.ilerle !== undefined ? s.d.ilerle : (s.d.hiz || 0) * (s.t1 - s.t0);
+    if (s.d.durak) s.durak = duraklar(s.d.durak, yilTop);
+    yilTop += s.durak ? s.durak[s.durak.length - 1][1] : s.d.ilerle !== undefined ? s.d.ilerle : (s.d.hiz || 0) * (s.t1 - s.t0);
     if (s.d.ders) { const son = s.d.ders(baglam(s, s.t1, true)); dersTop = son.giris; }
     if (s.c.id === 'Debate_1') simTop = (s.t1 - s.t0);
   }
   function ilerlemeAl(s, t) {
+    if (s.durak) {                                           // anahtar noktalar arasında yumuşak geçiş
+      const p = clamp01((t - s.c.bas) / (s.c.son - s.c.bas)), N = s.durak;
+      if (p <= N[0][0]) return 0;
+      for (let i = 1; i < N.length; i++) if (p <= N[i][0]) { const x = (p - N[i - 1][0]) / (N[i][0] - N[i - 1][0]); return N[i - 1][1] + (N[i][1] - N[i - 1][1]) * x * x * (3 - 2 * x); }
+      return N[N.length - 1][1];
+    }
     if (s.d.ilerle === undefined) return 0;
     const sure = s.c.son - s.c.bas, a = s.c.bas + (s.d.bas ?? 0.05) * sure, b = s.c.bas + (s.d.son ?? 0.95) * sure;
     const x = clamp01((t - a) / (b - a)), r = 0.18;           // yumuşak giriş-çıkışlı, ortası sabit hız
@@ -84,7 +114,7 @@ export async function baslat() {
   const sira = (t) => { let i = S.length - 1; while (i > 0 && t < S[i].t0) i--; return i; };
   function yilAl(t) {
     const s = S[sira(t)];
-    return s.yil0 + (s.d.ilerle !== undefined ? ilerlemeAl(s, t) : (s.d.hiz || 0) * (t - s.t0));
+    return s.yil0 + (s.d.ilerle !== undefined || s.durak ? ilerlemeAl(s, t) : (s.d.hiz || 0) * (t - s.t0));
   }
 
   /** bir çekimin o anki bağlamı: ölçülen değerler ve bağlantı noktaları */
@@ -95,7 +125,7 @@ export async function baslat() {
       once: Math.max(0, c.bas - s.t0), dersBas: s.ders0,
     };
     if (yalnizZaman) return b;
-    const yil = s.yil0 + (s.d.ilerle !== undefined ? ilerlemeAl(s, t) : (s.d.hiz || 0) * (t - s.t0));
+    const yil = s.yil0 + (s.d.ilerle !== undefined || s.durak ? ilerlemeAl(s, t) : (s.d.hiz || 0) * (t - s.t0));
     const K = coz(yil), P = model.parcalar;
     const dunya = (x, y, z) => V(x, y, z);
     const yer = (id) => P.get(id).o.getWorldPosition(V(0, 0, 0));
@@ -124,9 +154,9 @@ export async function baslat() {
       enHizliNokta: () => { const a = Math.PI / 2 - TAU * (L0 + 477 / 4237 * yil); return V(68.5 * Math.cos(a), 68.5 * Math.sin(a), ON_Z + 2.2); },
     });
     // oyun ve exeligmos ibrelerinin o an gösterdiği bölüm
-    const gorOyun = (((180 - (-90 + (K.mil.o - sifir.mil.o) / D2R)) % 360) + 360) % 360;
+    const gorOyun = kadranAci('oyun', K);
     b.oyunYil = Math.floor((((gorOyun - 278) % 360) + 360) % 360 / 90) + 1;
-    const gorExe = ((((60 - (K.mil.i - sifir.mil.i) / D2R) + 60) % 360) + 360) % 360;   // 0..360, 0 = saat 5 çizgisi
+    const gorExe = kadranAci('exe', K);                                          // 0 = saat 5 çizgisi
     b.exeDilim = gorExe < 120 ? 0 : gorExe >= 240 ? 1 : 2;
     b.vur = typeof s.d.vur === 'function' ? s.d.vur(b) : (s.d.vur || []);
     b.hizGosterge = (e, x, y) => {
@@ -168,7 +198,7 @@ export async function baslat() {
         if (d.halkaYok && (ad.startsWith('halka') || ad === 'dairePlaka' || ad === 'yerKure')) o = 0;
         if (d.gezDisliYok && (ad.startsWith('gz_') || ad === 'dairePlaka')) o = 0;
         if (ad === 'dairePlaka' && !d.plaka) o = 0;
-        if (d.halkaSira && ad.startsWith('halka_')) { const n = ['mercury', 'venus', 'sun', 'mars', 'jupiter', 'saturn', 'date'].indexOf(ad.slice(6)); o *= yumusak((b.p - (0.16 + n * 0.12)) / 0.1); }
+        if (d.halkaSira && ad.startsWith('halka_')) { const n = ['mercury', 'venus', 'sun', 'mars', 'jupiter', 'saturn', 'date'].indexOf(ad.slice(6)); o *= yumusak((b.p - (0.78 + n * 0.028)) / 0.04); }
       }
       if (ad === 'r1') o = grup.gezegen > 0 && grup.disli > 0 && !d.gezegenYok && !d.gezDisliYok ? grup.disli : 0;   // r1'in yeri yalnız 2021 önerisinde belli
       if (ad === 'q1') o = 0;                                                      // Ay evresi dişlisi yalnız sergide

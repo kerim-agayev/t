@@ -48,7 +48,8 @@ Bağımsız kanal; diğer kanal klasörlerini değiştirme. Ortak tercihler kök
 - Henüz video veya örnek kare yok.
 
 ## Karakter gerekiyorsa (kullanıcı, 2026-11-29)
-`../.claude/skills/cizgi-karakter/SKILL.md` (basit kod figürü veya canlandırılan ayrıntılı karakter). **Kullanıp kullanmayacağına videoyu yapan oturum karar verir:** her videoda zorunlu değil; varsayılan basit figür, ayrıntılı karakter yalnız gereken sahnelerde. Görsel gerekiyorsa kullanıcıya prompt ver. Bu kanalda ana görsel dil kolajdır; çizgi karakter ancak kolajla uyuşuyorsa.
+`../.claude/skills/cizgi-karakter/SKILL.md` (basit kod figürü veya canlandırılan ayrıntılı karakter). **Kullanıp kullanmayacağına videoyu yapan oturum karar verir:** her videoda zorunlu değil; varsayılan basit figür, ayrıntılı karakter yalnız gereken sahnelerde. Bu kanalda ana görsel dil kolajdır; çizgi karakter ancak kolajla uyuşuyorsa.
+**Görsel gerektiğinde (kullanıcı, 2026-11-29):** İngilizce prompt ve dosya adlarını kullanıcıya yaz, hangi klasöre koyacağını söyle; görselleri o üretip verir. Yalnız video gerçekten gerektiriyorsa iste. Yalnız çizim ve karakter; fotoğraf veya belge ürettirme. `yesil-kazak` karakteri ve videoları yalnız denemeydi.
 
 ## Niş ve vaat (öneriler, onaylanmadı)
 - **İzleyici:** her gün gördüğü şeyi hiç sorgulamamış, meraklı İngilizce izleyici.
@@ -181,3 +182,6 @@ Claude Code'u bu klasörde açınca yüklenir. İnceleme: dosya taraması ve tal
 
 ## Bilgisayar
 i5-3317U, 5.9 GB: aynı anda iki ağır iş yok.
+
+## Oturum devri (kullanıcı, 2026-11-29; tüm kanallar)
+Oturum şişmesin: aşama bitince, ağır aşama başlamadan veya konuşma uzayınca **kendin** `../.claude/skills/oturum-devri/SKILL.md` skill'ini uygula: kanal klasörüne `DEVAM.md` yaz, kullanıcıya `/clear` sonrası yapıştıracağı promptu ver. Klasörde `DEVAM.md` varsa işe onu okuyarak başla.

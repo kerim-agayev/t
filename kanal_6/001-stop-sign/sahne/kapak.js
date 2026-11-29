@@ -9,7 +9,7 @@ export const KAPAKLAR = {
     zemin();
     donustur(540, 545, -5, 1, () => levha(0, 0, 485, { ...SARI, id: 'k1' }));
     serit(['NOT', 'RED?'], 1485, 420, { boy: 220, aci: 3 });
-    ok(1450, 760, 1100, 800, 1, { egri: 90, kalin: 24, uc: 62 });
+    ok(1420, 800, 995, 770, 1, { egri: 90, kalin: 24, uc: 62 });
   },
   // 2: yarısı sarı yarısı kırmızı levha
   2() {

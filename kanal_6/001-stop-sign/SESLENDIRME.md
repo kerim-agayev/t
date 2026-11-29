@@ -3,7 +3,7 @@
 Bu dosya `sahneler.py` içinden `belge.py` ile üretilir.
 
 - Model: `eleven_v4`. Ses 1. onayda seçilecek. **Onaydan önce ElevenLabs sesi üretilmez.**
-- 55 cümle; altyazı 4912 karakter, ElevenLabs'e gidecek yaklaşık 5385 karakter (okunuş yazılışı ve etiketler dahil); duygu etiketli cümle 23.
+- 55 cümle; altyazı 4943 karakter, ElevenLabs'e gidecek yaklaşık 5421 karakter (okunuş yazılışı ve etiketler dahil); duygu etiketli cümle 23.
 - Köşeli parantez yalnız sese gider. "Ses" satırı varsa ElevenLabs'e o yazılış gönderilir; altyazı asıl metindir.
 - Molalar: Hook_4 sonrası 3 sn
 
@@ -53,8 +53,8 @@ Bu dosya `sahneler.py` içinden `belge.py` ile üretilir.
 ## Yellow
 
 1. `[serious]` But a few weeks earlier, the state highway officials had made a different choice.
-2. According to one historian, they rejected red and green signs as too hard to see at night.
-3. Signs back then usually had no lighting and no reflectors. After dark, only headlights lit them up.
+2. For signs that light up, they chose red. For signs that don't, they advised a light background, preferably lemon yellow.
+3. Their reason: an unlit sign only works if drivers can see it at night, in their headlights.
 4. In 1927, the first national manual, written for rural highways, showed it: a yellow octagon with a black STOP.
    - Ses: In nineteen twenty-seven, the first national manual, written for rural highways, showed it: a yellow octagon with a black stop.
 
@@ -81,8 +81,8 @@ Bu dosya `sahneler.py` içinden `belge.py` ile üretilir.
 4. `[suspenseful]` But notice those words: generally understood. This is 1954, explaining a decision made decades earlier.
    - Ses: But notice those words: generally understood. This is nineteen fifty-four, explaining a decision made decades earlier.
 5. The earlier reasons we saw are about something else: what a driver could actually see.
-6. `[serious]` Both may have mattered. In the period documents I opened, C appears in 1930, and B not until 1954.
-   - Ses: Both may have mattered. In the period documents I opened, C appears in nineteen thirty, and B not until nineteen fifty-four.
+6. `[serious]` Both may have mattered. In the period documents I opened, night visibility appears in 1924, fading in 1954.
+   - Ses: Both may have mattered. In the period documents I opened, night visibility appears in nineteen twenty-four, fading in nineteen fifty-four.
 
 ## Why
 

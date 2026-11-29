@@ -5,6 +5,7 @@
                   [--olc Ad]         tek sahneyi üret, süreyi ölç, birleştirme
 taslak: 640x360, 15 fps -> taslak.mp4 · final: 1920x1080, 30 fps -> video.mp4"""
 import ctypes
+import hashlib
 import json
 import subprocess
 import sys
@@ -65,7 +66,14 @@ try:
         liste = medya / "liste.txt"
         liste.write_text("".join(f"file '{p.as_posix()}'\n" for p in parcalar), encoding="utf-8")
         cikti = klasor / ("taslak.mp4" if kip == "taslak" else "video.mp4")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(liste), "-i", str(klasor / "media/anlatim.wav"),
+        sesyolu = klasor / "media/anlatim.wav"
+        if (klasor / "efekt.py").exists():                      # efektli karışım güncel anlatımdan mı üretilmiş?
+            kayit = klasor / "media/karisim.json"
+            iz = hashlib.sha1(sesyolu.read_bytes()).hexdigest()
+            if not kayit.exists() or json.loads(kayit.read_text(encoding="utf-8"))["anlatim_sha1"] != iz:
+                sys.exit("ses efekti karışımı yok veya eski; önce: sfx.py <klasör>")
+            sesyolu = klasor / "media/karisim.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(liste), "-i", str(sesyolu),
                         "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
                         "-shortest", str(cikti)], check=True)
         print("OK", cikti)

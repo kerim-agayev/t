@@ -1,6 +1,6 @@
 # Yayın paketi: video 1
 
-Durum: **1. onay bekliyor.** ElevenLabs sesi ve video üretilmedi.
+Durum: **1. onay verildi (29.11.2026):** stil A, başlık 1, kapak 1, kanal 2 sesi, efektler. **Final üretildi:** `video.mp4` (1080p30, 5:49,7). Kullanıcı izleyecek.
 
 ## Başlık (3 seçenek; hepsi videonun içeriğiyle karşılanıyor)
 
@@ -25,7 +25,17 @@ Eight sides, bright red, one word. But for almost thirty years, the standard Ame
 We follow the old rulebooks to see what they actually say about why, and test a popular explanation of its shape.
 
 CHAPTERS
-{bolumler}
+0:00 A yellow stop sign?
+0:27 Before the national rulebook
+0:44 The 1923 plan
+1:12 Why eight sides?
+1:51 1924: red means stop
+2:19 Why yellow won
+2:46 Yellow's night problem
+3:31 1954: the sign turns red
+4:14 Why then?
+5:01 Is the red octagon universal?
+5:26 Back to your corner
 
 SOURCES
 1924 First National Conference on Street and Highway Safety: https://rosap.ntl.bts.gov/view/dot/73357/dot_73357_DS1.pdf
@@ -56,22 +66,10 @@ Herbert Hoover, 1924: National Photo Company Collection, Library of Congress, pu
 All sign drawings are our own illustrations, not historical photographs.
 ```
 
-## Bölümler (taslak ses süreleriyle; final sesle yeniden hesaplanacak)
-
-`{bolumler}` yerine yayından önce şunlar konur:
+## Etiketler (İngilizce)
 
 ```
-0:00 A yellow stop sign?
-0:26 Before the national rulebook
-0:43 The 1923 plan
-1:11 Why eight sides?
-1:52 1924: red means stop
-2:21 Why yellow won
-2:47 Yellow's night problem
-3:34 1954: the sign turns red
-4:18 Why then?
-5:06 Is the red octagon universal?
-5:32 Back to your corner
+stop sign history, why are stop signs red, yellow stop sign, why stop signs are octagons, traffic sign history, MUTCD history, road signs, yield sign history, everyday objects history, design history, American roads
 ```
 
 ## Sabit yorum (İngilizce)
@@ -81,7 +79,7 @@ Which did you pick: A, B or C?
 A December 1924 national conference recommended red. In 1954 the national manual said the yellow choice is "generally understood" to rest largely on the lack of red pigments that wouldn't fade. The state highway officials' 1924 recommendation and a 1930 manual point to night visibility. If you know a 1920s document that mentions fading, please share it.
 ```
 
-## Ses efektleri (öneri; onaylanırsa)
+## Ses efektleri (onaylandı; araclar/sfx.py, anlatımın 22 dB altında)
 
 Yalnız kodla üretilir, anlatımın en az 18 dB altında: sahne geçişinde kâğıt hışırtısı, daire ve fosforlu çizimde kalem
 sürtmesi, geri sayımda yumuşak tık, 1954 boyama anında rulo sesi. Müzik yok.

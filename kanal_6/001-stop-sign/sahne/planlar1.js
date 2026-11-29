@@ -31,7 +31,7 @@ export const PLAN1 = {
         for (let i = 0; i < 8; i++) { const a = ko[i], b = ko[(i + 1) % 8]; cizgi(a[0], a[1], b[0], b[1], pr * 8 - i, { renk: G.T.vurgu, kalin: 10 }); }
       }
       const mx = f.x + US.x * f.s, my = f.y + US.y * f.s;
-      koy(k.pat(0, 0.45), 500, 74, () => serit('WAS IT ALWAYS RED?', 0, 0, { boy: 64 }));
+      koy(k.pat(0, 0.45), 395, 66, () => serit('WAS IT ALWAYS RED?', 0, 0, { boy: 54 }));
       koy(k.pat(1), 290, 330, () => serit('8 SIDES', 0, 0, { boy: 70, zemin: G.T.kart, renk: G.T.kartInk }));
       if (k.var(1)) ok(440, 350, mx - f.r - 20, my - f.r * 0.35, k.p(1, 0.6), { egri: -50 });
       koy(k.pat(2), 290, 650, () => serit('RED', 0, 0, { boy: 90, zemin: LEVHA.kirmizi, renk: LEVHA.beyaz, aci: 1.5 }));
@@ -180,7 +180,7 @@ export const PLAN1 = {
       if (k.var(1)) carpi(330, 440, 170, k.p(1, 0.7), { renk: G.T.ink });
       koy(k.pat(2), 1590, 440, () => numune(0, 0, 420, 330, LEVHA.kirmizi, ['RED?'], { boy: 84 }));
       if (k.var(2)) carpi(1590, 440, 170, k.p(2, 0.7), { renk: G.T.ink });
-      koy(k.pat(3), 960, 845, () => serit('BLACK ON WHITE', 0, 0, { boy: 76 }));
+      koy(k.pat(3), 960, 836, () => serit('BLACK ON WHITE', 0, 0, { boy: 76 }));
       rec(1896, 26, 'the 1923 color plan');
     },
   },

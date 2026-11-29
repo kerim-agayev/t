@@ -206,21 +206,28 @@ export const PLAN2 = {
       koy(k.pat(0), 1420, 760, () => serit(['DECEMBER 1924', 'SAFETY CONFERENCE'], 0, 0, { boy: 48, zemin: G.T.kart, renk: G.T.kartInk }));
       gel(k.p(2, 0.55), -1000, 0, () => numune(500, 440, 560, 430, LEVHA.sari, ['YELLOW'], { boy: 104, yaziRenk: LEVHA.siyah, aci: -1.5 }));
       gel(k.p(3, 0.5), -900, 0, () => serit(['NOVEMBER 1924', 'STATE OFFICIALS'], 500, 760, { boy: 48, zemin: G.T.kart, renk: G.T.kartInk }));
-      if (k.var(4)) halka(500, 440, 360, 275, k.p(4, 0.7));
+      if (k.var(4)) halka(500, 445, 350, 245, k.p(4, 0.7));
       rec(1896, 26, 'summary cards');
     },
   },
   Yellow_1: {
     gecis: 'ileri',
-    olay: (k) => [0, k.soz('light up') - 0.2, k.soz('kept red') - 0.15, k.soz("don't") - 0.1, k.soz('lemon') - 0.2],
+    olay: (k) => [0, k.soz('light up') - 0.2, k.soz('chose red') - 0.15, k.soz("don't") - 0.1, k.soz('lemon') - 0.2],
     ciz(k) {
       const g = G.g; geceZemin();
       koy(k.pat(0), 760, 100, () => serit('STATE OFFICIALS, 1924', 0, 0, { boy: 70, zemin: '#efe9da', renk: '#17181a' }));
       const yan = k.p(2, 0.5);
       koy(k.pat(1), 480, 455, () => {
-        golgeli(() => { g.fillStyle = '#26282c'; g.beginPath(); g.roundRect(-190, -190, 380, 380, 52); g.fill(); });
-        g.fillStyle = '#5a1c1c'; g.beginPath(); g.arc(0, 0, 135, 0, 7); g.fill();
-        if (yan > 0) saydam(yan, () => { const gr = g.createRadialGradient(0, 0, 30, 0, 0, 255); gr.addColorStop(0, '#ff4a3d'); gr.addColorStop(0.52, '#ff3b30'); gr.addColorStop(0.54, 'rgba(255,59,48,.34)'); gr.addColorStop(1, 'rgba(255,59,48,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 255, 0, 7); g.fill(); });
+        g.fillStyle = '#55585e'; g.fillRect(-18, 180, 36, 110);
+        golgeli(() => { g.fillStyle = '#3b3e44'; g.beginPath(); g.roundRect(-195, -195, 390, 390, 54); g.fill(); });
+        g.strokeStyle = '#8a8e96'; g.lineWidth = 10; g.beginPath(); g.roundRect(-190, -190, 380, 380, 50); g.stroke();
+        g.fillStyle = '#17181b'; g.beginPath(); g.arc(0, 0, 160, 0, 7); g.fill();
+        g.fillStyle = '#5a1c1c'; g.beginPath(); g.arc(0, 0, 132, 0, 7); g.fill();
+        if (yan > 0) saydam(yan, () => {
+          const gr = g.createRadialGradient(0, 0, 30, 0, 0, 250); gr.addColorStop(0, '#ff8a70'); gr.addColorStop(0.3, '#ff3b30'); gr.addColorStop(0.52, '#e62b22'); gr.addColorStop(0.54, 'rgba(255,59,48,.30)'); gr.addColorStop(1, 'rgba(255,59,48,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 250, 0, 7); g.fill();
+          g.strokeStyle = '#ff5a4a'; g.lineWidth = 12; g.lineCap = 'round';
+          for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 + Math.PI / 12; g.beginPath(); g.moveTo(Math.cos(a) * 232, Math.sin(a) * 232); g.lineTo(Math.cos(a) * (268 + 8 * Math.sin(k.s * 5 + i)), Math.sin(a) * (268 + 8 * Math.sin(k.s * 5 + i))); g.stroke(); }
+        });
         onemli('isikli', 0, 0, 380, 380);
       });
       koy(k.pat(2), 480, 790, () => serit('LIT: RED', 0, 0, { boy: 76, zemin: LEVHA.kirmizi, renk: LEVHA.beyaz }));
@@ -250,11 +257,11 @@ export const PLAN2 = {
     ciz(k) {
       const g = G.g;
       gel(k.p(0, 0.55), -900, 0, () => {
-        const b = belge('r1927_levha', 520, 485, 610);
+        const b = belge('r1927_levha', 470, 480, 820, { kes: [0.24, 0.75] });
         const p = k.p(3, 0.9, yumusak);
         if (p > 0) {        // taranmış çizimin içine sarı: sonradan eklenen renk (ekranda belirtilir)
           const n = [[640, 635], [940, 635], [1145, 840], [1145, 1130], [928, 1338], [635, 1338], [428, 1130], [432, 840]];
-          g.save(); g.beginPath(); g.rect(b.X(0.25), b.Y(0), (b.X(0.82) - b.X(0.25)) * p, b.h); g.clip();
+          g.save(); g.beginPath(); g.rect(b.X(0.25), b.Y(0.24), (b.X(0.82) - b.X(0.25)) * p, b.h); g.clip();
           g.globalCompositeOperation = 'multiply'; g.fillStyle = LEVHA.sari; g.beginPath();
           n.forEach(([x, y], i) => (i ? g.lineTo(b.X(x / 1500), b.Y(y / 1942)) : g.moveTo(b.X(x / 1500), b.Y(y / 1942)))); g.closePath(); g.fill(); g.restore();
         }
@@ -264,7 +271,7 @@ export const PLAN2 = {
       gel(k.p(3, 0.5), 900, 0, () => dilim('r1927_renk', [0.155, 0.628, 0.785, 0.756], 1390, 505, 990, { aci: 0.6, vurgu: [['sari', k.q(k.o[3] + 0.2, 1.0, (v) => v)], ['siyahsari', k.p(4, 0.7, (v) => v)]] }));
       koy(k.pat(4), 1390, 710, () => serit('BLACK ON YELLOW', 0, 0, { boy: 76, zemin: LEVHA.sari, renk: LEVHA.siyah }));
       asil(1880, 822, '1927 manual');
-      if (k.var(3)) rec(850, 822, 'yellow added by us', { hiza: 'sol' });
+      if (k.var(3)) rec(300, 790, 'yellow added by us', { hiza: 'sol' });
     },
   },
 };

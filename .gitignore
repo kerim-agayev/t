@@ -62,3 +62,18 @@ sprouts/karakter_test/**/karakter.png
 sprouts/karakter_test/**/render.log
 sprouts/karakter_test/yuru/karakter.js
 sprouts/karakter_test/yuru/karakter.json
+# kanal 3: sahne klasorunde yeniden uretilebilir ciktilar ve kopyalar (kaynak: karakterler/, fonts/, metin.json)
+kanal_3/*/sahne/stills/
+kanal_3/*/sahne/ses_taslak/
+kanal_3/*/sahne/ses.wav
+kanal_3/*/sahne/sahne.json
+kanal_3/*/sahne/altyazi.srt
+kanal_3/*/sahne/metin.json
+kanal_3/*/sahne/sira.png
+kanal_3/*/sahne/veri.json
+kanal_3/*/sahne/yazi.ttf
+kanal_3/*/sahne/karakter.*
+kanal_3/*/sahne/poz_*/
+# kanal 3: yeniden uretilebilir onizleme kareleri ve font kopyasi
+kanal_3/*/ornek_kare/stills/
+kanal_3/*/ornek_kare/yazi.ttf

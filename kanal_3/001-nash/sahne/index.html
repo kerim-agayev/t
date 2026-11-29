@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { ata, kur } from './cizim.js';
+import { sahneler } from './sahneler.js';
+
+const ana = document.getElementById('c').getContext('2d');
+await kur();
+const S = await sahneler();
+const veri = await (await fetch('sahne.json')).json();
+const L = veri.cumleler;
+const eksik = L.filter((c) => !S[c.id]).map((c) => c.id);
+if (eksik.length) throw new Error('sahnesi olmayan cümle: ' + eksik);
+const ust = Object.assign(document.createElement('canvas'), { width: 1920, height: 1080 }), ug = ust.getContext('2d');
+const SOL = .32;                                                     // cümleler arası yumuşak geçiş (sn)
+
+function ciz(g, i, u) {
+  ata(g); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  const c = L[i];
+  S[c.id](Math.max(0, u), c.son - c.bas, veri);
+}
+window.__duration = veri.sure;
+window.seek = (t) => {
+  let i = 0; while (i < L.length - 1 && t >= L[i + 1].bas) i++;
+  const u = t - L[i].bas;
+  window.__t = t;
+  if (i > 0 && u >= 0 && u < SOL) {
+    ciz(ana, i - 1, t - L[i - 1].bas);
+    ciz(ug, i, u);
+    ana.save(); ana.setTransform(1, 0, 0, 1, 0, 0); ana.globalAlpha = u / SOL; ana.drawImage(ust, 0, 0); ana.restore();
+  } else ciz(ana, i, u);
+};
+window.seek(0); window.__ready = true;
+</script>

@@ -216,7 +216,7 @@ export function tamFoto(ad, z = 1, odakX = 0.5, odakY = 0.5, o = {}) {
   const im = G.img[ad], kap = Math.max(G.W / im.width, G.H / im.height) * z;
   const w = im.width * kap, h = im.height * kap;
   const x = kisit(G.W / 2 - odakX * w, G.W - w, 0), y = kisit(G.H / 2 - odakY * h, G.H - h, 0);
-  saydam(o.alfa ?? 1, () => G.g.drawImage(im, x, y, w, h));
+  saydam(o.alfa ?? 1, () => { G.g.drawImage(im, x, y, w, h); kaydet('tam', ad, 0, 0, 1920, 1080); });   // yalnız boş kare denetimi için
   return { x, y, s: kap };
 }
 /** Kesme (saydam PNG) fotoğraf parçası: merkez ve yükseklik. */

@@ -1,6 +1,6 @@
-# Yayın paketi: video 1 (taslak, 1. onay bekliyor)
+# Yayın paketi: video 1 (1. onay verildi, efektsiz)
 
-Bölüm zamanları taslak sese göre; final sesten sonra yenilenecek.
+Bölüm zamanları final sese göre (`zaman.json`, 7:02,3). Video yayından önce baştan sona izlenecek.
 
 ## Başlık (biri seçilecek)
 1. **The 2,000-Year-Old Computer From a Shipwreck** (öneri; aramada "The 2,000 Year Old Computer" adlı bir BBC belgeseli göründü, sayfası açılıp doğrulanmadı)
@@ -31,16 +31,16 @@ Narration is an AI-generated voice.
 
 CHAPTERS
 0:00 What was it?
-0:34 A computer?
-1:02 What survives
-1:44 The gear trick
-2:13 The Moon gears
-2:52 Pin and slot
-3:37 The calendar
-4:04 Eclipses
-4:38 The planets: a proposal
-5:25 Open questions
-6:23 Your guess
+0:37 A computer?
+1:04 What survives
+1:47 The gear trick
+2:17 The Moon gears
+2:57 Pin and slot
+3:43 The calendar
+4:10 Eclipses
+4:45 The planets: a proposal
+5:31 Open questions
+6:29 Your guess
 
 SOURCES
 Freeth et al. 2006, Nature 444:587. https://doi.org/10.1038/nature05357
@@ -71,7 +71,7 @@ antikythera mechanism, ancient greek technology, ancient computer, gears, shipwr
 | Kare üretici `render.mjs` | MIT (© 2026 Cumali Bilgiç) | [render.LICENSE](../araclar/render.LICENSE); videoda yer almaz |
 | 3D modeller, dokular, çizimler | bizim kod | dış görsel, fotoğraf, tarama yok |
 | Yazı tipleri: Segoe UI, Segoe UI Black, Georgia (Windows) | [Microsoft font SSS](https://learn.microsoft.com/en-us/typography/fonts/font-faq) (2024-11-19) | SSS, videoda yazının görüntü olarak çizilmesini grafik dosyayla aynı sayar; font dosyası videoya gömülmez ve depoya konmaz. YouTube geliri ayrıca anılmıyor |
-| Ses | ElevenLabs (ücretli plan olduğu yayından önce kontrol edilecek) | henüz üretilmedi |
+| Ses | ElevenLabs `eleven_v4`, starter planı (29.11.2026'da sorgulandı) | ticari kullanım şartları yayından önce kontrol edilecek |
 | Müzik | yok | |
 
 ## Yayın listesi (kullanıcı)

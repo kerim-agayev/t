@@ -45,10 +45,14 @@ Bağımsız kanal; diğer kanal klasörlerini değiştirme. Ortak tercihler kök
 - **Niş seçildi (kullanıcı):** A, tarihin zekice makineleri 3D'de çalışırken (antik çağ - 1900).
 - 50 video listesi aşağıda. **Video 1 = #1 Antikythera**; görev metni **`VIDEO_1_PROMPT.md`**. Diğer sıra ve başlıklar taslak.
 - **Görsel tarz seçildi (kullanıcı): A, atölye** (örnek: `stil-ornek/`, `?stil=atolye`).
-- Üretilen: 5 sn kurulum denemesi (`001-deneme/`). Henüz gerçek video yok.
-- **Video 1 (`001-antikythera/`): 1. onay bekliyor.** Araştırma, senaryo, metin, kareler, kapak ve paket hazır; iki bağımsız denetim yapıldı. Ses ve video üretilmedi. Kullanıcı kapak 3'ü seçti.
+- Üretilen: 5 sn kurulum denemesi (`001-deneme/`) ve video 1.
+- **Sıradaki (yeni oturum):** video 2 (#2 Roma vinci); görev `VIDEO_2_PROMPT.md`, devir `DEVAM.md`. Kullanıcı video 1 için "müthişti" dedi (2026-11-29). Anahtar yükleyici `araclar/ortam.py`, ağır iş sırası `araclar/sira.sh`.
+- **Video 1 (`001-antikythera/`) TAMAMLANDI (2026-11-29):** `video.mp4` (7:02, 1080p30, 274 MB; kullanıcı: "1080p yeter"), 1. onay efektsiz, kapak 3, ElevenLabs sesi. Final denetimleri: 64 cümle karesi + 121 ara karede bozukluk görülmedi; tam çözme hatasız, siyah kare yok, -16,6 LUFS, tepe -1,4 dB; senkron 64 cümlede 1 işaret (yalnız rakam yazımı "nine/ten" ↔ "9/10"). Claude sesi dinleyemez, gerçek zamanlı izleyemez: özellikle "helped them" (≈1:30), "de Solla Price" (≈0:43), Close_2 (≈3 dB kısık). İkinci bağımsız denetimden sonraki düzeltmeler yalnız Claude kontrol etti. Küçük kozmetik: `Calendar_1` başlığı kadran taşlarının üstüne biniyor, `Evidence_2` ölçü kutusu çizgisi başlığa değiyor. Yayın listesi `PAKET.md`.
 - Render yeri (kullanıcı, 2026-11-29): video 1 finali bu bilgisayarda (komutu kullanıcı kendi terminalinde çalıştırır); sonraki videolar işyerindeki RTX 3060'lı bilgisayarda.
-- Hat: `araclar/zaman.py` → `araclar/kare.py` (`kapak`, `--denetim`) → `araclar/belge.py` → `araclar/video.py` (`--olc`, `--aralik`). `araclar/eleven.py` kanal 4 kopyası; klasör yolu düzeltildi, henüz çalıştırılmadı.
+- Hat: `araclar/zaman.py` → `araclar/kare.py` (`kapak`, `--denetim`) → `araclar/belge.py` → `araclar/video.py` (`--olc`, `--aralik`). Ses: `araclar/eleven.py` (`t/.env` ortam değişkenleri yüklenerek) → `araclar/ses_kontrol.py`. Video denetimi: `araclar/final_kontrol.py` (`kare`, `aralik`, `teknik`, `senkron`). Bu PC'de 1080p final 85 dk.
+
+## Görseller
+**Görsel gerektiğinde (kullanıcı, 2026-11-29):** İngilizce prompt ve dosya adlarını kullanıcıya yaz, hangi klasöre koyacağını söyle; görselleri o üretip verir. Yalnız video gerçekten gerektiriyorsa iste. Yalnız çizim ve karakter; fotoğraf veya belge ürettirme. `yesil-kazak` karakteri ve videoları yalnız denemeydi. Gerekirse: `../.claude/skills/cizgi-karakter/SKILL.md`.
 
 ## Niş ve vaat (öneriler, onaylanmadı)
 - **İzleyici:** "bunu o zaman nasıl yapmışlar?" diye merak eden, mühendislik eğitimi olmayan İngilizce izleyici.
@@ -185,3 +189,6 @@ i5-3317U, 5.9 GB, Intel HD 4000. Aynı anda iki ağır iş yok; önce tek kare v
 ```bash
 node .claude/skills/cinematic-3d-video/scripts/render.mjs 001-deneme/index.html --out 001-deneme/video.mp4 --width 1280 --height 720 --fps 30
 ```
+
+## Oturum devri (kullanıcı, 2026-11-29; tüm kanallar)
+Oturum şişmesin: aşama bitince, ağır aşama başlamadan veya konuşma uzayınca **kendin** `../.claude/skills/oturum-devri/SKILL.md` skill'ini uygula: kanal klasörüne `DEVAM.md` yaz, kullanıcıya `/clear` sonrası yapıştıracağı promptu ver. Klasörde `DEVAM.md` varsa işe onu okuyarak başla.

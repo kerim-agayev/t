@@ -1,0 +1,73 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// Görsel örnekleri (video değil): 0 masa A, 1 masa B, 2 eşik tablosu, 3 kapak eskizleri
+const font = new FontFace('Masa', 'url(yazi.ttf)', { weight: '300 700' }); document.fonts.add(await font.load());
+const g = document.getElementById('c').getContext('2d');
+const INK = '#2b2622', ESKI = '#e8664a', YENI = '#1f8f9e', SEN = '#7a4fb3';
+let tohum = 7; const rast = () => (tohum = (tohum * 16807) % 2147483647) / 2147483647;
+const yazi = (s, x, y, b = 48, r = INK, w = 600, h = 'center') => { g.font = `${w} ${b}px Masa`; g.fillStyle = r; g.textAlign = h; g.textBaseline = 'middle'; g.fillText(s, x, y); };
+const golge = (a = .28, k = 14) => { g.shadowColor = `rgba(50,30,10,${a})`; g.shadowBlur = k * 1.6; g.shadowOffsetX = k * .5; g.shadowOffsetY = k; };
+const kutu = (x, y, w, h, r, dolgu, k = 10) => { g.save(); golge(.25, k); g.fillStyle = dolgu; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); g.restore(); };
+
+function masa(tur) {
+  tohum = 7;
+  g.fillStyle = tur === 'A' ? '#ecd9b4' : '#cfdcc6'; g.fillRect(0, 0, 1920, 1080);
+  if (tur === 'A') for (let i = 0; i < 520; i++) { const y = rast() * 1080, x = rast() * 1920; g.strokeStyle = `rgba(140,95,45,${.04 + rast() * .09})`; g.lineWidth = 1 + rast() * 3; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + 150, y - 5, x + 300, y + 8, x + 460, y + (rast() - .5) * 8); g.stroke(); }
+  else for (let i = 0; i < 26000; i++) { g.fillStyle = rast() < .5 ? 'rgba(60,90,50,.09)' : 'rgba(255,255,240,.16)'; g.fillRect(rast() * 1920, rast() * 1080, 2 + rast() * 2, 2); }
+  const v = g.createRadialGradient(960, 480, 300, 960, 540, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(60,35,10,.22)'); g.fillStyle = v; g.fillRect(0, 0, 1920, 1080);
+}
+function halka(x, y, r, renk, ad) {
+  g.save(); golge(.18, 8); g.fillStyle = renk + '33'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.restore();
+  g.lineWidth = 10; g.strokeStyle = renk; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+  kutu(x - 130, y - r - 40, 260, 76, 38, renk, 8); yazi(ad, x, y - r - 1, 44, '#fff', 700);
+}
+function jeton(x, y, r, renk, ad = '') {
+  g.save(); golge(.35, r * .22); g.fillStyle = renk; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.restore();
+  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = r * .09; g.beginPath(); g.arc(x, y, r * .72, 0, 7); g.stroke();
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y - r * .17, r * .19, 0, 7); g.fill(); g.beginPath(); g.arc(x, y + r * .38, r * .34, Math.PI, 0); g.fill();
+  if (ad) { kutu(x - 55, y + r + 8, 110, 46, 23, INK, 4); yazi(ad, x, y + r + 32, 30, '#fff', 700); }
+}
+function kume(x, y, n, renk, r = 46, sen = true, ad = 'YOU') {
+  const yer = [[-150, -90], [0, -125], [150, -90], [-195, 55], [-65, 20], [70, 25], [195, 55], [-110, 155], [30, 165], [150, 150]];
+  for (let i = 0; i < n; i++) jeton(x + yer[i][0], y + yer[i][1], r, sen && i === 8 ? SEN : renk, sen && i === 8 ? ad : '');
+}
+function etiket() { kutu(60, 48, 200, 64, 14, '#fffdf6', 5); yazi('MODEL', 160, 82, 38, INK, 700); }
+function kanca(tur) {
+  masa(tur); etiket();
+  halka(540, 520, 330, ESKI, 'OLD APP'); halka(1380, 520, 330, YENI, 'NEW APP');
+  kume(540, 505, 10, ESKI);
+  yazi('×2', 1380, 500, 220, YENI, 700); yazi('per friend', 1380, 650, 52, YENI);
+  kutu(850, 60, 220, 96, 20, '#fffdf6'); yazi('0 / 10', 960, 110, 58, INK, 700);
+}
+function tablo() {
+  masa('A'); etiket();
+  halka(330, 370, 215, ESKI, 'OLD APP'); halka(330, 725, 150, YENI, 'NEW APP');
+  [[-90, -50], [20, -95], [115, -20], [-115, 70], [0, 30], [95, 95]].forEach(([a, b], i) => jeton(330 + a, 370 + b, 40, i === 4 ? SEN : ESKI));
+  [[-80, 5], [0, -45], [80, 10], [0, 62]].forEach(([a, b]) => jeton(330 + a, 725 + b, 36, YENI));
+  kutu(690, 150, 1150, 750, 34, '#fffdf6', 16);
+  yazi('friends already moved', 935, 225, 40, INK, 600); yazi('you switch', 1330, 225, 46, YENI, 700); yazi('you stay', 1640, 225, 46, ESKI, 700);
+  [[0, 0, 9], [1, 2, 8], [2, 4, 7], [3, 6, 6], [4, 8, 5]].forEach(([k, a, b], i) => {
+    const y = 335 + i * 122;
+    if (k === 4) { g.fillStyle = '#ffe58a'; g.beginPath(); g.roundRect(720, y - 55, 1090, 112, 22); g.fill(); }
+    yazi(String(k), 900, y, 76, INK, 700); yazi(String(a), 1330, y, 80, a > b ? YENI : INK, a > b ? 700 : 400); yazi(String(b), 1640, y, 80, b > a ? ESKI : INK, b > a ? 700 : 400);
+  });
+}
+function kapak(tur, x, y, s) {
+  g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.rect(0, 0, 1920, 1080); g.clip(); masa('A');
+  if (tur === 'A') { halka(520, 640, 350, ESKI, ''); kume(520, 630, 10, ESKI, 62, true, ''); halka(1420, 400, 300, YENI, ''); yazi('×2', 1420, 410, 300, YENI, 700); yazi('WHY STAY?', 90, 150, 200, INK, 700, 'left'); }
+  if (tur === 'B') { halka(560, 680, 360, ESKI, ''); kume(560, 680, 9, ESKI, 64, false); jeton(1480, 560, 170, SEN); yazi('YOU FIRST?', 90, 130, 200, INK, 700, 'left'); }
+  if (tur === 'C') { yazi('9 → 0', 960, 430, 520, INK, 700); jeton(1240, 860, 105, SEN); kume(430, 850, 9, ESKI, 55, false); yazi('MOVE ALONE?', 960, 120, 170, SEN, 700); }
+  g.restore();
+}
+window.__duration = 4;
+window.seek = (t) => {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const n = Math.floor(t);
+  if (n === 0) kanca('A'); else if (n === 1) kanca('B'); else if (n === 2) tablo();
+  else { g.fillStyle = '#222'; g.fillRect(0, 0, 1920, 1080); [['A', 20, 20], ['B', 980, 20], ['C', 500, 550]].forEach(([k, x, y]) => { kapak(k, x, y, .48); kutu(x + 12, y + 440, 66, 66, 12, '#fff', 3); yazi(k, x + 45, y + 475, 46, INK, 700); }); }
+};
+window.seek(0); window.__ready = true;
+</script>

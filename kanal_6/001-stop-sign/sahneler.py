@@ -39,7 +39,7 @@ TEXT = {
     ],
     "Yellow": [
         "But a few weeks earlier, the state highway officials had made a different choice.",
-        "For signs that light up, they kept red. For signs that don't, they advised a light color, preferably lemon yellow.",
+        "For signs that light up, they chose red. For signs that don't, they advised a light background, preferably lemon yellow.",
         "Their reason: an unlit sign only works if drivers can see it at night, in their headlights.",
         "In 1927, the first national manual, written for rural highways, showed it: a yellow octagon with a black STOP.",
     ],
@@ -152,8 +152,8 @@ META = {
          "Reddedildi: A şıkkını baştan ele veriyor ve bağlam istiyor."),
     ],
     "dongu": [
-        ("Neden sarı? (Hook_2)", "Yellow_1, Night_6, Turn_1-5"),
-        ("A / B / C hangisi? (Hook_3)", "A: Code_4; B: Turn_2; C: Yellow_1, Turn_5"),
+        ("Neden sarı? (Hook_2)", "Yellow_1-2, Night_6, Turn_1-5"),
+        ("A / B / C hangisi? (Hook_3)", "A: Code_4; B: Turn_2; C: Yellow_2, Night_3, Turn_5"),
         ("Neden sekiz kenar? (Shape_0)", "Shape_3-5"),
         ("Peki neden 1954'te kırmızı oldu? (Turn_0)", "Why_0-4"),
         ("Bilerek açık bırakılan: klavye (Close_3)", "video 2"),

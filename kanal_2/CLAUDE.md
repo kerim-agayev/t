@@ -42,7 +42,8 @@ Bu klasör **kanal 1'den bağımsız**. Evdeki Claude yalnız `kanal_2/` içinde
 - Bu bilgisayarda aynı anda tek ağır iş; başka oturumun süreçlerine ve kanal klasörlerine dokunma.
 
 ## Karakter gerekiyorsa (kullanıcı, 2026-11-29)
-`../.claude/skills/cizgi-karakter/SKILL.md` (basit kod figürü veya canlandırılan ayrıntılı karakter). **Kullanıp kullanmayacağına videoyu yapan oturum karar verir:** her videoda zorunlu değil; varsayılan basit figür, ayrıntılı karakter yalnız gereken sahnelerde. Görsel gerekiyorsa kullanıcıya prompt ver.
+`../.claude/skills/cizgi-karakter/SKILL.md` (basit kod figürü veya canlandırılan ayrıntılı karakter). **Kullanıp kullanmayacağına videoyu yapan oturum karar verir:** her videoda zorunlu değil; varsayılan basit figür, ayrıntılı karakter yalnız gereken sahnelerde.
+**Görsel gerektiğinde (kullanıcı, 2026-11-29):** İngilizce prompt ve dosya adlarını kullanıcıya yaz, hangi klasöre koyacağını söyle; görselleri o üretip verir. Yalnız video gerçekten gerektiriyorsa iste. Yalnız çizim ve karakter; fotoğraf veya belge ürettirme. `yesil-kazak` karakteri ve videoları yalnız denemeydi.
 
 ## Niş ve tarz (kullanıcı seçti, 2026-11-27)
 - **Niş:** İngilizce **"zihnin tuzakları"**: psikoloji deneyleri, sosyoloji, felsefe. Defterde anlatım.
@@ -161,3 +162,6 @@ uv venv -p 3.13 && uv pip install -r requirements.txt     # bir kez
 - Görsel tarz kuralları ve tuzaklar: `../STIL_REHBERI.md`. Her video öncekilerden farklı ve daha iyi olsun.
 - Kanalın renk ve yazı tipini ilk videoda kullanıcıya seçtir; kanal 1 ile aynı görünmesin.
 - **Ses (kullanıcı seçti, 2026-11-27):** ElevenLabs `8GmsjNWRZ3Rk8VmRpvBZ`, model `eleven_v4`, duygu etiketli. Anahtar ve ses kimliği `../.env` içinde (git dışı).
+
+## Oturum devri (kullanıcı, 2026-11-29; tüm kanallar)
+Oturum şişmesin: aşama bitince, ağır aşama başlamadan veya konuşma uzayınca **kendin** `../.claude/skills/oturum-devri/SKILL.md` skill'ini uygula: kanal klasörüne `DEVAM.md` yaz, kullanıcıya `/clear` sonrası yapıştıracağı promptu ver. Klasörde `DEVAM.md` varsa işe onu okuyarak başla.

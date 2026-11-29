@@ -11,7 +11,8 @@ description: Anlatım videolarında karakter gerektiğinde kullan. Basit kodla �
 - Karakter bilgi taşımıyorsa koyma. Gerçek bir kişiyi temsil ediyormuş gibi gösterme.
 
 ## 2. Ayrıntılı karakter görseli alma
-Ücretsiz yol: kullanıcıya İngilizce prompt ver, o ChatGPT veya Gemini uygulamasında üretip dosyayı getirsin. **29.11.2026 kontrolü: Gemini görsel modellerinin API'de ücretsiz katmanı yok; ücretsiz ChatGPT hesabı API kredisi vermiyor.** Limit aşmak için birden fazla hesap veya anahtar döndürme kurma. Ücretli API ancak kullanıcı tutarı onaylarsa.
+**Kullanıcı tercihi (2026-11-29): görselleri kullanıcı kendisi üretir.** Gerekince İngilizce prompt'ları dosya adlarıyla ver (hazır örnek: `t/karakterler/yesil-kazak/PROMPTLAR.md`), dosyaları `t/karakterler/<ad>/pozlar/` içine iste. Ücretli görsel API'sini kullanıcı istemeden çağırma; `gorsel_uret.py` yalnız o zaman.
+Ücretsiz yol: kullanıcıya İngilizce prompt ver, o ChatGPT veya Gemini uygulamasında üretip dosyayı getirsin. **29.11.2026 kontrolü: Gemini görsel modellerinin API'de ücretsiz katmanı yok; ücretsiz ChatGPT hesabı API kredisi vermiyor.** Limit aşmak için birden fazla hesap veya anahtar döndürme kurma. Ücretli API ancak kullanıcı tutarı onaylarsa. 29.11.2026 denemesi: ücretsiz Gemini anahtarı geçerli ama 8 görsel modelinin hepsi 429 ve `limit: 0` verdi. Faturalandırma açılırsa betik: `motor/gorsel_uret.py <referans.png> <çıktı.png> "<poz>"` (başarılı üretim yolu henüz denenmedi).
 
 Temel prompt (karakteri değiştir, tarz cümlesini koru):
 ```

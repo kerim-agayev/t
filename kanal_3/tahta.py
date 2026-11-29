@@ -3,7 +3,6 @@ Her video klasöründeki sahneler.py bunu kullanır (örnek: ornek/sahneler.py).
 import asyncio
 import json
 import sys
-import textwrap
 from pathlib import Path
 
 import numpy as np
@@ -49,8 +48,7 @@ class Tahta(Scene):
     def setup(self):
         self.c = THEMES[self.theme]
         self.camera.background_color = self.c["bg"]
-        self.camera.frame_center = P(0, -.5)      # alttaki ek alan altyazı bandı
-        self.caption = None
+        self.camera.frame_center = P(0, -.5)      # altta izleyicinin açtığı altyazıya boşluk
         self.modul = sys.modules[type(self).__module__]
 
     def say(self, i, *steps, extra=0.3):
@@ -58,16 +56,6 @@ class Tahta(Scene):
         name = type(self).__name__
         f = Path(self.modul.__file__).parent / "ses" / f"{name}_{i}.mp3"
         dur = MP3(f).info.length
-        if self.caption:
-            self.remove(self.caption)
-        # 48+ punto Pango satır kaydırması yapıyor; altyazı küçük puntoyla
-        with tempconfig({"pixel_width": 16000}):
-            lines = VGroup(*[Text(t, font=FONT, color=self.c["ink"], font_size=32).scale(22 / 32)
-                             for t in textwrap.wrap(self.modul.TEXT[name][i], 92)]).arrange(DOWN, buff=.1)
-        lines.move_to(P(0, -4.35))
-        back = BackgroundRectangle(lines, color=self.c["bg"], fill_opacity=.88, buff=.12)
-        self.caption = VGroup(back, lines).set_z_index(10)
-        self.add(self.caption)
         self.add_sound(str(f))
         self._zaman(i, dur)
         used = 0

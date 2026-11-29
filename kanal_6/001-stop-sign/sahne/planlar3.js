@@ -62,7 +62,7 @@ export const PLAN3 = {
   Night_2: {
     olay: (k) => [0.1, k.soz('manual') - 0.1, k.soz('city') - 0.15, k.soz('red letters') - 0.25, k.soz('yellow') - 0.1],
     ciz(k) {
-      gel(k.p(0, 0.5), -900, 0, () => dilim('s1930_renk', [0.125, 0.232, 0.855, 0.372], 650, 480, 1200, { aci: -0.6, vurgu: [['liste', k.p(3, 0.9, (v) => v)]] }));
+      gel(k.p(0, 0.5), -900, 0, () => dilim('s1930_renk', [0.125, 0.232, 0.855, 0.359], 650, 480, 1200, { aci: -0.6, vurgu: [['liste', k.p(3, 0.9, (v) => v)]] }));
       koy(k.pat(1), 520, 105, () => serit('1930', 0, 0, { boy: 110 }));
       koy(k.pat(2), 1000, 110, () => serit('CITY STREETS', 0, 0, { boy: 52, ...kartRengi() }));
       koy(k.pat(3), 1555, 480, () => levha(0, 0, 260, { ...SARI_KIRMIZI, id: 'n2' }));
@@ -80,14 +80,14 @@ export const PLAN3 = {
       gel(k.p(0, 0.5), 0, -500, () => dilim('s1930_renk', [0.078, 0.682, 0.915, 0.762], 960, 285, 1480, { aci: 0.4, vurgu: [['beyaz', k.q(k.o[2], 2.2, (v) => v)]] }));
       const gece = k.p(2, 0.7, yumusak), soluk = k.p(3, 1.0, yumusak), isik = k.p(4, 0.6);
       koy(k.pat(1, 0.4), 960, 640, () => {
-        kart(0, 0, 1120, 470, { renk: gece > 0.5 ? '#0d1118' : '#aeb6bd', golge: 1 });
-        const r = 200, kir = Math.round(ara(181, 34, soluk)), yes = Math.round(ara(31, 20, soluk)), mav = Math.round(ara(42, 28, soluk));
+        kart(0, 0, 1280, 470, { renk: gece > 0.5 ? '#0d1118' : '#aeb6bd', golge: 1 });
+        const r = 175, kir = Math.round(ara(181, 34, soluk)), yes = Math.round(ara(31, 20, soluk)), mav = Math.round(ara(42, 28, soluk));
         const renk = `rgb(${kir},${yes},${mav})`;
         if (isik > 0) { const gr = g.createRadialGradient(0, 0, 30, 0, 0, 280); gr.addColorStop(0, `rgba(255,250,235,${0.34 * isik})`); gr.addColorStop(1, 'rgba(255,250,235,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 280, 0, 7); g.fill(); }
         levha(0, 0, r, { zemin: renk, dis: renk, kenar: null, yaziRenk: LEVHA.beyaz, id: 'n3' });
       });
-      koy(k.pat(3), 590, 640, () => serit(['RED:', 'HARD TO SEE'], 0, 0, { boy: 44, ...ACIK }));
-      koy(k.pat(5), 1335, 640, () => serit(['LETTERS:', 'WHITE, NOT RED'], 0, 0, { boy: 44, ...ACIK }));
+      koy(k.pat(3), 540, 640, () => serit(['RED:', 'HARD TO SEE'], 0, 0, { boy: 42, ...ACIK }));
+      koy(k.pat(5), 1370, 640, () => serit(['LETTERS:', 'WHITE, NOT RED'], 0, 0, { boy: 40, ...ACIK }));
       asil(1896, 26, '1930 manual');
       if (k.var(1)) rec(1896, 800, 'night drawing');
     },
@@ -97,7 +97,7 @@ export const PLAN3 = {
     ciz(k) {
       gel(k.p(0, 0.5), -800, 0, () => belge('m1935_kapak', 330, 462, 400, { aci: -2 }));
       koy(k.pat(1), 330, 840, () => serit('1935', 0, 0, { boy: 76 }));
-      gel(k.p(2, 0.5), 900, 0, () => dilim('m1935_madde', [0.045, 0.205, 0.875, 0.35], 1230, 300, 1240, { aci: 0.5, vurgu: [['renk', k.p(3, 1.0, (v) => v)], ['yansitici', k.q(k.o[3] + 1.0, 0.8, (v) => v)]] }));
+      gel(k.p(2, 0.5), 900, 0, () => dilim('m1935_madde', [0.045, 0.155, 0.875, 0.322], 1230, 300, 1240, { aci: 0.5, vurgu: [['renk', k.p(3, 1.0, (v) => v)], ['yansitici', k.q(k.o[3] + 1.0, 0.8, (v) => v)]] }));
       koy(k.pat(3), 940, 660, () => levha(0, 0, 185, { ...SARI, id: 'n4a' }));
       koy(k.pat(4), 1450, 660, () => levha(0, 0, 185, { ...SARI_KIRMIZI, id: 'n4b' }));
       koy(k.pat(4), 1195, 660, () => yaz('OR', 0, 0, { tur: 'baslik', boy: 60 }));
@@ -153,7 +153,7 @@ export const PLAN3 = {
     ciz(k) {
       const g = G.g, z = k.yum(0, k.d + 0.3);
       g.save(); k.kamera(ara(1.0, 1.045, z), 960, 500);
-      belge('m1954_dur', 960, 495, 1520, { kes: [0.27, 0.47], vurgu: [['anlasilan', k.p(3, 0.6, (v) => v) * 0.34 + k.p(4, 0.6, (v) => v) * 0.32 + k.p(5, 0.8, (v) => v) * 0.34]] });
+      belge('m1954_dur', 960, 495, 1520, { kes: [0.27, 0.4625], vurgu: [['anlasilan', k.p(3, 0.6, (v) => v) * 0.34 + k.p(4, 0.6, (v) => v) * 0.32 + k.p(5, 0.8, (v) => v) * 0.34]] });
       g.restore();
       koy(k.pat(1), 780, 140, () => serit('ABOUT THE OLD YELLOW', 0, 0, { boy: 70 }));
       koy(k.pat(2), 390, 800, () => serit('“THE ORIGINAL DECISION”', 0, 0, { tur: 'mono', boy: 36, ...kartRengi() }));
@@ -198,14 +198,14 @@ export const PLAN3 = {
   Turn_4: {
     olay: (k) => [0.05, k.soz('earlier') - 0.2, k.soz('something') - 0.15, k.soz('driver') - 0.2, k.soz('actually') - 0.1],
     ciz(k) {
-      koy(k.pat(0), 960, 105, () => serit('WHAT A DRIVER COULD SEE', 0, 0, { boy: 68 }));
+      koy(k.pat(0), 1050, 105, () => serit('WHAT A DRIVER COULD SEE', 0, 0, { boy: 68 }));
       const satir = (p, y, yil) => koy(p, 205, y, () => serit(yil, 0, 0, { boy: 70, ...kartRengi() }));
       satir(k.pat(1), 300, '1924');
       gel(k.p(1, 0.5), 900, 0, () => alinti(['“…depends upon visibility at night…”'], 'STATE OFFICIALS, 1924 (IN A 1925 REPORT)', 1070, 300, { boy: 58, gen: 1240, aci: 0.6 }));
       satir(k.pat(2), 520, '1930');
       gel(k.p(2, 0.5), 900, 0, () => dilim('s1930_renk', [0.078, 0.682, 0.915, 0.762], 1070, 515, 1250, { aci: -0.5, vurgu: [['beyaz', k.q(k.o[2] + 0.3, 0.9, (v) => v)]] }));
       satir(k.pat(3), 725, '1935');
-      gel(k.p(3, 0.5), 900, 0, () => dilim('m1935_deney', [0.094, 0.372, 0.928, 0.535], 1070, 725, 1250, { aci: 0.4 }));
+      gel(k.p(3, 0.5), 900, 0, () => dilim('m1935_deney', [0.094, 0.372, 0.928, 0.535], 1070, 725, 1250, { aci: 0.4, vurgu: [['sonuc', k.q(k.o[3] + 0.3, 0.9, (v) => v)]] }));
       if (k.var(4)) cizgi(700, 297, 1450, 294, k.p(4, 0.6), { kalin: 9 });
       rec(1896, 26, '1924 re-typed');
       asil(60, 26, '1930; 1935 (1937 print)', SOL);
@@ -221,8 +221,8 @@ export const PLAN3 = {
       [1920, 1930, 1940, 1950, 1960].forEach((yil, i) => { koy(k.q(k.o[0] + i * 0.12, 0.35), X(yil), y + 70, () => yaz(String(yil), 0, 0, { tur: 'mono', boy: 34 })); if (k.var(0)) cizgi(X(yil), y - 16, X(yil), y + 16, k.q(k.o[0] + i * 0.12, 0.3), { renk: G.T.ink, kalin: 7 }); });
       const igne = (p, yil, yy, satirlar, o) => { if (p <= 0) return; cizgi(X(yil), y, X(yil), yy + (yy < y ? 70 : -70), p, { renk: G.T.ink, kalin: 6 }); koy(p, X(yil), yy, () => serit(satirlar, 0, 0, { boy: 40, ...o })); g.fillStyle = G.T.vurgu; g.beginPath(); g.arc(X(yil), y, 17, 0, 7); g.fill(); };
       const cRenk = { zemin: G.T.vurgu, renk: G.T.vurguInk };
-      igne(k.pat(3), 1924, 350, ['C: NIGHT', '1924'], cRenk);
-      igne(k.q(k.o[3] + 0.4, 0.4), 1930, 220, ['C: NIGHT', '1930'], cRenk);
+      igne(k.pat(3), 1924, 385, ['C: NIGHT', '1924'], cRenk);
+      igne(k.q(k.o[3] + 0.4, 0.4), 1930, 265, ['C: NIGHT', '1930'], cRenk);
       igne(k.pat(4), 1954, 700, ['B: FADING', '1954'], { zemin: LEVHA.kirmizi, renk: LEVHA.beyaz });
       koy(k.pat(2), 700, 840, () => serit('IN THE PERIOD DOCUMENTS I OPENED', 0, 0, { boy: 50, ...kartRengi() }));
       rec(1896, 26, 'our timeline');
@@ -241,7 +241,7 @@ export const PLAN3 = {
         g.save(); const gr = g.createLinearGradient(-230, -190, 130, 150); gr.addColorStop(0.28, 'rgba(255,255,255,0)'); gr.addColorStop(0.42, 'rgba(255,255,255,0.55)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.08)'); gr.addColorStop(0.58, 'rgba(255,255,255,0.28)'); gr.addColorStop(0.68, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(-248, -198, 496, 396); g.restore();
       });
       koy(k.pat(2), 1520, 665, () => serit('PORCELAIN ENAMEL', 0, 0, { boy: 48, ...kartRengi() }));
-      gel(k.p(1, 0.5), 0, 500, () => belge('m1954_dur', 960, 800, 1480, { kes: [0.436, 0.49], vurgu: [['kaliforniya', k.q(k.o[2], k.o[4] - k.o[2], (v) => v)]] }));
+      gel(k.p(1, 0.5), 0, 500, () => belge('m1954_dur', 960, 800, 1480, { kes: [0.423, 0.5025], vurgu: [['kaliforniya', k.q(k.o[2], k.o[4] - k.o[2], (v) => v)]] }));
       kunye('MAP: NATURAL EARTH', 'color sample: illustration', 60, 26, SOL);
       asil(1896, 26, '1954 revisions');
     },
@@ -270,7 +270,7 @@ export const PLAN3 = {
       koy(k.pat(0), 1420, 450, () => saydam(0.45 + 0.55 * isik, () => levha(0, 0, 290, { ...MODERN, id: 'w2f' })));
       koy(k.pat(1), 560, 120, () => serit('A FEDERAL HISTORY ADDS', 0, 0, { boy: 60, ...ACIK }));
       gel(k.p(2, 0.5), -900, 0, () => alinti(['“…new fade-resistant finishes', 'that could also provide', 'nighttime visibility.”'], 'FEDERAL HIGHWAY ADMINISTRATION, MUTCD HISTORY', 580, 400, { boy: 52 }));
-      koy(k.pat(4), 580, 720, () => serit('SEEN AT NIGHT, TOO', 0, 0, { boy: 66, zemin: LEVHA.kirmizi, renk: LEVHA.beyaz }));
+      koy(k.pat(4), 580, 720, () => serit('NIGHT VISIBILITY, TOO', 0, 0, { boy: 62, zemin: LEVHA.kirmizi, renk: LEVHA.beyaz }));
       rec(1896, 26, 'night drawing, re-typed quote');
     },
   },
@@ -289,8 +289,8 @@ export const PLAN3 = {
         onemli('isik', 0, 0, 270, 680);
       });
       koy(k.pat(2), 1390, 440, () => levha(0, 0, 285, { ...MODERN, id: 'w2' }));
-      koy(k.q(k.o[1] + 0.4, 0.4), 855, 460, () => serit('MATCHES', 0, 0, { boy: 62 }));
-      if (k.var(1)) cizgi(610, 250, 1070, 262, k.q(k.o[1] + 0.5, 0.6), { kalin: 10, egri: -40 });
+      if (k.var(1)) cizgi(570, 250, 1125, 345, k.q(k.o[1] + 0.2, 0.6), { kalin: 12 });
+      koy(k.q(k.o[1] + 0.4, 0.4), 840, 296, () => serit('MATCHES', 0, 0, { boy: 62 }));
       const par = k.p(3, 0.5);
       if (par > 0) [[-150, -35], [-62, 28], [30, -42], [128, 20], [178, -30]].forEach(([dx, dy], i) => dugme(1390 + dx, 440 + dy, 9, 'rgba(255,252,236,1)', par * (0.45 + 0.55 * Math.abs(Math.sin(k.s * 4 + i * 1.9)))));
       koy(k.pat(4), 1390, 815, () => serit('STILL: LIT OR REFLECTIVE', 0, 0, { boy: 48 }));
@@ -314,7 +314,7 @@ export const PLAN3 = {
       });
       koy(k.pat(1), 675, 120, () => serit('DROPPED', 0, 0, { boy: 80 }));
       koy(k.pat(4), 1500, 120, () => serit('BANNED', 0, 0, { boy: 70, zemin: LEVHA.kirmizi, renk: LEVHA.beyaz, aci: 2 }));
-      gel(k.p(3, 0.45), 0, 400, () => belge('m1954_dur', 960, 785, 1520, { kes: [0.903, 0.966], vurgu: [['yazi', k.q(k.o[3] + 0.3, 1.2, (v) => v)]] }));
+      gel(k.p(3, 0.45), 0, 400, () => belge('m1954_dur', 960, 785, 1520, { kes: [0.9095, 0.9585], vurgu: [['yazi', k.q(k.o[3] + 0.3, 1.2, (v) => v)]] }));
       asil(60, 26, '1954 revisions', SOL);
       rec(1240, 60, 'sign drawings');
     },

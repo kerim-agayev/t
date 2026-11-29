@@ -60,7 +60,7 @@ Taranmış belgelerin metni OCR'dir; ekranda gösterilen satırlar ayrıca sayfa
 
 ## "C 1930'da, B 1954'te" cümlesinin sınırı (Turn_5)
 
-- Açıp metninde aradığımız 1924 konferans raporu, 1927, 1930, 1935 ve 1942 belgelerinde sarı dur levhasını **solmayla** açıklayan bir ifade bulunmadı (OCR metninde arama; gözden kaçmış olabilir).
+- Açıp metninde aradığımız 1924 konferans raporu, 1925 Joint Board raporu, 1927, 1930, 1935 ve 1942 belgelerinde sarı dur levhasını **solmayla** açıklayan bir ifade bulunmadı (metin araması; taramalarda OCR hatası yüzünden gözden kaçmış olabilir).
 - Solma açıklaması gördüğümüz yerler sonraki tarihli: 1954 revizyonu, H3 (1992), FHWA tarih sayfası, trafficsign.us.
 - 1924 gerekçesi eyalet yetkililerinin tavsiyesinden (1925 raporu): görünürlük yüzünden **açık zemin**; kırmızının adı bu cümlede geçmez. Kırmızı levhanın reddi ayrıca H1'de (1992). Videoda 1924 için "night visibility" denir.
 - Bu yüzden anlatım "**açtığım dönem belgelerinde** gece görünürlüğü 1924'te, solma 1954'te" der ve "ikisi de rol oynamış olabilir" diye bırakır. "Solma miti çürütüldü" **denmez**.

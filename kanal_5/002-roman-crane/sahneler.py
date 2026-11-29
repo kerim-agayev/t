@@ -1,0 +1,243 @@
+"""Kanal 5, video 2: How Did Romans Lift Huge Stones Without Engines? Kaynaklar ARASTIRMA.md.
+TEXT: altyazı metni (sahne -> cümle). SESLE: sese gönderilen yazılış. DUYGU: yalnız sese giden etiket.
+ARA: cümleden sonra bilerek bırakılan sessizlik (sn). Görüntü: lib/cekimler.js (aynı cümle kimlikleri)."""
+
+TEXT = {
+    "Hook": [
+        "Picture a wooden wheel taller than the person inside. That person walks, and a block of stone creeps upward.",
+        "No engine. Just timber, rope, iron, and footsteps.",
+        "The Roman poet Lucretius wrote that with pulleys and wheels, a machine lifts great weights with light effort.",
+        "So here's your guess. On the crane we're about to build, how far must you walk to raise the stone one meter?",
+        "A, one meter. B, ten meters. C, sixty meters. Pick one, and hold on to it.",
+    ],
+    "Stone": [
+        "Start with the problem. One cubic meter of marble weighs about two and three quarter metric tons.",
+        "One scholar, J. J. Coulton, reckons four men with carrying poles could manage around 450 kilos. Far short.",
+        "In ancient Egypt, the clearest method was a ramp of earth and brick: haul the block up the slope, then lever it into place.",
+        "And a ramp is powerful. Coulton notes that, unlike a small crane, it sets no fixed limit: you can add more people.",
+        "But each ramp has to be built, then cleared away. The next job needs another one.",
+        "So how could a smaller crew lift a stone straight up?",
+    ],
+    "Older": [
+        "First, a surprise. The Romans didn't invent the crane.",
+        "The clues are cut into Greek building blocks: special holes for iron tongs, and for an iron anchor called a lewis.",
+        "Both mean the stone hung from a rope. After about 515 BC, such holes become common.",
+        "Coulton argues that cranes spread then, and that builders began to favor smaller blocks, ones a crane could manage.",
+        "Almost five centuries later, a Roman author, Vitruvius, described how lifting machines were built.",
+    ],
+    "Frame": [
+        "Take two strong timbers. Join them at the top, spread them at the bottom, and hold them up with ropes.",
+        "At the top hangs a block holding small grooved wheels: pulleys. A second block goes down to the stone.",
+        "Low between the legs sits a windlass, a turning axle. Work its handspikes, and it winds in the rope.",
+        "That's the skeleton. Now watch why those little wheels matter.",
+    ],
+    "Pulleys": [
+        "A single fixed pulley only changes direction. You pull down, and the load goes up.",
+        "The earliest one Coulton cites is on an Assyrian relief from the ninth century BC, drawing up water.",
+        "It saves no force. Even with perfect parts, a one-ton load needs one ton of pull.",
+        "But put a pulley on the load itself. Now two stretches of rope share the weight.",
+        "Each carries half. The price: to raise the load one meter, you pull in two meters of rope.",
+        "Vitruvius names a three-pulley set, the trispast: one wheel below, two above, three stretches holding the load.",
+        "With five wheels it's a pentaspast. Ideally, you pull with a fifth of the force, but five times as much rope.",
+        "Real pulleys rub, so in practice you always pay somewhat more.",
+    ],
+    "Windlass": [
+        "Next, the windlass. Each handspike works as a lever, turning the axle.",
+        "Vitruvius compares it to an iron crowbar: push far from the pivot, and one man moves what many hands cannot.",
+        "Combine the two. Coulton imagines a windlass that multiplies force ten times, feeding six pulleys.",
+        "With four men on the handles, he gets about six metric tons: on paper, before friction.",
+        "But here's the snag: only so many men can usefully work the ends of one axle.",
+        "To lift more, you need more leverage, more power, or both.",
+    ],
+    "Wheel": [
+        "For much heavier loads, Vitruvius replaces the windlass with an axle carrying a large drum.",
+        "A rope can link that drum to a capstan. Or, with a bigger drum, men can tread inside it, and work faster.",
+        "We even have a picture: a relief from the tomb of the Haterii, a family of builders in Rome, early second century.",
+        "It shows a crane powered by a great wheel, with people working it.",
+        "Taken literally, says Coulton, it has five strands of rope, and a wheel twelve times as wide as its axle.",
+        "A carving isn't a blueprint, so be careful. Our model joins Vitruvius's frame to those proportions.",
+        "Walk twelve meters around the wheel, and the axle winds in about one meter of rope.",
+        "That meter is shared by five stretches, so the stone rises just a fifth of it.",
+        "Twelve times five. Ideally, force applied at the rim of the wheel is multiplied sixty times.",
+        "Try one walker of 70 kilos, standing thirty degrees up the curve from the bottom.",
+        "On paper, that body weight alone balances about two metric tons.",
+        "Coulton counts seven men. If each pushes the rim with fifty kilos of force, theory gives twenty-one tons.",
+        "Friction would cut that a lot. Still, with an even better rig, he thinks twenty to thirty tons was possible.",
+    ],
+    "Grip": [
+        "One problem remains. A rope slung under a block gets trapped when you set the block down.",
+        "Vitruvius hangs iron tongs from the lower pulley block, their points set in holes bored in the stone.",
+        "Romans also used the lewis: iron pieces that lock into a hole wider at the bottom than at the top.",
+        "Set the stone, take the iron out, and the hole stays behind: a clue we can still read.",
+    ],
+    "Run": [
+        "Now put it together: frame, ropes, five pulleys, great wheel, and an iron grip.",
+        "Our stone is that one cubic meter of marble. Two walkers step in.",
+        "Every sixty meters of footsteps raises the stone about one meter.",
+        "On paper, a push at the rim of under fifty kilos of force holds nearly three tons in the air.",
+        "That's the bargain: less force, paid for with more distance.",
+    ],
+    "Limit": [
+        "So could one such wheel lift anything in Rome? Look at Trajan's Column, dedicated in the year 113.",
+        "Its great drums weigh around thirty tons each. The capital on top is a single block of more than fifty.",
+        "And that capital had to end up about thirty-four meters above the ground.",
+        "That is far beyond the twenty to thirty tons Coulton allows for such a crane.",
+        "In 1999, the scholar Lynne Lancaster proposed a lifting device, testing timbers, ropes, and capstans by calculation.",
+        "It's a hypothetical reconstruction. Nobody has shown exactly how that block went up.",
+    ],
+    "Known": [
+        "So what do we know? Vitruvius describes frames, pulleys, windlasses, capstans, and treading drums.",
+        "A relief shows a great wheel on a crane. Holes in stones show where iron once gripped them.",
+        "The sizes in our model, the crews, and real lifting power are reconstruction or estimate.",
+        "And who walked? The Vatican Museums call the workers on that relief slaves. One carving can't speak for every crane.",
+    ],
+    "Close": [
+        "Now your guess. On this crane, the answer is C: about sixty meters of walking for one meter of stone.",
+        "No engine. Just patience, turned into height.",
+        "Would you rather walk inside that wheel, or stand up high and guide the stone into place?",
+        "Next time: a chess-playing machine that fooled Europe. What was inside?",
+    ],
+}
+
+ARA = {"Hook_4": 3.4, "Run_1": 1.2, "Run_2": 5.5, "Close_1": 0.6}
+
+# Etiket yalnız sese gider. Cümlelerin yarısından azı, art arda aynısı yok.
+DUYGU = {
+    "Hook_0": "[mysterious]", "Hook_2": "[warmly]", "Hook_3": "[curious]", "Hook_4": "[playfully]",
+    "Stone_0": "[serious]", "Stone_3": "[impressed]", "Stone_5": "[curious]",
+    "Older_0": "[surprised]", "Older_3": "[thoughtful]",
+    "Frame_3": "[curious]",
+    "Pulleys_2": "[serious]", "Pulleys_3": "[excited]", "Pulleys_6": "[impressed]",
+    "Windlass_3": "[impressed]", "Windlass_4": "[suspenseful]",
+    "Wheel_2": "[excited]", "Wheel_5": "[thoughtful]", "Wheel_8": "[amazed]", "Wheel_10": "[awe]",
+    "Grip_0": "[suspenseful]", "Grip_3": "[softly]",
+    "Run_0": "[excited]", "Run_3": "[amazed]", "Run_4": "[warmly]",
+    "Limit_0": "[curious]", "Limit_3": "[serious]", "Limit_5": "[thoughtful]",
+    "Known_3": "[serious]",
+    "Close_0": "[warmly]", "Close_1": "[wistful]", "Close_3": "[playfully]",
+}
+
+# Okunuş: yıllar ve sayılar yazıyla (motorun dil kaymasına karşı).
+SESLE = {
+    "Stone_1": "One scholar, J. J. Coulton, reckons four men with carrying poles could manage around four hundred and fifty kilos. Far short.",
+    "Older_2": "Both mean the stone hung from a rope. After about five fifteen B C, such holes become common.",
+    "Pulleys_1": "The earliest one Coulton cites is on an Assyrian relief from the ninth century B C, drawing up water.",
+    "Wheel_9": "Try one walker of seventy kilos, standing thirty degrees up the curve from the bottom.",
+    "Limit_0": "So could one such wheel lift anything in Rome? Look at Trajan's Column, dedicated in the year one hundred and thirteen.",
+    "Limit_4": "In nineteen ninety-nine, the scholar Lynne Lancaster proposed a lifting device, testing timbers, ropes, and capstans by calculation.",
+}
+
+# sahne -> (bölüm adı, kamera planı, ekranda, açılan/kapanan soru)
+SAHNE = {
+    "Hook": ("The walking machine", "çark içinden geriye açılma; insan ölçeği; seçenek kartları", "yürüyen figür, yükselen blok, Lucretius dizesi, A/B/C, geri sayım",
+             "S1 açılır: 1 m için ne kadar yürünür? (kapanış: Wheel_8 ima, Close_0)"),
+    "Stone": ("The problem", "blok + insanlar → rampa", "≈2.75 t, 4 taşıyıcı ≈450 kg, rampa kur / kaldır",
+              "S2 açılır: küçük ekip düz yukarı nasıl kaldırır?"),
+    "Older": ("Older than Rome", "blok üstündeki delikler yakın", "delik kesitleri, c. 515 BC, küçülen bloklar, Vitruvius kartı",
+              "ama: vinç Romalılardan eski → Vitruvius tarifi"),
+    "Frame": ("The frame", "parça parça kurulum", "iki kereste, halatlar, makara blokları, çıkrık",
+              "bu yüzden: küçük çarklar neden önemli? (S3)"),
+    "Pulleys": ("Pulleys", "karşıdan şema planı: 1 → 2 → 3 → 5 kol", "kuvvet terazisi + halat şeridi; sürtünmesiz etiketi",
+                "S3 kapanır; S2 yarı kapanır → ama yetmiyor"),
+    "Windlass": ("The windlass", "çıkrık yakın; kol = kaldıraç; dört adam", "×10, ×6, ≈6 t (kâğıt üstünde)",
+                 "ama: aksın ucuna daha çok adam sığmaz → S4: güç nereden?"),
+    "Wheel": ("The great wheel", "tambur kurulur → kabartma şeması → yandan oran → yürüyen kişi", "ırgat / içinde yürünen tambur, 5 kol, 12:1, 12 m ↔ 1 m, ×60, ≈2.1 t, 21 t",
+              "S4 kapanır; yeniden kanca: ama taşı nasıl tutacağız?"),
+    "Grip": ("The iron grip", "taşın üstü kesit", "sıkışan halat, maşa, lewis, kalan delik",
+             "S5 açılır ve kapanır"),
+    "Run": ("Walk", "zirve: bütün vinç tek planda, canlı iki gösterge", "yürünen metre ↔ taş yüksekliği; itiş ↔ ağırlık",
+            "görsel zirve; ana cümle"),
+    "Limit": ("The limit", "Trajan sütunu, ölçek insanı", "113, ≈30 t tamburlar, >50 t başlık, ≈34 m, Lancaster kartı",
+              "S6: en büyük taşlar? açık kalır (dürüstçe)"),
+    "Known": ("What we know", "vinç yavaş dönüş, katman renkleri", "antik metin / kabartma / bizim model / kim yürüdü",
+              "kanıt ayrımı"),
+    "Close": ("Your guess", "yürüyen figür ve blok (açılış görüntüsüne dönüş) → satranç tahtası", "A/B/C, C seçili; soru; sıradaki video",
+              "S1 kapanır; izleyiciye soru; köprü"),
+}
+
+# ---------------------------------------------------------------- sahne tablosu: ekran ve kaynak (kimlikler ARASTIRMA.md)
+# cümle kimliği -> (ekranda ne var, kaynak). "çizim" = bizim temsili çizimimiz.
+TABLO = {
+    "Hook_0": ("Bizim 3B vinç: büyük çarkta yürüyen kişi, blok yükselir; 'reconstruction'", "K1 10.2.7 (tamburda yürüyen adamlar); K7"),
+    "Hook_1": ("Parçalar sırayla vurgulanır: timber, rope, iron, footsteps", "K1 10.2.1-7"),
+    "Hook_2": ("Latince dize + çevirimiz; 'Lucretius · 1st century BC · a comparison in his poem'", "K3, K4"),
+    "Hook_3": ("Blok ve 1 m ölçü çubuğu; yürünen yol soru işareti", "soru (cevap Wheel_8 hesabı, K5 dipnot 73)"),
+    "Hook_4": ("A/B/C kartları, 3-2-1", "yok"),
+    "Stone_0": ("1 m küp mermer, insan ölçeği; '≈ 2.75 t'", "K5 (2.75 t/m³)"),
+    "Stone_1": ("Dört taşıyıcı ve sırıklar, küçük blok; 'about 450 kg' ↔ '2,750 kg'", "K5 dipnot 15"),
+    "Stone_2": ("Toprak ve kerpiç rampa, kızaklı blok, kaldıraç; 'ancient Egypt'", "K5 s.9-10"),
+    "Stone_3": ("Rampada figür sayısı artar; 'no fixed limit (Coulton)'", "K5 s.13"),
+    "Stone_4": ("Rampa kurulur, sökülür, yeni yerde yine", "K5 s.13-14"),
+    "Stone_5": ("Blok havada, soru", "geçiş"),
+    "Older_0": ("'The Romans didn’t invent the crane'; zaman şeridi", "K5 s.7-8"),
+    "Older_1": ("Taş bloklarda iki delik tipi (şematik): tongs, lewis", "K5 s.7"),
+    "Older_2": ("Maşa ve lewis halata asılı; 'common after c. 515 BC'", "K5 s.7-8"),
+    "Older_3": ("Büyük blok soluklaşır, küçük bloklar; 'Coulton’s argument'", "K5 s.14-17"),
+    "Older_4": ("Zaman şeridi 515 BC → late 1st century BC; 'Vitruvius, On Architecture, book 10'", "K1 (tarih sayfada), K5"),
+    "Frame_0": ("İki kereste kurulur, halatlar kazıklara", "K1 10.2.1, 10.2.3"),
+    "Frame_1": ("Üst blok ve alt blok", "K1 10.2.1"),
+    "Frame_2": ("Çıkrık ve el çubukları, halat sarılır", "K1 10.2.2"),
+    "Frame_3": ("Makaralara yakınlaşma", "geçiş"),
+    "Pulleys_0": ("Tek sabit makara; yön okları; 'illustration'", "temel mekanik; K5 s.1"),
+    "Pulleys_1": ("'Assyria · 9th century BC' kartı, kova çizimi (temsili)", "K5 s.1, s.10"),
+    "Pulleys_2": ("Terazi: yük 1 t ↔ çekiş 1 t; 'ideal, no friction'", "temel mekanik (mekanik testi)"),
+    "Pulleys_3": ("Hareketli makara, iki kol yanar", "temel mekanik"),
+    "Pulleys_4": ("Her kol 500 kg; halat şeridi 2 m ↔ 1 m", "temel mekanik (mekanik testi)"),
+    "Pulleys_5": ("Üç makara: altta 1, üstte 2; kollar tek tek yanar", "K1 10.2.1, 10.2.3"),
+    "Pulleys_6": ("Beş makara: altta 2, üstte 3; 200 kg ↔ 5 m; 'ideal'", "K1 10.2.3; temel mekanik"),
+    "Pulleys_7": ("'friction: pull is higher in reality'", "K5 s.13"),
+    "Windlass_0": ("Çıkrık yakın; el çubuğu kaldıraç olarak vurgulu", "K2 10.3.1-2"),
+    "Windlass_1": ("Levye ve dayanak noktası çizimi", "K2 10.3.2"),
+    "Windlass_2": ("'windlass ×10' + 'pulleys ×6' · 'Coulton’s example'", "K5 s.13"),
+    "Windlass_3": ("Dört figür; '≈ 6 t · on paper'", "K5 s.13"),
+    "Windlass_4": ("Aks ucunda kalabalık, sığmayan figür", "K5 s.12-13"),
+    "Windlass_5": ("'more leverage · more power'", "K5 s.13"),
+    "Wheel_0": ("Çıkrık yerine aks + büyük tambur", "K1 10.2.5"),
+    "Wheel_1": ("Önce ırgat ve ikinci halat, sonra içinde yürünen tambur", "K1 10.2.7"),
+    "Wheel_2": ("Kabartmanın KOPYASI DEĞİL: künye kartı 'Tomb of the Haterii · via Labicana · early 2nd century AD'", "K7"),
+    "Wheel_3": ("Çarklı vinç, çarkta ve çevresinde çalışanlar (temsili)", "K7"),
+    "Wheel_4": ("Beş kol yanar; çap oranı 12 : 1 ölçü çizgileri", "K5 dipnot 73"),
+    "Wheel_5": ("'frame: Vitruvius · proportions: one reading of the relief'", "K1, K5"),
+    "Wheel_6": ("Yandan: yürünen 12 m ↔ sarılan 1 m", "geometri (mekanik testi)"),
+    "Wheel_7": ("Beş kol; taş 0.2 m", "geometri (mekanik testi)"),
+    "Wheel_8": ("12 × 5 = 60 · 'ideal'", "hesap; K5 dipnot 73"),
+    "Wheel_9": ("Yürüyen kişi, 30° açı, '70 kg · our example'", "bizim hesap"),
+    "Wheel_10": ("'≈ 2.1 t · ideal, no friction'", "bizim hesap (mekanik testi)"),
+    "Wheel_11": ("Yedi figür simgesi; 7 × 50 kg × 12 × 5 = 21 t · 'theoretical'", "K5 dipnot 73"),
+    "Wheel_12": ("'friction: much less' ; '20–30 t with 6 pulleys, bigger wheel, more men (Coulton’s estimate)'", "K5 dipnot 73, s.13"),
+    "Grip_0": ("Altından halat geçen blok yere iner, halat sıkışır", "temsili; K5 s.8 (halatı çıkarma güçlüğü)"),
+    "Grip_1": ("Maşa alt bloktan sarkar, uçlar deliklerde", "K1 10.2.2"),
+    "Grip_2": ("Lewis kesiti: altı geniş delik, üç parça (şematik)", "K13"),
+    "Grip_3": ("Demir çıkar, delik kalır", "K13, K5 s.7"),
+    "Run_0": ("Bütün vinç, parçalar sırayla yanar", "K1, K5 (birleşim bizim yeniden kurgu)"),
+    "Run_1": ("İki yürüyen, '1 m³ marble ≈ 2.75 t'", "K5; bizim örnek"),
+    "Run_2": ("Canlı: yürünen 0 → 60 m, taş 0 → 1 m; hızlandırılmış etiketi", "geometri (mekanik testi)"),
+    "Run_3": ("Canlı terazi: çemberde ≈46 kg-kuvvet ↔ 2,750 kg · 'ideal'", "bizim hesap"),
+    "Run_4": ("Ana cümle", "özet"),
+    "Limit_0": ("Trajan sütunu (bizim sade çizimimiz), insan ölçeği; 'dedicated AD 113'", "K12"),
+    "Limit_1": ("Tambur '≈ 29–33 t'; başlık '53–56 t'", "K8, K11"),
+    "Limit_2": ("Yükseklik çizgisi '≈ 34 m'", "K11, K8"),
+    "Limit_3": ("Terazi: 20–30 t ↔ >50 t", "K5, K8, K11"),
+    "Limit_4": ("Sütun yanında kesik çizgili kafes ve ırgatlar; 'Lancaster 1999 · hypothetical'", "K9 (özet)"),
+    "Limit_5": ("Soru işareti; kesik çizgi", "K9 ('hypothetical reconstruction')"),
+    "Known_0": ("Parçalar adlarıyla: 'ancient text'", "K1"),
+    "Known_1": ("'relief' ve delikli blok", "K7, K1, K5"),
+    "Known_2": ("Katman anahtarı: reconstruction / estimate", "gösterim kuralı"),
+    "Known_3": ("'Vatican Museums: “a large wheel worked by slaves”'", "K7"),
+    "Close_0": ("Seçenekler, C işaretli; '≈ 60 m walked → 1 m lifted · ideal geometry'", "K5 dipnot 73; hesap"),
+    "Close_1": ("Yürüyen kişi ve yükselen blok", "özet cümlesi"),
+    "Close_2": ("İki seçenek: walk in the wheel / guide the stone", "izleyiciye soru"),
+    "Close_3": ("Kendi satranç tahtası ve kapalı dolap çizimi (temsili); 'next video'", "köprü; K16 (özet)"),
+}
+
+META = {
+    "baslik": "How Did Romans Lift Huge Stones Without Engines?",
+    "notlar": """- **Biçim:** "Çöz" (omurga Ç). Görünüm A "atölye".
+- **ABT:** Romalılar ağır taşları makarayla ve çıkrıkla kaldırabiliyordu VE içinde yürünen çark gücü büyütüyordu, AMA en büyük bloklar için bu da yetmiyor görünüyor, BU YÜZDEN geometriyi güvenle gösterip kapasiteyi, ekibi ve dev blok yöntemini tahmin olarak veriyoruz.
+- **Kanca (seçilen):** çarkın içinde yürüyen insan ve yükselen taş + Lucretius dizesi + izleyicinin tahmini (1 / 10 / 60 m) + geri sayım; sonda tahmine dönüş.
+  Elenen 1: "This block weighs more than several people can carry. So how did it get up there?" (görüntü daha zayıf, tahmin yok).
+  Elenen 2: "Sixty steps for one: that's the Roman trick." (cevabı baştan veriyor).
+- **Döngü defteri:** S1 "kaç metre?" Hook_3 → Close_0 (Wheel_8'de hesap kurulur) · S2 "küçük ekip nasıl?" Stone_5 → Pulleys_6 / Wheel_8 · S3 "küçük çarklar neden?" Frame_3 → Pulleys_4 · S4 "güç nereden?" Windlass_4 → Wheel_1 · S5 "taşı nasıl tutmalı?" Grip_0 → Grip_1 · S6 "en büyük taş?" Limit_0 → Limit_5 (cevap: açık).
+- **Zirve:** Run_2, bütün vinç tek planda, iki canlı gösterge (5,5 sn sözsüz).
+- **Ana cümle:** Run_4.""",
+}

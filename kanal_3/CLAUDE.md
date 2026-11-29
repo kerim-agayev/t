@@ -42,7 +42,8 @@ Bu klasör üçüncü, bağımsız kanal. `kanal/` ve `kanal_2/` dosyalarını d
 - Bu bilgisayarda aynı anda tek ağır iş; başka oturumun süreçlerine ve kanal klasörlerine dokunma.
 
 ## Karakter gerekiyorsa (kullanıcı, 2026-11-29)
-`../.claude/skills/cizgi-karakter/SKILL.md` (basit kod figürü veya canlandırılan ayrıntılı karakter). **Kullanıp kullanmayacağına videoyu yapan oturum karar verir:** her videoda zorunlu değil; varsayılan basit figür, ayrıntılı karakter yalnız gereken sahnelerde. Görsel gerekiyorsa kullanıcıya prompt ver.
+`../.claude/skills/cizgi-karakter/SKILL.md` (basit kod figürü veya canlandırılan ayrıntılı karakter). **Kullanıp kullanmayacağına videoyu yapan oturum karar verir:** her videoda zorunlu değil; varsayılan basit figür, ayrıntılı karakter yalnız gereken sahnelerde.
+**Görsel gerektiğinde (kullanıcı, 2026-11-29):** İngilizce prompt ve dosya adlarını kullanıcıya yaz, hangi klasöre koyacağını söyle; görselleri o üretip verir. Yalnız video gerçekten gerektiriyorsa iste. Yalnız çizim ve karakter; fotoğraf veya belge ürettirme. `yesil-kazak` karakteri ve videoları yalnız denemeydi.
 
 ## Niş ve vaat (2026-11-27)
 - **Niş:** oyun teorisi, ekonomi, istatistik, fizik/biyoloji, bilgisayar: **kulağa zor gelen ama küçük bir modelle kolaylaşan** fikirler.
@@ -80,14 +81,14 @@ Ortak iskelet:
 | M | Model kur | parça ekledikçe ama / bu yüzden zinciri |
 | G | Gizem | "bu nasıl mümkün?" → yetmeyen fikir → zekice çözüm → sınama |
 
-Örnek ABT (video 1): "Daha çok yol trafiği azaltır sanırız **ve** yeni yol yaparız, **ama** herkes kendi için en hızlı yolu seçer, **bu yüzden** bazı ağlarda yeni yol herkesi yavaşlatır."
+Örnek ABT (Braess, #21): "Daha çok yol trafiği azaltır sanırız **ve** yeni yol yaparız, **ama** herkes kendi için en hızlı yolu seçer, **bu yüzden** bazı ağlarda yeni yol herkesi yavaşlatır."
 
 Denetim: skill'deki "ama / bu yüzden", ABT, döngü defteri, yeniden kanca, bilgi boşluğu, SUCCESs, Mayer.
 
 ## Doğruluk kuralları
 - Her videodan önce birincil kaynak (makale, ders kitabı, resmi kurum). Uydurma sayı ve alıntı yok.
 - Model ile gerçek dünyayı ayır: "bu modelde" de.
-- **#1:** Braess matematikte gösterilir; Seul ve 42. Cadde örneklerinde kanıt zayıf ve başka etkenler var, "kanıtladı" deme.
+- **#21:** Braess matematikte gösterilir; Seul ve 42. Cadde örneklerinde kanıt zayıf ve başka etkenler var, "kanıtladı" deme.
 - Ekonomi, aşı ve siyaset yakın konularda taraf tutma; yatırım veya sağlık öğüdü verme.
 
 ## İlk 50 video (yayın sırası)
@@ -95,7 +96,7 @@ Alan: O oyun/strateji, P para/ekonomi, S sayı/olasılık, D doğa, B bilgisayar
 
 | # | Alan | Başlık | Küçük model / görsel | Omurga | Durum |
 |---|---|---|---|---|---|
-| 1 | O | How Can a New Road Make Traffic Worse? | 4000 arabalık oyuncak harita; yol ekle, herkes yavaşlasın | Y | ✓ |
+| 1 | O | When Does Nobody Want to Move Alone? | yolun sağı mı solu mu? Nash dengesi | Y | ✓ |
 | 2 | P | Where Does New Money Come From? | iki sütunlu banka defteri: kredi yazılınca mevduat doğar | Y | ✓ |
 | 3 | D | Why Does Your Phone Need Einstein? | uydu saati ile cep saati; günde yaklaşık 38 mikrosaniye | G | ✓ |
 | 4 | S | Better in Every Group, Worse Overall? | iki kutuda toplar; birleştirince sonuç ters döner | Y | ✓ |
@@ -115,7 +116,7 @@ Alan: O oyun/strateji, P para/ekonomi, S sayı/olasılık, D doğa, B bilgisayar
 | 18 | S | Why Does a Great Year Often Fade? | zar + yetenek: ortalamaya dönüş | Y |  |
 | 19 | D | Why Is the Sky Blue and the Sunset Red? | kısa dalga daha çok saçılır | M |  |
 | 20 | B | How Can a File Shrink and Lose Nothing? | sık harfe kısa kod (Huffman) | M |  |
-| 21 | O | When Does Nobody Want to Move Alone? | yolun sağı mı solu mu? Nash dengesi | M |  |
+| 21 | O | How Can a New Road Make Traffic Worse? | 4000 arabalık oyuncak harita; yol ekle, herkes yavaşlasın | Y | ✓ |
 | 22 | P | Why Do Bond Prices Fall When Rates Rise? | tahterevalli ve iki kâğıt | M |  |
 | 23 | S | How Do You Count Fish You Cannot See? | yakala, işaretle, yeniden yakala | G |  |
 | 24 | D | How Can Vaccines Protect the Unvaccinated? | nokta kalabalığında kopan zincirler | M |  |
@@ -161,8 +162,13 @@ uv venv -p 3.13 && uv pip install -r requirements.txt     # bir kez
 3. `python render.py NNN-ad taslak` (geçici ücretsiz ses) -> `python belge.py NNN-ad` -> `onizleme.png` kontrolü, `kapak.py`, `PAKET.md`. **Kullanıcı onayı.**
 4. `python eleven.py NNN-ad` (ElevenLabs; ortam değişkenleri) -> `render.py NNN-ad final` -> `belge.py` -> her cümlede ses var mı, senkron, kareler.
 
+Sıra değişikliği (kullanıcı, 2026-11-29): ilk video Nash dengesi, Braess #21.
+
 İlk iş: **"kanal_3 ile 1. videoya başla"** denince 1 numaralı videodan başla; önce kanal adı ve görünüm örneklerini onaylat.
 
 ## Motor
 - `tahta.py`, `kalem.py`, `render.py`, `eleven.py` (`eleven_v4`, duygu etiketleri; kökteki `CLAUDE.md`), `belge.py`: kanal 2'den kopyalandı, burada serbestçe değiştirilebilir.
 - Tarz kuralları ve tuzaklar: `../STIL_REHBERI.md`. Her video öncekilerden farklı ve daha iyi olsun.
+
+## Oturum devri (kullanıcı, 2026-11-29; tüm kanallar)
+Oturum şişmesin: aşama bitince, ağır aşama başlamadan veya konuşma uzayınca **kendin** `../.claude/skills/oturum-devri/SKILL.md` skill'ini uygula: kanal klasörüne `DEVAM.md` yaz, kullanıcıya `/clear` sonrası yapıştıracağı promptu ver. Klasörde `DEVAM.md` varsa işe onu okuyarak başla.
