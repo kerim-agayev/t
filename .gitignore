@@ -81,3 +81,6 @@ kanal_3/*/ornek_kare/yazi.ttf
 blender/limonad/kare/
 blender/limonad/*.blend
 blender/limonad/Lobster.ttf
+# sef: yeniden uretilebilir katman ve kareler
+blender/sef/katman/
+blender/sef/kare/
