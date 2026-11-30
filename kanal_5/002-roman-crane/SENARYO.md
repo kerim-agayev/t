@@ -25,7 +25,7 @@ Süre 7:43.0 (taslak ses (edge-tts); final süre ElevenLabs sesiyle değişir). 
 | 8 | The iron grip | 5:06.0-5:31.7 | taşın üstü kesit | sıkışan halat, maşa, lewis, kalan delik | S5 açılır ve kapanır |
 | 9 | Walk | 5:31.7-6:04.9 | zirve: bütün vinç tek planda, canlı iki gösterge | yürünen metre ↔ taş yüksekliği; itiş ↔ ağırlık | görsel zirve; ana cümle |
 | 10 | The limit | 6:04.9-6:45.0 | Trajan sütunu, ölçek insanı | 113, ≈30 t tamburlar, >50 t başlık, ≈34 m, Lancaster kartı | S6: en büyük taşlar? açık kalır (dürüstçe) |
-| 11 | What we know | 6:45.0-7:19.9 | vinç yavaş dönüş, katman renkleri | antik metin / kabartma / bizim model / kim yürüdü | kanıt ayrımı |
+| 11 | What we know | 6:45.0-7:19.9 | vinç yavaş dönüş, katman renkleri | antik metin / kabartma / bizim model / kim çalıştırdı | kanıt ayrımı |
 | 12 | Your guess | 7:19.9-7:43.0 | yürüyen figür ve blok (açılış görüntüsüne dönüş) → satranç tahtası | A/B/C, C seçili; soru; sıradaki video | S1 kapanır; izleyiciye soru; köprü |
 
 ## Cümle cümle: söz, ekran, kaynak
@@ -98,7 +98,7 @@ Süre 7:43.0 (taslak ses (edge-tts); final süre ElevenLabs sesiyle değişir). 
 | Known_1 | 6:53.1 | A relief shows a great wheel on a crane. | Bizim çarklı vinç; 'a relief · Tomb of the Haterii'; 'our model, not a copy' | K7 |
 | Known_2 | 6:55.8 | Holes in stones show where iron once gripped them. | Delikli bloklar (bizim çizimimiz) | K1, K5 s.7 |
 | Known_3 | 6:58.5 | The sizes in our model, the crews, and real lifting power are reconstruction or estimate. | Katman anahtarı: reconstruction / estimate | gösterim kuralı |
-| Known_4 | 7:04.9 | And who walked on the crane in that carving? The Vatican Museums say slaves. | Alıntı '…a sort of crane … worked by slaves' (Vatican Museums) | K7 |
+| Known_4 | 7:04.9 | And who worked the crane in that carving? The Vatican Museums say slaves. | Alıntı '…a sort of crane … worked by slaves' (Vatican Museums) | K7 |
 | Known_5 | 7:09.8 | The scholar Jennifer Trimble notes that several of its workers wear a freed slave's cap: they may have been freed. | Trimble alıntısı: 'several of its workers wear the pileus … may have been freed by will'; 'carved caps are not drawn' notu | K17 (ikincil, doğrudan alıntı) |
 | Known_6 | 7:17.1 | And one carving can't speak for every crane. | 'one carving ≠ every crane' | sınır cümlesi |
 | Close_0 | 7:20.3 | Now your guess. On this crane, the answer is C: about sixty meters of walking for one meter of stone. | Seçenekler, C işaretli; '≈ 60 m walked → 1 m lifted · ideal geometry' | K5 dipnot 73; hesap |

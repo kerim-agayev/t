@@ -227,10 +227,12 @@ export function levyeKur(ust) {
   return {
     kok, nokta,
     guncelle({ bas = 0 }) {
-      const aci = (27 - 19 * yum(bas)) * Math.PI / 180;
-      const uc = V(F.x - 0.34 * Math.cos(aci), F.y - 0.34 * Math.sin(aci), 0), son = V(F.x + 2.7 * Math.cos(aci), F.y + 2.7 * Math.sin(aci), 0);
+      const aci = (20 - 12 * yum(bas)) * Math.PI / 180;
+      const uc = V(F.x - 0.5 * Math.cos(aci), F.y - 0.5 * Math.sin(aci), 0), son = V(F.x + 2.7 * Math.cos(aci), F.y + 2.7 * Math.sin(aci), 0);
       aralik(cubukM, uc, son);
-      tasG.rotation.z = Math.atan2(Math.max(0, uc.y - 0.03), 1.07);
+      // taşın alt kenarı çubuğun üstüne oturur: ya uçta ya da taşın köşesinde değer, çubuk taşın içine girmez
+      const ucta = Math.atan2(uc.y + 0.045, uc.x + 1.35), kosede = Math.asin((F.y - 0.28 * Math.tan(aci) + 0.045) / 1.08);
+      tasG.rotation.z = Math.max(0, ucta, kosede);
       const egim = 0.15 + 0.4 * yum(bas), yer = V(son.x - 0.17, 0, -0.44);
       adam.position.copy(yer); adam.rotation.y = 0;                    // çubuğa dönük; iki el çubuğun üstünde
       const elde = (x) => V(x - yer.x, F.y + (x - F.x) * Math.tan(aci) + 0.03, 0.43);

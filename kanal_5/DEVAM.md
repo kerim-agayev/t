@@ -1,35 +1,31 @@
-# Kanal 5 devir notu (2026-11-29, video 2: 1. onay sunulmaya hazır, son küçük denetim kaldı)
+# Channel 5 handoff (2026-11-30): video 2 continues on the work PC (RTX 3060)
 
-## Görev (kullanıcı)
-"Video müthişti… kanal 5, 2. video ile aynı titizlikle devam edelim."
-Kullanıcı ayrıca (29.11): oturum uzayınca kendin `DEVAM.md` yaz, o `/clear` yapacak; token az harcansın.
+## Status of video 2 (`002-roman-crane/`)
+- **Approval 1 NOT given.** The user's reply came empty ("…"), then the user asked to push and move to the work PC. That is not an approval.
+- **No ElevenLabs voice yet, no video yet.** Not at final render stage.
+- Ready: 73 sentences, draft length 7:43.0, 3D scene, `altyazi.srt`, research, script, package notes, 3 thumbnails.
+- Checks: own pass + independent auditor, 4 rounds; findings handled. 73-sentence frame tour 0 warnings. Full `--denetim` (926 samples, 0 warnings) ran before the last two fixes.
 
-## Oku
-1. `002-roman-crane/PAKET.md`
-2. `VIDEO_2_PROMPT.md` yalnız "Çalışma biçimi" ve "Hat" bölümleri
-3. Gerekirse: `002-roman-crane/sahneler.py`, `ARASTIRMA.md` (sonunda "Denetim 1"), `lib/cekimler.js`. Kare sayfalarının hepsini yeniden açma.
+## Next steps
+1. Read `002-roman-crane/PAKET.md`, and `VIDEO_2_PROMPT.md` sections "Çalışma biçimi" and "Hat" only.
+2. Ask for approval 1 (short, in Turkish). Defaults: title 1 "How Did Romans Lift Huge Stones Without Engines?", thumbnail 1 (NO ENGINE), no effects or music, same voice as video 1, 1080p30, render on this work PC.
+3. Previews are not in git. If the user wants to look at them: `araclar/zaman.py 002-roman-crane taslak` (free edge-tts), then `araclar/kare.py 002-roman-crane` -> `002-roman-crane/onizleme/sayfa_*.png`.
+4. After approval, follow "Hat": credit query -> ElevenLabs -> voice check -> final timing -> align on-screen times to word times -> frame check -> draft checks -> final.
+5. Fix during the frame check: `Wheel_3` title sits on the crane pole and ropes.
+6. Final render: `sh araclar/paralel.sh 002-roman-crane` (3 scenes in parallel; about 10-15 min for a 6:50 video on that PC). Then `final_kontrol.py ... kare|aralik|teknik|senkron`, `belge.py`, chapters in `PAKET.md`, copy to Desktop `videolar/kanal 5/02 - roman crane.mp4` (ask if the folder is missing), update `CLAUDE.md` status.
 
-## Kararlar ve onaylar
-- Video 2 için **hiçbir onay yok** (metin, ses, video).
+## Work PC needs
+- `git pull` on `main`.
+- `t/.env` with the ElevenLabs key (not in git).
+- `kanal_5/.venv`, node, ffmpeg (video 3 was produced there).
 
-## Biten
-- `002-roman-crane/`: `sahneler.py` (73 cümle, taslak 7:43,0), `lib/` 3D sahne, `mekanik_test.mjs` (hepsi tamam), taslak ses + `zaman.json` + `altyazi.srt`, `SENARYO.md`, `SESLENDIRME.md`, `PAKET.md` (bölümler güncel), `kapak/kapak_1..3.png` (öneri 1, "NO ENGINE").
-- Denetim: kendi turum + bağımsız denetçi 3 tur (iki metin turu, bir kare turu); bulgular işlendi.
-- Kareler: 71 cümlelik tam tur gözle temiz; sonra değişen Wheel_4, Windlass_1, Grip_1, Known_4-6 tek tek bakıldı.
+## Not verified / open
+- The two fixes after audit round 4 (Known_4 "who worked", crowbar geometry) were checked by Claude only.
+- Motion (walking, rope run, windlass, crowbar) cannot be checked from stills; check it in the draft and final video.
+- Lancaster 1999: publisher abstract only. Trimble 2018: only as quoted in Different Visions. Pierattini and the Mechanical Turk source: abstracts only. Heron not read directly.
+- ElevenLabs credit on 11-29: 16,056 left; video 2 needs 6,784 characters. Later work (video 3, other channels) may have used some: query again.
+- `PAKET.md` description has "Narration is an AI-generated voice." The new no-production-note rule lists video elements only; ask the user whether to keep the line.
+- Downloaded source texts were in an old scratchpad and may be gone; links are in `ARASTIRMA.md`.
 
-## Sıradaki adımlar
-1. `sh araclar/sira.sh env PYTHONUTF8=1 .venv/Scripts/python -u araclar/kare.py 002-roman-crane --denetim` (arka planda, ≈5-10 dk) ve `kare.py 002-roman-crane Wheel_4` (başlığı son kareden sonra iki satır yapıldı, görülmedi).
-2. İstenirse tam kare turu (`kare.py 002-roman-crane`; `onizleme/sayfa_*.png` şu an 71 cümlelik eski tur).
-3. **1. onay** için sun: konu analizi (ARASTIRMA.md), 3 başlık, 3 kapak, kare sayfaları, süre; sor: efekt/müzik (varsayılan yok), ses (video 1 ile aynı), 1080p30, render yeri. Denetim sınırlarını da yaz (aşağıda).
-4. Onaydan sonra `VIDEO_2_PROMPT.md` "Hat": kredi → ElevenLabs → ses denetimi → final zaman → ekran zamanlarını sözcük zamanlarıyla ayarla → kare denetimi → video.
-
-## Yasaklar
-Yalnız `t/kanal_5/` içinde yaz (istisna: biten videonun `videolar` kopyası). 001'i değiştirme. `t/.env` yazdırılmaz. Commit/push yalnız istenince. Onaysız ElevenLabs sesi ve video yok. Başka oturumların süreçlerine dokunma (bu PC'de başka render'lar çalışıyor; hep `sira.sh`).
-
-## Doğrulanmayanlar, sorunlar
-- Denetçinin 3. turundan sonraki değişiklikler (Known_4-6 yeni cümleler ve kartlar, Wheel_4, levye, TABLO) **yalnız Claude kontrol etti**.
-- Hareket (yürüme, halat akışı, ırgat) durağan karelerden denetlenemedi; taslak/final videoda bak.
-- Lancaster 1999 makalesi okunamadı (yalnız yayıncı özeti); Trimble 2018 yalnız Different Visions alıntısıyla; Pierattini ve Mekanik Türk yalnız özet; Heron doğrudan okunmadı.
-- ElevenLabs kredisi (29.11 sorgusu): kalan 16.056; video 2 ≈6.790 karakter.
-- İndirilen kaynak metinleri eski scratchpad'de (`...\ca93bc2d-9d43-48ed-b968-d1a1d223a763\scratchpad\kaynak\`), kalmayabilir; bağlantılar `ARASTIRMA.md` içinde.
-- Arka planda çalışan işim yok (yarıda kesilen `--denetim` süreçleri durduruldu).
+## Rules
+Write only inside `t/kanal_5/` (exception: the `videolar` copy). Do not change 001. Never print `t/.env`. Commit/push only when asked. Do not push video files unless asked. No ElevenLabs voice or video without approval. Do not touch other sessions' processes.

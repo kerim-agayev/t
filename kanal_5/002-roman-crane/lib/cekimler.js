@@ -348,11 +348,11 @@ export const CEKIM = {
       [['sizes in our model', 0.08], ['how many people', 0.35], ['real lifting power', 0.52]].forEach(([t, p], i) => kart(e, 't' + i, t, 0.18, 0.24 + i * 0.13, { tur: 'tahmin', opak: adim(c.p, p, p + 0.08) })); } },
   Known_4: { set: 'vinc', cam: [70, 6, 15, -0.2, 2.6, 1.4], sur: -1, kat: ['kanit', 'kurgu'],
     s: (c) => carkli({ a: 0.9, lift: 0.9 + 0.012 * c.tk, yuruyen: 2 }),
-    ui: (c, e) => { baslik(e, 'kim', 'Who walked?', 0.1);
+    ui: (c, e) => { baslik(e, 'kim', 'Who worked it?', 0.1);
       kart(e, 'vat', '“…a sort of crane which is powered<br>by a large wheel worked by <b>slaves</b>”<small>Vatican Museums, on the Haterii relief</small>', 0.27, 0.34, { opak: adim(c.p, 0.45, 0.58) }); } },
   Known_5: { set: 'vinc', cam: [70, 6, 15, -0.2, 2.6, 1.4], sur: -1, kat: ['kanit', 'kurgu'],
     s: (c) => carkli({ a: 0.9, lift: 0.96 + 0.012 * c.tk, yuruyen: 2 }),
-    ui: (c, e) => { baslik(e, 'kim', 'Who walked?', 0.1);
+    ui: (c, e) => { baslik(e, 'kim', 'Who worked it?', 0.1);
       kart(e, 'vat', '“…a sort of crane which is powered<br>by a large wheel worked by <b>slaves</b>”<small>Vatican Museums, on the Haterii relief</small>', 0.27, 0.34);
       kart(e, 'tekil', '“several of its workers wear the <b>pileus</b>”<br>a freed slave’s cap<br>“may have been freed by will”<small>J. Trimble 2018, p. 338, quoted in Different Visions</small>', 0.28, 0.6, { opak: adim(c.p, 0.3, 0.42) });
       dip(e, 'baslik2', 'our model · the carved caps are not drawn', { opak: adim(c.p, 0.4, 0.5) }); } },

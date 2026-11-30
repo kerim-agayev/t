@@ -663,16 +663,16 @@
    "sahne": "Known",
    "i": 4,
    "bas": 424.855,
-   "son": 429.545,
+   "son": 429.515,
    "ara": 0,
-   "metin": "And who walked on the crane in that carving? The Vatican Museums say slaves."
+   "metin": "And who worked the crane in that carving? The Vatican Museums say slaves."
   },
   {
    "id": "Known_5",
    "sahne": "Known",
    "i": 5,
-   "bas": 429.845,
-   "son": 436.785,
+   "bas": 429.815,
+   "son": 436.755,
    "ara": 0,
    "metin": "The scholar Jennifer Trimble notes that several of its workers wear a freed slave's cap: they may have been freed."
   },
@@ -680,8 +680,8 @@
    "id": "Known_6",
    "sahne": "Known",
    "i": 6,
-   "bas": 437.085,
-   "son": 439.555,
+   "bas": 437.055,
+   "son": 439.525,
    "ara": 0,
    "metin": "And one carving can't speak for every crane."
   },

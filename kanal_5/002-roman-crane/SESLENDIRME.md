@@ -1,6 +1,6 @@
 # Seslendirme metni: How Did Romans Lift Huge Stones Without Engines?
 
-Model `eleven_v4`. Gönderilecek metin yaklaşık **6787 karakter** (6442 metin + 345 etiket). 32/73 cümlede duygu etiketi; etiket altyazıda görünmez. `→` ile gösterilen satır motora gönderilen okunuştur (sayılar yazıyla).
+Model `eleven_v4`. Gönderilecek metin yaklaşık **6784 karakter** (6439 metin + 345 etiket). 32/73 cümlede duygu etiketi; etiket altyazıda görünmez. `→` ile gösterilen satır motora gönderilen okunuştur (sayılar yazıyla).
 
 ## The walking machine
 
@@ -109,7 +109,7 @@ Model `eleven_v4`. Gönderilecek metin yaklaşık **6787 karakter** (6442 metin 
 2. A relief shows a great wheel on a crane.
 3. Holes in stones show where iron once gripped them.
 4. The sizes in our model, the crews, and real lifting power are reconstruction or estimate.
-5. `[serious]` And who walked on the crane in that carving? The Vatican Museums say slaves.
+5. `[serious]` And who worked the crane in that carving? The Vatican Museums say slaves.
 6. The scholar Jennifer Trimble notes that several of its workers wear a freed slave's cap: they may have been freed.
 7. `[thoughtful]` And one carving can't speak for every crane.
 
