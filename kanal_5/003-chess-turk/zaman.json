@@ -1,0 +1,634 @@
+{
+ "kip": "final",
+ "sure": 410.0,
+ "sahneler": [
+  {
+   "ad": "Hook",
+   "bas": 0.0,
+   "son": 17.933333
+  },
+  {
+   "ad": "Vienna",
+   "bas": 17.933333,
+   "son": 49.466667
+  },
+  {
+   "ad": "Guess",
+   "bas": 49.466667,
+   "son": 68.333333
+  },
+  {
+   "ad": "Show",
+   "bas": 68.333333,
+   "son": 146.4
+  },
+  {
+   "ad": "Willis",
+   "bas": 146.4,
+   "son": 189.133333
+  },
+  {
+   "ad": "Inside",
+   "bas": 189.133333,
+   "son": 254.666667
+  },
+  {
+   "ad": "Board",
+   "bas": 254.666667,
+   "son": 290.0
+  },
+  {
+   "ad": "Arm",
+   "bas": 290.0,
+   "son": 333.333333
+  },
+  {
+   "ad": "Players",
+   "bas": 333.333333,
+   "son": 381.866667
+  },
+  {
+   "ad": "Close",
+   "bas": 381.866667,
+   "son": 410.0
+  }
+ ],
+ "cumleler": [
+  {
+   "id": "Hook_0",
+   "sahne": "Hook",
+   "i": 0,
+   "bas": 0.45,
+   "son": 7.19,
+   "ara": 0,
+   "metin": "In 1783, a man who had examined this cabinet wrote that he found no space to hide even his hat."
+  },
+  {
+   "id": "Hook_1",
+   "sahne": "Hook",
+   "i": 1,
+   "bas": 7.49,
+   "son": 11.91,
+   "ara": 0,
+   "metin": "Yet the wooden figure behind it played chess, and often beat skilled players."
+  },
+  {
+   "id": "Hook_2",
+   "sahne": "Hook",
+   "i": 2,
+   "bas": 12.21,
+   "son": 17.52,
+   "ara": 0,
+   "metin": "It became known as the Turk. If every door opens, where does the thinking come from?"
+  },
+  {
+   "id": "Vienna_0",
+   "sahne": "Vienna",
+   "i": 0,
+   "bas": 18.3083,
+   "son": 25.5183,
+   "ara": 0,
+   "metin": "In 1769, Wolfgang von Kempelen watched a show of magnet tricks before the Empress Maria Theresa in Vienna."
+  },
+  {
+   "id": "Vienna_1",
+   "sahne": "Vienna",
+   "i": 1,
+   "bas": 25.8183,
+   "son": 32.7283,
+   "ara": 0,
+   "metin": "He dropped a hint: he could build a machine more surprising, and more deceptive, than anything she had yet seen."
+  },
+  {
+   "id": "Vienna_2",
+   "sahne": "Vienna",
+   "i": 2,
+   "bas": 33.0283,
+   "son": 38.5583,
+   "ara": 0,
+   "metin": "The Empress took him at his word. Six months later, he had finished a chess-playing figure."
+  },
+  {
+   "id": "Vienna_3",
+   "sahne": "Vienna",
+   "i": 3,
+   "bas": 38.8583,
+   "son": 43.6183,
+   "ara": 0,
+   "metin": "His friend Karl Gottlieb von Windisch described it, and did not call it magic."
+  },
+  {
+   "id": "Vienna_4",
+   "sahne": "Vienna",
+   "i": 4,
+   "bas": 43.9183,
+   "son": 49.0483,
+   "ara": 0,
+   "metin": "It's a deception, he wrote, granted. But one that does honor to human nature."
+  },
+  {
+   "id": "Guess_0",
+   "sahne": "Guess",
+   "i": 0,
+   "bas": 49.8417,
+   "son": 54.8217,
+   "ara": 0,
+   "metin": "So how did it work? A: someone outside steered it with a magnet."
+  },
+  {
+   "id": "Guess_1",
+   "sahne": "Guess",
+   "i": 1,
+   "bas": 55.1217,
+   "son": 60.4417,
+   "ara": 0,
+   "metin": "B: a child hid inside. C: a grown adult hid inside."
+  },
+  {
+   "id": "Guess_2",
+   "sahne": "Guess",
+   "i": 2,
+   "bas": 60.7417,
+   "son": 64.5517,
+   "ara": 3.4,
+   "metin": "Pick one now. By the end, you'll see which answers hold up."
+  },
+  {
+   "id": "Show_0",
+   "sahne": "Show",
+   "i": 0,
+   "bas": 68.7083,
+   "son": 74.8983,
+   "ara": 0,
+   "metin": "The cabinet was three and a half feet long, two deep, and two and a half high, and it rolled on casters."
+  },
+  {
+   "id": "Show_1",
+   "sahne": "Show",
+   "i": 1,
+   "bas": 75.1983,
+   "son": 79.7283,
+   "ara": 0,
+   "metin": "Kempelen opened a front door and pulled out the drawer, which held ivory chessmen."
+  },
+  {
+   "id": "Show_2",
+   "sahne": "Show",
+   "i": 2,
+   "bas": 80.0283,
+   "son": 86.1883,
+   "ara": 0,
+   "metin": "The narrow left section, about a third of the box, was filled with wheels, cylinders and levers."
+  },
+  {
+   "id": "Show_3",
+   "sahne": "Show",
+   "i": 3,
+   "bas": 86.4883,
+   "son": 95.4483,
+   "ara": 0,
+   "metin": "The wider right side showed much less: some wheels and spring barrels, two flat quarter circles, a box, a cushion and a small tablet."
+  },
+  {
+   "id": "Show_4",
+   "sahne": "Show",
+   "i": 4,
+   "bas": 95.7483,
+   "son": 101.3283,
+   "ara": 0,
+   "metin": "He opened the back doors too, and usually set a candle inside, so people could see into the corners."
+  },
+  {
+   "id": "Show_5",
+   "sahne": "Show",
+   "i": 5,
+   "bas": 101.6283,
+   "son": 108.4883,
+   "ara": 0,
+   "metin": "He lifted the Turk's robe. The body was so full of wheelwork that, Windisch said, you couldn't hide a kitten."
+  },
+  {
+   "id": "Show_6",
+   "sahne": "Show",
+   "i": 6,
+   "bas": 108.7883,
+   "son": 114.7383,
+   "ara": 0,
+   "metin": "Windisch had first suspected a child of ten or twelve. After searching the cabinet, he gave that up."
+  },
+  {
+   "id": "Show_7",
+   "sahne": "Show",
+   "i": 7,
+   "bas": 115.0383,
+   "son": 119.7583,
+   "ara": 0,
+   "metin": "Then the doors were shut, the machine was wound, and the Turk played with its left hand."
+  },
+  {
+   "id": "Show_8",
+   "sahne": "Show",
+   "i": 8,
+   "bas": 120.0583,
+   "son": 126.2783,
+   "ara": 0,
+   "metin": "It always moved first. It nodded twice when it threatened a queen, and three times when it checked the king."
+  },
+  {
+   "id": "Show_9",
+   "sahne": "Show",
+   "i": 9,
+   "bas": 126.5783,
+   "son": 132.3583,
+   "ara": 0,
+   "metin": "Make a wrong move, and it shook its head, put your piece back, and played on. You lost your turn."
+  },
+  {
+   "id": "Show_10",
+   "sahne": "Show",
+   "i": 10,
+   "bas": 132.6583,
+   "son": 138.4783,
+   "ara": 0,
+   "metin": "It could even tour a knight across all 64 squares, visiting each one exactly once."
+  },
+  {
+   "id": "Show_11",
+   "sahne": "Show",
+   "i": 11,
+   "bas": 138.7783,
+   "son": 145.9783,
+   "ara": 0,
+   "metin": "A magnet? Windisch wrote that anyone was allowed to lay the strongest one on the machine, without fear it would change a thing."
+  },
+  {
+   "id": "Willis_0",
+   "sahne": "Willis",
+   "i": 0,
+   "bas": 146.775,
+   "son": 153.805,
+   "ara": 0,
+   "metin": "Around 1819, a showman named Maelzel brought the Turk back to England, and Robert Willis set out to analyse it."
+  },
+  {
+   "id": "Willis_1",
+   "sahne": "Willis",
+   "i": 1,
+   "bas": 154.105,
+   "son": 160.095,
+   "ara": 0,
+   "metin": "Wheels can repeat a movement, Willis argued, but they can't choose. Chess needs a mind."
+  },
+  {
+   "id": "Willis_2",
+   "sahne": "Willis",
+   "i": 2,
+   "bas": 160.395,
+   "son": 169.165,
+   "ara": 0,
+   "metin": "Winding proved nothing. Sometimes it was rewound after 3 moves, sometimes not for 63, yet the key seemed to turn the same amount."
+  },
+  {
+   "id": "Willis_3",
+   "sahne": "Willis",
+   "i": 3,
+   "bas": 169.465,
+   "son": 176.975,
+   "ara": 0,
+   "metin": "Windisch had insisted everything stood open at once. Willis pointed to a drawing of Kempelen's, with two back doors shut."
+  },
+  {
+   "id": "Willis_4",
+   "sahne": "Willis",
+   "i": 4,
+   "bas": 177.275,
+   "son": 182.055,
+   "ara": 0,
+   "metin": "And the doors were always shown in the same order. No one had ever seen it change."
+  },
+  {
+   "id": "Willis_5",
+   "sahne": "Willis",
+   "i": 5,
+   "bas": 182.355,
+   "son": 188.735,
+   "ara": 0,
+   "metin": "If the machinery were the real attraction, why should the order matter? Unless something inside was moving."
+  },
+  {
+   "id": "Inside_0",
+   "sahne": "Inside",
+   "i": 0,
+   "bas": 189.5083,
+   "son": 197.1083,
+   "ara": 0,
+   "metin": "In 1857, a chess magazine printed what Dr. John Mitchell, who had bought and restored the Turk, remembered of its insides."
+  },
+  {
+   "id": "Inside_1",
+   "sahne": "Inside",
+   "i": 1,
+   "bas": 197.4083,
+   "son": 204.9283,
+   "ara": 0,
+   "metin": "The original had burned by then. Our reconstruction takes its order of events from George Allen, who wrote the Turk's American story."
+  },
+  {
+   "id": "Inside_2",
+   "sahne": "Inside",
+   "i": 2,
+   "bas": 205.2283,
+   "son": 212.4083,
+   "ara": 0,
+   "metin": "First, the drawer. It looked as deep as the cabinet, but it stopped short. Willis had suspected that gap too."
+  },
+  {
+   "id": "Inside_3",
+   "sahne": "Inside",
+   "i": 3,
+   "bas": 212.7083,
+   "son": 217.1483,
+   "ara": 0,
+   "metin": "Behind it ran iron rails, and on them sat a low sliding seat."
+  },
+  {
+   "id": "Inside_4",
+   "sahne": "Inside",
+   "i": 4,
+   "bas": 217.4483,
+   "son": 222.3883,
+   "ara": 0,
+   "metin": "The brass parts on show were thin decoys. They played no part in making the moves."
+  },
+  {
+   "id": "Inside_5",
+   "sahne": "Inside",
+   "i": 5,
+   "bas": 222.6883,
+   "son": 227.5483,
+   "ara": 0,
+   "metin": "At the start, with the large doors shut, the player sits behind them, out of sight."
+  },
+  {
+   "id": "Inside_6",
+   "sahne": "Inside",
+   "i": 6,
+   "bas": 227.8483,
+   "son": 233.0783,
+   "ara": 0,
+   "metin": "The small door opens first. A candle held at the back shows machinery, and nobody."
+  },
+  {
+   "id": "Inside_7",
+   "sahne": "Inside",
+   "i": 7,
+   "bas": 233.3783,
+   "son": 240.3283,
+   "ara": 0,
+   "metin": "Then the drawer is pulled out. That buys him time to slide behind the machinery, and pull thin hidden doors shut."
+  },
+  {
+   "id": "Inside_8",
+   "sahne": "Inside",
+   "i": 8,
+   "bas": 240.6283,
+   "son": 247.1183,
+   "ara": 0,
+   "metin": "Only now do the large doors open, on a space that looks almost empty. That is why the order mattered."
+  },
+  {
+   "id": "Inside_9",
+   "sahne": "Inside",
+   "i": 9,
+   "bas": 247.4183,
+   "son": 254.2283,
+   "ara": 0,
+   "metin": "Once everything is closed, he swings the false walls aside under the noise of the works, and gets one large space."
+  },
+  {
+   "id": "Board_0",
+   "sahne": "Board",
+   "i": 0,
+   "bas": 255.0417,
+   "son": 261.5617,
+   "ara": 0,
+   "metin": "But how does he follow the game from in there? A light burns inside, and above him is the underside of the board."
+  },
+  {
+   "id": "Board_1",
+   "sahne": "Board",
+   "i": 1,
+   "bas": 261.8617,
+   "son": 266.6417,
+   "ara": 0,
+   "metin": "Under each square, a tiny iron disc hangs from a little balanced lever."
+  },
+  {
+   "id": "Board_2",
+   "sahne": "Board",
+   "i": 2,
+   "bas": 266.9417,
+   "son": 272.8717,
+   "ara": 0,
+   "metin": "The visitor's pieces hide magnets. Put one down, and the disc below jumps up and sticks."
+  },
+  {
+   "id": "Board_3",
+   "sahne": "Board",
+   "i": 3,
+   "bas": 273.1717,
+   "son": 279.3317,
+   "ara": 0,
+   "metin": "Lift it, and that disc drops and swings for a few seconds. Now the player knows which piece left."
+  },
+  {
+   "id": "Board_4",
+   "sahne": "Board",
+   "i": 4,
+   "bas": 279.6317,
+   "son": 284.7717,
+   "ara": 0,
+   "metin": "He copies every move onto a small numbered board in front of him, and chooses his reply."
+  },
+  {
+   "id": "Board_5",
+   "sahne": "Board",
+   "i": 5,
+   "bas": 285.0717,
+   "son": 289.5717,
+   "ara": 0,
+   "metin": "In this account, magnets don't drive the arm. They only report the moves."
+  },
+  {
+   "id": "Arm_0",
+   "sahne": "Arm",
+   "i": 0,
+   "bas": 290.375,
+   "son": 297.365,
+   "ara": 0,
+   "metin": "So how does he move the Turk? Mitchell says with a pantograph, a linkage that copies motion at a larger size."
+  },
+  {
+   "id": "Arm_1",
+   "sahne": "Arm",
+   "i": 1,
+   "bas": 297.665,
+   "son": 301.205,
+   "ara": 0,
+   "metin": "The player puts its lower point into a hole on his own board."
+  },
+  {
+   "id": "Arm_2",
+   "sahne": "Arm",
+   "i": 2,
+   "bas": 301.505,
+   "son": 304.945,
+   "ara": 0,
+   "metin": "Above, the Turk's hand arrives over the matching square."
+  },
+  {
+   "id": "Arm_3",
+   "sahne": "Arm",
+   "i": 3,
+   "bas": 305.245,
+   "son": 311.075,
+   "ara": 0,
+   "metin": "A slight twist opens and closes the fingers, while noisy wheels run just to make a sound."
+  },
+  {
+   "id": "Arm_4",
+   "sahne": "Arm",
+   "i": 4,
+   "bas": 311.375,
+   "son": 316.805,
+   "ara": 0,
+   "metin": "Now watch it all together. You move a piece. A disc drops, then another rises."
+  },
+  {
+   "id": "Arm_5",
+   "sahne": "Arm",
+   "i": 5,
+   "bas": 317.105,
+   "son": 323.115,
+   "ara": 4.5,
+   "metin": "He answers on his small board, lifts the point, and outside, the Turk reaches for its piece."
+  },
+  {
+   "id": "Arm_6",
+   "sahne": "Arm",
+   "i": 6,
+   "bas": 327.915,
+   "son": 332.925,
+   "ara": 0,
+   "metin": "Accounts of the arm differ. Willis thought the player slipped his own arm into the Turk's."
+  },
+  {
+   "id": "Players_0",
+   "sahne": "Players",
+   "i": 0,
+   "bas": 333.7083,
+   "son": 340.0483,
+   "ara": 0,
+   "metin": "Around 1810, Eugène de Beauharnais, Viceroy of Italy, bought the Turk for 30,000 francs."
+  },
+  {
+   "id": "Players_1",
+   "sahne": "Players",
+   "i": 1,
+   "bas": 340.3483,
+   "son": 345.7083,
+   "ara": 0,
+   "metin": "Maelzel later got it back on the road, and in 1826 he took it to America."
+  },
+  {
+   "id": "Players_2",
+   "sahne": "Players",
+   "i": 2,
+   "bas": 346.0083,
+   "son": 350.7483,
+   "ara": 0,
+   "metin": "There, his strongest player was a man named Schlumberger, about six feet tall."
+  },
+  {
+   "id": "Players_3",
+   "sahne": "Players",
+   "i": 3,
+   "bas": 351.0483,
+   "son": 357.8883,
+   "ara": 0,
+   "metin": "In 1827, in Baltimore, two youths climbed onto a shed roof during a show, to watch through a window."
+  },
+  {
+   "id": "Players_4",
+   "sahne": "Players",
+   "i": 4,
+   "bas": 358.1883,
+   "son": 366.0983,
+   "ara": 0,
+   "metin": "When the hour was over, the story goes, they saw Maelzel open the top of the chest, and a tall man in shirtsleeves climbed out."
+  },
+  {
+   "id": "Players_5",
+   "sahne": "Players",
+   "i": 5,
+   "bas": 366.3983,
+   "son": 372.8883,
+   "ara": 0,
+   "metin": "The Baltimore Gazette printed it. A major Washington paper called it a publicity trick, and the story faded."
+  },
+  {
+   "id": "Players_6",
+   "sahne": "Players",
+   "i": 6,
+   "bas": 373.1883,
+   "son": 381.4783,
+   "ara": 0,
+   "metin": "So in Maelzel's America, the answer is C: a grown adult. Who sat inside in Kempelen's own day is far less certain."
+  },
+  {
+   "id": "Close_0",
+   "sahne": "Close",
+   "i": 0,
+   "bas": 382.2417,
+   "son": 387.5317,
+   "ara": 0,
+   "metin": "In 1854, fire reached the museum in Philadelphia where the retired Turk stood."
+  },
+  {
+   "id": "Close_1",
+   "sahne": "Close",
+   "i": 1,
+   "bas": 387.8317,
+   "son": 394.7317,
+   "ara": 0,
+   "metin": "Allen wrote that there had been time to save it. The 1857 account says the way up was already impassable."
+  },
+  {
+   "id": "Close_2",
+   "sahne": "Close",
+   "i": 2,
+   "bas": 395.0317,
+   "son": 400.6217,
+   "ara": 0,
+   "metin": "Perhaps its cleverest part was never a wheel. It was the order in which you were allowed to look."
+  },
+  {
+   "id": "Close_3",
+   "sahne": "Close",
+   "i": 3,
+   "bas": 400.9217,
+   "son": 403.2117,
+   "ara": 0.6,
+   "metin": "Which door would you have asked to see first?"
+  },
+  {
+   "id": "Close_4",
+   "sahne": "Close",
+   "i": 4,
+   "bas": 404.1117,
+   "son": 407.7517,
+   "ara": 0,
+   "metin": "Next time: how can a falling weight throw a boulder?"
+  }
+ ]
+}
