@@ -77,3 +77,7 @@ kanal_3/*/sahne/poz_*/
 # kanal 3: yeniden uretilebilir onizleme kareleri ve font kopyasi
 kanal_3/*/ornek_kare/stills/
 kanal_3/*/ornek_kare/yazi.ttf
+# limonad: yeniden uretilebilir ciktilar
+blender/limonad/kare/
+blender/limonad/*.blend
+blender/limonad/Lobster.ttf
