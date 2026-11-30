@@ -84,3 +84,5 @@ blender/limonad/Lobster.ttf
 # sef: yeniden uretilebilir katman ve kareler
 blender/sef/katman/
 blender/sef/kare/
+# third-party transcripts: local only, public repo
+analiz/transcripts/

@@ -9,6 +9,8 @@ Kanıt düzeyi ve kaynaklar: [references/arastirma.md](references/arastirma.md).
 
 **Tek kalıp yok.** İş sırası ve genel teknikler her videoda aynı; anlatı biçimi konuya, konsepte ve kanal nişine göre seçilir.
 
+**Narrator patterns** (Saltukhan Ayas, ShockVoice): read [references/narrator-patterns.md](references/narrator-patterns.md) before drafting the flow (step 2) and the narration text (step 4).
+
 ## İş sırası (her adım bir öncekine dayanır, onaysız ilerleme yok)
 
 | # | Adım | Çıktı | Onay |
