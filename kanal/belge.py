@@ -37,7 +37,10 @@ for ad, satirlar in TEXT.items():
 kelime = sum(len(s.split()) for v in TEXT.values() for s in v)
 karakter = sum(len(s) for v in TEXT.values() for s in v)
 (H / "altyazi.srt").write_text("\n".join(srt), encoding="utf-8")
-(H / "SENARYO.md").write_text(f"""# Senaryo: {META['baslik']}
+if META.get("keep_script"):                          # the video keeps its own source table in SENARYO.md
+    (H / "BOLUMLER.txt").write_text("\n".join(bolum) + "\n", encoding="utf-8")
+else:
+    (H / "SENARYO.md").write_text(f"""# Senaryo: {META['baslik']}
 
 Üretildi: `belge.py` (metni `sahneler.py` içinde değiştir). Süre {zaman(t)}, {kelime} kelime.
 

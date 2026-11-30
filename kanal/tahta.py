@@ -45,6 +45,7 @@ def line(a, b, color, width=6, **kw):
 class Tahta(Scene):
     """Kullanım: class Kanca(Tahta): theme = "siyah"; construct içinde self.say(i, adım, ...)."""
     theme = "siyah"
+    altyazi = False                     # long videos: no burned-in subtitles, only altyazi.srt
 
     def setup(self):
         self.c = THEMES[self.theme]
@@ -67,7 +68,8 @@ class Tahta(Scene):
         lines.move_to(P(0, -4.35))
         back = BackgroundRectangle(lines, color=self.c["bg"], fill_opacity=.88, buff=.12)
         self.caption = VGroup(back, lines).set_z_index(10)
-        self.add(self.caption)
+        if self.altyazi:
+            self.add(self.caption)
         self.add_sound(str(f))
         self._zaman(i, dur)
         used = 0
