@@ -32,3 +32,14 @@ Bundesarchiv captions "may be erroneous, biased" (archive's own note): do not qu
 ## Not photos
 Documents on screen are typeset quote cards that look like our own graphics, never like scans. 3D models and drawings are ours.
 Fonts (style frame): Windows system fonts Bahnschrift, Courier New, Consolas, Ink Free, rendered into images only (files not redistributed); check Microsoft font terms before publish. Sounds: none yet.
+
+## Map data (downloaded 2026-11-30; input of `video/geo_prep.js` -> `video/geo.js`)
+| Data | URL | Licence |
+|---|---|---|
+| Berlin Wall course (layers a_grenzmauer, b_hinterlandmauer, c_politischegrenze, d_grenzstreifen) | https://gdi.berlin.de/services/wfs/berlinermauer (WFS GetFeature, GeoJSON, EPSG:4326) | dl-de/zero-2-0 (stated in GetCapabilities) |
+| Berlin Ortsteile -> `ortsteile.json` | https://gdi.berlin.de/services/wfs/alkis_ortsteile | dl-de/zero-2-0 |
+| Natural Earth `ne_50m_admin_0_countries` -> `countries.json`, `ne_10m_admin_1_states_provinces` -> `states.json` | https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ | public domain (Natural Earth terms; re-check before publish) |
+Save files under these short names (`<layer>.json`) in one folder. Computed wall length 161.8 km (inner 45.3) vs sourced 155 / 43.1: show only sourced numbers. Modern state/country borders: label maps approximate.
+
+Crossing points (geography only): Bornholmer 52.5547,13.3986 and Heinrich-Heine-Strasse about 52.508,13.414 (de.wikipedia coordinates API; the second is the street's point); Invalidenstrasse at Sandkrugbruecke 52.5278,13.3739 (OpenStreetMap Nominatim, ODbL).
+Larger photo copies (1920 px) are in `foto/buyuk/`.
