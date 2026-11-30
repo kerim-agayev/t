@@ -38,7 +38,7 @@ Bu klasör dördüncü, bağımsız kanal. `kanal/`, `kanal_2/`, `kanal_3/` dosy
 - Kişi veya şirket hakkında doğrulanmamış suçlama, sağlık / yatırım / hukuk öğüdü yok.
 - `PAKET.md` yayın listesine: YouTube'un yapay veya değiştirilmiş içerik beyanı kuralını yayın günü kontrol et.
 - İki onay kapısı: onaysız ElevenLabs sesi ve video üretme. Üretmeden önce ortak krediyi sorgula.
-- Anahtar yalnız `t/.env` içinde. Video dosyası GitHub'a gönderilmez. Commit ve push yalnız istenince.
+- Anahtar yalnız `t/.env` içinde. Video dosyası GitHub'a yalnız kullanıcı açıkça isteyince gönderilir. Commit ve push yalnız istenince.
 - Bu bilgisayarda aynı anda tek ağır iş; başka oturumun süreçlerine ve kanal klasörlerine dokunma.
 
 ## Karakter gerekiyorsa (kullanıcı, 2026-11-29)
@@ -104,10 +104,13 @@ PYTHONUTF8=1 uv run --no-project -p 3.13 --with faster-whisper python -X utf8 -I
 ```
 - **Ses:** kanal 4 için seçilmedi; ilk videoda sor. `.env` içindeki `ELEVENLABS_VOICE_ID` kanal 2'nin sesi; başka ses seçilirse komuttan önce `ELEVENLABS_VOICE_ID=...` ile değiştir. Model `eleven_v4`; duygu etiketleri ve `SESLE` (yalnız sese giden yazılış) `sahneler.py` içinde.
 - Sesi gönderdikten sonra yıl ve yabancı isim geçen cümlelere dikkat: kanal 2'de motor bir cümlede Almancaya kaydı.
-- `video.mp4` GitHub'a gönderilmez (`.gitignore`).
+- `video.mp4` `.gitignore` içinde; yalnız kullanıcı isteyince `git add -f` ile gönderilir (100 MB altı; video 1 gönderildi, 30.11).
 
 ## Bu bilgisayar
 i5-3317U, 5.9 GB: aynı anda iki ağır iş yok. Yaklaşık 7 dakikalık video: taslak 10 dk, 1440p final 50-65 dk.
 
 ## Oturum devri (kullanıcı, 2026-11-29; tüm kanallar)
 Oturum şişmesin: aşama bitince, ağır aşama başlamadan veya konuşma uzayınca **kendin** `../.claude/skills/oturum-devri/SKILL.md` skill'ini uygula: kanal klasörüne `DEVAM.md` yaz, kullanıcıya `/clear` sonrası yapıştıracağı promptu ver. Klasörde `DEVAM.md` varsa işe onu okuyarak başla.
+
+## Videoda yapım notu yok (kullanıcı, 2026-11-30; tüm kanallar)
+Videoya (anlatım, ekran yazısı, altyazı, kapak) "bu video Claude / yapay zekâ yardımıyla hazırlandı" gibi yapımla ilgili cümle koyma; böyle cümle önerme de. Konunun kendisi olan olgular (ör. haberde adı geçen model) anlatılır. YouTube'un yapay içerik beyanı kontrolü `PAKET.md` listesinde kalır.

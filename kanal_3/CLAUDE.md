@@ -172,3 +172,6 @@ Sıra değişikliği (kullanıcı, 2026-11-29): ilk video Nash dengesi, Braess #
 
 ## Oturum devri (kullanıcı, 2026-11-29; tüm kanallar)
 Oturum şişmesin: aşama bitince, ağır aşama başlamadan veya konuşma uzayınca **kendin** `../.claude/skills/oturum-devri/SKILL.md` skill'ini uygula: kanal klasörüne `DEVAM.md` yaz, kullanıcıya `/clear` sonrası yapıştıracağı promptu ver. Klasörde `DEVAM.md` varsa işe onu okuyarak başla.
+
+## Videoda yapım notu yok (kullanıcı, 2026-11-30; tüm kanallar)
+Videoya (anlatım, ekran yazısı, altyazı, kapak) "bu video Claude / yapay zekâ yardımıyla hazırlandı" gibi yapımla ilgili cümle koyma; böyle cümle önerme de. Konunun kendisi olan olgular (ör. haberde adı geçen model) anlatılır. YouTube'un yapay içerik beyanı kontrolü `PAKET.md` listesinde kalır.

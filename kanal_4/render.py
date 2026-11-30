@@ -3,6 +3,7 @@ ses: eksik sesler. taslak: 640x360, her sahneden bir kare (onizleme.png) + tasla
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -17,14 +18,19 @@ sesler(sahneler.TEXT, klasor)
 if kip == "ses":
     sys.exit()
 res, fps, dizin, cikti = ("640,360", "10", "360p10", "taslak.mp4") if kip == "taslak" else ("2560,1440", "30", "1440p30", "video.mp4")
-dosyalar = []
-for ad in sahneler.TEXT:
-    r = subprocess.run([sys.executable, "-m", "manim", "--disable_caching", "--resolution", res, "--frame_rate", fps, "sahneler.py", ad], cwd=klasor,
-                       env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+def ciz(ad):                          # her sahne ayri surec ve ayri media_dir (paralelde yazi onbellegi cakismasin)
+    md = klasor / "media/p" / ad
+    r = subprocess.run([sys.executable, "-m", "manim", "--disable_caching", "--resolution", res, "--frame_rate", fps, "--media_dir", str(md),
+                        "sahneler.py", ad], cwd=klasor, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode:
         sys.exit(f"{ad} HATA:\n{(r.stderr or r.stdout)[-2500:]}")
-    dosyalar.append(klasor / "media/videos/sahneler" / dizin / f"{ad}.mp4")
     print("sahne", ad, flush=True)
+    return md / "videos/sahneler" / dizin / f"{ad}.mp4"
+
+
+# ponytail: sabit 6 is parcacigi (bellek: sahne basina yaklasik 1 GB); zayif bilgisayarda RENDER_IS=1
+with ThreadPoolExecutor(int(os.environ.get("RENDER_IS", max(1, min(6, os.cpu_count() // 2))))) as havuz:
+    dosyalar = list(havuz.map(ciz, sahneler.TEXT))
 liste = klasor / "media/liste.txt"
 liste.write_text("".join(f"file '{f.as_posix()}'\n" for f in dosyalar), encoding="utf-8")
 ff = ["ffmpeg", "-y", "-loglevel", "error"]

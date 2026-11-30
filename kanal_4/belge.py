@@ -1,4 +1,4 @@
-"""python belge.py <video-klasörü>  -> SENARYO.md, SESLENDIRME.md, altyazi.srt (taslak veya final render sonrası).
+"""python belge.py <video-klasörü>  -> METIN.md, SESLENDIRME.md, altyazi.srt (taslak veya final render sonrası).
 Videonun sahneler.py dosyasında TEXT, SAHNE (sahne -> bölüm, tahta, ekranda, bağ), META (başlık, notlar) olmalı.
 kanal_2/belge.py kopyası (2026-11-28)."""
 import json
@@ -22,13 +22,13 @@ def zaman(t, srt=False):
 
 t, srt, tablo, metin, bolum, ses = 0.0, [], [], [], [], []
 tahmin = H / "media/tahmin.json"                 # stills.py: video yokken tahmini zaman
-tahmin = json.loads(tahmin.read_text()) if tahmin.exists() and not list(H.glob("media/videos/sahneler/*/*.mp4")) else None
+tahmin = json.loads(tahmin.read_text()) if tahmin.exists() and not [*H.glob("media/videos/sahneler/*/*.mp4"), *H.glob("media/p/*/videos/sahneler/*/*.mp4")] else None
 for ad, satirlar in TEXT.items():
     ad_en, tahta, ekran, bag = SAHNE[ad]
     if tahmin:
         uzun, anlar = tahmin[ad]["uzun"], tahmin[ad]["anlar"]
     else:
-        klip = max(H.glob(f"media/videos/sahneler/*/{ad}.mp4"), key=lambda p: p.stat().st_mtime)
+        klip = max([*H.glob(f"media/videos/sahneler/*/{ad}.mp4"), *H.glob(f"media/p/*/videos/sahneler/*/{ad}.mp4")], key=lambda p: p.stat().st_mtime)
         uzun = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(klip)], text=True))
         anlar = json.loads((H / "media/zaman" / f"{ad}.json").read_text())
     bolum.append(f"{zaman(t)} {ad_en}")
@@ -42,7 +42,7 @@ for ad, satirlar in TEXT.items():
 kelime = sum(len(s.split()) for v in TEXT.values() for s in v)
 karakter = sum(len(s) for v in TEXT.values() for s in v)
 (H / "altyazi.srt").write_text("\n".join(srt), encoding="utf-8")
-(H / "SENARYO.md").write_text(f"""# Senaryo: {META['baslik']}
+(H / "METIN.md").write_text(f"""# Senaryo: {META['baslik']}
 
 Üretildi: `belge.py` (metni `sahneler.py` içinde değiştir). Süre {zaman(t)}{' (TAHMİNİ: video henüz üretilmedi)' if tahmin else ''}, {kelime} kelime.
 
