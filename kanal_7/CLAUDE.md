@@ -1,0 +1,106 @@
+# Channel 7: major political and shocking events, 1900-2026 ("dossier desk")
+
+Independent channel; do not edit other channel folders. Shared preferences: `../CLAUDE.md`. Videos in English, approval-gated steps, API keys only in `../.env`, commit/push only on request.
+
+## Language (user, 2026-11-30)
+Talk to the user **only in Turkish** (short). Write **everything else in English** to save tokens: .md files (CLAUDE.md, DEVAM.md, research, script, package notes), code and comments, commit messages, memory, agent prompts. Translate an older Turkish file only when rewriting it anyway. Overrides older notes.
+
+## STRICT RULES (user, 2026-11-29)
+No exceptions; they override older notes. Never hide a check you could not do; tell the user. Never skip accuracy or sync checks to save tokens.
+
+1. **Facts.** Every fact, number, date, name, quote (narration, on-screen text, graphics, title, thumbnail, description, pinned comment) rests on a source you opened and read. Look for the primary source and for criticism. `ARASTIRMA.md`: claim, source, level (primary / author / secondary / summary), date. Memory, search snippets, topic list and old notes are not verification. Unverified items stay out or are stated as unknown / disputed. No invented numbers, quotes, events, dialogue. State the limits of data and models. Before approval 1: your own sentence-to-source comparison plus an independent reviewer subagent that does not see your results; confirm findings in the source text and re-check changed sentences. Re-check current data on publish day.
+2. **Narration matches picture.** Each sentence shows what is being said; numbers, names, directions, colours, counts and order match across audio, screen and source. Pictures claim nothing the source does not support; illustrations and reconstructions are labelled. Scene table lists screen and source per sentence. Look at every sentence frame before approval and again in the final video, plus moving frames at transitions and a transcription sync check. Text change => redo audio, timeline, picture, `altyazi.srt`, chapters.
+3. **Audio.** Transcribe every sentence and compare (numbers, years, names, language drift, missing/extra words). Regenerate bad ones.
+4. **Honest delivery.** Never claim a check you did not do. You cannot listen or watch in real time: say so and list unchecked items; the user watches the whole video before publishing. Title, thumbnail and description promise nothing the video lacks. Report errors found after publishing with a proposed fix.
+5. **Subtitles.** Never burn subtitles into long videos; only `altyazi.srt`. Keep the bottom 15% free of important content.
+6. **Rights, safety, approval.** Known licence for every image, music, sound, font, 3D model; attribution in `PAKET.md`; if unclear, do not use. No faked photos or documents. No unverified accusations; no health, investment or legal advice. Publish checklist includes checking YouTube's altered/synthetic content rule that day. Two approval gates: no ElevenLabs audio and no video without approval; query credit first. Video files go to GitHub only on explicit request. One heavy job at a time on this PC; do not touch other sessions' processes or folders.
+- No production notes in narration, on-screen text, subtitles or thumbnail ("made with AI/Claude"), and do not suggest them.
+
+## Sensitive events (channel 7, on top of the strict rules)
+- No bodies, wounded, executions, falling people, or dramatised moment of impact or shooting (real images, drawings or 3D). Casualties as plain numbers and maps.
+- No victim, body, organisation emblem or glorified leader on thumbnails. No mocking or exploitative effects or titles.
+- Conspiracy claims: official report + later review + serious criticism; separate what evidence shows, does not show, and what is unknown. Never stage a claim as if it happened.
+- Disputed politics: say who calls it what; statements about living people only if backed by a court ruling or primary record.
+- Real images: record each file in `HAKLAR.md` (URL, owner, licence, date read). Public domain or open licence only. No unlicensed Zapruder film or agency/network footage. Never generate or alter photo content (cropping and obvious collage are fine).
+- 3D scenes look clearly like **models** (not photoreal) and carry a `reconstruction` label.
+
+## Style (user chose A, "dossier desk", 2026-11-30)
+- **Board:** hand-drawn sketches on black and white boards (idea, chain, timeline, who is where).
+- **Collage:** real photos and documents drop onto the desk; crop, tape, circle, underline. Quotes match the document.
+- **"How it happened" scenes:** model or map, using **Three.js and Blender** (user).
+  - Three.js: maps, camera moves, diagrams, labelled motion (fast to iterate).
+  - Blender 5.1 (work PC): model shots needing materials, light, physics. Skill: `../.claude/skills/blender-kutuphanesi/`. Save the `.blend` before running code in an open Blender.
+- Colours and type must differ from channel 4 (newspaper) and 6 (Vox collage); submit a style frame in video 1.
+- Render: frame capture is CPU-bound; render scenes 3 in parallel (example `../kanal_5/araclar/paralel.sh`).
+
+## Per-video steps (no progress without approval)
+1. Research -> `NNN-name/ARASTIRMA.md` and `HAKLAR.md` (if too few cleared images, say so, postpone or draw).
+2. `../.claude/skills/hikaye-senaryo`: outline, script, narration, scene stills, thumbnail, title, `PAKET.md`; both reviews. **Approval 1.**
+3. Credit query -> audio -> audio check -> draft -> final -> frame and sync checks.
+
+Length 5-10 min. Voice and channel name not chosen; ask in video 1. Research: `NIS_ARASTIRMASI.md` (Turkish; its 8 candidates are outdated).
+
+Story spines: **M** how it worked (mechanism -> weak point -> outcome); **D** hour by hour (decisions, who knew what); **K** case file (claim -> evidence -> gap -> current judgement); **Z** chain (small step -> "so / but" -> big result).
+
+## First 50 videos (publish order; picked 2026-11-30; user started #1)
+**No row is verified; titles are drafts.** Demand not measured per topic. Verify every claim in a title against a primary source; change the title if it fails.
+Risk: **H** sensitive (loss of life), **K** conspiracy load, **S** live political dispute, **G** image rights may be hard (guess).
+
+| # | Year | Spine | Title | 3D scene | Risk |
+|---|---|---|---|---|---|
+| 1 | 1989 | M | How the Berlin Wall Worked, and How It Opened | border strip cutaway (Blender) | H |
+| 2 | 1962 | D | Thirteen Days: How Close Was Nuclear War? | Cuba and blockade map (Three) |  |
+| 3 | 1986 | M | Chernobyl: What Went Wrong That Night? | reactor cutaway (Blender) | H |
+| 4 | 1914 | Z | One Wrong Turn? The Sarajevo Assassination | route model (Three) | H |
+| 5 | 1912 | M | Why Couldn't the Titanic Stay Afloat? | watertight compartments (Blender) | H |
+| 6 | 1963 | K | Dallas 1963: What Does the Evidence Show? | Dealey Plaza model, restrained (Blender) | H K G |
+| 7 | 1969 | M | How Did Humans Reach the Moon and Get Back? | mission trajectory (Three) | K |
+| 8 | 2001 | M | Why Did the Twin Towers Fall? | structural cutaway (Blender) | H K G |
+| 9 | 1972 | Z | Watergate: From a Taped Door to a Resignation | building model and event chain (Blender + Three) |  |
+| 10 | 1941 | D | Pearl Harbor: How Were the Warnings Missed? | island map, radar (Three) | H |
+| 11 | 1944 | M | D-Day: How Do You Fool an Army? | deception plan map (Three) | H |
+| 12 | 1940 | M | Dunkirk: How Did an Army Escape? | harbour and beach model (Blender) | H |
+| 13 | 1948 | M | The Berlin Airlift: Feeding a City From the Sky | air corridors (Three) |  |
+| 14 | 1903 | M | How Did the First Powered Airplane Fly? | aircraft model (Blender) |  |
+| 15 | 1917 | Z | How Did the Russian Revolution Happen? | Petrograd map (Three) | H S |
+| 16 | 1918 | M | How Did the 1918 Flu Cross the World? | spread map (Three) | H |
+| 17 | 1929 | M | The 1929 Crash: How Does a Market Collapse? | market mechanism model (Blender) |  |
+| 18 | 1933 | Z | How Did Germany's Democracy Become a Dictatorship? | parliament diagram, step by step (Three) | H |
+| 19 | 1942 | M | The Manhattan Project: A Secret Network of Cities | site map (Three) | H |
+| 20 | 1943 | M | How Did Codebreakers Read Enigma? | rotor mechanism (Blender) |  |
+| 21 | 1945 | D | Hiroshima: How Was the Decision Made? | decision chain, map; no blast dramatisation (Three) | H S |
+| 22 | 1947 | Z | The Partition of India: How Do You Draw a Border? | border map (Three) | H S |
+| 23 | 1949 | Z | How Did China Become a Communist State? | civil war map (Three) | H S |
+| 24 | 1950 | Z | Why Is Korea Still Divided? | front line map (Three) | H S |
+| 25 | 1953 | K | Iran 1953: What Do the Declassified Files Say? | Tehran map (Three) | S |
+| 26 | 1956 | Z | The Suez Crisis: A Canal That Shook Empires | canal model (Blender) | S |
+| 27 | 1957 | M | Sputnik: Why Did One Small Satellite Cause Alarm? | satellite and orbit (Blender) |  |
+| 28 | 1961 | M | Gagarin's Flight: How Did Vostok Work? | capsule cutaway (Blender) |  |
+| 29 | 1961 | Z | Bay of Pigs: How Did the Invasion Fail? | coast map (Three) | H S |
+| 30 | 1965 | Z | How Did the US Get Deep Into Vietnam? | troop build-up map (Three) | H S |
+| 31 | 1968 | D | Prague Spring: The Night the Tanks Arrived | Prague map (Three) | H G |
+| 32 | 1970 | M | Apollo 13: How Do You Fix a Spacecraft in Flight? | module cutaway (Blender) |  |
+| 33 | 1973 | Z | The 1973 Oil Shock: Why Did Fuel Run Short? | oil flow map (Three) | S |
+| 34 | 1973 | K | Chile 1973: How Did the Government Fall? | capital map (Three) | H S |
+| 35 | 1975 | D | The Fall of Saigon: The Last Flights Out | evacuation model (Blender) | H G |
+| 36 | 1979 | Z | The Iranian Revolution: How Did the Shah Fall? | event chain map (Three) | H S |
+| 37 | 1979 | Z | Why Did the Soviet Union Enter Afghanistan? | terrain map (Three) | H S |
+| 38 | 1980 | Z | Solidarity: How Did a Strike Challenge a Regime? | shipyard model (Blender) |  |
+| 39 | 1983 | K | The Night a False Alarm Could Have Started a War | early warning system (Three) |  |
+| 40 | 1986 | M | Challenger: Why Did a Small Seal Matter? | seal and joint cutaway (Blender) | H |
+| 41 | 1989 | K | Tiananmen 1989: What Is Known? | square map (Three) | H S G |
+| 42 | 1990 | Z | How Did South Africa End Apartheid? | timeline and map (Three) | S |
+| 43 | 1991 | Z | How Did the Soviet Union Disappear? | republics breaking away map (Three) | S |
+| 44 | 1994 | Z | Rwanda 1994: Why Wasn't It Stopped? | decision chain, map; no violence scenes (Three) | H S |
+| 45 | 2000 | M | The Kursk: What Happened Under the Sea? | submarine cutaway (Blender) | H G |
+| 46 | 2003 | K | Iraq 2003: Where Did the Intelligence Fail? | claim and evidence file (Three) | H S |
+| 47 | 2008 | M | 2008: How Did Home Loans Shake the World? | credit chain model (Blender) | S |
+| 48 | 2011 | M | Fukushima: How Did a Wave Defeat a Power Plant? | plant cutaway (Blender) | H G |
+| 49 | 2011 | D | The bin Laden Raid: What Is Documented? | compound model (Blender) | H S G |
+| 50 | 2014 | K | MH370: What Do the Clues Actually Tell Us? | satellite signal arcs (Three) | H K |
+
+Order: the first 8 favour topics that looked strong in the demand sample and strong visual mechanisms (not measured); heavy files (JFK #6, 9/11 #8) come once the pipeline works. The rest is roughly chronological. Reorder after 8 videos using YouTube Studio data.
+Deliberately excluded (proposal): ongoing wars and fresh 2015-2026 political events (unsettled sources, ad and side-taking risk), so the list ends in 2014; add if the user wants.
+
+## Status (2026-11-30)
+Set up: rules, style, 50 topics. No production. **Video 1 = #1 Berlin Wall** started 2026-11-30; handoff in `DEVAM.md`.

@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;display:grid;grid-template:540px 540px/960px 960px;overflow:hidden}
+section{position:relative;width:960px;height:540px;overflow:hidden;outline:2px solid #000}
+.tag{position:absolute;left:18px;top:14px;font:700 15px Consolas;letter-spacing:2px;background:#e8dcb8;color:#222;padding:4px 10px;z-index:5}
+.desk{background:radial-gradient(circle at 40% 30%,#2f473f,#17241f)}
+.card{position:absolute;background:#efe6cc;box-shadow:0 12px 26px #0009;color:#1d1b17}
+.tape{position:absolute;width:120px;height:32px;background:#d9c98ecc;z-index:3}
+.ph{position:absolute;width:524px;background:#f6f2e8;padding:12px 12px 36px;box-shadow:0 14px 30px #000a}
+.ph img{display:block}
+small{font:12px Consolas;color:#444}
+h1{font:700 44px Bahnschrift;letter-spacing:1px}
+.lab{position:absolute;font:700 22px Bahnschrift;background:#efe6cc;color:#1d1b17;padding:3px 12px}
+.chalk{fill:none;stroke:#f2efe4;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+text{font-family:'Ink Free';font-weight:700;fill:#f2efe4;font-size:34px}
+</style>
+<!-- 1 board -->
+<section style="background:#14181a"><div class="tag">BOARD</div>
+<svg width="960" height="540" viewBox="0 0 960 540">
+<filter id="w"><feTurbulence baseFrequency=".04" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+<g filter="url(#w)">
+<text x="480" y="105" text-anchor="middle" style="font-size:44px">What does all of this depend on?</text>
+<g class="chalk"><rect x="60" y="220" width="170" height="110"/><rect x="300" y="220" width="170" height="110"/><rect x="540" y="220" width="170" height="110"/>
+<path d="M240 275h48m-14-11l14 11-14 11M480 275h48m-14-11l14 11-14 11M720 275h48m-14-11l14 11-14 11"/>
+<rect x="780" y="220" width="130" height="110" style="stroke:#e0503c;stroke-dasharray:12 12"/></g>
+<text x="145" y="287" text-anchor="middle">barrier</text><text x="385" y="287" text-anchor="middle">alarm</text><text x="625" y="287" text-anchor="middle">guard</text>
+<text x="845" y="290" text-anchor="middle" style="fill:#e0503c;font-size:40px">order?</text>
+<path class="chalk" style="stroke:#e0503c" d="M770 352q75 26 150-4"/>
+</g></svg></section>
+<!-- 2 collage -->
+<section class="desk"><div class="tag">COLLAGE</div>
+<div class="ph" style="left:60px;top:70px;transform:rotate(-2.5deg)"><img src="../foto/H01.jpg" width="500"><small>East Berlin press conference, 9 November 1989<br>Bundesarchiv / Lehmann · CC BY-SA 3.0 DE</small></div>
+<div class="tape" style="left:250px;top:56px;transform:rotate(3deg)"></div>
+<svg style="position:absolute;left:0;top:0;z-index:4" width="960" height="540"><ellipse cx="455" cy="157" rx="105" ry="55" fill="none" stroke="#c4321f" stroke-width="5" transform="rotate(-6 455 157)"/></svg>
+<div class="card" style="left:565px;top:232px;width:360px;padding:24px 26px;transform:rotate(2deg)">
+<div style="font:700 14px Consolas;color:#a22a1a">PRESS CONFERENCE · ABOUT 18:53</div>
+<p style="font:25px/1.45 'Courier New';font-weight:700;margin-top:12px">“That comes into effect, according to my information, <span style="background:#f2c14e">immediately, without delay</span>.”</p>
+<small>Schabowski · CWIHP translation</small></div></section>
+<!-- 3 model -->
+<section><img src="model.png" width="960"><div class="tag">3D MODEL (BLENDER)</div>
+<div class="lab" style="left:40px;top:340px">EAST BERLIN</div><div class="lab" style="right:30px;top:140px">WEST</div>
+<div class="lab" style="left:150px;top:290px">inner wall</div><div class="lab" style="left:410px;top:44px">watchtower</div>
+<div class="lab" style="left:575px;top:140px">raked sand</div>
+<small style="position:absolute;right:16px;bottom:12px;color:#ddd">model reconstruction, late 1980s, simplified</small></section>
+<!-- 4 title / clock -->
+<section class="desk"><div class="tag">CLOCK + FILE CARD</div>
+<div class="card" style="left:130px;top:95px;width:700px;height:330px;padding:34px 44px;transform:rotate(-1deg)">
+<div style="font:700 16px Consolas;color:#a22a1a;letter-spacing:3px">FILE 01 · BERLIN · 9 NOVEMBER 1989</div>
+<div style="font:700 150px Bahnschrift;margin-top:8px">22:42</div>
+<h1 style="font-size:34px">West German TV: “the gates in the Wall are wide open”</h1>
+<div style="position:absolute;right:30px;top:90px;font:700 38px Bahnschrift;color:#c4321f;border:5px solid #c4321f;padding:6px 16px;transform:rotate(9deg)">NOT YET</div></div></section>

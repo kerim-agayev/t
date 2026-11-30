@@ -2,6 +2,9 @@
 
 Bu depo 2026-11-26/27 çalışmasının tamamı. Başka bilgisayardaki Claude Code buradan aynen devam edebilsin diye yazıldı.
 
+## Language (user, 2026-11-30)
+Talk to the user **only in Turkish** (short). Write **everything else in English** to save tokens: .md files (CLAUDE.md, DEVAM.md, research, script, package notes), code and comments, commit messages, memory, agent prompts. Translate an older Turkish file only when rewriting it anyway. Overrides older notes.
+
 ## Amaç ve kullanıcı tercihleri
 - Hedef: YouTube kanalı. **Tarz ve niş seçildi (2026-11-27), aşağıdaki "Kanal" bölümü.** Önceki klasörler deneme çalışmaları.
 - Kullanıcıyla Türkçe ve **kısa** cevap. **En az token** ile en iyi sonuç. Video dili İngilizce.
@@ -19,13 +22,14 @@ uv venv -p 3.13 && uv pip install -r requirements.txt                  # bir kez
 ```
 Sonra Claude Code'u `t/` klasöründe aç ve yaz: ne istiyorsan (ses değiştirme adımları: `kanal/001-black-holes/SESLENDIRME.md`). Yeni video için sıra: bu dosya → `hikaye-senaryo` skill'i → `STIL_REHBERI.md`.
 
-## Altı kanal
+## Yedi kanal
 - **Kanal 1 = `kanal/`** (aşağıdaki "Kanal" bölümü, Chalk Orbit): kullanıcı buna bu bilgisayardaki oturumda devam ediyor.
 - **Kanal 2 = `kanal_2/`**: evde ayrı bir kanal için; talimatlar `kanal_2/CLAUDE.md`. 
 - **Kanal 3 = `kanal_3/`**: "zor sanılan, kolay fikirler" (oyun teorisi, ekonomi, bilim); 50 konu ve talimatlar `kanal_3/CLAUDE.md`.
 - **Kanal 4 = `kanal_4/`**: haftanın en önemli olayı, haftalık araştırma; ilk video Riemann hipotezi; talimatlar `kanal_4/CLAUDE.md`.
 - **Kanal 5 = `kanal_5/`**: tarihin zekice makineleri, Three.js ile 3D; 50 konu ve talimatlar `kanal_5/CLAUDE.md`.
 - **Kanal 6 = `kanal_6/`**: her gün gördüğün şeyler neden böyle (Vox tarzı kolaj, ElevenLabs, 5-10 dk); onaylı 50 konu `kanal_6/CLAUDE.md`, video 1 görevi `kanal_6/VIDEO_1_PROMPT.md`.
+- **Kanal 7 = `kanal_7/`**: 1900-2026 büyük siyasi olaylar, "dosya masası" tarzı (tahta + gerçek belge kolajı + Three.js/Blender maket); 50 konu ve talimatlar `kanal_7/CLAUDE.md`.
 - Klasörler birbirinin dosyasını değiştirmez.
 - **Katı kurallar (doğru bilgi, ses-görüntü uyumu, gömülü altyazı yok, haklar, onay):** her kanalın `CLAUDE.md` başında, kanal 1 için `kanal/CLAUDE.md`. Video işine başlamadan o dosyayı oku; istisnasız uygula.
 
