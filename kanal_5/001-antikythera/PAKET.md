@@ -27,7 +27,6 @@ On the machine: solid bronze = a part that survives (redrawn by us; surviving wh
 Pale blue = reconstruction from published work
 Dashed = a guess, a proposal, or something still debated
 All 3D models are our own simplified drawings made in code, not museum scans. Gear tooth counts and turning ratios follow the published values; spacing, shapes, the case and surfaces are schematic. Teeth are drawn evenly spaced, and dark marks were added to show turning. Of the proposed planet gears, only Venus and Mercury are drawn. Grey gears are teaching sketches; the simulation sketch exaggerates the errors.
-Narration is an AI-generated voice.
 
 CHAPTERS
 0:00 What was it?

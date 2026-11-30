@@ -14,7 +14,7 @@ No exceptions; they override older notes. Never hide a check you could not do; t
 4. **Honest delivery.** Never claim a check you did not do. You cannot listen or watch in real time: say so and list unchecked items; the user watches the whole video before publishing. Title, thumbnail and description promise nothing the video lacks. Report errors found after publishing with a proposed fix.
 5. **Subtitles.** Never burn subtitles into long videos; only `altyazi.srt`. Keep the bottom 15% free of important content.
 6. **Rights, safety, approval.** Known licence for every image, music, sound, font, 3D model; attribution in `PAKET.md`; if unclear, do not use. No faked photos or documents. No unverified accusations; no health, investment or legal advice. Publish checklist includes checking YouTube's altered/synthetic content rule that day. Two approval gates: no ElevenLabs audio and no video without approval; query credit first. Video files go to GitHub only on explicit request. One heavy job at a time on this PC; do not touch other sessions' processes or folders.
-- No production notes in narration, on-screen text, subtitles or thumbnail ("made with AI/Claude"), and do not suggest them.
+- No production notes in narration, on-screen text, subtitles or thumbnail ("made with AI/Claude"), and do not suggest them. See the last section (no teasers, no AI notes).
 
 ## Sensitive events (channel 7, on top of the strict rules)
 - No bodies, wounded, executions, falling people, or dramatised moment of impact or shooting (real images, drawings or 3D). Casualties as plain numbers and maps.
@@ -104,3 +104,10 @@ Deliberately excluded (proposal): ongoing wars and fresh 2015-2026 political eve
 
 ## Status (2026-11-30)
 Set up: rules, style, 50 topics. No production. **Video 1 = #1 Berlin Wall** started 2026-11-30; handoff in `DEVAM.md`.
+
+## No next-video teasers, no AI notes (user, 2026-11-30; all channels)
+Overrides older notes, including any "bridge to the next video" line in story rules, skills or prompt files.
+- Never announce an upcoming video: no "Next time...", "In the next video...", next-topic card, silhouette or question in narration, on-screen text, subtitles, thumbnail, description or pinned comment. End on the main sentence and/or a question to the viewer. YouTube end screens linking already published videos are fine.
+- Never say that a video was made, written, voiced or illustrated with AI (Claude, ElevenLabs, image models etc.): not in narration, on-screen text, subtitles, thumbnail, title, description, tags or pinned comment, and do not suggest it. Facts that are the topic itself (e.g. a model named in a news story) stay.
+- YouTube's altered/synthetic content disclosure is a Studio setting, not video text: keep it in the `PAKET.md` publish checklist and check the rule on publish day.
+- Do not re-render or trim finished videos unless the user asks.

@@ -47,7 +47,6 @@ Cecil Adams, The Straight Dope, on falling cats: https://www.straightdope.com/21
 
 Vnuk et al. (2004), Feline high-rise syndrome: 119 cases, J Feline Med Surg 6: 305-312 (abstract): https://doi.org/10.1016/j.jfms.2003.07.001
 
-Narration uses a synthetic voice.
 ```
 Etiketler: survivorship bias, Abraham Wald, planes that came back, where to add armor, cognitive bias, critical thinking, statistics, world war 2 story, mind traps
 

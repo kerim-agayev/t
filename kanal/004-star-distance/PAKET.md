@@ -37,7 +37,6 @@ https://en.wikipedia.org/wiki/Astronomical_unit
 https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_factsheet
 https://www.cosmos.esa.int/web/gaia/dr3
 
-Narration uses a synthetic voice.
 ```
 Etiketler: parallax, how far are the stars, star distance, Bessel, astronomy, Gaia, space, science explained
 

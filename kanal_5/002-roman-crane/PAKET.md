@@ -23,7 +23,6 @@ HOW TO READ THE PICTURES
 All 3D scenes are our own simplified drawings made in code. The crane is a reconstruction: its parts follow Vitruvius' written description, and the 5 rope strands and 12:1 wheel follow J. J. Coulton's literal reading of a relief from the Tomb of the Haterii (not copied here). Sizes, rope layout, figures and speeds are ours. Pulleys are drawn side by side for clarity.
 Force and distance figures assume no friction. Capacity figures are modern estimates. "Tons" means metric tons.
 The dashed rig at Trajan's Column is our sketch of the idea of a lifting device, not Lynne Lancaster's design.
-Narration is an AI-generated voice.
 
 CHAPTERS
 0:00 The walking machine

@@ -72,7 +72,7 @@ Talk to the user **only in Turkish** (short). Write **everything else in English
 | S | Toplum | tek kişinin küçük kuralı → ama herkes yaparsa → büyük sonuç → gerçek örnek ve model sınırı |
 | G | Gerçek mi? | meşhur anlatı sahnesi → çatlak → ne oldu → bugün ne biliyoruz |
 
-Her videoda: ilk 30 saniyede izleyicinin kendi cevabı; bölümler "ama / bu yüzden" ile bağlı; 45-60 saniyede bir tahmin, ters köşe veya mekân değişimi; açılan her soru kapanır; bitişte tek cümle + izleyiciye soru + sıradaki videoya köprü; skill'deki denetim araçlarından geçir.
+Her videoda: ilk 30 saniyede izleyicinin kendi cevabı; bölümler "ama / bu yüzden" ile bağlı; 45-60 saniyede bir tahmin, ters köşe veya mekân değişimi; açılan her soru kapanır; bitişte tek cümle + izleyiciye soru; skill'deki denetim araçlarından geçir.
 
 ## Doğruluk kuralları (bu nişin en büyük riski)
 - Her deney için **özgün makale + tekrar/eleştiri** ara. Tartışmalıysa videoda söyle; bu kanalın farkı olsun.
@@ -169,5 +169,9 @@ uv venv -p 3.13 && uv pip install -r requirements.txt     # bir kez
 ## Oturum devri (kullanıcı, 2026-11-29; tüm kanallar)
 Oturum şişmesin: aşama bitince, ağır aşama başlamadan veya konuşma uzayınca **kendin** `../.claude/skills/oturum-devri/SKILL.md` skill'ini uygula: kanal klasörüne `DEVAM.md` yaz, kullanıcıya `/clear` sonrası yapıştıracağı promptu ver. Klasörde `DEVAM.md` varsa işe onu okuyarak başla.
 
-## Videoda yapım notu yok (kullanıcı, 2026-11-30; tüm kanallar)
-Videoya (anlatım, ekran yazısı, altyazı, kapak) "bu video Claude / yapay zekâ yardımıyla hazırlandı" gibi yapımla ilgili cümle koyma; böyle cümle önerme de. Konunun kendisi olan olgular (ör. haberde adı geçen model) anlatılır. YouTube'un yapay içerik beyanı kontrolü `PAKET.md` listesinde kalır.
+## No next-video teasers, no AI notes (user, 2026-11-30; all channels)
+Overrides older notes, including any "bridge to the next video" line in story rules, skills or prompt files.
+- Never announce an upcoming video: no "Next time...", "In the next video...", next-topic card, silhouette or question in narration, on-screen text, subtitles, thumbnail, description or pinned comment. End on the main sentence and/or a question to the viewer. YouTube end screens linking already published videos are fine.
+- Never say that a video was made, written, voiced or illustrated with AI (Claude, ElevenLabs, image models etc.): not in narration, on-screen text, subtitles, thumbnail, title, description, tags or pinned comment, and do not suggest it. Facts that are the topic itself (e.g. a model named in a news story) stay.
+- YouTube's altered/synthetic content disclosure is a Studio setting, not video text: keep it in the `PAKET.md` publish checklist and check the rule on publish day.
+- Do not re-render or trim finished videos unless the user asks.

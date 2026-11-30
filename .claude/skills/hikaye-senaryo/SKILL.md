@@ -52,7 +52,7 @@ Uyan yoksa biçimleri karıştır veya yenisini kur. "Yanlış inanç" yalnız k
 - **Somut önce**, terim sonra. Duygu sıfatla değil olayla.
 - **Zirve** sondan önce ve görsel; mümkünse giriş görüntüsüne dön.
 - **Süs testi:** ana fikre hizmet etmeyen ilginç ayrıntıyı sil.
-- **Bitiş:** ana cümle bir kez, izleyiciye soru veya sıradaki videoya köprü; uzun teşekkür ve abone çağrısı yok.
+- **Bitiş:** ana cümle bir kez, izleyiciye soru; sıradaki videoyu duyurma; uzun teşekkür ve abone çağrısı yok.
 - **Doğruluk:** olay, söz, sayı uydurma.
 
 ## Teknik kutusu (kaynak ve sınır: references/arastirma.md)

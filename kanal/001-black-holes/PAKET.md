@@ -41,7 +41,6 @@ https://lss.fnal.gov/archive/openaccess/The_Event_Horizon_Telescope_Collaboratio
 https://en.wikipedia.org/wiki/TON_618
 https://svs.gsfc.nasa.gov/15120
 
-Narration uses a synthetic voice.
 ```
 Etiketler: black holes, space, astronomy, how big is a black hole, TON 618, Sagittarius A*, M87, primordial black holes, science explained
 

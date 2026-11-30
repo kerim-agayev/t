@@ -24,7 +24,7 @@
 - Motion (walking, rope run, windlass, crowbar) cannot be checked from stills; check it in the draft and final video.
 - Lancaster 1999: publisher abstract only. Trimble 2018: only as quoted in Different Visions. Pierattini and the Mechanical Turk source: abstracts only. Heron not read directly.
 - ElevenLabs credit on 11-29: 16,056 left; video 2 needs 6,784 characters. Later work (video 3, other channels) may have used some: query again.
-- `PAKET.md` description has "Narration is an AI-generated voice." The new no-production-note rule lists video elements only; ask the user whether to keep the line.
+- **Before any ElevenLabs voice:** remove the closing teaser `Close_3` ("Next time: a chess-playing machine...") from `sahneler.py` and its chess-board picture, then rebuild script docs, timeline, `altyazi.srt`, chapters and character count (user rule 2026-11-30, end of `CLAUDE.md`). The AI-voice line in `PAKET.md` is already removed.
 - Downloaded source texts were in an old scratchpad and may be gone; links are in `ARASTIRMA.md`.
 
 ## Rules
