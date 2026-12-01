@@ -1,0 +1,983 @@
+{
+ "kip": "final",
+ "sure": 929.4,
+ "sahneler": [
+  {
+   "ad": "S1",
+   "bas": 0.0,
+   "son": 51.8
+  },
+  {
+   "ad": "S2",
+   "bas": 51.8,
+   "son": 125.066667
+  },
+  {
+   "ad": "S3",
+   "bas": 125.066667,
+   "son": 200.066667
+  },
+  {
+   "ad": "S4",
+   "bas": 200.066667,
+   "son": 257.0
+  },
+  {
+   "ad": "S5",
+   "bas": 257.0,
+   "son": 328.733333
+  },
+  {
+   "ad": "S6",
+   "bas": 328.733333,
+   "son": 396.066667
+  },
+  {
+   "ad": "S7",
+   "bas": 396.066667,
+   "son": 468.666667
+  },
+  {
+   "ad": "S8",
+   "bas": 468.666667,
+   "son": 498.2
+  },
+  {
+   "ad": "S9",
+   "bas": 498.2,
+   "son": 557.733333
+  },
+  {
+   "ad": "S10",
+   "bas": 557.733333,
+   "son": 620.933333
+  },
+  {
+   "ad": "S11",
+   "bas": 620.933333,
+   "son": 668.266667
+  },
+  {
+   "ad": "S12",
+   "bas": 668.266667,
+   "son": 714.0
+  },
+  {
+   "ad": "S13",
+   "bas": 714.0,
+   "son": 776.333333
+  },
+  {
+   "ad": "S14",
+   "bas": 776.333333,
+   "son": 889.0
+  },
+  {
+   "ad": "S15",
+   "bas": 889.0,
+   "son": 929.4
+  }
+ ],
+ "cumleler": [
+  {
+   "id": "S1_0",
+   "sahne": "S1",
+   "i": 0,
+   "bas": 0.45,
+   "son": 7.89,
+   "ara": 0,
+   "metin": "On the twenty-fifth of July, 1945, President Harry Truman wrote in his diary about a new weapon."
+  },
+  {
+   "id": "S1_1",
+   "sahne": "S1",
+   "i": 1,
+   "bas": 8.19,
+   "son": 18.66,
+   "ara": 0,
+   "metin": "He had told his Secretary of War to use it so that, in his words, \"military objectives and soldiers and sailors are the target and not women and children.\""
+  },
+  {
+   "id": "S1_2",
+   "sahne": "S1",
+   "i": 2,
+   "bas": 18.96,
+   "son": 26.32,
+   "ara": 0,
+   "metin": "The same date is typed at the top of an order to General Carl Spaatz, who commanded the Army's strategic air forces."
+  },
+  {
+   "id": "S1_3",
+   "sahne": "S1",
+   "i": 3,
+   "bas": 26.62,
+   "son": 32.3,
+   "ara": 0,
+   "metin": "It names four targets: Hiroshima, Kokura, Niigata and Nagasaki."
+  },
+  {
+   "id": "S1_4",
+   "sahne": "S1",
+   "i": 4,
+   "bas": 32.6,
+   "son": 39.72,
+   "ara": 0,
+   "metin": "The President did not sign it. The approval it cites is that of the Secretary of War and the Army's Chief of Staff."
+  },
+  {
+   "id": "S1_5",
+   "sahne": "S1",
+   "i": 5,
+   "bas": 40.02,
+   "son": 45.34,
+   "ara": 0,
+   "metin": "Twelve days later, the first of the atomic bombs fell on one of those four cities."
+  },
+  {
+   "id": "S1_6",
+   "sahne": "S1",
+   "i": 6,
+   "bas": 45.64,
+   "son": 51.39,
+   "ara": 0,
+   "metin": "So how was that decision actually made? Follow the paper, and watch who is in the room."
+  },
+  {
+   "id": "S2_0",
+   "sahne": "S2",
+   "i": 0,
+   "bas": 52.175,
+   "son": 56.505,
+   "ara": 0,
+   "metin": "The weapon came out of a secret programme called the Manhattan Project."
+  },
+  {
+   "id": "S2_1",
+   "sahne": "S2",
+   "i": 1,
+   "bas": 56.805,
+   "son": 64.635,
+   "ara": 0,
+   "metin": "By the summer of 1944, more than a hundred and twenty-five thousand people were working on it, at sites far apart."
+  },
+  {
+   "id": "S2_2",
+   "sahne": "S2",
+   "i": 2,
+   "bas": 64.935,
+   "son": 73.055,
+   "ara": 0,
+   "metin": "They were pursuing two designs: a uranium bomb of the gun type, and a plutonium bomb that worked by implosion."
+  },
+  {
+   "id": "S2_3",
+   "sahne": "S2",
+   "i": 3,
+   "bas": 73.355,
+   "son": 78.055,
+   "ara": 0,
+   "metin": "In the planning papers they have nicknames: Little Boy, and Fat Man."
+  },
+  {
+   "id": "S2_4",
+   "sahne": "S2",
+   "i": 4,
+   "bas": 78.355,
+   "son": 84.765,
+   "ara": 0,
+   "metin": "Where would the first one go? As early as May 1943, a policy committee discussed it."
+  },
+  {
+   "id": "S2_5",
+   "sahne": "S2",
+   "i": 5,
+   "bas": 85.065,
+   "son": 96.205,
+   "ara": 0,
+   "metin": "It favoured Japanese warships at Truk, where a dud would be hard to recover. It turned away from Germany, judging that the Germans were more likely to learn from a failed bomb."
+  },
+  {
+   "id": "S2_6",
+   "sahne": "S2",
+   "i": 6,
+   "bas": 96.505,
+   "son": 109.705,
+   "ara": 0,
+   "metin": "In April 1945, President Roosevelt died, and Harry Truman, now President, was briefed on the project by Secretary of War Henry Stimson and General Leslie Groves, who ran it."
+  },
+  {
+   "id": "S2_7",
+   "sahne": "S2",
+   "i": 7,
+   "bas": 110.005,
+   "son": 119.225,
+   "ara": 0,
+   "metin": "Groves brought a report. As the National Security Archive quotes it: \"The target is and was always expected to be Japan.\""
+  },
+  {
+   "id": "S2_8",
+   "sahne": "S2",
+   "i": 8,
+   "bas": 119.525,
+   "son": 124.675,
+   "ara": 0,
+   "metin": "Historians still argue over whether Truman ever truly reopened that assumption."
+  },
+  {
+   "id": "S3_0",
+   "sahne": "S3",
+   "i": 0,
+   "bas": 125.4417,
+   "son": 130.2817,
+   "ara": 0,
+   "metin": "Two weeks later, on the tenth and eleventh of May, a Target Committee met."
+  },
+  {
+   "id": "S3_1",
+   "sahne": "S3",
+   "i": 1,
+   "bas": 130.5817,
+   "son": 142.8017,
+   "ara": 0,
+   "metin": "A survey put before it looked for important targets in urban areas more than three miles across, which a blast could damage badly, and which would probably still be untouched by August."
+  },
+  {
+   "id": "S3_2",
+   "sahne": "S3",
+   "i": 2,
+   "bas": 143.1017,
+   "son": 145.8917,
+   "ara": 0,
+   "metin": "The Air Forces would be asked to reserve them."
+  },
+  {
+   "id": "S3_3",
+   "sahne": "S3",
+   "i": 3,
+   "bas": 146.1917,
+   "son": 152.2017,
+   "ara": 0,
+   "metin": "First on the recommended list was Kyoto, the former capital, a city of a million people."
+  },
+  {
+   "id": "S3_4",
+   "sahne": "S3",
+   "i": 4,
+   "bas": 152.5017,
+   "son": 160.8217,
+   "ara": 0,
+   "metin": "Second was Hiroshima: \"an important army depot and port of embarkation in the middle of an urban industrial area.\""
+  },
+  {
+   "id": "S3_5",
+   "sahne": "S3",
+   "i": 5,
+   "bas": 161.1217,
+   "son": 167.2017,
+   "ara": 0,
+   "metin": "The same entry notes that nearby hills were likely to focus the blast and increase the damage."
+  },
+  {
+   "id": "S3_6",
+   "sahne": "S3",
+   "i": 6,
+   "bas": 167.5017,
+   "son": 170.9017,
+   "ara": 0,
+   "metin": "Yokohama and the Kokura arsenal completed the four."
+  },
+  {
+   "id": "S3_7",
+   "sahne": "S3",
+   "i": 7,
+   "bas": 171.2017,
+   "son": 181.7717,
+   "ara": 0,
+   "metin": "The committee also agreed that psychological factors mattered greatly. One aim was to make the first use spectacular enough for the world to recognise the weapon."
+  },
+  {
+   "id": "S3_8",
+   "sahne": "S3",
+   "i": 8,
+   "bas": 182.0717,
+   "son": 195.3717,
+   "ara": 0,
+   "metin": "And it agreed that, for the first use, any small, strictly military objective should sit inside a much larger area open to blast damage, so the bomb would not be wasted by poor aim."
+  },
+  {
+   "id": "S3_9",
+   "sahne": "S3",
+   "i": 9,
+   "bas": 195.6717,
+   "son": 199.6417,
+   "ara": 0,
+   "metin": "Keep that sentence in mind. And keep the name Kyoto."
+  },
+  {
+   "id": "S4_0",
+   "sahne": "S4",
+   "i": 0,
+   "bas": 200.4417,
+   "son": 206.5317,
+   "ara": 0,
+   "metin": "At the end of May, a different group sat down: the Interim Committee, chaired by Stimson."
+  },
+  {
+   "id": "S4_1",
+   "sahne": "S4",
+   "i": 1,
+   "bas": 206.8317,
+   "son": 217.2317,
+   "ara": 0,
+   "metin": "Four scientists advised it, among them Robert Oppenheimer and Enrico Fermi. General George Marshall, the Army's Chief of Staff, was there too."
+  },
+  {
+   "id": "S4_2",
+   "sahne": "S4",
+   "i": 2,
+   "bas": 217.5317,
+   "son": 223.9417,
+   "ara": 0,
+   "metin": "After much discussion, the minutes record Stimson's conclusion, on which there was general agreement."
+  },
+  {
+   "id": "S4_3",
+   "sahne": "S4",
+   "i": 3,
+   "bas": 224.2417,
+   "son": 237.1317,
+   "ara": 0,
+   "metin": "\"That we could not give the Japanese any warning; that we could not concentrate on a civilian area; but that we should seek to make a profound psychological impression on as many of the inhabitants as possible.\""
+  },
+  {
+   "id": "S4_4",
+   "sahne": "S4",
+   "i": 4,
+   "bas": 237.4317,
+   "son": 250.7917,
+   "ara": 0,
+   "metin": "James Conant, a committee member, suggested the most desirable target: a vital war plant employing many workers and closely surrounded by workers' houses. Stimson agreed."
+  },
+  {
+   "id": "S4_5",
+   "sahne": "S4",
+   "i": 5,
+   "bas": 251.0917,
+   "son": 256.5717,
+   "ara": 0,
+   "metin": "Not a civilian area, the minutes say. A factory ringed by homes."
+  },
+  {
+   "id": "S5_0",
+   "sahne": "S5",
+   "i": 0,
+   "bas": 257.375,
+   "son": 259.945,
+   "ara": 0,
+   "metin": "Not everyone inside the project agreed."
+  },
+  {
+   "id": "S5_1",
+   "sahne": "S5",
+   "i": 1,
+   "bas": 260.245,
+   "son": 269.925,
+   "ara": 0,
+   "metin": "In June, scientists in Chicago, in a report named for the physicist James Franck, warned against a surprise attack and an arms race."
+  },
+  {
+   "id": "S5_2",
+   "sahne": "S5",
+   "i": 2,
+   "bas": 270.225,
+   "son": 278.265,
+   "ara": 0,
+   "metin": "Show the weapon first, they proposed, before representatives of the United Nations, \"on the desert or a barren island.\""
+  },
+  {
+   "id": "S5_3",
+   "sahne": "S5",
+   "i": 3,
+   "bas": 278.565,
+   "son": 292.375,
+   "ara": 0,
+   "metin": "The committee's own scientific panel answered on the sixteenth: \"We can propose no technical demonstration likely to bring an end to the war; we see no acceptable alternative to direct military use.\""
+  },
+  {
+   "id": "S5_4",
+   "sahne": "S5",
+   "i": 4,
+   "bas": 292.675,
+   "son": 296.385,
+   "ara": 0,
+   "metin": "The same page admits that their colleagues were not unanimous."
+  },
+  {
+   "id": "S5_5",
+   "sahne": "S5",
+   "i": 5,
+   "bas": 296.685,
+   "son": 303.275,
+   "ara": 0,
+   "metin": "On the twenty-first, the Interim Committee recommended using the bomb as soon as possible, without warning."
+  },
+  {
+   "id": "S5_6",
+   "sahne": "S5",
+   "i": 6,
+   "bas": 303.575,
+   "son": 322.895,
+   "ara": 0,
+   "metin": "In July, the physicist Leo Szilard gathered signatures. An early version of his petition said such an attack \"could not be justified in the present circumstances,\" and that the bomb should not be used, at least not unless Japan first learned the terms and had a chance to surrender."
+  },
+  {
+   "id": "S5_7",
+   "sahne": "S5",
+   "i": 7,
+   "bas": 323.195,
+   "son": 328.325,
+   "ara": 0,
+   "metin": "The final version was dated the seventeenth. The President never saw it."
+  },
+  {
+   "id": "S6_0",
+   "sahne": "S6",
+   "i": 0,
+   "bas": 329.1083,
+   "son": 343.3383,
+   "ara": 0,
+   "metin": "Meanwhile the war had grown savage. In one March night, American firebombs burned more than sixteen square miles of Tokyo. The official death count was eighty-three thousand seven hundred and ninety-three."
+  },
+  {
+   "id": "S6_1",
+   "sahne": "S6",
+   "i": 1,
+   "bas": 343.6383,
+   "son": 355.0183,
+   "ara": 0,
+   "metin": "And an invasion was being planned. On the eighteenth of June, Truman met his military chiefs. The first landing, on the island of Kyushu, was set for the first of November."
+  },
+  {
+   "id": "S6_2",
+   "sahne": "S6",
+   "i": 2,
+   "bas": 355.3183,
+   "son": 361.5883,
+   "ara": 0,
+   "metin": "On the table were American losses, killed, wounded and missing, from earlier campaigns."
+  },
+  {
+   "id": "S6_3",
+   "sahne": "S6",
+   "i": 3,
+   "bas": 361.8883,
+   "son": 371.6883,
+   "ara": 0,
+   "metin": "Marshall's paper saw reason to believe the first thirty days on Kyushu should not cost more than the campaign for Luzon: about thirty-one thousand."
+  },
+  {
+   "id": "S6_4",
+   "sahne": "S6",
+   "i": 4,
+   "bas": 371.9883,
+   "son": 386.4483,
+   "ara": 0,
+   "metin": "The paper also called it wrong to give any estimate in numbers. And this was a figure for one month, not for the whole war. Far larger numbers have also been cited, especially after the war, and historians dispute them."
+  },
+  {
+   "id": "S6_5",
+   "sahne": "S6",
+   "i": 5,
+   "bas": 386.7483,
+   "son": 395.6283,
+   "ara": 0,
+   "metin": "The same paper added that Russia's entry might well be the decisive action pushing Japan to give in, if American forces landed."
+  },
+  {
+   "id": "S7_0",
+   "sahne": "S7",
+   "i": 0,
+   "bas": 396.4417,
+   "son": 402.1317,
+   "ara": 0,
+   "metin": "In July, Truman travelled to Potsdam, in Germany, to meet Churchill and Stalin."
+  },
+  {
+   "id": "S7_1",
+   "sahne": "S7",
+   "i": 1,
+   "bas": 402.4317,
+   "son": 407.7317,
+   "ara": 0,
+   "metin": "On the sixteenth, in the New Mexico desert, the first atomic bomb was tested."
+  },
+  {
+   "id": "S7_2",
+   "sahne": "S7",
+   "i": 2,
+   "bas": 408.0317,
+   "son": 417.7617,
+   "ara": 0,
+   "metin": "On the seventeenth, after meeting Stalin, Truman noted that the Soviets would join the war on the fifteenth of August: \"Fini Japs when that comes about.\""
+  },
+  {
+   "id": "S7_3",
+   "sahne": "S7",
+   "i": 3,
+   "bas": 418.0617,
+   "son": 429.5717,
+   "ara": 0,
+   "metin": "The next day, after discussing the test with Churchill, he wrote: \"Believe Japs will fold before Russia comes in. I am sure they will when Manhattan appears over their homeland.\""
+  },
+  {
+   "id": "S7_4",
+   "sahne": "S7",
+   "i": 4,
+   "bas": 429.8717,
+   "son": 440.1517,
+   "ara": 0,
+   "metin": "Manhattan meant the bomb. On the twenty-first the full test report arrived, and Stimson wrote that the President was \"tremendously pepped up by it.\""
+  },
+  {
+   "id": "S7_5",
+   "sahne": "S7",
+   "i": 5,
+   "bas": 440.4517,
+   "son": 456.0617,
+   "ara": 0,
+   "metin": "American codebreakers, meanwhile, were reading Japan's diplomatic cables. Tokyo hoped the Soviet Union, not yet at war with Japan, would mediate. But its foreign minister ruled out anything like unconditional surrender."
+  },
+  {
+   "id": "S7_6",
+   "sahne": "S7",
+   "i": 6,
+   "bas": 456.3617,
+   "son": 468.2817,
+   "ara": 0,
+   "metin": "In Washington, Stimson and others wanted to signal that Japan might keep its emperor. Secretary of State James Byrnes and others resisted. The assurance was left out."
+  },
+  {
+   "id": "S8_0",
+   "sahne": "S8",
+   "i": 0,
+   "bas": 469.0417,
+   "son": 473.0017,
+   "ara": 0,
+   "metin": "And Kyoto? Stimson fought to take it off the list."
+  },
+  {
+   "id": "S8_1",
+   "sahne": "S8",
+   "i": 1,
+   "bas": 473.3017,
+   "son": 484.1217,
+   "ara": 0,
+   "metin": "His diary gives one reason: such an act might leave a bitterness that would make it impossible, after the war, to reconcile Japan to America rather than to Russia."
+  },
+  {
+   "id": "S8_2",
+   "sahne": "S8",
+   "i": 2,
+   "bas": 484.4217,
+   "son": 488.4217,
+   "ara": 0,
+   "metin": "Truman agreed. Nagasaki later joined the list."
+  },
+  {
+   "id": "S8_3",
+   "sahne": "S8",
+   "i": 3,
+   "bas": 488.7217,
+   "son": 497.7817,
+   "ara": 0,
+   "metin": "That is the entry we began with. The President wrote that he and Stimson were in accord: \"The target will be a purely military one.\""
+  },
+  {
+   "id": "S9_0",
+   "sahne": "S9",
+   "i": 0,
+   "bas": 498.575,
+   "son": 509.095,
+   "ara": 0,
+   "metin": "Now back to the order. Marshall had asked for a draft. Groves, the man running the project, wrote it, and Stimson's approval was sent back from Potsdam."
+  },
+  {
+   "id": "S9_1",
+   "sahne": "S9",
+   "i": 1,
+   "bas": 509.395,
+   "son": 520.935,
+   "ara": 0,
+   "metin": "A special bomber unit, the 509th Composite Group, was to deliver its first special bomb as soon as weather allowed visual bombing, after about the third of August."
+  },
+  {
+   "id": "S9_2",
+   "sahne": "S9",
+   "i": 2,
+   "bas": 521.235,
+   "son": 529.615,
+   "ara": 0,
+   "metin": "Then comes the second paragraph: \"Additional bombs will be delivered on the above targets as soon as made ready by the project staff.\""
+  },
+  {
+   "id": "S9_3",
+   "sahne": "S9",
+   "i": 3,
+   "bas": 529.915,
+   "son": 534.185,
+   "ara": 0,
+   "metin": "One order, and it already covered further bombs on those targets."
+  },
+  {
+   "id": "S9_4",
+   "sahne": "S9",
+   "i": 4,
+   "bas": 534.485,
+   "son": 546.935,
+   "ara": 0,
+   "metin": "The next day, the Potsdam Declaration demanded the unconditional surrender of Japan's armed forces. \"The alternative for Japan,\" it said, \"is prompt and utter destruction.\""
+  },
+  {
+   "id": "S9_5",
+   "sahne": "S9",
+   "i": 5,
+   "bas": 547.235,
+   "son": 552.295,
+   "ara": 0,
+   "metin": "It mentioned no atomic bomb, no emperor, and no Soviet Union."
+  },
+  {
+   "id": "S9_6",
+   "sahne": "S9",
+   "i": 6,
+   "bas": 552.595,
+   "son": 557.335,
+   "ara": 0,
+   "metin": "Japan's prime minister apparently replied that they could only ignore it."
+  },
+  {
+   "id": "S10_0",
+   "sahne": "S10",
+   "i": 0,
+   "bas": 558.1083,
+   "son": 565.1183,
+   "ara": 0,
+   "metin": "On the island of Tinian, Little Boy was ready by the thirty-first of July. Then it waited for the weather."
+  },
+  {
+   "id": "S10_1",
+   "sahne": "S10",
+   "i": 1,
+   "bas": 565.4183,
+   "son": 569.5083,
+   "ara": 0,
+   "metin": "It was about three metres long and weighed around four tonnes."
+  },
+  {
+   "id": "S10_2",
+   "sahne": "S10",
+   "i": 2,
+   "bas": 569.8083,
+   "son": 582.2283,
+   "ara": 0,
+   "metin": "In the early hours of the sixth, a B-29 called Enola Gay, flown by Colonel Paul Tibbets, took off with it. Two more B-29s carried instruments and observers."
+  },
+  {
+   "id": "S10_3",
+   "sahne": "S10",
+   "i": 3,
+   "bas": 582.5283,
+   "son": 588.3783,
+   "ara": 0,
+   "metin": "At about a quarter past eight in the morning, Japan time, the bomb was released over Hiroshima."
+  },
+  {
+   "id": "S10_4",
+   "sahne": "S10",
+   "i": 4,
+   "bas": 588.6783,
+   "son": 605.7883,
+   "ara": 0,
+   "metin": "How many died is still an estimate. A Japanese and American research foundation gives ninety thousand to a hundred and sixty-six thousand within two to four months. The City of Hiroshima puts it at roughly a hundred and forty thousand by the end of that year."
+  },
+  {
+   "id": "S10_5",
+   "sahne": "S10",
+   "i": 5,
+   "bas": 606.0883,
+   "son": 614.5983,
+   "ara": 0,
+   "metin": "The weapons officer on board, Captain William Parsons, radioed: \"Results clearcut, successful in all respects.\""
+  },
+  {
+   "id": "S10_6",
+   "sahne": "S10",
+   "i": 6,
+   "bas": 614.8983,
+   "son": 620.5283,
+   "ara": 0,
+   "metin": "The announcement in the President's name called Hiroshima \"an important Japanese Army base.\""
+  },
+  {
+   "id": "S11_0",
+   "sahne": "S11",
+   "i": 0,
+   "bas": 621.3083,
+   "son": 632.8183,
+   "ara": 0,
+   "metin": "On the eighth, Stimson showed Truman a photograph of the destruction. The President, he wrote, mentioned the \"terrible responsibility\" it placed on them and on himself."
+  },
+  {
+   "id": "S11_1",
+   "sahne": "S11",
+   "i": 1,
+   "bas": 633.1183,
+   "son": 638.8783,
+   "ara": 0,
+   "metin": "That same day, the Soviet Union declared war on Japan, effective the ninth."
+  },
+  {
+   "id": "S11_2",
+   "sahne": "S11",
+   "i": 2,
+   "bas": 639.1783,
+   "son": 651.1683,
+   "ara": 0,
+   "metin": "And on the ninth, another B-29, Bockscar, carried the plutonium bomb, Fat Man. The first target was Kokura. The bomb fell on Nagasaki."
+  },
+  {
+   "id": "S11_3",
+   "sahne": "S11",
+   "i": 3,
+   "bas": 651.4683,
+   "son": 657.7183,
+   "ara": 0,
+   "metin": "Estimates of the dead there, within two to four months, run from sixty to eighty thousand."
+  },
+  {
+   "id": "S11_4",
+   "sahne": "S11",
+   "i": 4,
+   "bas": 658.0183,
+   "son": 667.8583,
+   "ara": 0,
+   "metin": "That night, Truman told the nation by radio that Hiroshima was a military base, chosen to avoid, as far as possible, the killing of civilians."
+  },
+  {
+   "id": "S12_0",
+   "sahne": "S12",
+   "i": 0,
+   "bas": 668.6417,
+   "son": 675.5317,
+   "ara": 0,
+   "metin": "On the tenth, Groves reported that the next bomb would be ready after the seventeenth or eighteenth of August."
+  },
+  {
+   "id": "S12_1",
+   "sahne": "S12",
+   "i": 1,
+   "bas": 675.8317,
+   "son": 684.2317,
+   "ara": 0,
+   "metin": "The same day, according to the diary of Commerce Secretary Henry Wallace, Truman said he had given orders to stop the atomic bombing."
+  },
+  {
+   "id": "S12_2",
+   "sahne": "S12",
+   "i": 2,
+   "bas": 684.5317,
+   "son": 693.6417,
+   "ara": 0,
+   "metin": "\"He said the thought of wiping out another hundred thousand people was too horrible. He didn't like the idea of killing, as he said, all those kids.\""
+  },
+  {
+   "id": "S12_3",
+   "sahne": "S12",
+   "i": 3,
+   "bas": 693.9417,
+   "son": 702.8817,
+   "ara": 0,
+   "metin": "And on Groves's memo, General Marshall wrote by hand: \"It is not to be released over Japan without express authority from the President.\""
+  },
+  {
+   "id": "S12_4",
+   "sahne": "S12",
+   "i": 4,
+   "bas": 703.1817,
+   "son": 713.5817,
+   "ara": 0,
+   "metin": "Set the two side by side. In July: additional bombs on those targets, as soon as they are ready. In August: not without the President."
+  },
+  {
+   "id": "S13_0",
+   "sahne": "S13",
+   "i": 0,
+   "bas": 714.375,
+   "son": 727.835,
+   "ara": 0,
+   "metin": "In Tokyo, the leaders were split. In the early hours of the tenth, Emperor Hirohito backed accepting the Potsdam terms on one condition: that his powers as sovereign ruler not be harmed."
+  },
+  {
+   "id": "S13_1",
+   "sahne": "S13",
+   "i": 1,
+   "bas": 728.135,
+   "son": 733.065,
+   "ara": 0,
+   "metin": "Washington answered that the emperor would be subject to the Allied supreme commander."
+  },
+  {
+   "id": "S13_2",
+   "sahne": "S13",
+   "i": 2,
+   "bas": 733.365,
+   "son": 740.415,
+   "ara": 0,
+   "metin": "On the fourteenth, Hirohito again decided to accept. A coup attempt by army officers failed."
+  },
+  {
+   "id": "S13_3",
+   "sahne": "S13",
+   "i": 3,
+   "bas": 740.715,
+   "son": 755.065,
+   "ara": 0,
+   "metin": "At noon on the fifteenth, the country heard his recorded voice. \"The enemy,\" it said, \"has begun to employ a new and most cruel bomb.\" The broadcast did not mention the Soviet declaration of war."
+  },
+  {
+   "id": "S13_4",
+   "sahne": "S13",
+   "i": 4,
+   "bas": 755.365,
+   "son": 771.845,
+   "ara": 0,
+   "metin": "Two days later came a message to soldiers and sailors: \"Now that the Soviet Union has entered the war against us,\" to fight on would only add to the ravages of war and endanger the empire itself. That message did not mention the bomb."
+  },
+  {
+   "id": "S13_5",
+   "sahne": "S13",
+   "i": 5,
+   "bas": 772.145,
+   "son": 775.945,
+   "ara": 0,
+   "metin": "Two messages from the throne. Two emphases."
+  },
+  {
+   "id": "S14_0",
+   "sahne": "S14",
+   "i": 0,
+   "bas": 776.7083,
+   "son": 788.2583,
+   "ara": 0,
+   "metin": "Was the bomb needed? Gar Alperovitz argues that top officials saw softer terms and Soviet entry might be enough, and that rivalry with Moscow weighed heavily."
+  },
+  {
+   "id": "S14_1",
+   "sahne": "S14",
+   "i": 1,
+   "bas": 788.5583,
+   "son": 803.3683,
+   "ara": 0,
+   "metin": "Richard Frank answers that intercepted military messages showed Japan's forces preparing a last battle for the homeland, and that American leaders, far from knowing peace was at hand, had reason to expect Japan to fight on."
+  },
+  {
+   "id": "S14_2",
+   "sahne": "S14",
+   "i": 2,
+   "bas": 803.6683,
+   "son": 810.5683,
+   "ara": 0,
+   "metin": "Barton Bernstein sees ending the war quickly as the main aim, and impressing the Soviets as a bonus."
+  },
+  {
+   "id": "S14_3",
+   "sahne": "S14",
+   "i": 3,
+   "bas": 810.8683,
+   "son": 823.6183,
+   "ara": 0,
+   "metin": "On what forced the surrender, Sadao Asada stresses the atomic shock. Tsuyoshi Hasegawa argues that neither blow was a knockout, and that Soviet entry mattered more than the bombs."
+  },
+  {
+   "id": "S14_4",
+   "sahne": "S14",
+   "i": 4,
+   "bas": 823.9183,
+   "son": 840.1283,
+   "ara": 0,
+   "metin": "And who decided? In 2025 the historian Alex Wellerstein wrote that scholars have long seen Truman as far from \"the decider.\" General Groves, who ran the project, called the President's role one of noninterference."
+  },
+  {
+   "id": "S14_5",
+   "sahne": "S14",
+   "i": 5,
+   "bas": 840.4283,
+   "son": 864.9783,
+   "ara": 0,
+   "metin": "Wellerstein also argues that Truman, having saved Kyoto, more likely than not believed Hiroshima was a military base, and learned otherwise only on the eighth. That is an interpretation. Barton Bernstein and Richard Frank, among others, have suggested another: either Truman did not understand the weapon, or he deceived himself about the targets."
+  },
+  {
+   "id": "S14_6",
+   "sahne": "S14",
+   "i": 6,
+   "bas": 865.2783,
+   "son": 880.5583,
+   "ara": 0,
+   "metin": "Against it stands Truman's own handwriting that December. The most terrible decision a man ever had to make, he wrote, was made by him at Potsdam. He and Stimson had weighed it, \"but the President had to decide.\""
+  },
+  {
+   "id": "S14_7",
+   "sahne": "S14",
+   "i": 7,
+   "bas": 880.8583,
+   "son": 888.6183,
+   "ara": 0,
+   "metin": "In the same notes, he said they gave Japan fair warning, and picked cities where war work was the main industry."
+  },
+  {
+   "id": "S15_0",
+   "sahne": "S15",
+   "i": 0,
+   "bas": 889.375,
+   "son": 891.975,
+   "ara": 0,
+   "metin": "So go back to the twenty-fifth of July."
+  },
+  {
+   "id": "S15_1",
+   "sahne": "S15",
+   "i": 1,
+   "bas": 892.275,
+   "son": 901.315,
+   "ara": 0,
+   "metin": "On one page: soldiers and sailors, not women and children. On another: four cities, and further bombs on them."
+  },
+  {
+   "id": "S15_2",
+   "sahne": "S15",
+   "i": 2,
+   "bas": 901.615,
+   "son": 913.535,
+   "ara": 0,
+   "metin": "Between them stand a target list, an advisory committee, scientists who objected, a Secretary of War who spared one city, and a President whose part is still argued over."
+  },
+  {
+   "id": "S15_3",
+   "sahne": "S15",
+   "i": 3,
+   "bas": 913.835,
+   "son": 920.835,
+   "ara": 0,
+   "metin": "In the records behind this video, we found no single meeting where all of it was weighed and settled at once."
+  },
+  {
+   "id": "S15_4",
+   "sahne": "S15",
+   "i": 4,
+   "bas": 921.135,
+   "son": 927.135,
+   "ara": 0,
+   "metin": "When a decision passes through that many hands, whose is it? Put your finger on the page."
+  }
+ ]
+}

@@ -69,7 +69,7 @@ Risk: **H** sensitive (loss of life), **K** conspiracy load, **S** live politica
 | 18 | 1933 | Z | How Did Germany's Democracy Become a Dictatorship? | parliament diagram, step by step (Three) | H |
 | 19 | 1942 | M | The Manhattan Project: A Secret Network of Cities | site map (Three) | H |
 | 20 | 1943 | M | How Did Codebreakers Read Enigma? | rotor mechanism (Blender) |  |
-| 21 | 1945 | D | Hiroshima: How Was the Decision Made? | decision chain, map; no blast dramatisation (Three) | H S |
+| 21 | 1945 | D | Hiroshima: How Was the Decision Made? | decision chain, map; no blast dramatisation (**Blender**, user 2026-12-01; **very important video, 10-15 min, spectacular 3D**) | H S |
 | 22 | 1947 | Z | The Partition of India: How Do You Draw a Border? | border map (Three) | H S |
 | 23 | 1949 | Z | How Did China Become a Communist State? | civil war map (Three) | H S |
 | 24 | 1950 | Z | Why Is Korea Still Divided? | front line map (Three) | H S |

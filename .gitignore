@@ -86,3 +86,6 @@ blender/sef/katman/
 blender/sef/kare/
 # third-party transcripts: local only, public repo
 analiz/transcripts/
+kanal_7/003-hiroshima/test3d/data/
+kanal_7/003-hiroshima/test3d/out/
+kanal_7/003-hiroshima/kaynak/
