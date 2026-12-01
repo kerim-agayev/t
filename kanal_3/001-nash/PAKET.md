@@ -51,6 +51,9 @@ What might people around you change together, but never alone? Check your exampl
 - Ses: 29.11 sorgusunda iki ElevenLabs anahtarı da ücretli `starter` planındaydı.
 - Kanal adı henüz onaylanmadı.
 
+## Audio (2026-12-01)
+Loudness raised (user approved) from -21.6 to -16.0 LUFS, true peak -1.8 dBFS: audio re-encoded from sahne/ses.wav (volume=6.6dB,alimiter=limit=-2dB:level=false:latency=true:attack=5:release=60, aac 192k), video stream copied (identical hash), full decode and sentence positions rechecked; Desktop copy (videolar/kanal 3---/) updated. A new render would need this step again.
+
 ## Bilinen sınırlar
 - Süre 8:16; kanal hedefi 5-8 dk (16 sn aşım).
 - "Komşular sağdan sürüyordu" (w4) yalnız ikincil kaynaktan.

@@ -1,7 +1,7 @@
 # Publish package: video 2 (where new money comes from), 2026-11-30
 
 ## Files
-- Video: `video.mp4` (1920x1080, 30 fps, 7:27). Copy: `Desktop/videolar/kanal 3/02 - banks dont simply lend out your savings.mp4`
+- Video: `video.mp4` (1920x1080, 30 fps, 7:27). Copy: `Desktop/videolar/kanal 3---/02 - banks dont simply lend out your savings.mp4` (the user renamed the folder)
 - Thumbnail: `kapak.png` (A, "WHOSE MONEY?", 1280x720)
 - Subtitles: `altyazi.srt` (English; upload to YouTube separately, not burned in)
 
@@ -50,6 +50,12 @@ Before watching, where did you think a loan's money came from? And which of the 
 - [ ] Check YouTube's altered or synthetic content disclosure rule on publish day and fill in the form accordingly.
 - [ ] Upload subtitles and thumbnail.
 - Channel name still not approved.
+
+## Final checks (2026-12-01)
+- 75 sentence frames and 17 transition sets viewed in the final video; full decode, no black part, no silence of 2 s or more.
+- Every sentence audio found in place (largest offset 0.088 s; the five above 0.08 s equal the clips' leading silence). Whole-video transcript compared with the text; flagged sentences re-transcribed with `small.en` (differences: number spelling, homophones, names).
+- Loudness raised on 2026-12-01 (user approved) from -22.2 to -16.1 LUFS, true peak -1.8 dBFS: audio re-encoded from sahne/ses.wav (volume=7.2dB,alimiter=limit=-2dB:level=false:latency=true:attack=5:release=60, aac 192k), video stream copied (identical hash). Sentence positions rechecked. A new render would need this step again. Video 1 is still at -21.6 LUFS.
+- Length 7:27 is under the 8:00 needed for mid-roll ads (new length target set after approval).
 
 ## Known limits
 - Faure and Gersbach: only the abstract was read (sentence y3).

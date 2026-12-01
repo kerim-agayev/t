@@ -1,4 +1,4 @@
-# Channel 3 handover (2026-11-30): video 2 rendered, final checks pending
+# Channel 3 handover (2026-12-01): video 2 delivered, user to watch
 
 ## Task (user's words)
 "Video 2 approval: title 1, thumbnail A, look 'banker's table', script approved, scene stills approved. Ask permission again for voice and video." Later: both approved ("ikiside onay"), four rewordings approved ("onay"). Last: "let the 9 minutes finish, then stop, write a prompt, we continue tomorrow." Replies in short Turkish, few tokens; files in English.
@@ -13,15 +13,17 @@
 - Voice Chris (`iP95p4xoKVk53GoZ742B`, key 2): 75/75 in `sahne/ses/`, checked with `araclar/ses_kontrol.py`; x1 replaced by a take that transcribes "Maybe". Timeline 446.8 s (`sahne/sahne.json`, `sahne/ses.wav`, `sahne/altyazi.srt`).
 - All 75 sentence stills of the final timeline viewed (`sahne/stills/s01.png`-`s07.png`).
 - `PAKET.md` written (chapters match the timeline).
-- Final render finished 2026-11-30: `video.mp4` (ffprobe: 446.8 s = 7:27, 1920x1080, 30 fps, 13405 frames, h264 + aac, 48 MB). Not yet checked by `final_kontrol.py`, not copied to the Desktop.
+- Final render finished 2026-11-30: `video.mp4` (ffprobe: 446.8 s = 7:27, 1920x1080, 30 fps, 13405 frames, h264 + aac, 48 MB).
+
+## Final checks and delivery (done 2026-12-01)
+- final_kontrol.py, sheets viewed, decode/black/silence/loudness checked; results in 002-new-money/PAKET.md.
+- kapak.png (thumbnail A, via ornek_kare/index.html?kapak), altyazi.srt, ses/ copy made.
+- Desktop copy: videolar/kanal 3---/02 - banks dont simply lend out your savings.mp4 (hash identical).
 
 ## Next steps
-1. (done) Render verified with ffprobe.
-2. Copy `sahne/ses/*.mp3` to `ses/` (final_kontrol expects `<folder>/ses/`) and `sahne/altyazi.srt` to `altyazi.srt`.
-3. From `kanal_3/`: `PYTHONUTF8=1 uv run --no-project -p 3.13 --with faster-whisper --with pillow python -X utf8 -I araclar/final_kontrol.py 002-new-money` (may exceed 10 min on this PC: run in background). View every sheet in `sahne/stills/final/` (sentence frames and transitions); recheck flagged sentences.
-4. Thumbnail `kapak.png` 1280x720: variant A is `thumb('A', ...)` in `ornek_kare/index.html`; render it alone with `.claude/skills/cizgi-karakter/motor/render.mjs --stills 0 --width 1280 --height 720`, then view it.
-5. Copy the video to `C:/Users/Karim/Desktop/videolar/kanal 3/02 - banks dont simply lend out your savings.mp4`, verify size/hash.
-6. Update `PAKET.md` if anything differs; deliver in short Turkish with the path and what was not checked.
+1. (done 2026-12-01) Loudness raised to -16.1 LUFS, Desktop copy updated (see 002-new-money/PAKET.md). Video 1 raised too (-16.0 LUFS, Desktop copy updated; see 001-nash/PAKET.md).
+2. User watches and listens, then publishes with PAKET.md.
+3. Notes, thumbnails and subtitles committed and pushed 2026-12-01 (`002-new-money/ses/` is a local copy of `sahne/ses/`, not committed); further commits only on request.
 
 ## Not verified / limits
 - Claude cannot hear the audio or watch in real time. Ask the user to listen to names (Noor, Demiralp, Koç, Faure, Gersbach) and x1 "Maybe".

@@ -1,0 +1,299 @@
+1
+00:00:00,300 --> 00:00:03,494
+Maya walks into a bank and borrows thirty dollars.
+
+2
+00:00:03,994 --> 00:00:07,154
+A moment later, her account shows thirty dollars more.
+
+3
+00:00:07,654 --> 00:00:11,529
+Now check every other account. Not one of them has gone down.
+
+4
+00:00:12,029 --> 00:00:14,329
+So where did Maya's thirty come from?
+
+5
+00:00:14,829 --> 00:00:21,795
+By the end, you'll be able to answer on a single page with two columns, and say what stops a bank from doing this forever.
+
+6
+00:00:22,295 --> 00:00:28,444
+Many of us picture it like this: savers bring money in, and the bank passes it on to borrowers.
+
+7
+00:00:28,944 --> 00:00:36,775
+In 2014, a Bank of England article, by three of its own staff, called it a misconception that banks simply do that.
+
+8
+00:00:37,275 --> 00:00:40,009
+To see why, let's build a tiny town.
+
+9
+00:00:40,509 --> 00:00:46,078
+This is Bank A. On the left is what it owns. On the right is what it owes.
+
+10
+00:00:46,578 --> 00:00:51,742
+Your deposit sits on the right, because it's a promise: the bank owes you that money.
+
+11
+00:00:52,242 --> 00:00:58,996
+Bank A owns fifty dollars of reserves. That's the bank's money at the central bank, used to pay other banks.
+
+12
+00:00:59,496 --> 00:01:04,852
+We'll draw reserves as gold coins, though real ones are just an electronic record.
+
+13
+00:01:05,352 --> 00:01:08,306
+It owes its customers forty dollars in deposits.
+
+14
+00:01:08,806 --> 00:01:11,868
+The other ten is the owners' stake, called capital.
+
+15
+00:01:12,368 --> 00:01:15,846
+Bank B, next door, starts exactly the same way.
+
+16
+00:01:16,346 --> 00:01:21,914
+So the people in our town have eighty dollars in the bank, and in this model, nobody uses cash.
+
+17
+00:01:22,414 --> 00:01:26,700
+Now remember the gold coins: one hundred dollars of reserves in total.
+
+18
+00:01:27,200 --> 00:01:31,921
+Maya asks Bank A for thirty dollars. Where would you put that on the page?
+
+19
+00:01:32,421 --> 00:01:37,795
+The loan goes on the left. Maya now owes the bank, so it's something the bank owns.
+
+20
+00:01:38,295 --> 00:01:42,600
+And on the right, the bank writes thirty dollars into Maya's account.
+
+21
+00:01:43,100 --> 00:01:46,183
+No coins moved, and no other account went down.
+
+22
+00:01:46,683 --> 00:01:50,234
+Both sides grew by thirty, so the page still balances.
+
+23
+00:01:50,734 --> 00:01:56,014
+The town now has one hundred and ten dollars in the bank. A moment ago it had eighty.
+
+24
+00:01:56,514 --> 00:02:00,046
+Reserves don't count here, because the townspeople can't spend them.
+
+25
+00:02:00,546 --> 00:02:06,125
+Real banks typically do the same: instead of handing over banknotes, they credit your account.
+
+26
+00:02:06,625 --> 00:02:13,584
+The Bank of England article says that whenever a bank makes a loan, it simultaneously creates a matching deposit.
+
+27
+00:02:14,084 --> 00:02:17,268
+New money, born together with a new debt.
+
+28
+00:02:17,768 --> 00:02:22,715
+So can a bank just keep doing that? Well, Maya borrowed because she wants to spend.
+
+29
+00:02:23,215 --> 00:02:26,290
+She buys a bike from Leo, who banks at Bank B.
+
+30
+00:02:26,790 --> 00:02:29,813
+Her thirty leaves her account and appears in Leo's.
+
+31
+00:02:30,313 --> 00:02:36,651
+In our model, each payment between banks is settled in reserves, so thirty dollars in coins move too.
+
+32
+00:02:37,151 --> 00:02:41,790
+Bank A is down to twenty in reserves. Bank B has eighty.
+
+33
+00:02:42,290 --> 00:02:47,672
+The town still has one hundred and ten. The money changed hands, but it didn't disappear.
+
+34
+00:02:48,172 --> 00:02:54,573
+Now look at Bank A. If it lent another thirty and that left too, twenty in coins couldn't cover it.
+
+35
+00:02:55,073 --> 00:03:02,682
+So a bank can't just lend on and on. It has to keep or attract deposits, or borrow, and that costs money.
+
+36
+00:03:03,182 --> 00:03:08,326
+That's why savers still matter, and why banks usually pay interest to hold on to funding.
+
+37
+00:03:08,826 --> 00:03:18,420
+But for banks as a whole, saving more doesn't, by itself, add deposits. What you don't spend stays in your account instead of moving to a shop's.
+
+38
+00:03:18,920 --> 00:03:22,155
+Now Bank B lends thirty dollars too, to Noor.
+
+39
+00:03:22,655 --> 00:03:28,038
+Noor pays Sam, who banks at Bank A, and thirty dollars of reserves travel back.
+
+40
+00:03:28,538 --> 00:03:32,778
+Count the gold coins: fifty at A, and fifty at B.
+
+41
+00:03:33,278 --> 00:03:36,550
+One hundred, exactly where we started.
+
+42
+00:03:37,050 --> 00:03:40,610
+Yet the money in town went from eighty to one hundred and forty.
+
+43
+00:03:41,110 --> 00:03:45,070
+That's sixty dollars more, and the two loans add up to sixty.
+
+44
+00:03:45,570 --> 00:03:50,936
+When other banks are lending too, money that leaves one bank can be matched by money coming in.
+
+45
+00:03:51,436 --> 00:03:56,517
+So Maya's thirty didn't come out of anyone's account. The bank wrote it when it made the loan.
+
+46
+00:03:57,017 --> 00:04:06,484
+And this is no side detail. At the end of 2013, about ninety-seven percent of the money held by households and companies in the UK was bank deposits.
+
+47
+00:04:06,984 --> 00:04:11,835
+The article adds that those deposits are mostly created by commercial banks themselves.
+
+48
+00:04:12,335 --> 00:04:16,023
+If a loan creates money, what happens when you pay it back?
+
+49
+00:04:16,523 --> 00:04:23,723
+Say Sam pays Maya thirty dollars to paint his fence. They both bank at A, so no coins need to move.
+
+50
+00:04:24,223 --> 00:04:26,151
+Then Maya repays her loan.
+
+51
+00:04:26,651 --> 00:04:30,385
+Her deposit goes down by thirty, and the loan disappears with it.
+
+52
+00:04:30,885 --> 00:04:34,509
+The town drops from one hundred and forty to one hundred and ten.
+
+53
+00:04:35,009 --> 00:04:43,274
+Making loans creates deposits, and repaying them destroys deposits. Real loans also charge interest, which we've left out.
+
+54
+00:04:43,774 --> 00:04:51,293
+Maybe you learned a different story: the central bank sets the amount of reserves, and banks multiply them into loans and deposits.
+
+55
+00:04:51,793 --> 00:04:59,409
+A Bank of England article says that can be a useful textbook introduction, but it isn't an accurate description of how money is created.
+
+56
+00:04:59,909 --> 00:05:06,380
+In normal times, it says, the central bank sets an interest rate, and supplies the reserves that banks demand.
+
+57
+00:05:06,880 --> 00:05:19,163
+A 2010 study by Seth Carpenter, then at the US Federal Reserve, and Selva Demiralp of Koç University found that textbook link implausible in the United States, using data since 1990.
+
+58
+00:05:19,663 --> 00:05:24,431
+And since March 2020, US banks have had no reserve requirement at all.
+
+59
+00:05:24,931 --> 00:05:30,318
+So can banks create as much money as they like? No. There are brakes.
+
+60
+00:05:30,818 --> 00:05:35,444
+First, the bank itself. Suppose Noor never pays back a cent.
+
+61
+00:05:35,944 --> 00:05:43,169
+Her loan is wiped off the left side of Bank B, but what the bank owes its depositors, on the right, doesn't shrink.
+
+62
+00:05:43,669 --> 00:05:47,821
+Bank B now owns fifty and owes its depositors seventy.
+
+63
+00:05:48,321 --> 00:05:55,318
+The owners' ten absorbs part of the loss. Twenty is still missing, so in this model, Bank B is bust.
+
+64
+00:05:55,818 --> 00:06:01,581
+That's a reason for banks to weigh risk and profit, and for regulators to require them to hold capital.
+
+65
+00:06:02,081 --> 00:06:08,400
+And if banks all lend more because they underrate the risk, the whole system can become fragile.
+
+66
+00:06:08,900 --> 00:06:16,805
+Second, people. Someone has to want the loan, and new money can vanish quickly if it's used to pay off old bank loans.
+
+67
+00:06:17,305 --> 00:06:26,420
+Third, the central bank. In normal times it sets the interest rate on reserves, which feeds into the rates banks charge and pay.
+
+68
+00:06:26,920 --> 00:06:33,840
+That price of credit shapes how much gets borrowed, and the Bank of England calls monetary policy the ultimate limit.
+
+69
+00:06:34,340 --> 00:06:40,915
+Our town is tiny: two banks, no cash, no interest, and a fixed pile of reserves.
+
+70
+00:06:41,415 --> 00:06:52,978
+Loans aren't the only source either. When banks buy assets from non-banks, new deposits appear. Large central bank purchases from non-banks, called quantitative easing, can do this too.
+
+71
+00:06:53,478 --> 00:07:09,718
+And there's more than one way to model this. A 2017 paper by Faure and Gersbach finds that in a model with no uncertainty, and therefore no bank default, the lender-in-the-middle approach and the money-creation approach lead to the same allocation of resources.
+
+72
+00:07:10,218 --> 00:07:14,174
+So whose account went down when Maya borrowed? Nobody's.
+
+73
+00:07:14,674 --> 00:07:17,984
+The bank wrote a loan on one side and a deposit on the other.
+
+74
+00:07:18,484 --> 00:07:22,972
+Before today, where did you think a loan's money came from? Tell me in the comments.
+
+75
+00:07:23,472 --> 00:07:26,641
+Next time: why does your phone need Einstein?

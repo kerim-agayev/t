@@ -104,6 +104,7 @@ function thumb(kind, x, y, k) {
 window.__duration = 5;
 window.seek = (t) => {
   g.setTransform(1, 0, 0, 1, 0, 0);
+  if (location.search.includes('kapak')) return thumb('A', 0, 0, 1); // final thumbnail (../kapak.png)
   const n = Math.floor(t);
   if (n === 0) town(s0);
   else if (n === 1) town(s1, money(s0), { A: { mark: 'Maya' } });
