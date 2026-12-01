@@ -22,11 +22,11 @@
 ## Next steps
 1. User watches and listens.
 2. Thumbnails, `PAKET.md` (not made yet; thumbnails need approval).
-3. Pushed 2026-12-01: `005-solar-storm/video_kucuk.mp4` (CRF 24, 69 MB, SSIM 0.992, not viewed). On the home PC copy it to Desktop `videolar/kanal 1/05 - 1859 solar storm.mp4`.
+3. Pushed 2026-12-01: `005-solar-storm/video_kucuk.mp4` (CRF 24, 69 MB, SSIM 0.992, not viewed). Copied on the home PC to Desktop `videolar/kanal 1/05 - 1859 solar storm.mp4` (2026-12-01, byte-identical).
 
 ## Not checked / watch out
-- Merged 2026-12-01: six small layout tweaks in `sahneler.py` made on the weak PC on 11-30 (slip, label, line positions) are in the code but **not in the rendered video**; not viewed on the merged code.
-- Only end-of-cue stills have ever been seen (before the fixes): motion, transitions, mid-cue overlaps unchecked. Nothing watched as video or heard.
+- The rendered video lacks small layout fixes now in `sahneler.py`: Hook_2 quote slip over the receiver, August_2 "Sydney" over the coastline, Needles_4 dashed line into its label, Cloud_3 speed text against "Earth", Breakfast_2 slip position. Stills of the fixed code were viewed 2026-12-01 on the home PC and are clean. Re-render only if the user asks.
+- Nothing watched in real time or heard by Claude (final-render checks: see Status).
 - Checker could not open Tsurutani 2003 or the NOAA flares page; patch directions A->C, B->D and positions are schematic.
 - The famous telegraph sparks are 28 Aug, before Carrington's flare (1 Sep).
 - Do not add: paper catching fire in 1859, "gold miners", a southern limit of the aurora, one single Dst value.

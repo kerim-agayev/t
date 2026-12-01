@@ -611,7 +611,7 @@ class Breakfast(Sahne):
         place = self.put("Rocky Mountains", "ink", (-4.7, 2.3), 34)
         clk = clock((5.6, 1.8), 12, 7, ink, .65)
         ct = self.put("just after midnight", "yellow", (5.0, .75), 28)
-        say = slip(["Is it day already?"], (5.3, .05), 24, tilt=.05)
+        say = slip(["Is it day already?"], (5.3, -.12), 24, tilt=.05)
         ill = self.tag("illustration · speech is not a quote", (4.6, -3.4))
         self.anlat(2, (0, [FadeIn(place), FadeIn(ill)], .6), ("campers", self.ciz(beds)), ("just after", [FadeIn(clk), FadeIn(ct)], .7),
                    ("Some decided", [FadeIn(up, shift=UP * .4), FadeIn(say, scale=1.2)], .8),
