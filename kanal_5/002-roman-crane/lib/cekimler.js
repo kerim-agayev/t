@@ -45,9 +45,9 @@ export const CEKIM = {
   Hook_0: { set: 'vinc', cam: [76, 5, 11.5, 1.9, 2.3, -0.1], sur: -1.6, kat: ['kurgu'],
     s: (c) => carkli({ a: 0.8, lift: 0.35 + 0.014 * c.tk, yardimci: 0 }), ui: () => {} },
   Hook_1: { set: 'vinc', cam: [40, 9, 24, 0.6, 3.8, 0.4], sur: -1.4, kat: ['kurgu'],
-    s: (c) => carkli({ a: 0.8, lift: 0.55 + 0.012 * c.tk, vur: { kereste: c.p > 0.18 && c.p < 0.36 ? 1 : 0, ip: c.p >= 0.36 && c.p < 0.52 ? 1 : 0, masa: c.p >= 0.52 && c.p < 0.66 ? 1 : 0, cark: c.p >= 0.7 ? 0.5 : 0 } }),
+    s: (c) => carkli({ a: 0.8, lift: 0.55 + 0.012 * c.tk, vur: { kereste: c.p > 0.26 && c.p < 0.43 ? 1 : 0, ip: c.p >= 0.43 && c.p < 0.59 ? 1 : 0, masa: c.p >= 0.59 && c.p < 0.76 ? 1 : 0, cark: c.p >= 0.76 ? 0.5 : 0 } }),
     ui: (c, e) => { baslik(e, 'motorsuz', 'No engine', 0.12);
-      [['timber', 'ayakAlt', 0.17, 0.46, 0.18], ['rope', 'halatUst', 0.17, 0.27, 0.36], ['iron', 'masa', 0.17, 0.74, 0.52], ['footsteps', 'yuruyen', 0.82, 0.38, 0.7]]
+      [['timber', 'ayakAlt', 0.17, 0.46, 0.26], ['rope', 'halatUst', 0.17, 0.27, 0.43], ['iron', 'masa', 0.17, 0.74, 0.59], ['footsteps', 'yuruyen', 0.82, 0.38, 0.76]]
         .forEach(([ad, n, x, y, p]) => { if (c.p >= p) e.etiket('h' + ad, ad, c.n(n), { x, y, katman: 'kurgu', opak: adim(c.p, p, p + 0.08) }); }); } },
   Hook_2: { set: 'vinc', cam: [30, 7, 25, -3.4, 3.9, 0.8], sur: 1.2, kat: ['kanit', 'kurgu'],
     s: (c) => carkli({ a: 0.8, lift: 0.65 + 0.012 * c.tk }),
@@ -56,13 +56,13 @@ export const CEKIM = {
       baslik(e, 'ceviri', '“With pulleys and wheels, a machine<br>moves many things of great weight,<br>and lifts them with light effort.”', 0.38, { opak: adim(c.p, 0.4, 0.55) });
       kunye(e, 'ceviriNot', 'our translation', 0.54, { opak: adim(c.p, 0.55, 0.65) }); } },
   Hook_3: { set: 'vinc', cam: [52, 9, 19, -0.5, 3.1, 0.2], sur: -1, kat: ['kurgu'],
-    s: (c) => carkli({ a: 0.8, lift: 0.75 + 0.012 * c.tk, vur: { tas: c.p > 0.5 ? 0.6 : 0 } }),
+    s: (c) => carkli({ a: 0.8, lift: 0.75 + 0.012 * c.tk, vur: { tas: c.p > 0.72 ? 0.6 : 0 } }),
     ui: (c, e) => { baslik(e, 'tahmin', 'Your guess', 0.12);
-      e.etiket('bir', 'raise it 1 meter', c.n('tas'), { x: 0.17, y: 0.58, katman: 'kurgu', opak: adim(c.p, 0.55, 0.68) });
-      e.etiket('kac', 'how far must you walk?', c.n('yuruyen'), { x: 0.8, y: 0.2, katman: 'kurgu', opak: adim(c.p, 0.3, 0.42) }); } },
+      e.etiket('bir', 'raise it 1 meter', c.n('tas'), { x: 0.17, y: 0.58, katman: 'kurgu', opak: adim(c.p, 0.72, 0.82) });
+      e.etiket('kac', 'how far must you walk?', c.n('yuruyen'), { x: 0.8, y: 0.2, katman: 'kurgu', opak: adim(c.p, 0.5, 0.6) }); } },
   Hook_4: { set: 'vinc', cam: [52, 9, 19, -0.5, 3.1, 0.2], sur: -1, kat: ['kurgu'],
     s: (c) => carkli({ a: 0.8, lift: 0.85 + 0.01 * c.tk }),
-    ui: (c, e) => { baslik(e, 'tahmin', 'Walk how far to lift 1 meter?', 0.12); secenek(e, null, [adim(c.p, 0.02, 0.08), adim(c.p, 0.24, 0.3), adim(c.p, 0.46, 0.52)]);
+    ui: (c, e) => { baslik(e, 'tahmin', 'Walk how far to lift 1 meter?', 0.12); secenek(e, null, [adim(c.p, 0.0, 0.05), adim(c.p, 0.27, 0.33), adim(c.p, 0.53, 0.59)]);
       const k = c.t - c.c.son; if (k > 0.1) { const n = 3 - Math.floor((k - 0.1) / 1.05); if (n >= 1) e.yazi('sayim' + n, String(n), { x: 0.86, y: 0.3, sinif: 'buyuk' }); } } },
 
   // ================= 2. sorun
@@ -85,10 +85,10 @@ export const CEKIM = {
   Stone_3: { set: 'rampa', cam: [14, 17, 21, -1.8, 1.0, 0], sur: 0.9, kat: ['tahmin', 'cizim'],
     s: (c) => ({ kur: 1, s: 0.25 + 0.3 * c.p, adamSay: 4 + Math.round(10 * adim(c.p, 0.55, 0.95)), yol: c.tk * 0.5 }),
     ui: (c, e) => { baslik(e, 'sinir', 'No fixed limit', 0.12); kunye(e, 'sinirN', 'Coulton: unlike a winch crane', 0.21);
-      kart(e, 'ekle', 'heavier stone?<br><b>add more people</b>', 0.78, 0.22, { opak: adim(c.p, 0.72, 0.82) }); } },
+      kart(e, 'ekle', 'heavier stone?<br><b>add more people</b>', 0.78, 0.22, { opak: adim(c.p, 0.82, 0.9) }); } },
   Stone_4: { set: 'rampa', cam: [30, 18, 26, -3.4, 0.8, 0], sur: 1.2, kat: ['cizim'],
-    s: (c) => ({ kur: c.p < 0.5 ? 1 - adim(c.p, 0.24, 0.48) : adim(c.p, 0.66, 0.96), s: 0.2, adamSay: 6 }),
-    ui: (c, e) => { baslik(e, 'bedel', c.p < 0.24 ? 'Build it' : c.p < 0.62 ? 'Clear it away' : 'Build another', 0.12); } },
+    s: (c) => ({ kur: c.p < 0.6 ? 1 - adim(c.p, 0.38, 0.56) : adim(c.p, 0.66, 0.96), s: 0.2, adamSay: 6 }),
+    ui: (c, e) => { baslik(e, 'bedel', c.p < 0.38 ? 'Build it' : c.p < 0.66 ? 'Clear it away' : 'Build another', 0.12); } },
   Stone_5: { set: 'blok', cam: [-14, 6, 8.5, -0.6, 1.6, 0], sur: 2.5, kat: ['cizim'],
     s: (c) => ({ tasi: 0, hava: 1.5 * adim(c.q, 0.05, 0.9) }),
     ui: (c, e) => { baslik(e, 'duz', 'Straight up,<br>with fewer people?', 0.18); } },
@@ -96,21 +96,21 @@ export const CEKIM = {
   // ================= 3. Roma'dan eski
   Older_0: { set: 'delik', cam: [0, 14, 9.5, 0, 1.25, 0], sur: 1.4, kat: ['kanit', 'cizim'],
     s: () => ({ kip: 'iki', ac: 1, sok: 0, aski: 0 }),
-    ui: (c, e) => { e.yazi('icat', 'The Romans didn’t invent the crane', { x: 0.5, y: 0.14, sinif: 'orta', opak: adim(c.p, 0.15, 0.3) }); } },
+    ui: (c, e) => { e.yazi('icat', 'The Romans didn’t invent the crane', { x: 0.5, y: 0.14, sinif: 'orta', opak: adim(c.p, 0.49, 0.62) }); } },
   Older_1: { set: 'delik', cam: [12, 20, 7.6, 0, 0.9, 0], sur: -1.2, kat: ['kanit', 'cizim'],
     s: () => ({ kip: 'iki', ac: 1, sok: 0, aski: 0 }),
     ui: (c, e) => { baslik(e, 'delikB', 'Holes in Greek building blocks', 0.1);
-      e.etiket('md', 'holes for iron tongs', c.n('masaDelik'), { x: 0.2, y: 0.7, katman: 'kanit', opak: adim(c.p, 0.4, 0.5) });
+      e.etiket('md', 'holes for iron tongs', c.n('masaDelik'), { x: 0.2, y: 0.7, katman: 'kanit', opak: adim(c.p, 0.48, 0.58) });
       e.etiket('ld', 'hole for a lewis', c.n('lewisDelik'), { x: 0.76, y: 0.24, katman: 'kanit', opak: adim(c.p, 0.72, 0.82) });
       dip(e, 'sema', 'our drawing · right block cut open'); } },
   Older_2: { set: 'delik', cam: [4, 11, 9.2, 0, 1.35, 0], sur: 1, kat: ['kanit', 'cizim'],
     s: (c) => ({ kip: 'iki', ac: 1 - adim(c.p, 0.05, 0.22), sok: adim(c.p, 0.02, 0.34), aski: adim(c.p, 0.25, 0.5), lw: 0.75 * adim(c.p, 0.36, 0.55) }),
     ui: (c, e) => { baslik(e, 'asili', 'The stone hung from a rope', 0.1);
-      kart(e, 'yaygin', 'common after<br><b>c. 515 BC</b>', 0.5, 0.73, { opak: adim(c.p, 0.62, 0.72) }); } },
+      kart(e, 'yaygin', 'common after<br><b>c. 515 BC</b>', 0.5, 0.73, { opak: adim(c.p, 0.46, 0.56) }); } },
   Older_3: { set: 'delik', cam: [-10, 12, 11.5, 0, 1.0, 0], sur: 1.6, kat: ['tahmin', 'cizim'],
     s: (c) => ({ kip: 'boy', kucuk: adim(c.p, 0.42, 0.68) }),
     ui: (c, e) => { kunye(e, 'arg', 'Coulton’s argument', 0.09); baslik(e, 'kucukB', 'Cranes spread, blocks shrink', 0.17);
-      e.etiket('ufak', 'sizes a crane could manage', c.n('kucuk'), { x: 0.8, y: 0.34, katman: 'tahmin', opak: adim(c.p, 0.72, 0.82) });
+      e.etiket('ufak', 'sizes a crane could manage', c.n('kucuk'), { x: 0.8, y: 0.34, katman: 'tahmin', opak: adim(c.p, 0.78, 0.86) });
       dip(e, 'sema2', 'schematic'); } },
   Older_4: { set: 'vinc', cam: [30, 12, 29, 0.4, 4.6, 0.4], sur: 2, kat: ['kurgu'],
     s: () => cikrikli({ lift: 0.1 }),
@@ -118,12 +118,12 @@ export const CEKIM = {
 
   // ================= 4. iskelet (Vitruvius: üç makaralı vinç)
   Frame_0: { set: 'vinc', cam: [26, 10, 27, 0.2, 4.0, 0.4], sur: 1.6, kat: ['kanit', 'kurgu'], kes: true,
-    s: (c) => cikrikli({ lift: 0, v: { kereste: adim(c.p, 0.04, 0.35), gergi: adim(c.p, 0.68, 0.88), ...gizli('ustBlok', 'altBlok', 'masa', 'tas', 'aks', 'ip') } }),
+    s: (c) => cikrikli({ lift: 0, v: { kereste: adim(c.p, 0.04, 0.35), gergi: adim(c.p, 0.75, 0.9), ...gizli('ustBlok', 'altBlok', 'masa', 'tas', 'aks', 'ip') } }),
     ui: (c, e) => { baslik(e, 'iskelet', 'The frame', 0.1); kunye(e, 'v102', 'Vitruvius 10.2', 0.19);
-      e.etiket('iki', 'two timbers', c.n('kereste'), { x: 0.17, y: 0.42, katman: 'kanit', opak: adim(c.p, 0.3, 0.4) });
-      e.etiket('gergiE', 'stay ropes', c.n('gergi'), { x: 0.83, y: 0.36, katman: 'kanit', opak: adim(c.p, 0.82, 0.9) }); } },
+      e.etiket('iki', 'two timbers', c.n('kereste'), { x: 0.17, y: 0.42, katman: 'kanit', opak: adim(c.p, 0.14, 0.24) });
+      e.etiket('gergiE', 'stay ropes', c.n('gergi'), { x: 0.83, y: 0.36, katman: 'kanit', opak: adim(c.p, 0.84, 0.92) }); } },
   Frame_1: { set: 'vinc', cam: [16, 7, 22, 0, 4.4, 1.2], sur: 1.2, kat: ['kanit', 'kurgu'],
-    s: (c) => cikrikli({ lift: 0, v: { ustBlok: adim(c.p, 0.0, 0.2), altBlok: adim(c.p, 0.58, 0.76), tas: adim(c.p, 0.6, 0.62), masa: adim(c.p, 0.8, 0.96), aks: 0, ip: adim(c.p, 0.64, 0.96) } }),
+    s: (c) => cikrikli({ lift: 0, v: { ustBlok: adim(c.p, 0.0, 0.2), altBlok: adim(c.p, 0.69, 0.82), tas: adim(c.p, 0.7, 0.72), masa: adim(c.p, 0.8, 0.96), aks: 0, ip: adim(c.p, 0.64, 0.96) } }),
     ui: (c, e) => { baslik(e, 'makB', 'Blocks and pulleys', 0.1);
       e.etiket('ustB', 'upper block', c.n('ustBlok'), { x: 0.18, y: 0.26, katman: 'kanit', opak: adim(c.p, 0.22, 0.32) });
       e.etiket('altB', 'lower block', c.n('altBlok'), { x: 0.18, y: 0.6, katman: 'kanit', opak: adim(c.p, 0.76, 0.86) });
@@ -132,7 +132,7 @@ export const CEKIM = {
     s: (c) => cikrikli({ lift: 0.34 * adim(c.p, 0.55, 1), cikrik: c.p > 0.4 ? 4 : 0, v: { aks: adim(c.p, 0.0, 0.2), ip: 1 }, vur: { kollar: c.p > 0.45 && c.p < 0.75 ? 1 : 0 } }),
     ui: (c, e) => { baslik(e, 'cikrikB', 'The windlass', 0.1);
       e.etiket('aksE', 'turning axle', c.n('cikrik'), { x: 0.17, y: 0.36, katman: 'kanit', opak: adim(c.p, 0.2, 0.3) });
-      e.etiket('kolE', 'handspikes', c.n('kolu'), { x: 0.17, y: 0.58, katman: 'kanit', opak: adim(c.p, 0.5, 0.6) }); } },
+      e.etiket('kolE', 'handspikes', c.n('kolu'), { x: 0.17, y: 0.58, katman: 'kanit', opak: adim(c.p, 0.63, 0.73) }); } },
   Frame_3: { set: 'vinc', cam: [10, 4, 9, -0.2, 6.9, 2.4], sur: 3, kat: ['kurgu'],
     s: (c) => cikrikli({ lift: 0.34 + 0.05 * c.tk, cikrik: 4 }),
     ui: (c, e) => { baslik(e, 'neden', 'Why the little wheels?', 0.1); } },
@@ -162,9 +162,9 @@ export const CEKIM = {
   Pulleys_5: { set: 'makara', cam: [0, 2, 12.6, -1.3, 2.85, 0], kat: ['kanit', 'cizim'],
     s: (c) => ({ n: 3, lift: 0, kol: 3 * adim(c.p, 0.62, 0.95) }),
     ui: (c, e) => { baslik(e, 'tri', 'Trispast', 0.1); kunye(e, 'tri2', 'Vitruvius: three pulleys', 0.19);
-      e.etiket('alttaki', '1 below', c.n('altM'), { x: 0.85, y: 0.55, katman: 'kanit', opak: adim(c.p, 0.36, 0.44) });
-      e.etiket('ustteki', '2 above', c.n('ustM'), { x: 0.85, y: 0.3, katman: 'kanit', opak: adim(c.p, 0.48, 0.56) });
-      kart(e, 'ucKol', '<b>3</b> stretches', 0.17, 0.45, { opak: adim(c.p, 0.75, 0.85) });
+      e.etiket('alttaki', '1 below', c.n('altM'), { x: 0.85, y: 0.55, katman: 'kanit', opak: adim(c.p, 0.49, 0.57) });
+      e.etiket('ustteki', '2 above', c.n('ustM'), { x: 0.85, y: 0.3, katman: 'kanit', opak: adim(c.p, 0.64, 0.72) });
+      kart(e, 'ucKol', '<b>3</b> stretches', 0.17, 0.45, { opak: adim(c.p, 0.78, 0.86) });
       dip(e, 'duzen2', 'layout simplified'); } },
   Pulleys_6: { set: 'makara', cam: [0, 2, 12.9, -1.5, 2.85, 0], kat: ['kanit', 'cizim'],
     s: (c) => ({ n: 5, lift: adim(c.p, 0.45, 0.98), kol: 5 * adim(c.p, 0.05, 0.38) }),
@@ -178,17 +178,17 @@ export const CEKIM = {
   // ================= 6. çıkrık
   Windlass_0: { set: 'vinc', cam: [122, 15, 10.5, 0.2, 1.4, 0.5], sur: -1.5, kat: ['kanit', 'kurgu'],
     s: (c) => cikrikli({ lift: 0.3 + 0.03 * c.tk, cikrik: 4, vur: { kollar: c.p > 0.2 ? 1 : 0 } }),
-    ui: (c, e) => { baslik(e, 'kalB', 'Each handspike is a lever', 0.1); e.etiket('kolL', 'handspike', c.n('kolu'), { x: 0.17, y: 0.32, katman: 'kanit', opak: adim(c.p, 0.25, 0.35) }); } },
+    ui: (c, e) => { kart(e, 'kalB', 'Each handspike is a lever', 0.2, 0.12); e.etiket('kolL', 'handspike', c.n('kolu'), { x: 0.17, y: 0.32, katman: 'kanit', opak: adim(c.p, 0.25, 0.35) }); } },
   Windlass_1: { set: 'levye', cam: [6, 8, 8.4, 0.5, 0.95, 0], sur: 1.4, kat: ['kanit', 'cizim'],
     s: (c) => ({ bas: adim(c.p, 0.45, 0.85) }),
     ui: (c, e) => { kunye(e, 'v103', 'Vitruvius 10.3', 0.09); baslik(e, 'levyeB', 'The crowbar', 0.17);
-      e.etiket('pivot', 'pivot', c.n('dayanak'), { x: 0.45, y: 0.76, katman: 'cizim', opak: adim(c.p, 0.3, 0.4) });
+      e.etiket('pivot', 'pivot', c.n('dayanak'), { x: 0.45, y: 0.76, katman: 'cizim', opak: adim(c.p, 0.52, 0.6) });
       e.etiket('uzakE', 'push far from it', c.n('uzak'), { x: 0.76, y: 0.22, katman: 'cizim', opak: adim(c.p, 0.45, 0.55) }); } },
   Windlass_2: { set: 'vinc', cam: [138, 18, 11.5, 1.1, 1.3, 0.9], sur: 1.6, kat: ['tahmin', 'kurgu'],
     s: (c) => cikrikli({ lift: 0.5 + 0.025 * c.tk, cikrik: 4 }),
     ui: (c, e) => { kunye(e, 'ornek', 'Coulton’s example', 0.09);
-      kart(e, 'x10', 'windlass <b>× 10</b>', 0.19, 0.24, { tur: 'tahmin', opak: adim(c.p, 0.3, 0.42) });
-      kart(e, 'x6', '6 pulleys <b>× 6</b>', 0.19, 0.39, { tur: 'tahmin', opak: adim(c.p, 0.75, 0.85) }); dip(e, 'uc', 'our model draws 3 pulleys, not 6'); } },
+      kart(e, 'x10', 'windlass <b>× 10</b>', 0.19, 0.24, { tur: 'tahmin', opak: adim(c.p, 0.53, 0.63) });
+      kart(e, 'x6', '6 pulleys <b>× 6</b>', 0.19, 0.39, { tur: 'tahmin', opak: adim(c.p, 0.8, 0.9) }); dip(e, 'uc', 'our model draws 3 pulleys, not 6'); } },
   Windlass_3: { set: 'vinc', cam: [116, 22, 12, 0.5, 1.1, 1.5], sur: 1.4, kat: ['tahmin', 'kurgu'],
     s: (c) => cikrikli({ lift: 0.62 + 0.025 * c.tk, cikrik: 4 }),
     ui: (c, e) => { kunye(e, 'ornek', 'Coulton’s example · 4 men', 0.09);
@@ -218,17 +218,17 @@ export const CEKIM = {
     ui: (c, e) => { kart(e, 'haterii', '<b>Tomb of the Haterii</b><small>a family of builders · via Labicana, Rome<br>early 2nd century AD · Vatican Museums</small>', 0.22, 0.2, { opak: adim(c.p, 0.2, 0.35) }); dip(e, 'degil', 'our model, not a copy of the carving', { opak: adim(c.p, 0.3, 0.4) }); } },
   Wheel_3: { set: 'vinc', cam: [64, 9, 18, 1.0, 2.9, -0.2], sur: 1.4, kat: ['kanit', 'kurgu'],
     s: (c) => carkli({ a: 0.9, lift: 0.68 + 0.012 * c.tk, yuruyen: 2, yardimci: 3, vur: { cark: c.p > 0.3 ? 0.55 : 0 } }),
-    ui: (c, e) => { baslik(e, 'kabartma', 'A great wheel, with people working it', 0.1); } },
+    ui: (c, e) => { kart(e, 'kabartma', 'A great wheel,<br>with people working it', 0.2, 0.17); } },
   Wheel_4: { set: 'vinc', cam: [30, 6, 21, -1.3, 3.7, 0.8], sur: 0.7, kat: ['kanit', 'tahmin', 'kurgu'],
     s: (c) => carkli({ a: 0.9, lift: 0.75, kol: 5 * adim(c.p, 0.18, 0.5), solgun: c.p > 0.18 && c.p < 0.55 ? 0.6 : 0, vur: { cark: c.p > 0.62 ? 0.4 : 0, aks: c.p > 0.8 ? 1 : 0 } }),
     ui: (c, e) => { kunye(e, 'oku', 'the relief taken literally<br>J. J. Coulton', 0.1);
       kart(e, 'bes', '<b>5</b> strands of rope', 0.19, 0.25, { opak: adim(c.p, 0.4, 0.5) });
-      kart(e, 'oniki', 'wheel : axle = <b>12 : 1</b><small>diameters</small>', 0.19, 0.42, { opak: adim(c.p, 0.82, 0.9) }); } },
+      kart(e, 'oniki', 'wheel : axle = <b>12 : 1</b><small>diameters</small>', 0.19, 0.42, { opak: adim(c.p, 0.62, 0.72) }); } },
   Wheel_5: { set: 'vinc', cam: [44, 10, 25, -0.3, 3.9, 0.4], sur: 1.6, kat: ['kurgu', 'tahmin'],
     s: (c) => carkli({ a: 0.9, lift: 0.75 + 0.01 * c.tk }),
     ui: (c, e) => { baslik(e, 'plan', 'A carving isn’t a blueprint', 0.1);
-      kart(e, 'bir1', 'frame<small>Vitruvius, written description</small>', 0.18, 0.34, { opak: adim(c.p, 0.55, 0.65) });
-      kart(e, 'bir2', 'proportions<small>one reading of the relief</small>', 0.18, 0.54, { tur: 'tahmin', opak: adim(c.p, 0.75, 0.85) }); } },
+      kart(e, 'bir1', 'frame<small>Vitruvius, written description</small>', 0.18, 0.34, { opak: adim(c.p, 0.68, 0.76) });
+      kart(e, 'bir2', 'proportions<small>one reading of the relief</small>', 0.18, 0.54, { tur: 'tahmin', opak: adim(c.p, 0.8, 0.9) }); } },
   Wheel_6: { set: 'vinc', cam: [90, 2, 15.5, 2.3, 2.9, 1.5], kat: ['kurgu'],
     s: (c) => carkli({ a: 0.9, lift: 0.8 + 0.2 * adim(c.p, 0.08, 0.92) }),
     ui: (c, e) => { const k = adim(c.p, 0.08, 0.92); baslik(e, 'on2', 'Walk 12 m, wind 1 m', 0.1);
@@ -282,8 +282,8 @@ export const CEKIM = {
 
   // ================= 9. zirve
   Run_0: { set: 'vinc', cam: [34, 11, 26, 0.2, 3.9, 0.4], sur: 2.2, kat: ['kurgu'],
-    s: (c) => carkli({ a: 1, lift: 0, yuruyen: 0, solgun: c.p < 0.92 ? 0.55 : 0, kol: c.p > 0.36 && c.p < 0.56 ? 5 : 0,
-      vur: { kereste: c.p > 0.1 && c.p < 0.23 ? 1 : 0, ip: c.p >= 0.23 && c.p < 0.36 ? 1 : 0, gergi: c.p >= 0.23 && c.p < 0.36 ? 1 : 0, ustBlok: c.p >= 0.36 && c.p < 0.56 ? 1 : 0, altBlok: c.p >= 0.36 && c.p < 0.56 ? 1 : 0, cark: c.p >= 0.58 && c.p < 0.78 ? 0.7 : 0, masa: c.p >= 0.78 && c.p < 0.92 ? 1 : 0 } }),
+    s: (c) => carkli({ a: 1, lift: 0, yuruyen: 0, solgun: c.p < 0.95 ? 0.55 : 0, kol: c.p > 0.45 && c.p < 0.62 ? 5 : 0,
+      vur: { kereste: c.p > 0.2 && c.p < 0.33 ? 1 : 0, ip: c.p >= 0.33 && c.p < 0.45 ? 1 : 0, gergi: c.p >= 0.33 && c.p < 0.45 ? 1 : 0, ustBlok: c.p >= 0.45 && c.p < 0.62 ? 1 : 0, altBlok: c.p >= 0.45 && c.p < 0.62 ? 1 : 0, cark: c.p >= 0.63 && c.p < 0.8 ? 0.7 : 0, masa: c.p >= 0.8 && c.p < 0.95 ? 1 : 0 } }),
     ui: (c, e) => { baslik(e, 'hep', 'All together', 0.1); } },
   Run_1: { set: 'vinc', cam: [52, 9, 22, -0.8, 3.1, 0.2], sur: -1.2, kat: ['kurgu'],
     s: (c) => carkli({ a: 1, lift: 0, yuruyen: c.p > 0.62 ? 2 : 0, yardimci: 2, vur: { tas: c.p < 0.55 ? 0.5 : 0 } }),
@@ -349,7 +349,7 @@ export const CEKIM = {
   Known_4: { set: 'vinc', cam: [70, 6, 15, -0.2, 2.6, 1.4], sur: -1, kat: ['kanit', 'kurgu'],
     s: (c) => carkli({ a: 0.9, lift: 0.9 + 0.012 * c.tk, yuruyen: 2 }),
     ui: (c, e) => { baslik(e, 'kim', 'Who worked it?', 0.1);
-      kart(e, 'vat', '“…a sort of crane which is powered<br>by a large wheel worked by <b>slaves</b>”<small>Vatican Museums, on the Haterii relief</small>', 0.27, 0.34, { opak: adim(c.p, 0.45, 0.58) }); } },
+      kart(e, 'vat', '“…a sort of crane which is powered<br>by a large wheel worked by <b>slaves</b>”<small>Vatican Museums, on the Haterii relief</small>', 0.27, 0.34, { opak: adim(c.p, 0.54, 0.66) }); } },
   Known_5: { set: 'vinc', cam: [70, 6, 15, -0.2, 2.6, 1.4], sur: -1, kat: ['kanit', 'kurgu'],
     s: (c) => carkli({ a: 0.9, lift: 0.96 + 0.012 * c.tk, yuruyen: 2 }),
     ui: (c, e) => { baslik(e, 'kim', 'Who worked it?', 0.1);
@@ -363,11 +363,11 @@ export const CEKIM = {
   // ================= 12. kapanış
   Close_0: { set: 'vinc', cam: [52, 9, 19, -0.5, 3.1, 0.2], sur: -1, kat: ['kurgu'],
     s: (c) => carkli({ a: 0.8, lift: 0.5 + 0.014 * c.tk }),
-    ui: (c, e) => { baslik(e, 'senin', 'Your guess?', 0.12); secenek(e, c.p > 0.3 ? 'C' : null);
+    ui: (c, e) => { baslik(e, 'senin', 'Your guess?', 0.12); secenek(e, c.p > 0.42 ? 'C' : null);
       kart(e, 'cevap', '≈ <b>60 m</b> walked<br>= <b>1 m</b> lifted<small>this crane · ideal geometry</small>', 0.82, 0.26, { opak: adim(c.p, 0.55, 0.68) }); } },
   Close_1: { set: 'vinc', cam: [70, 5, 12, 1.9, 2.3, -0.3], sur: -1.8, kat: ['kurgu'],
     s: (c) => carkli({ a: 0.8, lift: 0.6 + 0.016 * c.tk }),
-    ui: (c, e) => { e.yazi('sabir', 'Patience,<br>turned into height.', { x: 0.045, y: 0.16, hiza: 'sol', sinif: 'orta', opak: adim(c.p, 0.3, 0.55) }); } },
+    ui: (c, e) => { kart(e, 'sabir', 'Patience,<br>turned into height.', 0.18, 0.19, { opak: adim(c.p, 0.3, 0.55) }); } },
   Close_2: { set: 'vinc', cam: [44, 10, 23, 0.6, 3.6, 0.4], sur: 1.6, kat: ['kurgu'],
     s: (c) => carkli({ a: 0.8, lift: 0.7 + 0.014 * c.tk, yardimci: 1 }),
     ui: (c, e) => { baslik(e, 'hangi', 'Which job would you take?', 0.1);

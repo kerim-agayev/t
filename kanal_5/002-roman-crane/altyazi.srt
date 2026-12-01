@@ -1,291 +1,291 @@
 1
-00:00:00,450 --> 00:00:07,070
+00:00:00,450 --> 00:00:07,940
 Picture a wooden wheel taller than the person inside. That person walks, and a block of stone creeps upward.
 
 2
-00:00:07,370 --> 00:00:11,880
+00:00:08,240 --> 00:00:12,560
 No engine. Just timber, rope, iron, and footsteps.
 
 3
-00:00:12,180 --> 00:00:18,510
+00:00:12,860 --> 00:00:19,290
 The Roman poet Lucretius wrote that with pulleys and wheels, a machine lifts great weights with light effort.
 
 4
-00:00:18,810 --> 00:00:25,170
+00:00:19,590 --> 00:00:25,690
 So here's your guess. On the crane we're about to build, how far must you walk to raise the stone one meter?
 
 5
-00:00:25,470 --> 00:00:33,270
+00:00:25,990 --> 00:00:33,670
 A, one meter. B, ten meters. C, sixty meters. Pick one, and hold on to it.
 
 6
-00:00:37,442 --> 00:00:43,802
+00:00:37,842 --> 00:00:43,902
 Start with the problem. One cubic meter of marble weighs about two and three quarter metric tons.
 
 7
-00:00:44,102 --> 00:00:53,362
+00:00:44,202 --> 00:00:52,412
 One scholar, J. J. Coulton, reckons four men with carrying poles could manage around 450 kilos. Far short.
 
 8
-00:00:53,662 --> 00:01:01,462
+00:00:52,712 --> 00:00:59,892
 In ancient Egypt, the clearest method was a ramp of earth and brick: haul the block up the slope, then lever it into place.
 
 9
-00:01:01,762 --> 00:01:09,712
+00:01:00,192 --> 00:01:07,582
 And a ramp is powerful. Coulton notes that, unlike a winch crane, it sets no fixed limit: you can add more people.
 
 10
-00:01:10,012 --> 00:01:15,112
+00:01:07,882 --> 00:01:12,762
 But each ramp has to be built, then cleared away. The next job needs another one.
 
 11
-00:01:15,412 --> 00:01:18,312
+00:01:13,062 --> 00:01:16,452
 So how could a smaller crew lift a stone straight up?
 
 12
-00:01:19,108 --> 00:01:23,188
+00:01:17,242 --> 00:01:21,232
 First, a surprise. The Romans didn't invent the crane.
 
 13
-00:01:23,488 --> 00:01:30,598
+00:01:21,532 --> 00:01:28,692
 The clues are cut into Greek building blocks: special holes for iron tongs, and for an iron anchor called a lewis.
 
 14
-00:01:30,898 --> 00:01:37,278
+00:01:28,992 --> 00:01:35,242
 Both mean the stone hung from a rope. After about 515 BC, such holes become common.
 
 15
-00:01:37,578 --> 00:01:44,838
+00:01:35,542 --> 00:01:42,092
 Coulton argues that cranes spread then, and that builders began to favor smaller blocks, ones a crane could manage.
 
 16
-00:01:45,138 --> 00:01:51,848
+00:01:42,392 --> 00:01:48,502
 Almost five centuries later, a Roman author, Vitruvius, described how lifting machines were built.
 
 17
-00:01:52,642 --> 00:01:59,092
+00:01:49,308 --> 00:01:55,438
 Take two strong timbers. Join them at the top, spread them at the bottom, and hold them up with ropes.
 
 18
-00:01:59,392 --> 00:02:05,972
+00:01:55,738 --> 00:02:02,628
 At the top hangs a block holding small grooved wheels: pulleys. A second block goes down to the stone.
 
 19
-00:02:06,272 --> 00:02:12,612
+00:02:02,928 --> 00:02:09,388
 Low between the legs sits a windlass, a turning axle. Work its handspikes, and it winds in the rope.
 
 20
-00:02:12,912 --> 00:02:16,472
+00:02:09,688 --> 00:02:13,178
 That's the skeleton. Now watch why those little wheels matter.
 
 21
-00:02:17,242 --> 00:02:22,912
+00:02:13,975 --> 00:02:19,325
 A single fixed pulley only changes direction. You pull down, and the load goes up.
 
 22
-00:02:23,212 --> 00:02:29,982
+00:02:19,625 --> 00:02:25,765
 The earliest one Coulton cites is on an Assyrian relief from the ninth century BC, drawing up water.
 
 23
-00:02:30,282 --> 00:02:36,062
+00:02:26,065 --> 00:02:31,905
 It saves no force. Even with perfect parts, a one-ton load needs one ton of pull.
 
 24
-00:02:36,362 --> 00:02:41,102
+00:02:32,205 --> 00:02:36,765
 But put a pulley on the load itself. Now two stretches of rope share the weight.
 
 25
-00:02:41,402 --> 00:02:47,752
+00:02:37,065 --> 00:02:43,125
 Each carries half. The price: to raise the load one meter, you pull in two meters of rope.
 
 26
-00:02:48,052 --> 00:02:55,732
+00:02:43,425 --> 00:02:50,765
 Vitruvius names a three-pulley set, the trispast: one wheel below, two above, three stretches holding the load.
 
 27
-00:02:56,032 --> 00:03:03,312
+00:02:51,065 --> 00:02:58,305
 With five wheels it's a pentaspast. Ideally, you pull with a fifth of the force, but five times as much rope.
 
 28
-00:03:03,612 --> 00:03:07,102
+00:02:58,605 --> 00:03:02,425
 Real pulleys rub, so in practice you always pay more.
 
 29
-00:03:07,908 --> 00:03:12,938
+00:03:03,175 --> 00:03:08,085
 Next, the windlass. Each handspike works as a lever, turning the axle.
 
 30
-00:03:13,238 --> 00:03:20,668
+00:03:08,385 --> 00:03:15,515
 Vitruvius compares it to an iron crowbar: push far from the pivot, and one man moves what many hands cannot.
 
 31
-00:03:20,968 --> 00:03:27,758
+00:03:15,815 --> 00:03:22,425
 Combine the two. Coulton imagines a windlass that multiplies force ten times, feeding six pulleys.
 
 32
-00:03:28,058 --> 00:03:34,048
+00:03:22,725 --> 00:03:28,335
 With four men on the handles, he gets about six metric tons: on paper, before friction.
 
 33
-00:03:34,348 --> 00:03:39,398
+00:03:28,635 --> 00:03:33,705
 But here's the snag: only so many men can usefully work the ends of one axle.
 
 34
-00:03:39,698 --> 00:03:43,868
+00:03:34,005 --> 00:03:37,935
 To lift more, you need more leverage, more power, or both.
 
 35
-00:03:44,642 --> 00:03:50,102
+00:03:38,708 --> 00:03:44,448
 For much heavier loads, Vitruvius replaces the windlass with an axle carrying a large drum.
 
 36
-00:03:50,402 --> 00:03:58,022
+00:03:44,748 --> 00:03:51,618
 A rope can link that drum to a capstan. Or, with a bigger drum, men can tread inside it, and work faster.
 
 37
-00:03:58,322 --> 00:04:05,962
+00:03:51,918 --> 00:03:58,558
 We even have a picture: a relief from the tomb of the Haterii, a family of builders in Rome, early second century.
 
 38
-00:04:06,262 --> 00:04:10,412
+00:03:58,858 --> 00:04:02,818
 It shows a crane powered by a great wheel, with people working it.
 
 39
-00:04:10,712 --> 00:04:17,522
+00:04:03,118 --> 00:04:09,768
 Taken literally, says Coulton, it has five strands of rope, and a wheel twelve times as wide as its axle.
 
 40
-00:04:17,822 --> 00:04:24,622
+00:04:10,068 --> 00:04:16,468
 A carving isn't a blueprint, so be careful. Our model joins Vitruvius's frame to those proportions.
 
 41
-00:04:24,922 --> 00:04:29,672
+00:04:16,768 --> 00:04:21,548
 Walk twelve meters around the wheel, and the axle winds in about one meter of rope.
 
 42
-00:04:29,972 --> 00:04:34,762
+00:04:21,848 --> 00:04:26,688
 That meter is shared by five stretches, so the stone rises just a fifth of it.
 
 43
-00:04:35,062 --> 00:04:41,512
+00:04:26,988 --> 00:04:33,808
 Twelve times five. Ideally, force applied at the rim of the wheel is multiplied sixty times.
 
 44
-00:04:41,812 --> 00:04:47,012
+00:04:34,108 --> 00:04:39,268
 Try one walker of 70 kilos, standing thirty degrees up the curve from the bottom.
 
 45
-00:04:47,312 --> 00:04:51,612
+00:04:39,568 --> 00:04:44,148
 On paper, that body weight alone balances about two metric tons.
 
 46
-00:04:51,912 --> 00:04:58,682
+00:04:44,448 --> 00:04:51,578
 Coulton counts seven men. If each pushes the rim with fifty kilos of force, theory gives twenty-one tons.
 
 47
-00:04:58,982 --> 00:05:05,612
+00:04:51,878 --> 00:04:58,998
 Friction would cut that a lot. Still, with an even better rig, he thinks twenty to thirty tons was possible.
 
 48
-00:05:06,375 --> 00:05:11,885
+00:04:59,775 --> 00:05:05,405
 One problem remains. A rope slung under a block gets trapped when you set the block down.
 
 49
-00:05:12,185 --> 00:05:18,405
+00:05:05,705 --> 00:05:12,265
 Vitruvius hangs iron tongs from the lower pulley block, their points set in holes bored in the stone.
 
 50
-00:05:18,705 --> 00:05:25,105
+00:05:12,565 --> 00:05:18,885
 Romans also used the lewis: iron pieces that lock into a hole wider at the bottom than at the top.
 
 51
-00:05:25,405 --> 00:05:31,345
+00:05:19,185 --> 00:05:24,985
 Set the stone, take the iron out, and the hole stays behind: a clue we can still read.
 
 52
-00:05:32,108 --> 00:05:38,578
+00:05:25,775 --> 00:05:31,425
 Now put it together: frame, ropes, five pulleys, great wheel, and an iron grip.
 
 53
-00:05:38,878 --> 00:05:43,258
+00:05:31,725 --> 00:05:36,375
 Our stone is that one cubic meter of marble. Two walkers step in.
 
 54
-00:05:44,758 --> 00:05:48,968
+00:05:37,875 --> 00:05:41,855
 Every sixty meters of footsteps raises the stone about one meter.
 
 55
-00:05:54,768 --> 00:06:00,408
+00:05:47,655 --> 00:05:53,725
 On paper, a push at the rim of under fifty kilos of force holds nearly three tons in the air.
 
 56
-00:06:00,708 --> 00:06:04,558
+00:05:54,025 --> 00:05:58,735
 That's the bargain: less force, paid for with more distance.
 
 57
-00:06:05,308 --> 00:06:12,338
+00:05:59,508 --> 00:06:06,648
 So could one such wheel lift anything in Rome? Look at Trajan's Column, dedicated in the year 113.
 
 58
-00:06:12,638 --> 00:06:19,288
+00:06:06,948 --> 00:06:13,588
 Its great drums weigh around thirty tons each. The capital on top is a single block of more than fifty.
 
 59
-00:06:19,588 --> 00:06:23,688
+00:06:13,888 --> 00:06:18,208
 And that capital had to end up about thirty-four meters above the ground.
 
 60
-00:06:23,988 --> 00:06:29,488
+00:06:18,508 --> 00:06:24,178
 A block that heavy is well beyond the twenty to thirty tons Coulton suggested for one such crane.
 
 61
-00:06:29,788 --> 00:06:38,958
+00:06:24,478 --> 00:06:32,718
 In 1999, the scholar Lynne Lancaster proposed a possible lifting device, partly by calculating what timber and rope could bear.
 
 62
-00:06:39,258 --> 00:06:44,588
+00:06:33,018 --> 00:06:37,978
 It's a hypothetical reconstruction. Nobody has shown exactly how that block went up.
 
 63
-00:06:45,375 --> 00:06:52,765
+00:06:38,775 --> 00:06:45,515
 So what do we know? Vitruvius describes frames, pulleys, windlasses, capstans, and treading drums.
 
 64
-00:06:53,065 --> 00:06:55,465
+00:06:45,815 --> 00:06:48,375
 A relief shows a great wheel on a crane.
 
 65
-00:06:55,765 --> 00:06:58,235
+00:06:48,675 --> 00:06:51,775
 Holes in stones show where iron once gripped them.
 
 66
-00:06:58,535 --> 00:07:04,555
+00:06:52,075 --> 00:06:57,735
 The sizes in our model, the crews, and real lifting power are reconstruction or estimate.
 
 67
-00:07:04,855 --> 00:07:09,515
+00:06:58,035 --> 00:07:02,605
 And who worked the crane in that carving? The Vatican Museums say slaves.
 
 68
-00:07:09,815 --> 00:07:16,755
+00:07:02,905 --> 00:07:09,345
 The scholar Jennifer Trimble notes that several of its workers wear a freed slave's cap: they may have been freed.
 
 69
-00:07:17,055 --> 00:07:19,525
+00:07:09,645 --> 00:07:12,365
 And one carving can't speak for every crane.
 
 70
-00:07:20,308 --> 00:07:27,608
+00:07:13,175 --> 00:07:20,345
 Now your guess. On this crane, the answer is C: about sixty meters of walking for one meter of stone.
 
 71
-00:07:27,908 --> 00:07:31,068
+00:07:20,645 --> 00:07:24,685
 No engine. Just patience, turned into height.
 
 72
-00:07:31,968 --> 00:07:35,958
+00:07:25,585 --> 00:07:29,635
 Would you rather walk inside that wheel, or help guide the stone into place?
 
 73
-00:07:36,258 --> 00:07:40,738
+00:07:29,935 --> 00:07:34,725
 Next time: a chess-playing machine that fooled Europe. What was inside?

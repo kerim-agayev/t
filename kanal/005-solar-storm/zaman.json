@@ -1,0 +1,413 @@
+{
+ "sure": 570.130729,
+ "cumleler": [
+  {
+   "bas": 0.0,
+   "son": 9.482,
+   "metin": "Washington, the evening of August twenty-eighth, eighteen fifty-nine. A telegraph operator named Frederick Royce is trying to reach Richmond.",
+   "id": "Hook_0"
+  },
+  {
+   "bas": 9.833,
+   "son": 16.521,
+   "metin": "He leans toward his receiver, and his forehead grazes a wire. The shock stuns him.",
+   "id": "Hook_1"
+  },
+  {
+   "bas": 17.167,
+   "son": 24.167,
+   "metin": "An old man sitting across from him says he saw a spark of fire jump from Royce's forehead to the machine.",
+   "id": "Hook_2"
+  },
+  {
+   "bas": 24.933,
+   "son": 36.009,
+   "metin": "At first, Royce thought there was a storm down the line. But his magnet did not rattle or crack, as it would in a thunderstorm. So where did this electricity come from?",
+   "id": "Hook_3"
+  },
+  {
+   "bas": 36.367,
+   "son": 43.994,
+   "metin": "To find out, we have to follow that trail out of the room, and up, about a hundred and fifty million kilometers.",
+   "id": "Hook_4"
+  },
+  {
+   "bas": 44.933,
+   "son": 52.247,
+   "metin": "By eighteen fifty-nine, the world had strung more than a hundred and fifty thousand kilometers of telegraph wire.",
+   "id": "Telegraph_0"
+  },
+  {
+   "bas": 52.999,
+   "son": 58.642,
+   "metin": "The idea is simple. A battery pushes electric current into a long wire.",
+   "id": "Telegraph_1"
+  },
+  {
+   "bas": 59.333,
+   "son": 69.364,
+   "metin": "Tap a key, and the circuit closes. Far away, the current turns a coil into a magnet, which pulls a small iron lever with a click.",
+   "id": "Telegraph_2"
+  },
+  {
+   "bas": 69.999,
+   "son": 75.06700000000001,
+   "metin": "Both ends can be tied into the ground, and the Earth completes the loop.",
+   "id": "Telegraph_3"
+  },
+  {
+   "bas": 75.43299999999999,
+   "son": 82.277,
+   "metin": "The operator decides when current flows. But that week, something else was deciding too.",
+   "id": "Telegraph_4"
+  },
+  {
+   "bas": 83.733,
+   "son": 91.282,
+   "metin": "On that same Sunday evening, one group in Vermont was told there was a big fire behind the mountain to the north.",
+   "id": "August_0"
+  },
+  {
+   "bas": 91.633,
+   "son": 99.25999999999999,
+   "metin": "It was the aurora. In places the sky turned blood red, with long streaks of light shooting upward.",
+   "id": "August_1"
+  },
+  {
+   "bas": 100.09899999999999,
+   "son": 111.41,
+   "metin": "On the other side of the world, it was already Monday. In Sydney, telegraph instruments jammed, and by evening the cause showed itself: the southern lights.",
+   "id": "August_2"
+  },
+  {
+   "bas": 112.26599999999999,
+   "son": 121.748,
+   "metin": "In Springfield, Massachusetts, a flame jumped from a telegraph key to its iron frame. People could smell scorched wood and paint.",
+   "id": "August_3"
+  },
+  {
+   "bas": 122.599,
+   "son": 130.07,
+   "metin": "In Pittsburgh, the manager reported streams of fire at the key, and coils too hot to keep a hand on.",
+   "id": "August_4"
+  },
+  {
+   "bas": 130.933,
+   "son": 135.217,
+   "metin": "His point was clear. The batteries could not have done this.",
+   "id": "August_5"
+  },
+  {
+   "bas": 136.766,
+   "son": 145.203,
+   "metin": "Four days later, on Thursday, September first, an English astronomer named Richard Carrington was recording sunspots.",
+   "id": "Carrington_0"
+  },
+  {
+   "bas": 145.966,
+   "son": 154.011,
+   "metin": "His telescope threw an image of the Sun, about twenty-eight centimeters wide, onto a pale, coated glass plate.",
+   "id": "Carrington_1"
+  },
+  {
+   "bas": 154.666,
+   "son": 162.711,
+   "metin": "One group of spots was enormous. At that scale, the planet Jupiter would just about cover its main part.",
+   "id": "Carrington_2"
+  },
+  {
+   "bas": 163.36599999999999,
+   "son": 169.322,
+   "metin": "At eighteen minutes past eleven, two patches of fierce white light broke out inside it.",
+   "id": "Carrington_3"
+  },
+  {
+   "bas": 169.666,
+   "son": 177.058,
+   "metin": "Was stray light leaking into his equipment? He nudged the image, and saw this was something else entirely.",
+   "id": "Carrington_4"
+  },
+  {
+   "bas": 177.699,
+   "son": 183.812,
+   "metin": "He ran to call a witness. He was back within sixty seconds, and it was already fading.",
+   "id": "Carrington_5"
+  },
+  {
+   "bas": 184.466,
+   "son": 193.06,
+   "metin": "Five minutes after it began, it was gone. In that time, the patches had travelled about fifty-six thousand kilometers.",
+   "id": "Carrington_6"
+  },
+  {
+   "bas": 193.899,
+   "son": 201.527,
+   "metin": "Another observer, Richard Hodgson, saw it too. Carrington was careful not to compare notes with him first.",
+   "id": "Carrington_7"
+  },
+  {
+   "bas": 202.966,
+   "son": 209.313,
+   "metin": "Meanwhile, at Kew, instruments were photographing the small movements of Earth's magnetism.",
+   "id": "Needles_0"
+  },
+  {
+   "bas": 209.666,
+   "son": 215.308,
+   "metin": "At about twenty past eleven, just as the flare appeared, the trace jumped.",
+   "id": "Needles_1"
+  },
+  {
+   "bas": 215.966,
+   "son": 221.03300000000002,
+   "metin": "Then, before the next dawn, a great magnetic storm began.",
+   "id": "Needles_2"
+  },
+  {
+   "bas": 221.699,
+   "son": 229.09199999999998,
+   "metin": "Was the flare to blame? Carrington would not say. One swallow, he noted, does not make a summer.",
+   "id": "Needles_3"
+  },
+  {
+   "bas": 229.832,
+   "son": 235.24,
+   "metin": "Firmly connecting flares and magnetic storms took until the twentieth century.",
+   "id": "Needles_4"
+  },
+  {
+   "bas": 236.699,
+   "son": 243.857,
+   "metin": "On Thursday night, the sky lit up again, in many accounts even more vividly than before.",
+   "id": "Breakfast_0"
+  },
+  {
+   "bas": 244.199,
+   "son": 250.312,
+   "metin": "Newspapers reported that around one in the morning, ordinary print could be read by its light.",
+   "id": "Breakfast_1"
+  },
+  {
+   "bas": 251.199,
+   "son": 259.166,
+   "metin": "High in the Rocky Mountains, campers woke just after midnight. Some decided it was day, and started making breakfast.",
+   "id": "Breakfast_2"
+  },
+  {
+   "bas": 260.032,
+   "son": 268.235,
+   "metin": "Far to the south, a ship's crew recorded the glow off Central America, less than twelve degrees north of the equator.",
+   "id": "Breakfast_3"
+  },
+  {
+   "bas": 269.699,
+   "son": 275.89,
+   "metin": "When the Boston telegraph office opened at eight that morning, the wires were almost useless.",
+   "id": "NoBattery_0"
+  },
+  {
+   "bas": 276.632,
+   "son": 283.398,
+   "metin": "Then came an odd suggestion. Take the batteries off, and connect the wires straight to the ground.",
+   "id": "NoBattery_1"
+  },
+  {
+   "bas": 284.23199999999997,
+   "son": 291.703,
+   "metin": "Boston told Portland: please cut off your battery, and let us see if we cannot work with the auroral current alone.",
+   "id": "NoBattery_2"
+  },
+  {
+   "bas": 292.06600000000003,
+   "son": 300.738,
+   "metin": "Portland agreed, and asked: will you do the same? I have already done so, said Boston. How do you receive my writing?",
+   "id": "NoBattery_3"
+  },
+  {
+   "bas": 301.099,
+   "son": 306.977,
+   "metin": "Very well indeed, came the answer. Much better than when the batteries were on.",
+   "id": "NoBattery_4"
+  },
+  {
+   "bas": 307.732,
+   "son": 317.058,
+   "metin": "For more than two hours, a line about a hundred and seventy-five kilometers long worked without its batteries, on current from the storm.",
+   "id": "NoBattery_5"
+  },
+  {
+   "bas": 318.799,
+   "son": 328.751,
+   "metin": "So what was going on? A solar flare is a burst of radiation. It moves at the speed of light, and reaches us in about eight minutes.",
+   "id": "Cloud_0"
+  },
+  {
+   "bas": 329.399,
+   "son": 339.926,
+   "metin": "But a big eruption can also hurl out a coronal mass ejection: a billion tons or more of charged gas, carrying its own magnetic field.",
+   "id": "Cloud_1"
+  },
+  {
+   "bas": 340.665,
+   "son": 349.025,
+   "metin": "Such a cloud usually needs several days to get here. In eighteen fifty-nine, it took less than eighteen hours.",
+   "id": "Cloud_2"
+  },
+  {
+   "bas": 349.365,
+   "son": 354.355,
+   "metin": "On average, that is more than two thousand kilometers every second.",
+   "id": "Cloud_3"
+  },
+  {
+   "bas": 355.799,
+   "son": 359.43,
+   "metin": "But wait. Look again at the date of Royce's spark.",
+   "id": "Twist_0"
+  },
+  {
+   "bas": 360.265,
+   "son": 367.971,
+   "metin": "August twenty-eighth. Carrington saw his flare on September first. That flare could not have caused it.",
+   "id": "Twist_1"
+  },
+  {
+   "bas": 368.632,
+   "son": 376.834,
+   "metin": "There were two storms. An earlier eruption, which nobody recorded, probably left the Sun around August twenty-seventh.",
+   "id": "Twist_2"
+  },
+  {
+   "bas": 377.199,
+   "son": 384.67,
+   "metin": "Carrington's flare belongs to the second one: the breakfast after midnight, and the telegraph without batteries.",
+   "id": "Twist_3"
+  },
+  {
+   "bas": 386.23199999999997,
+   "son": 396.185,
+   "metin": "Now, the wire. A cloud like that pours energy into the space around Earth, especially when its magnetic field points opposite to ours.",
+   "id": "Induction_0"
+  },
+  {
+   "bas": 396.832,
+   "son": 400.959,
+   "metin": "Our planet's magnetic field starts to shift and shake.",
+   "id": "Induction_1"
+  },
+  {
+   "bas": 401.799,
+   "son": 406.318,
+   "metin": "A changing magnetic field creates an electric field in the ground.",
+   "id": "Induction_2"
+  },
+  {
+   "bas": 406.96500000000003,
+   "son": 416.291,
+   "metin": "Where rock resists the current, a long, grounded wire offers an easier path. And the longer the wire, the more voltage adds up.",
+   "id": "Induction_3"
+  },
+  {
+   "bas": 416.932,
+   "son": 428.818,
+   "metin": "In some storms, over rock that conducts poorly, it can exceed ten volts per kilometer. Over a hundred kilometers, ten volts each adds up to a thousand volts.",
+   "id": "Induction_4"
+  },
+  {
+   "bas": 429.665,
+   "son": 439.696,
+   "metin": "In Boston, the current came in waves that kept reversing. With batteries on, one wave added too much, and the next cancelled them out.",
+   "id": "Induction_5"
+  },
+  {
+   "bas": 440.032,
+   "son": 445.988,
+   "metin": "Take the batteries away, and for stretches at a time, the waves alone could work the line.",
+   "id": "Induction_6"
+  },
+  {
+   "bas": 447.531,
+   "son": 453.801,
+   "metin": "How strong was it? A magnetometer in Bombay recorded an enormous plunge.",
+   "id": "Again_0"
+  },
+  {
+   "bas": 454.665,
+   "son": 465.506,
+   "metin": "Yet estimates of its strength differ widely, partly because researchers read that Bombay record in different ways. It was extreme, but probably not unique.",
+   "id": "Again_1"
+  },
+  {
+   "bas": 466.365,
+   "son": 476.552,
+   "metin": "And a weaker storm can do real damage. On March thirteenth, nineteen eighty-nine, at about a quarter to three in the morning, Quebec's power grid failed.",
+   "id": "Again_2"
+  },
+  {
+   "bas": 477.298,
+   "son": 482.862,
+   "metin": "About six million people lost electricity, for roughly nine hours.",
+   "id": "Again_3"
+  },
+  {
+   "bas": 484.298,
+   "son": 491.064,
+   "metin": "On July twenty-third, twenty twelve, a giant solar cloud tore across Earth's orbit.",
+   "id": "Miss_0"
+  },
+  {
+   "bas": 491.398,
+   "son": 498.477,
+   "metin": "Earth wasn't there. The cloud hit a NASA spacecraft instead, and the spacecraft measured it.",
+   "id": "Miss_1"
+  },
+  {
+   "bas": 498.831,
+   "son": 507.034,
+   "metin": "Scientist Daniel Baker said that if the eruption had occurred only one week earlier, Earth would have been in the line of fire.",
+   "id": "Miss_2"
+  },
+  {
+   "bas": 507.398,
+   "son": 514.164,
+   "metin": "Had it hit, he said, we would still be picking up the pieces. That was in twenty fourteen.",
+   "id": "Miss_3"
+  },
+  {
+   "bas": 514.998,
+   "son": 525.917,
+   "metin": "How likely is another giant like that? Scientists disagree. Well-known estimates range from about one percent to about twelve percent per decade.",
+   "id": "Miss_4"
+  },
+  {
+   "bas": 527.4639999999999,
+   "son": 534.465,
+   "metin": "The difference today is that we are watching. Telescopes in space can see an eruption leave the Sun.",
+   "id": "Watch_0"
+  },
+  {
+   "bas": 535.331,
+   "son": 545.519,
+   "metin": "And about one and a half million kilometers toward the Sun, spacecraft such as NOAA's Solar One sample the solar wind before it reaches us.",
+   "id": "Watch_1"
+  },
+  {
+   "bas": 546.164,
+   "son": 555.882,
+   "metin": "When the shock ahead of a cloud sweeps past that point, we often get fifteen to sixty minutes of final warning, and less for the very fastest.",
+   "id": "Watch_2"
+  },
+  {
+   "bas": 556.731,
+   "son": 561.094,
+   "metin": "Frederick Royce got no warning. Just a spark.",
+   "id": "Watch_3"
+  },
+  {
+   "bas": 561.931,
+   "son": 567.965,
+   "metin": "If you had only that last warning, what would you protect first? Tell me in the comments.",
+   "id": "Watch_4"
+  }
+ ]
+}

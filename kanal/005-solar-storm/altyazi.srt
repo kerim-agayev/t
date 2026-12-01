@@ -1,0 +1,271 @@
+1
+00:00:00,000 --> 00:00:09,482
+Washington, the evening of August twenty-eighth, eighteen fifty-nine. A telegraph operator named Frederick Royce is trying to reach Richmond.
+
+2
+00:00:09,833 --> 00:00:16,521
+He leans toward his receiver, and his forehead grazes a wire. The shock stuns him.
+
+3
+00:00:17,167 --> 00:00:24,167
+An old man sitting across from him says he saw a spark of fire jump from Royce's forehead to the machine.
+
+4
+00:00:24,933 --> 00:00:36,009
+At first, Royce thought there was a storm down the line. But his magnet did not rattle or crack, as it would in a thunderstorm. So where did this electricity come from?
+
+5
+00:00:36,367 --> 00:00:43,994
+To find out, we have to follow that trail out of the room, and up, about a hundred and fifty million kilometers.
+
+6
+00:00:44,933 --> 00:00:52,247
+By eighteen fifty-nine, the world had strung more than a hundred and fifty thousand kilometers of telegraph wire.
+
+7
+00:00:52,999 --> 00:00:58,642
+The idea is simple. A battery pushes electric current into a long wire.
+
+8
+00:00:59,333 --> 00:01:09,364
+Tap a key, and the circuit closes. Far away, the current turns a coil into a magnet, which pulls a small iron lever with a click.
+
+9
+00:01:09,999 --> 00:01:15,067
+Both ends can be tied into the ground, and the Earth completes the loop.
+
+10
+00:01:15,433 --> 00:01:22,277
+The operator decides when current flows. But that week, something else was deciding too.
+
+11
+00:01:23,733 --> 00:01:31,282
+On that same Sunday evening, one group in Vermont was told there was a big fire behind the mountain to the north.
+
+12
+00:01:31,633 --> 00:01:39,260
+It was the aurora. In places the sky turned blood red, with long streaks of light shooting upward.
+
+13
+00:01:40,099 --> 00:01:51,410
+On the other side of the world, it was already Monday. In Sydney, telegraph instruments jammed, and by evening the cause showed itself: the southern lights.
+
+14
+00:01:52,266 --> 00:02:01,748
+In Springfield, Massachusetts, a flame jumped from a telegraph key to its iron frame. People could smell scorched wood and paint.
+
+15
+00:02:02,599 --> 00:02:10,070
+In Pittsburgh, the manager reported streams of fire at the key, and coils too hot to keep a hand on.
+
+16
+00:02:10,933 --> 00:02:15,217
+His point was clear. The batteries could not have done this.
+
+17
+00:02:16,766 --> 00:02:25,203
+Four days later, on Thursday, September first, an English astronomer named Richard Carrington was recording sunspots.
+
+18
+00:02:25,966 --> 00:02:34,011
+His telescope threw an image of the Sun, about twenty-eight centimeters wide, onto a pale, coated glass plate.
+
+19
+00:02:34,666 --> 00:02:42,711
+One group of spots was enormous. At that scale, the planet Jupiter would just about cover its main part.
+
+20
+00:02:43,366 --> 00:02:49,322
+At eighteen minutes past eleven, two patches of fierce white light broke out inside it.
+
+21
+00:02:49,666 --> 00:02:57,058
+Was stray light leaking into his equipment? He nudged the image, and saw this was something else entirely.
+
+22
+00:02:57,699 --> 00:03:03,812
+He ran to call a witness. He was back within sixty seconds, and it was already fading.
+
+23
+00:03:04,466 --> 00:03:13,060
+Five minutes after it began, it was gone. In that time, the patches had travelled about fifty-six thousand kilometers.
+
+24
+00:03:13,899 --> 00:03:21,527
+Another observer, Richard Hodgson, saw it too. Carrington was careful not to compare notes with him first.
+
+25
+00:03:22,966 --> 00:03:29,313
+Meanwhile, at Kew, instruments were photographing the small movements of Earth's magnetism.
+
+26
+00:03:29,666 --> 00:03:35,308
+At about twenty past eleven, just as the flare appeared, the trace jumped.
+
+27
+00:03:35,966 --> 00:03:41,033
+Then, before the next dawn, a great magnetic storm began.
+
+28
+00:03:41,699 --> 00:03:49,092
+Was the flare to blame? Carrington would not say. One swallow, he noted, does not make a summer.
+
+29
+00:03:49,832 --> 00:03:55,240
+Firmly connecting flares and magnetic storms took until the twentieth century.
+
+30
+00:03:56,699 --> 00:04:03,857
+On Thursday night, the sky lit up again, in many accounts even more vividly than before.
+
+31
+00:04:04,199 --> 00:04:10,312
+Newspapers reported that around one in the morning, ordinary print could be read by its light.
+
+32
+00:04:11,199 --> 00:04:19,166
+High in the Rocky Mountains, campers woke just after midnight. Some decided it was day, and started making breakfast.
+
+33
+00:04:20,032 --> 00:04:28,235
+Far to the south, a ship's crew recorded the glow off Central America, less than twelve degrees north of the equator.
+
+34
+00:04:29,699 --> 00:04:35,890
+When the Boston telegraph office opened at eight that morning, the wires were almost useless.
+
+35
+00:04:36,632 --> 00:04:43,398
+Then came an odd suggestion. Take the batteries off, and connect the wires straight to the ground.
+
+36
+00:04:44,232 --> 00:04:51,703
+Boston told Portland: please cut off your battery, and let us see if we cannot work with the auroral current alone.
+
+37
+00:04:52,066 --> 00:05:00,738
+Portland agreed, and asked: will you do the same? I have already done so, said Boston. How do you receive my writing?
+
+38
+00:05:01,099 --> 00:05:06,977
+Very well indeed, came the answer. Much better than when the batteries were on.
+
+39
+00:05:07,732 --> 00:05:17,058
+For more than two hours, a line about a hundred and seventy-five kilometers long worked without its batteries, on current from the storm.
+
+40
+00:05:18,799 --> 00:05:28,751
+So what was going on? A solar flare is a burst of radiation. It moves at the speed of light, and reaches us in about eight minutes.
+
+41
+00:05:29,399 --> 00:05:39,926
+But a big eruption can also hurl out a coronal mass ejection: a billion tons or more of charged gas, carrying its own magnetic field.
+
+42
+00:05:40,665 --> 00:05:49,025
+Such a cloud usually needs several days to get here. In eighteen fifty-nine, it took less than eighteen hours.
+
+43
+00:05:49,365 --> 00:05:54,355
+On average, that is more than two thousand kilometers every second.
+
+44
+00:05:55,799 --> 00:05:59,430
+But wait. Look again at the date of Royce's spark.
+
+45
+00:06:00,265 --> 00:06:07,971
+August twenty-eighth. Carrington saw his flare on September first. That flare could not have caused it.
+
+46
+00:06:08,632 --> 00:06:16,834
+There were two storms. An earlier eruption, which nobody recorded, probably left the Sun around August twenty-seventh.
+
+47
+00:06:17,199 --> 00:06:24,670
+Carrington's flare belongs to the second one: the breakfast after midnight, and the telegraph without batteries.
+
+48
+00:06:26,232 --> 00:06:36,185
+Now, the wire. A cloud like that pours energy into the space around Earth, especially when its magnetic field points opposite to ours.
+
+49
+00:06:36,832 --> 00:06:40,959
+Our planet's magnetic field starts to shift and shake.
+
+50
+00:06:41,799 --> 00:06:46,318
+A changing magnetic field creates an electric field in the ground.
+
+51
+00:06:46,965 --> 00:06:56,291
+Where rock resists the current, a long, grounded wire offers an easier path. And the longer the wire, the more voltage adds up.
+
+52
+00:06:56,932 --> 00:07:08,818
+In some storms, over rock that conducts poorly, it can exceed ten volts per kilometer. Over a hundred kilometers, ten volts each adds up to a thousand volts.
+
+53
+00:07:09,665 --> 00:07:19,696
+In Boston, the current came in waves that kept reversing. With batteries on, one wave added too much, and the next cancelled them out.
+
+54
+00:07:20,032 --> 00:07:25,988
+Take the batteries away, and for stretches at a time, the waves alone could work the line.
+
+55
+00:07:27,531 --> 00:07:33,801
+How strong was it? A magnetometer in Bombay recorded an enormous plunge.
+
+56
+00:07:34,665 --> 00:07:45,506
+Yet estimates of its strength differ widely, partly because researchers read that Bombay record in different ways. It was extreme, but probably not unique.
+
+57
+00:07:46,365 --> 00:07:56,552
+And a weaker storm can do real damage. On March thirteenth, nineteen eighty-nine, at about a quarter to three in the morning, Quebec's power grid failed.
+
+58
+00:07:57,298 --> 00:08:02,862
+About six million people lost electricity, for roughly nine hours.
+
+59
+00:08:04,298 --> 00:08:11,064
+On July twenty-third, twenty twelve, a giant solar cloud tore across Earth's orbit.
+
+60
+00:08:11,398 --> 00:08:18,477
+Earth wasn't there. The cloud hit a NASA spacecraft instead, and the spacecraft measured it.
+
+61
+00:08:18,831 --> 00:08:27,034
+Scientist Daniel Baker said that if the eruption had occurred only one week earlier, Earth would have been in the line of fire.
+
+62
+00:08:27,398 --> 00:08:34,164
+Had it hit, he said, we would still be picking up the pieces. That was in twenty fourteen.
+
+63
+00:08:34,998 --> 00:08:45,917
+How likely is another giant like that? Scientists disagree. Well-known estimates range from about one percent to about twelve percent per decade.
+
+64
+00:08:47,464 --> 00:08:54,465
+The difference today is that we are watching. Telescopes in space can see an eruption leave the Sun.
+
+65
+00:08:55,331 --> 00:09:05,519
+And about one and a half million kilometers toward the Sun, spacecraft such as NOAA's Solar One sample the solar wind before it reaches us.
+
+66
+00:09:06,164 --> 00:09:15,882
+When the shock ahead of a cloud sweeps past that point, we often get fifteen to sixty minutes of final warning, and less for the very fastest.
+
+67
+00:09:16,731 --> 00:09:21,094
+Frederick Royce got no warning. Just a spark.
+
+68
+00:09:21,931 --> 00:09:27,965
+If you had only that last warning, what would you protect first? Tell me in the comments.

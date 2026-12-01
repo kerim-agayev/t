@@ -1,6 +1,6 @@
-# Yayın paketi: video 2 (1. onay bekliyor)
+# Publish package: video 2 (final rendered 2026-12-01; user to watch)
 
-Bölüm zamanları **taslak sese** göre (7:43,0); final sesten sonra yenilenir.
+Chapter times match the final voice (7:37). Approved 2026-12-01: title 1, thumbnail 1, no music or effects.
 
 ## Başlık (biri seçilecek)
 1. **How Did Romans Lift Huge Stones Without Engines?** (öneri; video 1'in son sözü bu soru)
@@ -23,21 +23,20 @@ HOW TO READ THE PICTURES
 All 3D scenes are our own simplified drawings made in code. The crane is a reconstruction: its parts follow Vitruvius' written description, and the 5 rope strands and 12:1 wheel follow J. J. Coulton's literal reading of a relief from the Tomb of the Haterii (not copied here). Sizes, rope layout, figures and speeds are ours. Pulleys are drawn side by side for clarity.
 Force and distance figures assume no friction. Capacity figures are modern estimates. "Tons" means metric tons.
 The dashed rig at Trajan's Column is our sketch of the idea of a lifting device, not Lynne Lancaster's design.
-Narration is an AI-generated voice.
 
 CHAPTERS
 0:00 The walking machine
 0:37 The problem
-1:18 Older than Rome
-1:52 The frame
-2:16 Pulleys
-3:07 The windlass
-3:44 The great wheel
-5:06 The iron grip
-5:31 Walk
-6:04 The limit
-6:45 What we know
-7:20 Your guess
+1:16 Older than Rome
+1:48 The frame
+2:13 Pulleys
+3:02 The windlass
+3:38 The great wheel
+4:59 The iron grip
+5:25 Walk
+5:59 The limit
+6:38 What we know
+7:12 Your guess
 
 SOURCES
 Vitruvius, On Architecture 10.2-3, tr. M. H. Morgan. https://lexundria.com/vitr/10.2/mg

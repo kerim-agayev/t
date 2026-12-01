@@ -7,7 +7,7 @@
 ## Approvals
 - Script + sample frames: approved. Animated scenes: requested and written.
 - ElevenLabs voice: **approved and generated** 2026-11-30 (Daniel, `eleven_v4`, 68 files in `005-solar-storm/ses/`).
-- Video render (draft or final): **not approved, not started**.
+- Video render: approved 2026-12-01 ("1 evet") and DONE on the work PC (RTX 3060).
 
 ## Done
 - Independent checker reviewed on-screen texts and drawings; findings verified in the source texts and fixed in `sahneler.py` / `metin.py` (sizes in the Carrington zoom, old-man quote, wave labels, Needles diagram, Boston battery order, Sydney and Quebec maps from Natural Earth public domain, labels).
@@ -15,13 +15,14 @@
 - Speech total 514.8 s (video with pauses estimated about 9.5 min, not measured). ElevenLabs credit left after generation: 7,584.
 - Folder files: `ARASTIRMA.md` (sources), `metin.py` (`python metin.py` writes `SENARYO.md`), `sahneler.py`, `gorsel.py`, `denetim.py`.
 
+## Status 2026-12-01
+- `005-solar-storm/video.mp4`: 2560x1440, 9:30, 204 MB (local only, git-ignored or too large for GitHub; shrink before any push). `altyazi.srt`, `BOLUMLER.txt` (chapters), `zaman.json`.
+- Checks: every cue transcribed (differences are number spelling, "off"->"of", "the"->"a"); cue stills, 68 final sentence frames and 3.5 s motion frames viewed; Carrington label overlap fixed; sync check shows only spelling differences; full decode OK, no black parts, -16.2 LUFS. Static holds of 2-6 s are frequent. Audio not heard by Claude.
+
 ## Next steps
-1. **Not done yet** (the channel 3 render was using the PC): end-of-cue frames after the fixes and with the new voice. From `kanal/`, when no other heavy job runs (about 10 min):
-   `PYTHONIOENCODING=utf-8 PYTHONWARNINGS=ignore ./.venv/Scripts/python -B 005-solar-storm/denetim.py`
-   Inspect all `media/cue_sheet_*.png`; look closely at Hook_2, Telegraph_0/4, August_1/2, Carrington_2-7, Needles_4, Breakfast_3, NoBattery, Induction_2-6, Again_0/1/2, Miss_4, Cloud_3 ("every second" almost touched "Earth"), Watch_4 (new ending).
-2. **Not done yet:** transcribe every cue and compare with the text (numbers, years, names); regenerate bad lines with `eleven.py` (delete the mp3 first).
-3. Ask for render approval; measure draft/final time before promising (weak PC, i5-3317U, 6 GB; 1440p may be slow; strong PC is an option).
-4. After render: moving frames at transitions, speech-to-text sync check, `belge.py`, thumbnails, `PAKET.md` (credit Natural Earth optional, public domain), copy to Desktop `videolar/kanal 1/`.
+1. User watches and listens.
+2. Thumbnails, `PAKET.md` (not made yet; thumbnails need approval).
+3. Pushed 2026-12-01: `005-solar-storm/video_kucuk.mp4` (CRF 24, 69 MB, SSIM 0.992, not viewed). On the home PC copy it to Desktop `videolar/kanal 1/05 - 1859 solar storm.mp4`.
 
 ## Not checked / watch out
 - Only end-of-cue stills have ever been seen (before the fixes): motion, transitions, mid-cue overlaps unchecked. Nothing watched as video or heard.

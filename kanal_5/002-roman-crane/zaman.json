@@ -1,66 +1,66 @@
 {
- "kip": "taslak",
- "sure": 463.0,
+ "kip": "final",
+ "sure": 456.933333,
  "sahneler": [
   {
    "ad": "Hook",
    "bas": 0.0,
-   "son": 37.066667
+   "son": 37.466667
   },
   {
    "ad": "Stone",
-   "bas": 37.066667,
-   "son": 78.733333
+   "bas": 37.466667,
+   "son": 76.866667
   },
   {
    "ad": "Older",
-   "bas": 78.733333,
-   "son": 112.266667
+   "bas": 76.866667,
+   "son": 108.933333
   },
   {
    "ad": "Frame",
-   "bas": 112.266667,
-   "son": 136.866667
+   "bas": 108.933333,
+   "son": 133.6
   },
   {
    "ad": "Pulleys",
-   "bas": 136.866667,
-   "son": 187.533333
+   "bas": 133.6,
+   "son": 182.8
   },
   {
    "ad": "Windlass",
-   "bas": 187.533333,
-   "son": 224.266667
+   "bas": 182.8,
+   "son": 218.333333
   },
   {
    "ad": "Wheel",
-   "bas": 224.266667,
-   "son": 306.0
+   "bas": 218.333333,
+   "son": 299.4
   },
   {
    "ad": "Grip",
-   "bas": 306.0,
-   "son": 331.733333
+   "bas": 299.4,
+   "son": 325.4
   },
   {
    "ad": "Run",
-   "bas": 331.733333,
-   "son": 364.933333
+   "bas": 325.4,
+   "son": 359.133333
   },
   {
    "ad": "Limit",
-   "bas": 364.933333,
-   "son": 405.0
+   "bas": 359.133333,
+   "son": 398.4
   },
   {
    "ad": "Known",
-   "bas": 405.0,
-   "son": 439.933333
+   "bas": 398.4,
+   "son": 432.8
   },
   {
    "ad": "Close",
-   "bas": 439.933333,
-   "son": 463.0
+   "bas": 432.8,
+   "son": 456.933333
   }
  ],
  "cumleler": [
@@ -69,7 +69,7 @@
    "sahne": "Hook",
    "i": 0,
    "bas": 0.45,
-   "son": 7.07,
+   "son": 7.94,
    "ara": 0,
    "metin": "Picture a wooden wheel taller than the person inside. That person walks, and a block of stone creeps upward."
   },
@@ -77,8 +77,8 @@
    "id": "Hook_1",
    "sahne": "Hook",
    "i": 1,
-   "bas": 7.37,
-   "son": 11.88,
+   "bas": 8.24,
+   "son": 12.56,
    "ara": 0,
    "metin": "No engine. Just timber, rope, iron, and footsteps."
   },
@@ -86,8 +86,8 @@
    "id": "Hook_2",
    "sahne": "Hook",
    "i": 2,
-   "bas": 12.18,
-   "son": 18.51,
+   "bas": 12.86,
+   "son": 19.29,
    "ara": 0,
    "metin": "The Roman poet Lucretius wrote that with pulleys and wheels, a machine lifts great weights with light effort."
   },
@@ -95,8 +95,8 @@
    "id": "Hook_3",
    "sahne": "Hook",
    "i": 3,
-   "bas": 18.81,
-   "son": 25.17,
+   "bas": 19.59,
+   "son": 25.69,
    "ara": 0,
    "metin": "So here's your guess. On the crane we're about to build, how far must you walk to raise the stone one meter?"
   },
@@ -104,8 +104,8 @@
    "id": "Hook_4",
    "sahne": "Hook",
    "i": 4,
-   "bas": 25.47,
-   "son": 33.27,
+   "bas": 25.99,
+   "son": 33.67,
    "ara": 3.4,
    "metin": "A, one meter. B, ten meters. C, sixty meters. Pick one, and hold on to it."
   },
@@ -113,8 +113,8 @@
    "id": "Stone_0",
    "sahne": "Stone",
    "i": 0,
-   "bas": 37.4417,
-   "son": 43.8017,
+   "bas": 37.8417,
+   "son": 43.9017,
    "ara": 0,
    "metin": "Start with the problem. One cubic meter of marble weighs about two and three quarter metric tons."
   },
@@ -122,8 +122,8 @@
    "id": "Stone_1",
    "sahne": "Stone",
    "i": 1,
-   "bas": 44.1017,
-   "son": 53.3617,
+   "bas": 44.2017,
+   "son": 52.4117,
    "ara": 0,
    "metin": "One scholar, J. J. Coulton, reckons four men with carrying poles could manage around 450 kilos. Far short."
   },
@@ -131,8 +131,8 @@
    "id": "Stone_2",
    "sahne": "Stone",
    "i": 2,
-   "bas": 53.6617,
-   "son": 61.4617,
+   "bas": 52.7117,
+   "son": 59.8917,
    "ara": 0,
    "metin": "In ancient Egypt, the clearest method was a ramp of earth and brick: haul the block up the slope, then lever it into place."
   },
@@ -140,8 +140,8 @@
    "id": "Stone_3",
    "sahne": "Stone",
    "i": 3,
-   "bas": 61.7617,
-   "son": 69.7117,
+   "bas": 60.1917,
+   "son": 67.5817,
    "ara": 0,
    "metin": "And a ramp is powerful. Coulton notes that, unlike a winch crane, it sets no fixed limit: you can add more people."
   },
@@ -149,8 +149,8 @@
    "id": "Stone_4",
    "sahne": "Stone",
    "i": 4,
-   "bas": 70.0117,
-   "son": 75.1117,
+   "bas": 67.8817,
+   "son": 72.7617,
    "ara": 0,
    "metin": "But each ramp has to be built, then cleared away. The next job needs another one."
   },
@@ -158,8 +158,8 @@
    "id": "Stone_5",
    "sahne": "Stone",
    "i": 5,
-   "bas": 75.4117,
-   "son": 78.3117,
+   "bas": 73.0617,
+   "son": 76.4517,
    "ara": 0,
    "metin": "So how could a smaller crew lift a stone straight up?"
   },
@@ -167,8 +167,8 @@
    "id": "Older_0",
    "sahne": "Older",
    "i": 0,
-   "bas": 79.1083,
-   "son": 83.1883,
+   "bas": 77.2417,
+   "son": 81.2317,
    "ara": 0,
    "metin": "First, a surprise. The Romans didn't invent the crane."
   },
@@ -176,8 +176,8 @@
    "id": "Older_1",
    "sahne": "Older",
    "i": 1,
-   "bas": 83.4883,
-   "son": 90.5983,
+   "bas": 81.5317,
+   "son": 88.6917,
    "ara": 0,
    "metin": "The clues are cut into Greek building blocks: special holes for iron tongs, and for an iron anchor called a lewis."
   },
@@ -185,8 +185,8 @@
    "id": "Older_2",
    "sahne": "Older",
    "i": 2,
-   "bas": 90.8983,
-   "son": 97.2783,
+   "bas": 88.9917,
+   "son": 95.2417,
    "ara": 0,
    "metin": "Both mean the stone hung from a rope. After about 515 BC, such holes become common."
   },
@@ -194,8 +194,8 @@
    "id": "Older_3",
    "sahne": "Older",
    "i": 3,
-   "bas": 97.5783,
-   "son": 104.8383,
+   "bas": 95.5417,
+   "son": 102.0917,
    "ara": 0,
    "metin": "Coulton argues that cranes spread then, and that builders began to favor smaller blocks, ones a crane could manage."
   },
@@ -203,8 +203,8 @@
    "id": "Older_4",
    "sahne": "Older",
    "i": 4,
-   "bas": 105.1383,
-   "son": 111.8483,
+   "bas": 102.3917,
+   "son": 108.5017,
    "ara": 0,
    "metin": "Almost five centuries later, a Roman author, Vitruvius, described how lifting machines were built."
   },
@@ -212,8 +212,8 @@
    "id": "Frame_0",
    "sahne": "Frame",
    "i": 0,
-   "bas": 112.6417,
-   "son": 119.0917,
+   "bas": 109.3083,
+   "son": 115.4383,
    "ara": 0,
    "metin": "Take two strong timbers. Join them at the top, spread them at the bottom, and hold them up with ropes."
   },
@@ -221,8 +221,8 @@
    "id": "Frame_1",
    "sahne": "Frame",
    "i": 1,
-   "bas": 119.3917,
-   "son": 125.9717,
+   "bas": 115.7383,
+   "son": 122.6283,
    "ara": 0,
    "metin": "At the top hangs a block holding small grooved wheels: pulleys. A second block goes down to the stone."
   },
@@ -230,8 +230,8 @@
    "id": "Frame_2",
    "sahne": "Frame",
    "i": 2,
-   "bas": 126.2717,
-   "son": 132.6117,
+   "bas": 122.9283,
+   "son": 129.3883,
    "ara": 0,
    "metin": "Low between the legs sits a windlass, a turning axle. Work its handspikes, and it winds in the rope."
   },
@@ -239,8 +239,8 @@
    "id": "Frame_3",
    "sahne": "Frame",
    "i": 3,
-   "bas": 132.9117,
-   "son": 136.4717,
+   "bas": 129.6883,
+   "son": 133.1783,
    "ara": 0,
    "metin": "That's the skeleton. Now watch why those little wheels matter."
   },
@@ -248,8 +248,8 @@
    "id": "Pulleys_0",
    "sahne": "Pulleys",
    "i": 0,
-   "bas": 137.2417,
-   "son": 142.9117,
+   "bas": 133.975,
+   "son": 139.325,
    "ara": 0,
    "metin": "A single fixed pulley only changes direction. You pull down, and the load goes up."
   },
@@ -257,8 +257,8 @@
    "id": "Pulleys_1",
    "sahne": "Pulleys",
    "i": 1,
-   "bas": 143.2117,
-   "son": 149.9817,
+   "bas": 139.625,
+   "son": 145.765,
    "ara": 0,
    "metin": "The earliest one Coulton cites is on an Assyrian relief from the ninth century BC, drawing up water."
   },
@@ -266,8 +266,8 @@
    "id": "Pulleys_2",
    "sahne": "Pulleys",
    "i": 2,
-   "bas": 150.2817,
-   "son": 156.0617,
+   "bas": 146.065,
+   "son": 151.905,
    "ara": 0,
    "metin": "It saves no force. Even with perfect parts, a one-ton load needs one ton of pull."
   },
@@ -275,8 +275,8 @@
    "id": "Pulleys_3",
    "sahne": "Pulleys",
    "i": 3,
-   "bas": 156.3617,
-   "son": 161.1017,
+   "bas": 152.205,
+   "son": 156.765,
    "ara": 0,
    "metin": "But put a pulley on the load itself. Now two stretches of rope share the weight."
   },
@@ -284,8 +284,8 @@
    "id": "Pulleys_4",
    "sahne": "Pulleys",
    "i": 4,
-   "bas": 161.4017,
-   "son": 167.7517,
+   "bas": 157.065,
+   "son": 163.125,
    "ara": 0,
    "metin": "Each carries half. The price: to raise the load one meter, you pull in two meters of rope."
   },
@@ -293,8 +293,8 @@
    "id": "Pulleys_5",
    "sahne": "Pulleys",
    "i": 5,
-   "bas": 168.0517,
-   "son": 175.7317,
+   "bas": 163.425,
+   "son": 170.765,
    "ara": 0,
    "metin": "Vitruvius names a three-pulley set, the trispast: one wheel below, two above, three stretches holding the load."
   },
@@ -302,8 +302,8 @@
    "id": "Pulleys_6",
    "sahne": "Pulleys",
    "i": 6,
-   "bas": 176.0317,
-   "son": 183.3117,
+   "bas": 171.065,
+   "son": 178.305,
    "ara": 0,
    "metin": "With five wheels it's a pentaspast. Ideally, you pull with a fifth of the force, but five times as much rope."
   },
@@ -311,8 +311,8 @@
    "id": "Pulleys_7",
    "sahne": "Pulleys",
    "i": 7,
-   "bas": 183.6117,
-   "son": 187.1017,
+   "bas": 178.605,
+   "son": 182.425,
    "ara": 0,
    "metin": "Real pulleys rub, so in practice you always pay more."
   },
@@ -320,8 +320,8 @@
    "id": "Windlass_0",
    "sahne": "Windlass",
    "i": 0,
-   "bas": 187.9083,
-   "son": 192.9383,
+   "bas": 183.175,
+   "son": 188.085,
    "ara": 0,
    "metin": "Next, the windlass. Each handspike works as a lever, turning the axle."
   },
@@ -329,8 +329,8 @@
    "id": "Windlass_1",
    "sahne": "Windlass",
    "i": 1,
-   "bas": 193.2383,
-   "son": 200.6683,
+   "bas": 188.385,
+   "son": 195.515,
    "ara": 0,
    "metin": "Vitruvius compares it to an iron crowbar: push far from the pivot, and one man moves what many hands cannot."
   },
@@ -338,8 +338,8 @@
    "id": "Windlass_2",
    "sahne": "Windlass",
    "i": 2,
-   "bas": 200.9683,
-   "son": 207.7583,
+   "bas": 195.815,
+   "son": 202.425,
    "ara": 0,
    "metin": "Combine the two. Coulton imagines a windlass that multiplies force ten times, feeding six pulleys."
   },
@@ -347,8 +347,8 @@
    "id": "Windlass_3",
    "sahne": "Windlass",
    "i": 3,
-   "bas": 208.0583,
-   "son": 214.0483,
+   "bas": 202.725,
+   "son": 208.335,
    "ara": 0,
    "metin": "With four men on the handles, he gets about six metric tons: on paper, before friction."
   },
@@ -356,8 +356,8 @@
    "id": "Windlass_4",
    "sahne": "Windlass",
    "i": 4,
-   "bas": 214.3483,
-   "son": 219.3983,
+   "bas": 208.635,
+   "son": 213.705,
    "ara": 0,
    "metin": "But here's the snag: only so many men can usefully work the ends of one axle."
   },
@@ -365,8 +365,8 @@
    "id": "Windlass_5",
    "sahne": "Windlass",
    "i": 5,
-   "bas": 219.6983,
-   "son": 223.8683,
+   "bas": 214.005,
+   "son": 217.935,
    "ara": 0,
    "metin": "To lift more, you need more leverage, more power, or both."
   },
@@ -374,8 +374,8 @@
    "id": "Wheel_0",
    "sahne": "Wheel",
    "i": 0,
-   "bas": 224.6417,
-   "son": 230.1017,
+   "bas": 218.7083,
+   "son": 224.4483,
    "ara": 0,
    "metin": "For much heavier loads, Vitruvius replaces the windlass with an axle carrying a large drum."
   },
@@ -383,8 +383,8 @@
    "id": "Wheel_1",
    "sahne": "Wheel",
    "i": 1,
-   "bas": 230.4017,
-   "son": 238.0217,
+   "bas": 224.7483,
+   "son": 231.6183,
    "ara": 0,
    "metin": "A rope can link that drum to a capstan. Or, with a bigger drum, men can tread inside it, and work faster."
   },
@@ -392,8 +392,8 @@
    "id": "Wheel_2",
    "sahne": "Wheel",
    "i": 2,
-   "bas": 238.3217,
-   "son": 245.9617,
+   "bas": 231.9183,
+   "son": 238.5583,
    "ara": 0,
    "metin": "We even have a picture: a relief from the tomb of the Haterii, a family of builders in Rome, early second century."
   },
@@ -401,8 +401,8 @@
    "id": "Wheel_3",
    "sahne": "Wheel",
    "i": 3,
-   "bas": 246.2617,
-   "son": 250.4117,
+   "bas": 238.8583,
+   "son": 242.8183,
    "ara": 0,
    "metin": "It shows a crane powered by a great wheel, with people working it."
   },
@@ -410,8 +410,8 @@
    "id": "Wheel_4",
    "sahne": "Wheel",
    "i": 4,
-   "bas": 250.7117,
-   "son": 257.5217,
+   "bas": 243.1183,
+   "son": 249.7683,
    "ara": 0,
    "metin": "Taken literally, says Coulton, it has five strands of rope, and a wheel twelve times as wide as its axle."
   },
@@ -419,8 +419,8 @@
    "id": "Wheel_5",
    "sahne": "Wheel",
    "i": 5,
-   "bas": 257.8217,
-   "son": 264.6217,
+   "bas": 250.0683,
+   "son": 256.4683,
    "ara": 0,
    "metin": "A carving isn't a blueprint, so be careful. Our model joins Vitruvius's frame to those proportions."
   },
@@ -428,8 +428,8 @@
    "id": "Wheel_6",
    "sahne": "Wheel",
    "i": 6,
-   "bas": 264.9217,
-   "son": 269.6717,
+   "bas": 256.7683,
+   "son": 261.5483,
    "ara": 0,
    "metin": "Walk twelve meters around the wheel, and the axle winds in about one meter of rope."
   },
@@ -437,8 +437,8 @@
    "id": "Wheel_7",
    "sahne": "Wheel",
    "i": 7,
-   "bas": 269.9717,
-   "son": 274.7617,
+   "bas": 261.8483,
+   "son": 266.6883,
    "ara": 0,
    "metin": "That meter is shared by five stretches, so the stone rises just a fifth of it."
   },
@@ -446,8 +446,8 @@
    "id": "Wheel_8",
    "sahne": "Wheel",
    "i": 8,
-   "bas": 275.0617,
-   "son": 281.5117,
+   "bas": 266.9883,
+   "son": 273.8083,
    "ara": 0,
    "metin": "Twelve times five. Ideally, force applied at the rim of the wheel is multiplied sixty times."
   },
@@ -455,8 +455,8 @@
    "id": "Wheel_9",
    "sahne": "Wheel",
    "i": 9,
-   "bas": 281.8117,
-   "son": 287.0117,
+   "bas": 274.1083,
+   "son": 279.2683,
    "ara": 0,
    "metin": "Try one walker of 70 kilos, standing thirty degrees up the curve from the bottom."
   },
@@ -464,8 +464,8 @@
    "id": "Wheel_10",
    "sahne": "Wheel",
    "i": 10,
-   "bas": 287.3117,
-   "son": 291.6117,
+   "bas": 279.5683,
+   "son": 284.1483,
    "ara": 0,
    "metin": "On paper, that body weight alone balances about two metric tons."
   },
@@ -473,8 +473,8 @@
    "id": "Wheel_11",
    "sahne": "Wheel",
    "i": 11,
-   "bas": 291.9117,
-   "son": 298.6817,
+   "bas": 284.4483,
+   "son": 291.5783,
    "ara": 0,
    "metin": "Coulton counts seven men. If each pushes the rim with fifty kilos of force, theory gives twenty-one tons."
   },
@@ -482,8 +482,8 @@
    "id": "Wheel_12",
    "sahne": "Wheel",
    "i": 12,
-   "bas": 298.9817,
-   "son": 305.6117,
+   "bas": 291.8783,
+   "son": 298.9983,
    "ara": 0,
    "metin": "Friction would cut that a lot. Still, with an even better rig, he thinks twenty to thirty tons was possible."
   },
@@ -491,8 +491,8 @@
    "id": "Grip_0",
    "sahne": "Grip",
    "i": 0,
-   "bas": 306.375,
-   "son": 311.885,
+   "bas": 299.775,
+   "son": 305.405,
    "ara": 0,
    "metin": "One problem remains. A rope slung under a block gets trapped when you set the block down."
   },
@@ -500,8 +500,8 @@
    "id": "Grip_1",
    "sahne": "Grip",
    "i": 1,
-   "bas": 312.185,
-   "son": 318.405,
+   "bas": 305.705,
+   "son": 312.265,
    "ara": 0,
    "metin": "Vitruvius hangs iron tongs from the lower pulley block, their points set in holes bored in the stone."
   },
@@ -509,8 +509,8 @@
    "id": "Grip_2",
    "sahne": "Grip",
    "i": 2,
-   "bas": 318.705,
-   "son": 325.105,
+   "bas": 312.565,
+   "son": 318.885,
    "ara": 0,
    "metin": "Romans also used the lewis: iron pieces that lock into a hole wider at the bottom than at the top."
   },
@@ -518,8 +518,8 @@
    "id": "Grip_3",
    "sahne": "Grip",
    "i": 3,
-   "bas": 325.405,
-   "son": 331.345,
+   "bas": 319.185,
+   "son": 324.985,
    "ara": 0,
    "metin": "Set the stone, take the iron out, and the hole stays behind: a clue we can still read."
   },
@@ -527,8 +527,8 @@
    "id": "Run_0",
    "sahne": "Run",
    "i": 0,
-   "bas": 332.1083,
-   "son": 338.5783,
+   "bas": 325.775,
+   "son": 331.425,
    "ara": 0,
    "metin": "Now put it together: frame, ropes, five pulleys, great wheel, and an iron grip."
   },
@@ -536,8 +536,8 @@
    "id": "Run_1",
    "sahne": "Run",
    "i": 1,
-   "bas": 338.8783,
-   "son": 343.2583,
+   "bas": 331.725,
+   "son": 336.375,
    "ara": 1.2,
    "metin": "Our stone is that one cubic meter of marble. Two walkers step in."
   },
@@ -545,8 +545,8 @@
    "id": "Run_2",
    "sahne": "Run",
    "i": 2,
-   "bas": 344.7583,
-   "son": 348.9683,
+   "bas": 337.875,
+   "son": 341.855,
    "ara": 5.5,
    "metin": "Every sixty meters of footsteps raises the stone about one meter."
   },
@@ -554,8 +554,8 @@
    "id": "Run_3",
    "sahne": "Run",
    "i": 3,
-   "bas": 354.7683,
-   "son": 360.4083,
+   "bas": 347.655,
+   "son": 353.725,
    "ara": 0,
    "metin": "On paper, a push at the rim of under fifty kilos of force holds nearly three tons in the air."
   },
@@ -563,8 +563,8 @@
    "id": "Run_4",
    "sahne": "Run",
    "i": 4,
-   "bas": 360.7083,
-   "son": 364.5583,
+   "bas": 354.025,
+   "son": 358.735,
    "ara": 0,
    "metin": "That's the bargain: less force, paid for with more distance."
   },
@@ -572,8 +572,8 @@
    "id": "Limit_0",
    "sahne": "Limit",
    "i": 0,
-   "bas": 365.3083,
-   "son": 372.3383,
+   "bas": 359.5083,
+   "son": 366.6483,
    "ara": 0,
    "metin": "So could one such wheel lift anything in Rome? Look at Trajan's Column, dedicated in the year 113."
   },
@@ -581,8 +581,8 @@
    "id": "Limit_1",
    "sahne": "Limit",
    "i": 1,
-   "bas": 372.6383,
-   "son": 379.2883,
+   "bas": 366.9483,
+   "son": 373.5883,
    "ara": 0,
    "metin": "Its great drums weigh around thirty tons each. The capital on top is a single block of more than fifty."
   },
@@ -590,8 +590,8 @@
    "id": "Limit_2",
    "sahne": "Limit",
    "i": 2,
-   "bas": 379.5883,
-   "son": 383.6883,
+   "bas": 373.8883,
+   "son": 378.2083,
    "ara": 0,
    "metin": "And that capital had to end up about thirty-four meters above the ground."
   },
@@ -599,8 +599,8 @@
    "id": "Limit_3",
    "sahne": "Limit",
    "i": 3,
-   "bas": 383.9883,
-   "son": 389.4883,
+   "bas": 378.5083,
+   "son": 384.1783,
    "ara": 0,
    "metin": "A block that heavy is well beyond the twenty to thirty tons Coulton suggested for one such crane."
   },
@@ -608,8 +608,8 @@
    "id": "Limit_4",
    "sahne": "Limit",
    "i": 4,
-   "bas": 389.7883,
-   "son": 398.9583,
+   "bas": 384.4783,
+   "son": 392.7183,
    "ara": 0,
    "metin": "In 1999, the scholar Lynne Lancaster proposed a possible lifting device, partly by calculating what timber and rope could bear."
   },
@@ -617,8 +617,8 @@
    "id": "Limit_5",
    "sahne": "Limit",
    "i": 5,
-   "bas": 399.2583,
-   "son": 404.5883,
+   "bas": 393.0183,
+   "son": 397.9783,
    "ara": 0,
    "metin": "It's a hypothetical reconstruction. Nobody has shown exactly how that block went up."
   },
@@ -626,8 +626,8 @@
    "id": "Known_0",
    "sahne": "Known",
    "i": 0,
-   "bas": 405.375,
-   "son": 412.765,
+   "bas": 398.775,
+   "son": 405.515,
    "ara": 0,
    "metin": "So what do we know? Vitruvius describes frames, pulleys, windlasses, capstans, and treading drums."
   },
@@ -635,8 +635,8 @@
    "id": "Known_1",
    "sahne": "Known",
    "i": 1,
-   "bas": 413.065,
-   "son": 415.465,
+   "bas": 405.815,
+   "son": 408.375,
    "ara": 0,
    "metin": "A relief shows a great wheel on a crane."
   },
@@ -644,8 +644,8 @@
    "id": "Known_2",
    "sahne": "Known",
    "i": 2,
-   "bas": 415.765,
-   "son": 418.235,
+   "bas": 408.675,
+   "son": 411.775,
    "ara": 0,
    "metin": "Holes in stones show where iron once gripped them."
   },
@@ -653,8 +653,8 @@
    "id": "Known_3",
    "sahne": "Known",
    "i": 3,
-   "bas": 418.535,
-   "son": 424.555,
+   "bas": 412.075,
+   "son": 417.735,
    "ara": 0,
    "metin": "The sizes in our model, the crews, and real lifting power are reconstruction or estimate."
   },
@@ -662,8 +662,8 @@
    "id": "Known_4",
    "sahne": "Known",
    "i": 4,
-   "bas": 424.855,
-   "son": 429.515,
+   "bas": 418.035,
+   "son": 422.605,
    "ara": 0,
    "metin": "And who worked the crane in that carving? The Vatican Museums say slaves."
   },
@@ -671,8 +671,8 @@
    "id": "Known_5",
    "sahne": "Known",
    "i": 5,
-   "bas": 429.815,
-   "son": 436.755,
+   "bas": 422.905,
+   "son": 429.345,
    "ara": 0,
    "metin": "The scholar Jennifer Trimble notes that several of its workers wear a freed slave's cap: they may have been freed."
   },
@@ -680,8 +680,8 @@
    "id": "Known_6",
    "sahne": "Known",
    "i": 6,
-   "bas": 437.055,
-   "son": 439.525,
+   "bas": 429.645,
+   "son": 432.365,
    "ara": 0,
    "metin": "And one carving can't speak for every crane."
   },
@@ -689,8 +689,8 @@
    "id": "Close_0",
    "sahne": "Close",
    "i": 0,
-   "bas": 440.3083,
-   "son": 447.6083,
+   "bas": 433.175,
+   "son": 440.345,
    "ara": 0,
    "metin": "Now your guess. On this crane, the answer is C: about sixty meters of walking for one meter of stone."
   },
@@ -698,8 +698,8 @@
    "id": "Close_1",
    "sahne": "Close",
    "i": 1,
-   "bas": 447.9083,
-   "son": 451.0683,
+   "bas": 440.645,
+   "son": 444.685,
    "ara": 0.6,
    "metin": "No engine. Just patience, turned into height."
   },
@@ -707,8 +707,8 @@
    "id": "Close_2",
    "sahne": "Close",
    "i": 2,
-   "bas": 451.9683,
-   "son": 455.9583,
+   "bas": 445.585,
+   "son": 449.635,
    "ara": 0,
    "metin": "Would you rather walk inside that wheel, or help guide the stone into place?"
   },
@@ -716,8 +716,8 @@
    "id": "Close_3",
    "sahne": "Close",
    "i": 3,
-   "bas": 456.2583,
-   "son": 460.7383,
+   "bas": 449.935,
+   "son": 454.725,
    "ara": 0,
    "metin": "Next time: a chess-playing machine that fooled Europe. What was inside?"
   }

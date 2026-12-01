@@ -429,11 +429,11 @@ class Carrington(Sahne):
         jl = self.put("Jupiter", "blue", (3.9, -.25))
         ea = circle(.11, (2.85, 1.65), self.c["blue"], 3, self.c["blue"], .9)
         el = self.put("Earth", "blue", (3.6, 1.75), 24)
-        sch = self.tag("zoomed view · positions schematic", (3.55, -3.05)).set_z_index(3)
+        sch = self.tag("zoomed view · positions schematic", (2.9, -3.05)).set_z_index(3)
         surface = poly([(-1.17, -3.27), (5.37, -3.27), (5.37, 2.57), (-1.17, 2.57)], "#f6e3a4", "#f6e3a4", 1, 2)
         zoom = self.put("zoomed in: only part of the Sun", "blue", (2.1, 2.25), 26)
         self.play(*self.out(dim, dl), run_time=.3)
-        self.anlat(2, (0, [FadeOut(disk), FadeIn(surface), FadeIn(zoom), FadeIn(group), FadeIn(rest), FadeIn(sch)], .9), ("Jupiter", [self.ciz(jup), FadeIn(jl)], 1.3),
+        self.anlat(2, (0, [FadeOut(disk), FadeIn(surface), FadeIn(zoom), FadeIn(group), FadeIn(rest), FadeIn(sch), FadeOut(pl)], .9), ("Jupiter", [self.ciz(jup), FadeIn(jl)], 1.3),
                    ("cover", [FadeIn(ea, scale=2), FadeIn(el)], .7))
         spots = {"A": ((1.5, .25), .46), "B": ((2.85, 1.05), .38)}
 
