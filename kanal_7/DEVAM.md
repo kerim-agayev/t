@@ -34,9 +34,13 @@ Outline + script, 15 minutes (`003-hiroshima/SENARYO.md`, 100 sentences). Thumbn
 - Checked: one frame of all 100 sentences, frames around scene cuts, per-sentence transcription at timeline positions (base.en, 100/100 match; one spelling difference). Not checked: listening, real-time viewing.
 - 3D shots are 960x540 renders upscaled; user was offered a full-resolution GPU re-render (4 scenes: S2, S4, S10, S11), no answer yet.
 
+## Published
+- User uploaded `video.mp4` to the Chalk Orbit channel (channel 1) with `youtube_aciklama.txt`. Custom thumbnail `kapak_A.png` needs account verification (user doing it); check that it is applied.
+
 ## Next steps
-1. User watches and listens (sentence 59 "the 509th"; names). Pushed to GitHub 2026-12-01 on request. No Desktop copy on the work PC. `PAKET.md` checklist before publishing.
+1. Compare YouTube Studio numbers when the user shares them (user expects this to be the most watched).
 2. Home PC: copy `003-hiroshima/video_kucuk.mp4` to Desktop `videolar/kanal 7/03 - hiroshima.mp4`.
+
 
 ## Channel (pending user)
 - Video 2 pushed `25c8b3f`. Open: `S3_3` (1:46) transcribes "51 with a power supply" vs script "fifty-one were the power supply" (also "polished", "Tyura-Tam"); fix only after the user listens. Home PC: copy `video_kucuk.mp4` to Desktop `videolar/kanal 7/02 - sputnik.mp4`. `PAKET.md` checklist open.

@@ -261,3 +261,6 @@ When a skill matters for the task, **open it before the work**; if a needed skil
 - Relevant ones: `.claude/skills/` (`blender-kutuphanesi`, `hikaye-senaryo`, `still-image-editing`, `cizgi-karakter`), plugin `core-3d-animation:threejs-webgl`; channel 5 third-party list with commits: `kanal_5/KAYNAKLAR.md` (not in git).
 - Third-party: review files before use, telemetry off, never commit them (public repo), ask first if it costs money or sends data. Note source, commit and license.
 - Tell the user which skills were used; if one was skipped, say so.
+
+## Prefer 3D (user, 2026-12; all channels)
+Favour visible, moving 3D in new videos: the user sees videos with 3D getting watched more (early signal: viewer praise on the channel 5 chess video; not measured). Render budget and GPU rules still apply. Compare views and retention when the user shares YouTube Studio numbers.
