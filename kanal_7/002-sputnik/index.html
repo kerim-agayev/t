@@ -1,0 +1,516 @@
+<!doctype html><meta charset="utf-8">
+<base href="video/">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#14181a;font-family:Bahnschrift,sans-serif}
+html{background:#000}
+.shot,.cam{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.shot{overflow:hidden;background:#14181a}
+.shot>*,.cam>*{position:absolute}
+.desk{background:radial-gradient(circle at 40% 30%,#2f473f,#17241f)}
+.board{background:#14181a}
+.card{background:#efe6cc;box-shadow:0 18px 40px #0009;color:#1d1b17;padding:34px 44px;z-index:4}
+.kick{font:700 24px Consolas;color:#a22a1a;letter-spacing:3px;text-transform:uppercase}
+.q{font:700 54px/1.42 'Courier New';margin-top:18px}
+.q mark{background:#f2c14e}
+.q u{text-decoration:underline 6px #b8301f;text-underline-offset:10px}
+.src{font:22px Consolas;color:#555;margin-top:20px}
+.ph{background:#f6f2e8;padding:16px 16px 14px;box-shadow:0 20px 44px #000b;z-index:2}
+.ph .win{overflow:hidden;position:relative}
+.ph img{display:block}
+.ph small{display:block;font:19px/1.35 Consolas;color:#333;margin-top:10px}
+.tape{width:180px;height:46px;background:#d9c98ecc;z-index:5}
+.lab{font:700 36px Bahnschrift;background:#efe6cc;color:#1d1b17;padding:5px 18px;white-space:nowrap;transform:translate(-50%,-50%);z-index:6;box-shadow:0 6px 16px #0008;text-align:center}
+.lab.red{background:#b8301f;color:#fff}
+.lab.dark{background:#10171bdd;color:#f2efe4}
+.note{font:20px Consolas;color:#e8e4d6;background:#000a;border:2px solid #b5442f;padding:6px 14px;right:24px;top:20px;z-index:8}
+.clock{left:40px;top:34px;background:#efe6cc;color:#1d1b17;padding:6px 30px 10px;z-index:9;box-shadow:0 10px 24px #0009}
+.clock b{font:700 88px/1.05 Bahnschrift;display:block}
+.clock span{font:700 19px Consolas;color:#a22a1a;letter-spacing:3px}
+.stamp{font:700 52px Bahnschrift;color:#c4321f;border:7px solid #c4321f;padding:8px 24px;z-index:7;transform:rotate(-7deg);white-space:nowrap}
+.title{font:700 108px/1.1 'Courier New';color:#1d1b17;background:#efe6cc;padding:20px 44px;box-shadow:0 18px 40px #000c;z-index:6;white-space:nowrap}
+svg{overflow:visible}
+text{font-family:'Ink Free';font-weight:700;fill:#f2efe4}
+.c{fill:none;stroke:#f2efe4;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.r{stroke:#e0503c}
+.y{stroke:#f2c14e}
+</style>
+<script src="render/labels.js"></script>
+<script src="../vendor/shot.js"></script>
+<script type="module">
+import * as THREE from "../vendor/three.module.min.js";
+let S, N;
+const pending3d = [];
+const clip = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = x => (1 - Math.cos(Math.PI * clip(x))) / 2;
+// redrawn every frame: f(u 0..1, seconds, row length) -> svg markup
+const dyn = (f, z = 6) => { svg("", z); const el = S.lastElementChild; el.dataset.dyn = 1; S.hooks.push((v, D) => el.innerHTML = f(clip(v / D), v, D)); };
+const live = f => S.hooks.push((v, D) => f(clip(v / D), v, D));
+const frame = (shot, v) => Math.min(window.SEQ[shot].n - 1, Math.max(0, Math.round(v * 30)));
+const anchors = (shot, v) => window.SEQ?.[shot] ? window.SEQ[shot].labels[frame(shot, v)] : window.LABELS[shot];
+const add = h => S.insertAdjacentHTML("beforeend", h);
+const bg = c => S.classList.add(c);
+const at = (x, y, extra = "") => `style="left:${x}px;top:${y}px;${extra}"`;
+const lab = (x, y, t, cls = "") => add(`<div class="lab ${cls}" ${at(x, y)}>${t}</div>`);
+const note = t => add(`<div class="note">${t}</div>`);
+const clock = (t, d) => add(`<div class="clock"><span>${d}</span><b>${t}</b></div>`);
+const stamp = (x, y, t, size = 52) => add(`<div class="stamp" ${at(x, y, `font-size:${size}px`)}>${t}</div>`);
+const card = (x, y, w, h, rot = -1, z = 4) => add(`<div class="card" ${at(x, y, `width:${w}px;transform:rotate(${rot}deg);z-index:${z}`)}>${h}</div>`);
+const quote = (kick, q, src, o = {}) => card(o.x ?? 300, o.y ?? 220, o.w ?? 1320,
+  `<div class="kick">${kick}</div><p class="q" style="font-size:${o.size ?? 54}px">${q}</p><div class="src">${src}</div>`, o.rot, o.z);
+const tape = (x, y, rot = 3) => add(`<div class="tape" ${at(x, y, `transform:rotate(${rot}deg)`)}></div>`);
+const svg = (inner, z = 5) => add(`<svg style="left:0;top:0;z-index:${z};pointer-events:none" width="1920" height="1080" viewBox="0 0 1920 1080">${inner}</svg>`);
+const chalk = inner => { bg("board"); svg(`<filter id="w${N}" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><feTurbulence baseFrequency=".03" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter><g class="ink" filter="url(#w${N})">${inner}</g>`, 1); };
+const T = (x, y, t, size = 60, extra = "") => `<text x="${x}" y="${y}" text-anchor="middle" style="font-size:${size}px;${extra}">${t}</text>`;
+const RED = "fill:#e0503c", YEL = "fill:#f2c14e";
+const P = (d, cls = "") => `<path class="c ${cls}" d="${d}"/>`;
+const box = (x, y, w, h, cls = "") => `<rect class="c ${cls}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const circ = (x, y, r, cls = "") => `<circle class="c ${cls}" cx="${x}" cy="${y}" r="${r}"/>`;
+const arrow = (x1, y1, x2, y2, cls = "") => { const a = Math.atan2(y2 - y1, x2 - x1), h = 34, p = d => `${x2 - h * Math.cos(a + d)} ${y2 - h * Math.sin(a + d)}`;
+  return P(`M${x1} ${y1}L${x2} ${y2}M${p(.5)}L${x2} ${y2}L${p(-.5)}`, cls); };
+const cross = (x, y, r, cls = "r") => P(`M${x - r} ${y - r}L${x + r} ${y + r}M${x + r} ${y - r}L${x - r} ${y + r}`, cls);
+// drawn icons (x,y = centre of the base unless noted)
+const rocket = (x, y, k = 1) => P(`M${x - 22 * k} ${y}L${x - 22 * k} ${y - 190 * k}Q${x} ${y - 290 * k} ${x + 22 * k} ${y - 190 * k}L${x + 22 * k} ${y}Z`)
+  + P(`M${x - 22 * k} ${y - 120 * k}L${x - 70 * k} ${y}L${x - 22 * k} ${y}M${x + 22 * k} ${y - 120 * k}L${x + 70 * k} ${y}L${x + 22 * k} ${y}`);
+const ballSat = (x, y, r, cls = "") => circ(x, y, r, cls) + P([[-3.6, 1.1], [-3.9, .35], [-3.9, -.4], [-3.6, -1.15]].map(([dx, dy]) => `M${x - r * .8} ${y + dy * r * .5}L${x + dx * r} ${y + dy * r}`).join(""), cls);
+const person = (x, y) => circ(x, y - 190, 38) + P(`M${x} ${y - 150}L${x} ${y - 55}M${x} ${y - 125}L${x - 55} ${y - 80}M${x} ${y - 125}L${x + 55} ${y - 80}M${x} ${y - 55}L${x - 40} ${y}M${x} ${y - 55}L${x + 40} ${y}`);
+const radio = (x, y, mhz) => box(x - 260, y - 150, 520, 300) + box(x - 220, y - 110, 440, 100)
+  + Array.from({ length: 21 }, (_, i) => P(`M${x - 200 + i * 20} ${y - 100}v${i % 5 ? 18 : 34}`)).join("")
+  + P(`M${x + 38} ${y - 108}v96`, "r") + circ(x - 205, y + 75, 34) + P(`M${x - 205} ${y + 75}l22 -22`) + circ(x + 205, y + 75, 34) + P(`M${x + 205} ${y + 75}l-8 -30`)
+  + T(x, y + 92, mhz, 60, YEL);
+// sliding pitch curve (about 1500 Hz -> 500 Hz per pass, APL)
+const pitch = (x, y, w, h, upto = 1, dots = false) => {
+  const f = u => 1000 - 500 * Math.tanh((u - .5) * 6) / Math.tanh(3), pt = u => [x + u * w, y + h - (f(u) - 400) / 1200 * h];
+  const d = "M" + Array.from({ length: Math.round(120 * upto) + 1 }, (_, i) => pt(i / 120).join(" ")).join("L");
+  return `<path d="${d}" fill="none" stroke="#f2c14e" stroke-width="9" stroke-linecap="round"/>`
+    + (dots ? Array.from({ length: 13 }, (_, i) => { const [a, b] = pt(i / 12); return `<circle cx="${a}" cy="${b + Math.sin(i * 7) * 12}" r="9" fill="#f2efe4"/>`; }).join("") : "")
+    + `<circle cx="${pt(upto)[0]}" cy="${pt(upto)[1]}" r="14" fill="#e0503c"/>`
+    + `<path d="M${x} ${y}V${y + h}H${x + w}" fill="none" stroke="#f2efe4" stroke-width="4"/>`
+    + `<g style="font:700 24px Consolas"><text x="${x - 14}" y="${pt(0)[1] + 8}" text-anchor="end" style="font:700 24px Consolas">1500 Hz</text><text x="${x - 14}" y="${pt(1)[1] + 8}" text-anchor="end" style="font:700 24px Consolas">500 Hz</text><text x="${x + w}" y="${y + h + 34}" text-anchor="end" style="font:700 24px Consolas">one pass →</text></g>`;
+};
+const panel = (x, y, w, h, title) => { add(`<div ${at(x, y, `width:${w}px;height:${h}px;background:#0b1216e6;border:3px solid #efe6cc;z-index:3`)}></div>`);
+  svg(`<text x="${x + 24}" y="${y + 40}" style="font:700 24px Consolas;fill:#efe6cc">${title}</text>`); };
+
+// ---------- photos (rights in HAKLAR.md) ----------
+const PH = {
+  H05: ["U.S. Navy · public domain", "Vanguard, 6 December 1957", 2400 / 3000],
+  H07: ["NASA · public domain", "Jupiter-C with Explorer 1, 31 January 1958", 2183 / 3000],
+  H10: ["Daderot · CC0", "Museum model of a Transit satellite (Transit 2A, 1960)", 3648 / 5472],
+  H01: ["Museum of Cosmonautics · CC0", "Museum model, taken apart", 4706 / 2941],
+  H04: ["USSR Post · public domain", "Soviet stamp, 1957", 1260 / 1800],
+};
+const photo = (id, x, y, w, o = {}) => {
+  const [cr, cap] = PH[id];
+  add(`<div class="ph" ${at(x, y, `width:${w + 32}px;transform:rotate(${o.rot ?? -1.5}deg);z-index:${o.z ?? 2}`)}>
+  <div class="win" style="width:${w}px;${o.h ? `height:${o.h}px` : ""}"><img src="../foto/${id}.jpg" width="${w}"></div>
+  <small>${o.cap ?? cap}<br>${cr}${o.h ? " · cropped" : ""}</small></div>`);
+  tape(x + w / 2 - 70, y - 22);
+};
+
+// ---------- Blender model shots ----------
+const L = window.LABELS;
+const MODEL = "model reconstruction · simplified · not to scale";
+function model(shot, labs = [], n = MODEL) {
+  const seq = window.SEQ?.[shot];
+  add(`<img data-model src="render/${seq ? `seq/${shot}/0000.jpg` : shot + ".png"}" width="1920" style="left:0;top:0">`);
+  const img = S.lastElementChild;
+  note(n);
+  const items = labs.map(([k, t, dx = 0, dy = -110, cls]) => {
+    svg(`<path stroke="#efe6cc" stroke-width="4"/><circle r="8" fill="#efe6cc"/>`); const g = S.lastElementChild;
+    lab(0, 0, t, cls); return { g, l: S.lastElementChild, k, dx, dy };
+  });
+  const place = A => { for (const { g, l, k, dx, dy } of items) {
+    const [x, y] = A[k], lx = clip(x + dx, 220, 1700), ly = clip(y + dy, 110, 880);
+    g.firstElementChild.setAttribute("d", `M${x} ${y}L${lx} ${ly}`); g.lastElementChild.setAttribute("cx", x); g.lastElementChild.setAttribute("cy", y);
+    l.style.left = lx + "px"; l.style.top = ly + "px";
+  } };
+  place(anchors(shot, 0));
+  let on = 0;
+  S.hooks.push(v => {
+    place(anchors(shot, v));
+    if (!seq) return;
+    const i = frame(shot, v); if (i === on) return; on = i;
+    const src = `render/seq/${shot}/${String(i).padStart(4, "0")}.jpg`, t = new Image(); t.src = src;
+    pending3d.push(t.decode().then(() => { img.src = src; return img.decode(); }).catch(() => console.log("missing", src)));
+  });
+}
+
+// ---------- Three.js globe (Natural Earth land texture, built by test/earth.py) ----------
+const R = 10, KM = 6371, RAD = Math.PI / 180;
+const INC = 65.6 * RAD, PER = 96.17, A = KM + (228 + 947) / 2, E = (947 - 228) / 2 / A, WE = 2 * Math.PI / 1436.07;
+const SITE = [45.96, 63.3];                                   // Tyura-Tam
+const U0 = Math.asin(Math.sin(SITE[0] * RAD) / Math.sin(INC));
+const NODE = SITE[1] * RAD - Math.atan2(Math.cos(INC) * Math.sin(U0), Math.cos(U0));
+function orbit(min) {                       // approximate: perigee placement and start phase are assumed
+  const M = 2 * Math.PI * min / PER; let Ea = M;
+  for (let k = 0; k < 6; k++) Ea -= (Ea - E * Math.sin(Ea) - M) / (1 - E * Math.cos(Ea));
+  const u = U0 + 2 * Math.atan2(Math.sqrt(1 + E) * Math.sin(Ea / 2), Math.sqrt(1 - E) * Math.cos(Ea / 2));
+  return { lat: Math.asin(Math.sin(INC) * Math.sin(u)) / RAD, lon: (NODE + Math.atan2(Math.cos(INC) * Math.sin(u), Math.cos(u))) / RAD, r: R * A * (1 - E * Math.cos(Ea)) / KM };
+}
+const xyz = (lat, lon, r = R) => new THREE.Vector3(Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.sin(lat * RAD), -Math.cos(lat * RAD) * Math.sin(lon * RAD)).multiplyScalar(r);
+const track = (m0, m1, turn = true) => Object.assign(Array.from({ length: 700 }, (_, i) => { const m = m0 + (m1 - m0) * i / 699, o = orbit(m); return xyz(o.lat, o.lon - (turn ? WE * m / RAD : 0), turn ? R * 1.008 : o.r); }), { m: [m0, m1] });
+const TEX = await new THREE.TextureLoader().loadAsync("../media/earth.png");
+TEX.colorSpace = THREE.SRGBColorSpace; TEX.anisotropy = 8;
+/* Live globe: one shared WebGL canvas moved into the visible row. The camera ends on the approved still pose.
+   o: as in kare.html, plus move [dlat, dlon, distFactor] (start offset), span [m0, m1] (satellite minutes relative
+   to o.sat), close (ground rings shrink onto the point), pop (dots appear one by one), extra -> optional update(u, v) */
+let REN;
+function globe(o) {
+  if (!REN) { REN = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); REN.setSize(1920, 1080); REN.domElement.style.cssText = "position:absolute;left:0;top:0"; }
+  const holder = document.createElement("div"); holder.className = "gl"; S.appendChild(holder); S.live = true;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color("#010204");
+  const cam = new THREE.PerspectiveCamera(30, 16 / 9, .1, 2000);
+  if (o.shift) cam.setViewOffset(1920, 1080, -o.shift[0], -o.shift[1], 1920, 1080);
+  const aim = o.aim ? xyz(...o.aim) : new THREE.Vector3(), [dlat, dlon, df] = o.move ?? [-6, -22, 1.16];
+  const place = u => { const k = 1 - window.shot.ease.sine(u);
+    cam.position.copy(xyz(o.view[0] + dlat * k, o.view[1] + dlon * k, o.view[2] * (1 + (df - 1) * k))); cam.lookAt(aim); cam.updateMatrixWorld(); };
+  scene.add(new THREE.AmbientLight("#8c9ab0", 1.7));
+  const sun = new THREE.DirectionalLight("#fff0d6", 2.2); sun.position.copy(xyz(o.view[0] + 20, o.view[1] - 40, 40)); scene.add(sun);
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(R, 160, 100), new THREE.MeshLambertMaterial({ map: TEX })));
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.035, 96, 64), new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: "varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}",
+    fragmentShader: "varying vec3 n,v;void main(){float f=max(dot(n,v),0.);float a=smoothstep(0.,.3,f)*(1.-smoothstep(.3,.75,f));gl_FragColor=vec4(.4,.65,.95,a*.38);}" })));
+  let seed = 3; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const sp = Array.from({ length: 2200 }, () => new THREE.Vector3(rnd() - .5, rnd() - .5, rnd() - .5).normalize().multiplyScalar(600).toArray()).flat();
+  scene.add(new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(sp, 3)), new THREE.PointsMaterial({ color: "#cfd8f0", size: 1.6, sizeAttenuation: false })));
+  const basic = (color, op = 1) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op });
+  const put = (m, p) => { m.position.copy(p); scene.add(m); return m; };
+  const lines = (o.lines ?? []).map(l => ({ l, m: put(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(l.pts), 700, l.r ?? .045, 8), basic(l.color ?? "#ff5a32", l.op)), new THREE.Vector3()) }));
+  const dots = (o.dots ?? []).map(d => put(new THREE.Mesh(new THREE.SphereGeometry(d.r ?? .09, 24, 16), basic(d.color ?? "#fff2c8")), xyz(d.p[0], d.p[1], d.h ?? R * 1.008)));
+  const rings = (o.rings ?? []).map(g => ({ g, m: put(new THREE.Mesh(new THREE.TorusGeometry(g.rad, g.w ?? .025, 8, 128), basic(g.color ?? "#ffa040", g.op)), g.at ?? xyz(g.p[0], g.p[1], R * 1.012)) }));
+  let craft;
+  if (o.sat !== undefined) {
+    craft = new THREE.Group(); scene.add(craft);
+    const alu = new THREE.MeshStandardMaterial({ color: "#e8ecf2", metalness: .6, roughness: .25, emissive: "#556070" });
+    const spin = new THREE.Group(); craft.add(spin); craft.spin = spin;
+    spin.add(new THREE.Mesh(new THREE.SphereGeometry(.2, 32, 20), alu));
+    for (const [y, z, l] of [[1, 1, 1.25], [-1, -1, 1.25], [1, -1, 1.05], [-1, 1, 1.05]]) {
+      const d = new THREE.Vector3(-1, y * .36, z * .36).normalize(), m = new THREE.Mesh(new THREE.CylinderGeometry(.014, .014, l, 8), alu);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); m.position.copy(d).multiplyScalar(l / 2 + .12); spin.add(m);
+    }
+    craft.scale.setScalar(o.satScale ?? 1);
+  }
+  const extra = o.extra?.(scene, cam);
+  const at = (m) => { const p = orbit(m); return xyz(p.lat, p.lon - (o.turn ? WE * m / RAD : 0), p.r); };
+  const pr = (lat, lon, r = R * 1.008) => { const v = xyz(lat, lon, r).project(cam); return [(v.x + 1) * 960, (1 - v.y) * 540]; };
+  S.hooks.push((v, D) => {
+    const { clamp } = window.shot, u = clamp(v / D);
+    place(u);
+    let m;
+    if (craft) {
+      const [a, b] = o.span ?? [-8, 6]; m = o.sat + a + (b - a) * u;
+      craft.position.copy(at(m)); craft.lookAt(at(m + .5)); craft.rotateY(-Math.PI / 2); craft.spin.rotation.x = v * .9;
+    }
+    for (const { l, m: mesh } of lines) {
+      const f = l.pts.m && craft ? clamp((m - l.pts.m[0]) / (l.pts.m[1] - l.pts.m[0])) : clamp((u - (l.at ?? 0)) / (l.dur ?? .7));
+      mesh.geometry.setDrawRange(0, Math.floor(f * 700) * 48);
+    }
+    dots.forEach((d, i) => { const k = o.pop ? clamp((u - .04 - .66 * i / dots.length) * 14) : 1; d.visible = k > 0; d.scale.setScalar(k * (1 + .18 * Math.sin(v * 5 + i))); });
+    rings.forEach(({ g, m: ring }, i) => {
+      if (g.at && craft) ring.position.copy(craft.position);
+      g.at ?? g.face ? ring.quaternion.copy(cam.quaternion) : ring.lookAt(ring.position.clone().multiplyScalar(2));
+      if (o.close) { const k = window.shot.ease.sine(clamp(u / .75)); ring.scale.setScalar(2.6 - 1.6 * k + .04 * Math.sin(v * 6)); ring.material.opacity = (g.op ?? 1) * (.4 + .6 * k); return; }
+      const f = (v * .55 + i / rings.length) % 1, born = !o.pop || dots[i].visible;
+      ring.visible = born; ring.scale.setScalar(.35 + 1.15 * f); ring.material.opacity = .95 * (1 - f) * clamp(f * 8);
+    });
+    extra?.(u, v, craft);
+    if (REN.domElement.parentNode !== holder) holder.appendChild(REN.domElement);
+    REN.render(scene, cam);
+  });
+  place(1);
+  // keep overlay elements glued to a point: call right after adding them (k = how many of the last elements)
+  pr.pin = (ll, k = 1) => {
+    const els = [...S.children].slice(-k), base = pr(...ll);
+    S.hooks.push(() => { const p = pr(...ll); for (const e of els) e.style.translate = `${p[0] - base[0]}px ${p[1] - base[1]}px`; });
+  };
+  return pr;
+}
+const satPos = m => { const o = orbit(m); return xyz(o.lat, o.lon, o.r); };
+const satGround = (m, turn = true) => { const o = orbit(m); return [o.lat, o.lon - (turn ? WE * m / RAD : 0)]; };
+const waves = (m, n = 3, step = .55) => Array.from({ length: n }, (_, i) => ({ at: satPos(m), rad: .55 + i * step, face: true, op: .85 - i * .22 }));
+const GNOTE = "model · satellite not to scale · track approximate";
+
+// ---------- one still per script row ----------
+const R_ = {
+1() { chalk(radio(960, 470, "20 MHz") + person(360, 650) + person(1560, 650) + T(960, 105, "October 1957", 80)
+  + T(960, 780, "two physicists, Applied Physics Laboratory", 52) + P("M960 320V210M960 210l-60 -50M960 210l60 -50")); note("illustration"); },
+2() { const me = [39.2, -76.9], pr = globe({ view: [30, -76, 34], shift: [-420, 60], sat: 2, span: [-7, 3], dots: [{ p: me, r: .14 }] });
+  panel(960, 250, 860, 520, "received pitch"); dyn(u => pitch(1130, 330, 630, 360, .06 + .66 * u));
+  dyn((u, v) => { const [x, y] = pr(...me); return [0, 1, 2].map(i => { const f = (v * .8 + i / 3) % 1; return `<circle cx="${x}" cy="${y}" r="${30 + 150 * f}" fill="none" stroke="#ffa040" stroke-width="5" opacity="${(1 - f) * Math.min(1, f * 6)}"/>`; }).join(""); });
+  const [x, y] = pr(...me); lab(x, y + 70, "receiver", "dark"); pr.pin(me); note("illustration · tone curve schematic"); },
+3() { model("r03", []); clock("1957", "THE FIRST SATELLITE"); },
+4() { model("r04"); const x = 460;
+  dyn((u, v) => { const A = anchors("r04", v), a = A.top, b = A.bottom, k = sm((u - .15) * 3), y = a[1] + (b[1] - a[1]) * k;
+    return u < .15 ? "" : `<path d="M${a[0]} ${a[1]}H${x - 20}M${x} ${a[1]}V${y}M${x - 18} ${a[1] + 26}L${x} ${a[1]}L${x + 18} ${a[1] + 26}M${x - 18} ${y - 26}L${x} ${y}L${x + 18} ${y - 26}${k > .98 ? `M${b[0]} ${b[1]}H${x - 20}` : ""}" fill="none" stroke="#f2c14e" stroke-width="6"/>`; }, 5);
+  lab(x - 120, 540, "58 cm", "red"); },
+5() { model("r05"); add(`<div class="title" ${at(820, 600, "transform:rotate(-1deg)")}>SPUTNIK</div>`); card(830, 770, 1000, `<p class="q" style="font-size:40px;margin:0">Why did one small satellite cause alarm?</p>`, .5, 6); },
+6() { bg("desk"); card(180, 150, 1560, `<div class="kick">File note · keep for later</div><div style="height:560px"></div>`, -.6, 2);
+  dyn(u => (`<path d="M520 330V690H1560" fill="none" stroke="#1d1b17" stroke-width="4"/>` + pitch(520, 330, 1040, 360, .1 + .9 * sm(u * 1.35))).replace(/#f2c14e/, "#b8301f").replace(/#f2efe4/g, "#1d1b17").replace(/<text/g, '<text fill="#1d1b17"').replace(/style="font:700 24px Consolas"/g, 'style="font:700 24px Consolas;fill:#1d1b17"'), 5);
+  tape(880, 128); stamp(1150, 190, "COME BACK TO THIS"); },
+7() { chalk(T(960, 190, "It starts with a weapon", 90) + arrow(420, 800, 1150, 420, "r") + rocket(1330, 620, 1.5)); },
+8() { model("r08", [], "model reconstruction of the R-7 · simplified"); card(110, 260, 820, `<div class="kick">20 May 1954 · decision</div><p class="q" style="font-size:50px">Korolev's design bureau is told to build the R-7, an intercontinental missile</p><div class="src">Source: Siddiqi, NASA history</div>`); },
+9() { bg("desk"); card(220, 230, 640, `<div class="kick">20 May 1954</div><p class="q">R-7 ordered</p>`, -3);
+  card(1080, 330, 640, `<div class="kick">six days later</div><p class="q">Korolev sends the government a report on an artificial satellite</p>`, 2); svg(arrow(890, 380, 1050, 440, "r")); note("typeset summary cards, not documents · Siddiqi"); },
+10() { bg("desk"); quote("Presidential statement, 9 October 1957 · quoting the announcement of 29 July 1955",
+  "…plans “are going forward for the <u>launching of small, unmanned earth circling satellites</u> as part of the United States participation in the International Geophysical Year…”",
+  "Typeset excerpt · The American Presidency Project", { size: 56 }); tape(860, 200); stamp(1360, 780, "IGY", 64); },
+11() { chalk(T(960, 160, "January 1956: Moscow approves a satellite", 70) + P("M760 760L880 320H1040L1160 760Z") + P("M810 580H1110M860 400H1060") + P("M720 480L840 520M1200 480L1080 520")
+  + T(960, 850, "a heavy science laboratory: 1,000 - 1,400 kg", 60, YEL)); note("sketch, not the real shape"); },
+12() { chalk(T(960, 160, "it fell behind", 80) + `<g class="old">` + P("M760 760L880 320H1040L1160 760Z") + P("M810 580H1110M860 400H1060") + `</g>` + cross(960, 540, 300) + T(420, 520, "delays", 64) + T(1520, 520, "weaker engines", 64)); },
+13() { chalk(T(960, 150, "late 1956: something far simpler", 72) + P("M240 640L300 380H400L460 640Z") + cross(350, 510, 130) + arrow(520, 500, 760, 500) + ballSat(1040, 500, 90, "y")
+  + arrow(1220, 430, 1700, 430, "r") + arrow(1220, 580, 1560, 580) + T(1450, 390, "USSR", 54, RED) + T(1380, 650, "USA", 54) + T(960, 820, "get there first", 70)); },
+14() { model("r14"); card(110, 330, 880, `<div class="kick">code name</div><p class="q" style="font-size:96px;margin:0">PS-1</p><p class="q" style="font-size:40px">“Simple Satellite No. 1”</p>`); },
+15() { model("r15", [], "reconstruction · inner layout simplified"); },
+16() { model("r16", [["batt", "3 silver-zinc batteries", -60, -270], ["radio", "2 radio transmitters", 200, -250], ["fan", "fan", -120, 300], ["sens", "sensors", 200, 250]], "reconstruction · inner layout simplified"); },
+17() { model("r17", [["batt", "power supply", 0, -290, "red"]], "reconstruction · inner layout simplified");
+  dyn(u => `<rect x="460" y="800" width="1000" height="62" fill="#10171b" stroke="#efe6cc" stroke-width="4"/><rect x="460" y="800" width="${1000 * 51 / 83.6 * sm((u - .3) * 2.4)}" height="62" fill="#f2c14e"/>`, 5);
+  lab(765, 831, "51 kg power", "dark"); lab(1265, 831, "rest", "dark"); lab(960, 755, "total 83.6 kg"); },
+18() { chalk(box(660, 350, 600, 380) + box(760, 290, 180, 60) + circ(960, 540, 130) + circ(960, 540, 70) + circ(1180, 420, 22) + cross(960, 530, 330) + T(960, 180, "no camera", 90) + T(960, 900, "it could not spy on anyone", 60)); },
+19() { model("r19", [["long", "2.9 m", 60, -90], ["short", "2.4 m", 60, 110]]); lab(1500, 760, "4 antennas"); },
+20() { globe({ view: [35, 60, 36], shift: [-380, 40], sat: 8, span: [-7, 6], satScale: 1.3, lines: [{ pts: track(0, 16) }], rings: waves(8, 4) });
+  panel(940, 230, 880, 560, "two transmitters");
+  const sq = (y, n, c) => `<path d="M1000 ${y}${Array.from({ length: n }, () => `h${380 / n}v-80h${380 / n}v80`).join("")}" fill="none" stroke="${c}" stroke-width="7"/>`;
+  dyn((u, v) => [[470, 5, "#f2c14e"], [700, 10, "#7fd0e8"]].map(([y, n, c]) => { const p = 760 / n, off = (v * 90) % p;
+    return `<clipPath id="sq${y}"><rect x="1000" y="${y - 110}" width="760" height="140"/></clipPath><g clip-path="url(#sq${y})"><path d="M${1000 - off - p} ${y}${Array.from({ length: n + 2 }, () => `h${p / 2}v-80h${p / 2}v80`).join("")}" fill="none" stroke="${c}" stroke-width="7"/></g>`; }).join("")); lab(1600, 430, "20.005 MHz"); lab(1600, 660, "40.002 MHz"); note("pulses drawn schematically"); },
+21() { chalk(radio(600, 520, "20 MHz") + P("M600 370V220M600 220l-80 -60M600 220l80 -60") + person(160, 720) + T(600, 800, "radio amateurs", 60));
+  card(1020, 280, 780, `<div class="kick">reported · about Korolev</div><p class="q" style="font-size:44px">He wanted even a poor receiver to pick up the signal, so that the world could hear</p><div class="src">Paraphrase · Siddiqi, The Space Review</div>`, 1.2); note("drawing"); },
+22() { model("r22"); quote("reported · Korolev, about a poorly finished mock-up", "“This ball will be exhibited in museums!”", "Quoted by Siddiqi, NASA history", { x: 900, y: 360, w: 900, size: 56 }); },
+23() { model("r23", [], "model reconstruction · launch pad simplified"); },
+24() { chalk(T(960, 190, "R-7 test launches, May - July 1957", 72) + [480, 960, 1440].map((x, i) => rocket(x, 700, 1.2) + cross(x, 530, 150) + T(x, 810, `no. ${i + 1}: failed`, 54, RED)).join("")); },
+25() { const a = SITE, b = [56.5, 160], va = xyz(...a).normalize(), vb = xyz(...b).normalize(), w = va.angleTo(vb);
+  const arc = (f0, f1) => Array.from({ length: 200 }, (_, i) => { const f = f0 + (f1 - f0) * i / 199; return va.clone().multiplyScalar(Math.sin((1 - f) * w) / Math.sin(w)).addScaledVector(vb, Math.sin(f * w) / Math.sin(w)).setLength(R * (1.01 + .14 * Math.sin(Math.PI * f))); });
+  const end = arc(.9, .96)[199];
+  const pr = globe({ view: [58, 110, 36], shift: [0, 60], lines: [{ pts: arc(0, .93), r: .06, at: .04, dur: .68 }], dots: [{ p: a, r: .16 }, { p: b, r: .16, color: "#e0503c" }],
+    extra: s => { const bits = []; for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.TetrahedronGeometry(.09 + .05 * (i % 3)), new THREE.MeshBasicMaterial({ color: "#ffd9a0" }));
+      m.position.copy(arc(.93, .975)[i * 14]).add(new THREE.Vector3(Math.sin(i * 9), Math.cos(i * 5), Math.sin(i * 3)).multiplyScalar(.28)); s.add(m); bits.push([m, m.position.clone(), arc(.93, .94)[0]]); }
+      return (u, v) => bits.forEach(([m, to, from], i) => { const k = sm((u - .72) * 4); m.visible = u > .72; m.position.copy(from).lerp(to, k); m.rotation.set(v * (1 + i % 3), v * .7 * i % 6, 0); }); } });
+  const p = pr(...a), q = pr(...b); lab(p[0], p[1] + 60, "Tyura-Tam", "dark"); pr.pin(a); lab(q[0] + 40, q[1] + 70, "Kamchatka", "dark"); pr.pin(b);
+  clock("0 km", "21 AUGUST 1957"); const km = S.lastElementChild.querySelector("b"); live(u => km.textContent = (Math.round(65 * sm((u - .04) / .68)) * 100).toLocaleString("en-US") + " km");
+  lab(q[0] + 60, q[1] - 190, "dummy warhead broke up", "red"); pr.pin(b); note("model · arc and break-up point schematic"); },
+26() { bg("desk"); card(560, 120, 800, `<div class="kick">US press · August 1957</div>${Array.from({ length: 11 }, (_, i) => `<div style="height:16px;background:#c9bfa2;margin-top:34px;width:${100 - (i % 3) * 9}%"></div>`).join("")}<div style="height:30px"></div>`, -1.5);
+  stamp(760, 430, "MOSTLY LITTLE ATTENTION", 56); note("blank layout, not a newspaper copy · Siddiqi"); },
+27() { model("r27", [], "model reconstruction · launch pad simplified"); clock("22:28:34", "4 OCTOBER 1957 · MOSCOW TIME"); lab(1520, 780, "Tyura-Tam", "dark"); },
+28() { model("r28", [["booster", "4 strap-on boosters", -480, -60], ["core", "central core", 430, -40]], "model reconstruction of the R-7 · simplified");
+  card(1280, 520, 480, `<div class="kick">at liftoff</div><p class="q" style="font-size:46px;margin-top:6px">about 270 t</p>`, 1); },
+29() { model("r29", [["late", "engines late to fire", -700, -330, "red"]], "model reconstruction · schematic"); stamp(1230, 300, "FUEL SYSTEM FAULT", 54); },
+30() { model("r30", [], "model reconstruction · not to scale"); clock("−1 s", "CORE ENGINE CUT-OFF"); },
+31() { model("r31", [["core", "core stage", -80, 150], ["sat", "satellite (enlarged)", -330, -20]], "model reconstruction · not to scale"); clock("T+324.5 s", "SEPARATION"); },
+32() { const pr = globe({ view: [38, 48, 52], shift: [180, 30], sat: 62, span: [-62, 33], satScale: 1.5, lines: [{ pts: track(0, PER) }, { pts: track(0, PER, false), color: "#ffd9a0", r: .025 }], dots: [{ p: SITE, r: .16 }] });
+  card(100, 250, 640, `<div class="kick">first orbit</div><p class="q" style="font-size:44px">lowest&nbsp; 228 km<br>highest 947 km<br>one lap ≈ 96 min<br>tilt 65.6°</p><div class="src">Siddiqi, NASA history</div>`); note(GNOTE); },
+33() { model("r33", [["sat", "satellite", -330, 40], ["war", "warhead (plain cone)", 300, 60, "red"]], "illustration: same rocket family, different tip · simplified"); card(1370, 700, 460, `<div class="kick">R-7</div><p class="q" style="font-size:34px;margin-top:6px">built as a missile for another continent</p>`, 1); },
+34() { const pr = globe({ view: [42, 60, 30], sat: PER, span: [-17, 2], turn: false, satScale: 1.4, lines: [{ pts: track(PER - 22, PER + 4) }], dots: [{ p: SITE, r: .18 }], rings: [{ p: SITE, rad: .6 }, { p: SITE, rad: 1.1, op: .6 }, { p: SITE, rad: 1.7, op: .3 }] });
+  const [x, y] = pr(...SITE); lab(x, y + 260, "launch site"); pr.pin(SITE); clock("beep", "THE FIRST ORBIT COMES ROUND"); note(GNOTE); },
+35() { bg("desk"); quote("Nikita Khrushchev · later account", "“I congratulated the entire group of engineers and technicians on this outstanding achievement and <u>calmly went to bed</u>.”", "Quoted by Siddiqi, NASA history", { size: 62 }); tape(860, 200); },
+36() { bg("desk"); quote("TASS announcement, Pravda, 5 October 1957 · English translation",
+  "“For several years scientific research and experimental design work have been conducted in the Soviet Union on the creation of artificial satellites. […] On October 4, 1957, this first satellite was successfully launched in the USSR.”",
+  "Typeset excerpt as translated in Siddiqi, NASA history · not a newspaper image", { size: 46, x: 150, y: 190, w: 1150 }); photo("H04", 1400, 200, 340, { rot: 3, cap: "Soviet stamp issued in 1957" }); stamp(330, 850, "NOT THE MAIN HEADLINE", 50); },
+37() { const spots = [[51, 0], [48, 11], [39, -77], [35, 139], [-34, 151], [28, 77], [-23, -46], [60, 25], [30, 31], [41, -88], [-26, 28], [55, 37], [34, -118], [19, -99]];
+  globe({ view: [25, 20, 48], sat: 30, span: [-30, 22], pop: true, move: [-4, -45, 1.1], lines: [{ pts: track(0, 55) }], dots: spots.map(p => ({ p, r: .17, color: "#ffd24a" })), rings: spots.map(p => ({ p, rad: .55, op: .6 })) });
+  lab(960, 120, "listening, and looking up"); note("illustrative receiver positions, not real stations"); },
+38() { model("r38", [["bright", "bright moving light", -300, -150], ["faint", "faint: the ball", 260, -110]], "illustration · positions and brightness schematic"); },
+39() { model("r39", [["core", "empty rocket core", -480, 180]], "illustration · tumble time-scaled");
+  panel(1240, 620, 560, 250, "brightness");
+  dyn(u => { const f = x => 810 - 110 * Math.sin(x * Math.PI * 5) ** 4, pt = x => `${1270 + x * 500} ${f(x)}`;
+    return `<path d="M${Array.from({ length: Math.floor(u * 200) + 2 }, (_, i) => pt(Math.min(u, i / 200))).join("L")}" fill="none" stroke="#f2c14e" stroke-width="7"/><circle cx="${1270 + u * 500}" cy="${f(u)}" r="12" fill="#e0503c"/>`; }); lab(1520, 845, "one cycle ≈ 49 s", "dark"); },
+40() { bg("desk"); add(`<div ${at(330, 130, "width:1260px;height:760px;background:#b99a5e;box-shadow:0 20px 44px #000a;transform:rotate(1.5deg)")}></div>`);
+  card(440, 210, 1040, `<div class="kick">Memorandum</div><p class="q" style="font-size:44px">SUBJECT: Discussion at the 339th Meeting of the National Security Council, Thursday, October 10, 1957</p>${Array.from({ length: 6 }, (_, i) => `<div style="height:14px;background:#c9bfa2;margin-top:30px;width:${96 - (i % 3) * 8}%"></div>`).join("")}<div class="src">Typeset from the official transcription, not a scan</div>`, -1.5);
+  stamp(1120, 120, "10 OCT 1957", 54); },
+41() { bg("desk"); quote("National Security Council, 10 October 1957 · record of the discussion", "“Mr. Dulles then stated that the actual launching of the earth satellite had <mark>not come as a surprise</mark>.”", "Allen Dulles, Director of Central Intelligence · typeset from the official transcription", { size: 62 }); tape(860, 200); },
+42() { chalk(T(960, 180, "what intelligence expected", 76) + P("M200 560H1720") + [[300], [1180]].map(([x]) => P(`M${x} 530v60`)).join("")
+  + T(300, 660, "Nov 1956", 52) + T(300, 720, "estimate", 44) + box(1190, 470, 520, 80, "y") + T(1450, 430, "possible any time after", 50, YEL) + T(1210, 660, "Nov 1957", 52)
+  + `<circle cx="1105" cy="560" r="26" fill="#e0503c"/>` + T(920, 790, "launched 4 Oct 1957:", 56, RED) + T(920, 860, "before the window opened", 56, RED) + arrow(990, 730, 1095, 600, "r")); },
+43() { bg("desk"); quote("National Security Council, 10 October 1957", "“…the Soviets possess a competence in long-range rocketry and in auxiliary fields which is <u>even more advanced</u> than the competence with which we had credited them; although, of course, we had always given them the capability of orbiting an earth satellite.”", "Deputy Secretary of Defense Donald Quarles, as recorded · typeset from the official transcription", { size: 50 }); },
+44() { globe({ view: [30, 40, 50], sat: 140, span: [-115, 0], turn: true, lines: [{ pts: track(0, 140) }] }); quote("Quarles, 10 October 1957", "“…overflown practically every nation on earth, and there have thus far been no protests.”", "Record of the NSC discussion", { x: 90, y: 640, w: 860, size: 36, rot: -.8 }); note("model · track approximate · no borders drawn"); },
+45() { chalk(T(960, 200, "“freedom of space”", 100, YEL) + circ(960, 640, 190) + P("M790 560q170 90 340 0M800 720q160 70 320 0") + `<ellipse class="c" cx="960" cy="640" rx="520" ry="150" transform="rotate(-14 960 640)"/>` + ballSat(1440, 480, 30, "r") + ballSat(520, 790, 30)
+  + T(960, 920, "open to everyone's satellites, including America's", 54)); },
+46() { bg("desk"); card(430, 230, 1060, `<div class="kick">Wednesday, 9 October 1957</div><p class="q" style="font-size:70px">THE PRESIDENT'S NEWS CONFERENCE</p>${Array.from({ length: 5 }, (_, i) => `<div style="height:14px;background:#c9bfa2;margin-top:32px;width:${96 - (i % 3) * 8}%"></div>`).join("")}<div class="src">Typeset header · transcript: The American Presidency Project</div>`, -1); stamp(1250, 760, "ONE DAY EARLIER", 50); },
+47() { chalk(radio(500, 520, "108 MHz") + radio(1420, 520, "20 MHz") + T(500, 270, "announced for the US satellite", 54) + T(1420, 270, "the Soviet satellite", 54) + T(960, 540, "vs", 80, RED) + T(960, 850, "“Never has it been considered as a race”", 64, YEL)); },
+48() { bg("desk"); quote("President Eisenhower · 9 October 1957", "“Now, so far as the satellite itself is concerned, that does not raise my apprehensions, <mark>not one iota</mark>.”", "News conference transcript, typeset excerpt", { size: 62 }); tape(860, 200); },
+49() { bg("desk"); quote("President Eisenhower · same answer, continued", "“…<u>except</u>, as I pointed out, it does definitely prove the possession by the Russian scientists of a <mark>very powerful thrust</mark> in their rocketry, and that is important.”", "News conference transcript, typeset excerpt", { size: 58, rot: 1 }); },
+50() { chalk(T(960, 560, "Did America panic?", 150) + P("M500 650q460 60 920 -10", "r")); },
+51() { const page = (x, n, big) => box(x, 230, 560, 640) + T(x + 280, 300, n, 50) + P(`M${x + 40} 330H${x + 520}`)
+    + (big ? [380, 440, 500].map(y => `<rect x="${x + 50}" y="${y}" width="460" height="40" fill="#f2efe4"/>`).join("") + [590, 630, 670, 710, 750, 790].map(y => P(`M${x + 50} ${y}h200M${x + 300} ${y}h200`)).join("")
+      : [390, 430, 470, 510, 750, 790].map(y => P(`M${x + 50} ${y}h200M${x + 300} ${y}h200`)).join("") + box(x + 300, 560, 220, 150, "y") + `<rect x="${x + 320}" y="580" width="180" height="26" fill="#f2c14e"/>` + P(`M${x + 320} 635h180M${x + 320} 670h140`, "y"));
+  chalk(page(300, "The New York Times", true) + page(1060, "Milwaukee Sentinel", false) + T(580, 940, "huge headline", 52) + T(1340, 940, "short article, page 3", 52, YEL)); note("drawn layouts, not copies of the pages"); },
+52() { bg("desk"); quote("Seminar record, October 1958 · report of Donald N. Michael's remarks", "“…Americans generally tended toward the <u>attitude of the Milwaukee newspaper</u>.”", "Michael: social psychologist · “American Reactions to Crisis”, NASA history", { size: 60 }); tape(860, 200); },
+53() { chalk(T(960, 180, "one Gallup poll", 80) + circ(960, 590, 270) + `<path d="M960 320A270 270 0 0 1 960 860Z" fill="#f2c14e" opacity=".85"/>` + T(1500, 600, "about half", 70, YEL) + T(1500, 680, "were surprised", 56) + P("M960 320V860")); note("as reported at a 1958 seminar"); },
+54() { const bar = (y, v, t, cls) => `<rect x="780" y="${y}" width="${v * 17}" height="100" fill="${cls}"/>` + T(800 + v * 17 + 90, y + 75, v + "%", 64) + `<text x="740" y="${y + 70}" text-anchor="end" style="font-size:48px">${t}</text>`;
+  chalk(T(960, 170, "Is America behind?", 80) + bar(290, 13, "dangerously behind", "#e0503c") + bar(480, 36, "behind, will catch up", "#f2c14e") + bar(670, 46, "at least level", "#7fd0e8") + P("M780 260V800")); note("Opinion Research Corp., as reported in 1958"); },
+55() { chalk(T(960, 330, "*", 300, YEL) + T(960, 480, "surveys cannot say what everyone felt", 72) + T(960, 680, "New Jersey, one pollster (Lubell):", 56) + T(960, 780, "misgivings beneath the calm", 72, RED)); },
+56() { bg("desk"); quote("Seminar record, October 1958", "“If there was any trauma following the Russian sputnik, it occurred in <mark>Washington</mark> and not among the general public.”", "“American Reactions to Crisis”, NASA history", { size: 62 }); tape(860, 200); },
+57() { bg("desk"); card(240, 320, 620, `<div class="kick">historians</div><p class="q" style="font-size:70px">caught off guard</p><div class="src">NASA overview; Roger Launius</div>`, -3); card(1060, 360, 620, `<div class="kick">but</div><p class="q" style="font-size:70px">no panic</p><div class="src">Roger Launius, in Scientific American</div>`, 2); tape(470, 300); tape(1290, 340, -4); },
+58() { chalk(T(960, 480, "Then the pressure doubled", 120) + rocket(700, 900, 1.1) + rocket(1220, 900, 1.1) + P("M520 540q440 40 880 0", "r")); },
+59() { globe({ view: [34, 55, 48], shift: [-430, 30], sat: 40, span: [-34, 28], satScale: 1.3, lines: [{ pts: track(0, PER, false), color: "#ffd9a0", r: .03 }, { pts: track(0, 103.7, false).map((v, i) => v.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), .7).multiplyScalar(1.09)), color: "#ff5a32", r: .05 }] });
+  panel(1000, 200, 820, 640, "mass · Sputnik 2, 3 November 1957");
+  dyn(u => { const bar = (x, kg, c, k) => `<rect x="${x}" y="${760 - 460 * kg / 508 * k}" width="220" height="${460 * kg / 508 * k}" fill="${c}"/>`;
+    return bar(1130, 83.6, "#ffd9a0", sm((u - .3) * 4)) + bar(1470, 508, "#ff5a32", sm((u - .45) * 3)) + `<path d="M1060 760H1760" stroke="#efe6cc" stroke-width="5"/>`; });
+  lab(1240, 640, "83.6 kg"); lab(1580, 330, "508 kg"); lab(1240, 800, "Sputnik 1", "dark"); lab(1580, 800, "Sputnik 2 + Laika", "dark"); note("second orbit drawn schematically"); },
+60() { chalk(T(960, 330, "Laika", 160) + P("M660 390H1260") + T(960, 520, "launched 3 November 1957", 60) + T(960, 620, "died of overheating after a few hours", 60) + T(960, 790, "real cause made public: 2002", 72, YEL)); },
+61() { model("r61", [["s1", "83.6 kg", -40, -170], ["s2", "508 kg", 240, -40, "red"]], "model · block heights proportional to satellite mass"); card(90, 190, 520, `<div class="kick">NASA historians</div><p class="q" style="font-size:34px;margin-top:8px">the public feared that such rockets could also carry nuclear weapons to America</p>`); },
+62() { bg("desk"); card(300, 220, 1320, `<div class="kick">25 November 1957 · U.S. Senate hearings · Lyndon B. Johnson</div><p class="q" style="font-size:80px">the “missile gap”</p><div style="display:flex;gap:160px;margin-top:40px"><div><p class="q" style="font-size:150px;margin:0">6</p><div class="src">weeks</div></div><div><p class="q" style="font-size:150px;margin:0">73</p><div class="src">witnesses</div></div></div><div class="src">Typeset summary card · NASA history</div>`, -1); stamp(1220, 700, "HEARINGS", 60);
+  const nums = [...S.querySelectorAll(".card .q")].slice(1); live(u => { nums[0].textContent = Math.round(6 * sm((u - .38) * 5)); nums[1].textContent = Math.round(73 * sm((u - .6) * 3.5)); }); },
+63() { model("r63", [["v", "Vanguard: about 1.5 kg satellite on top", -520, -20]], "model reconstruction of Vanguard · simplified"); clock("6 DEC", "1957 · VANGUARD TEST"); },
+64() { bg("desk"); photo("H05", 640, 70, 580, { h: 660, rot: -1.2 }); card(1370, 330, 440, `<div class="kick">what happened</div><p class="q" style="font-size:34px">rose about 4 feet<br>lost thrust<br>fell back<br>exploded</p><div class="src">NASA history</div>`, 1.5);
+  svg(arrow(470, 780, 470, 640, "y") + P("M400 790H540", "y")); lab(450, 560, "≈ 4 ft (1.2 m)"); },
+65() { globe({ view: [18, -60, 58], shift: [-330, 20], move: [14, -50, 1.1], extra: s => { const belts = []; for (const [r, w, c] of [[13, 1.2, "#ff8a4a"], [17.5, 1.8, "#7fd0e8"]]) { const m = new THREE.Mesh(new THREE.TorusGeometry(r, w, 40, 160), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .3, depthWrite: false })); m.rotation.x = Math.PI / 2; s.add(m); belts.push(m); }
+    return (u, v) => belts.forEach((m, i) => { m.material.opacity = .3 * sm((u - .45 - .1 * i) * 4) * (.85 + .15 * Math.sin(v * 3 + i * 2)); m.scale.setScalar(1 + .025 * Math.sin(v * 2 + i)); }); } });
+  photo("H07", 1240, 90, 520, { h: 640, rot: 2 }); clock("14 kg", "EXPLORER 1 · 31 JANUARY 1958"); lab(520, 870, "radiation belts (schematic)", "dark"); },
+66() { chain(0); }, 67() { chain(1); }, 68() { chain(2); }, 69() { chain(3); },
+70() { chalk(T(960, 180, "1960 presidential campaign", 80) + box(700, 520, 520, 330) + P("M860 520h200") + box(880, 330, 160, 200, "y") + P("M910 390l35 40l60 -70", "y") + T(420, 560, "“missile", 70, RED) + T(420, 640, "gap”", 70, RED) + arrow(520, 600, 670, 640, "r")); },
+71() { const m0 = 2, g = satGround(m0, false);
+  globe({ view: [g[0] - 30, g[1] - 14, 40], shift: [120, 200], sat: m0, span: [-3, 2.5], satScale: 1.6, extra: s => {
+      const mat = o => new THREE.MeshBasicMaterial({ color: "#7fd0e8", transparent: true, opacity: o, side: THREE.DoubleSide, depthWrite: false });
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(1.3, 1, 48, 1, true), mat(.3)), foot = new THREE.Mesh(new THREE.TorusGeometry(1.3, .04, 8, 96), mat(1)); s.add(cone, foot);
+      return (u, v, craft) => { const p = craft.position, q = p.clone().setLength(R * 1.005), d = p.clone().sub(q), L = d.length();
+        cone.scale.y = L; cone.position.copy(q).addScaledVector(d, .5); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+        foot.position.copy(q); foot.lookAt(q.clone().multiplyScalar(2)); foot.scale.setScalar(1 + .05 * Math.sin(v * 5)); }; } });
+  lab(420, 260, "spy satellites"); lab(420, 360, "+ a source inside the Soviet system"); note("model of the idea · not a real satellite or route"); },
+72() { bg("desk"); quote("National Intelligence Estimate 11-8/1-61 · September 1961", "“…present Soviet ICBM strength is in the range of <mark>10-to-25 launchers</mark> from which missiles can be fired against the US…”", "As quoted in the CIA history “Penetrating the Iron Curtain” · typeset", { size: 60 }); stamp(1330, 760, "SHARPLY LOWER", 54); },
+73() { chalk(T(960, 180, "the feared gap", 80) + P("M320 330H1600", "r") + P("M320 720H1600") + T(330, 300, "", 40) + arrow(760, 350, 760, 690, "r") + T(620, 540, "feared", 66, RED) + cross(620, 520, 120) + arrow(1200, 690, 1200, 360, "y") + T(1450, 540, "not there as feared", 56, YEL) + T(960, 860, "new estimates", 56)); note("schematic, no numbers implied"); },
+74() { bg("board"); lab(960, 130, "back to that sliding tone"); panel(360, 230, 1200, 620, "received pitch"); dyn(u => pitch(580, 320, 880, 430, .08 + .87 * u)); },
+75() { chalk(T(960, 150, "Doppler shift", 90, YEL) + arrow(1150, 520, 1330, 520, "r")
+  + T(1630, 760, "ahead: crests squeezed,", 44) + T(1630, 820, "higher pitch", 56, YEL) + T(260, 760, "behind: stretched,", 44) + T(260, 820, "lower pitch", 56, YEL)); note("schematic · Guier and Weiffenbach");
+  dyn((u, v) => { const T0 = .5, c = 130, vs = 75, ph = v % T0;
+    return Array.from({ length: 8 }, (_, i) => { const age = ph + i * T0, r = c * age; return `<circle cx="${1100 - vs * age}" cy="520" r="${r}" fill="none" stroke="#f2efe4" stroke-width="5" opacity="${clip((460 - r) / 160) * clip(r / 30)}"/>`; }).join("")
+      + `<g class="c r" style="fill:none;stroke:#e0503c;stroke-width:6">${ballSat(1100, 520, 24, "r")}</g>`; }, 2); },
+76() { const pr = globe({ view: [38, -40, 40], shift: [-430, 40], sat: 78, span: [-10, 8], turn: true, lines: [{ pts: track(66, 90) }], dots: [{ p: [39.2, -76.9], r: .16 }] });
+  panel(960, 230, 860, 560, "measured pitch → orbit"); dyn(u => pitch(1130, 310, 630, 390, .08 + .92 * sm(u * 1.3), u > .12)); lab(430, 130, "rough orbit within weeks"); note(GNOTE); },
+77() { chalk(T(960, 160, "March 1958: Frank McClure asks", 72) + T(560, 360, "known: where you are", 54) + arrow(960, 340, 1100, 340) + T(1420, 360, "find: the orbit", 54)
+  + P("M1280 460C1340 640 580 520 600 660", "r") + P("M560 620L600 668L650 632", "r") + T(500, 780, "known: the orbit", 60, YEL) + arrow(860, 760, 1000, 760, "y") + T(1420, 780, "find: where you are?", 60, YEL)); },
+78() { const me = [34, -45]; const pr = globe({ view: [36, -45, 30], sat: 79, span: [-9, 6], close: true, turn: true, satScale: 1.4, lines: [{ pts: track(68, 88) }], dots: [{ p: me, r: .14 }], rings: [{ p: me, rad: 1.0, color: "#f2c14e", w: .05 }, { p: me, rad: 2.2, color: "#f2c14e", op: .5 }, { p: me, rad: 3.6, color: "#f2c14e", op: .25 }] });
+  const [x, y] = pr(...me); lab(x, y - 130, "?", "red"); pr.pin(me); lab(430, 150, "orbit known → find the receiver"); note("model · position closes schematically"); },
+79() { const me = [32, -42]; const pr = globe({ view: [30, -45, 28], shift: [-250, 0], close: true, rings: [{ p: me, rad: 1.1, color: "#f2c14e", w: .05 }], extra: s => {
+    const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: "#d8dde2", roughness: .5, metalness: .4 });
+    const hull = new THREE.Mesh(new THREE.CapsuleGeometry(.22, 1.3, 8, 24), m); hull.rotation.z = Math.PI / 2; g.add(hull);
+    const sail = new THREE.Mesh(new THREE.BoxGeometry(.4, .38, .1), m); sail.position.y = .3; g.add(sail); g.position.copy(xyz(...me, R * 1.03)); g.lookAt(xyz(...me, R * 2)); g.rotateX(Math.PI / 2 - .6); s.add(g); const home = g.position.clone();
+    return (u, v) => g.position.copy(xyz(me[0], me[1] - 2.4 * (1 - sm(u / .75)), R * 1.03 + .05 * Math.sin(v * 2))); } });
+  const [x, y] = pr(...me); lab(x, y + 140, "submarine (marker)", "dark"); pr.pin(me); photo("H10", 1330, 100, 420, { h: 600, rot: 2, cap: "Museum model: Transit 2A, 1960" });
+  stamp(200, 150, "TRANSIT", 90); note("model · position illustrative"); },
+80() { bg("desk"); quote("Guier and Weiffenbach · Johns Hopkins APL Technical Digest, 1997", "“The present Global Positioning System is the result of APL’s pioneering work with Transit, progress in electronics, and the global economy.”", "The two scientists' own account · typeset excerpt", { size: 58 }); tape(860, 200); },
+81() { model("r81", [], "model reconstruction · not to scale"); card(110, 220, 640, `<div class="kick">transmitters</div><p class="q" style="font-size:44px;margin-top:6px">silent after about 3 weeks</p>`); card(150, 500, 640, `<div class="kick">4 January 1958</div><p class="q" style="font-size:44px;margin-top:6px">back into the atmosphere</p>`, 1); },
+82() { model("r82", [["sat", "it circled and signalled", -360, 150], ["rocket", "what worried many", 420, -30, "red"]], "model reconstruction · satellite enlarged"); },
+83() { const me = [39.2, -76.9]; const pr = globe({ view: [39, -77, 24], move: [12, 18, 1.9], span: [-10, 7], dots: [{ p: me, r: .14, color: "#ffd24a" }], rings: [{ p: me, rad: .5 }, { p: me, rad: 1.2, op: .55 }, { p: me, rad: 2.1, op: .3 }], sat: 80, turn: true });
+  const [x, y] = pr(...me); lab(x, y + 150, "you are here"); pr.pin(me); note("model · illustrative position"); },
+};
+const big = (x, y, t, size, cls = "") => add(`<div ${at(x, y, `font:700 ${size}px Bahnschrift;white-space:nowrap;padding:0 34px 8px;transform:rotate(-2deg);z-index:9;box-shadow:0 20px 50px #000c;${cls}`)}>${t}</div>`);
+const PAPER = "background:#efe6cc;color:#1d1b17", RUBY = "background:#b8301f;color:#fff";
+Object.assign(R_, {   // thumbnails 101-103: text left, lower right empty
+101() { add(`<img src="render/ta.png" width="1920" style="left:0;top:0">`); big(90, 200, "JUST A", 190, PAPER); big(150, 470, "BEEP?", 290, RUBY); },
+102() { add(`<img src="render/tb.png" width="1920" style="left:0;top:0">`); const [x, y] = L.tb.rocket;
+  svg(`<ellipse cx="${x}" cy="${y}" rx="190" ry="520" fill="none" stroke="#e0301c" stroke-width="22" transform="rotate(4 ${x} ${y})"/>`); big(70, 140, "NOT THE", 170, PAPER); big(120, 390, "BALL", 280, RUBY); },
+103() { chalk(radio(960, 540, "") + ""); S.querySelector("svg").setAttribute("style", "left:-380px;top:-40px;transform:scale(1.7);transform-origin:960px 540px");
+  svg([140, 250, 370, 500].map((r, i) => `<circle cx="1560" cy="330" r="${r}" fill="none" stroke="#ffa040" stroke-width="16" opacity="${.9 - i * .2}"/>`).join("") + ballSat(1560, 330, 80, "y"), 2); big(80, 700, "20 MHz", 250, RUBY); },
+});
+function chain(k) {
+  const nodes = [["October 1957", "Sputnik"], ["February 1958", "ARPA (today DARPA)"], ["July 1958", "law creating NASA"], ["September 1958", "Defense Education Act"]];
+  chalk((k ? `<g class="old">` : "<g>") + T(960, 150, "changes went much further", 76) + "</g>" + nodes.slice(0, k + 1).map(([d, n], i) => { const x = 270 + i * 460, last = i === k;
+    return (last ? "" : `<g class="old">`) + circ(x, 450, 80, last ? "y" : "") + (i ? ballSat(x - 5000, 0, 1) + arrow(x - 360, 450, x - 100, 450) : ballSat(x + 25, 450, 22)) + T(x, 610, d, 40, YEL) + T(x, 680, n, 36) + (last ? "" : "</g>"); }).join("")
+    + (k === 0 ? arrow(380, 450, 640, 450, "r") : "") + (k === 3 ? T(960, 840, "science · mathematics · modern foreign languages", 54) : ""));
+}
+
+// ---------- build ----------
+const still = +new URLSearchParams(location.search).get("n");
+const Z = await (await fetch("../zaman.json", { cache: "no-store" })).json();
+const ROWS = Z.cumleler.length, shots = [];
+for (let n = 1; n <= ROWS; n++) {
+  if (still && n !== still) continue;
+  S = document.createElement("div"); S.className = "shot"; S.hooks = []; N = n; document.body.appendChild(S);
+  R_[n]();
+  shots[n] = S;
+}
+await Promise.all([...document.images].map(i => i.decode().catch(() => console.log("missing", i.src))));
+await document.fonts.ready;
+
+// ---------- animation (window.seek(t), everything a function of t) ----------
+const { prog, ease, draw, clamp } = window.shot;
+// when (fraction of the sentence) each item of a row appears, in the order the row adds them
+const AT = { 16: [.03, .27, .48, .76], 19: [.35, .6, .05], 25: [0, .5, .75], 28: [.05, .3, .65], 29: [.1, .55],
+  33: [.05, .55, .7], 36: [0, .15, .68], 57: [.1, .6, .1, .6], 59: [0, .35, .5, .35, .5], 61: [.42, .55, .06],
+  64: [0, .45, .12], 81: [.05, .55], 82: [.04, .6] };
+const start = Z.cumleler.map((c, i) => i ? c.bas - .15 : 0);
+const anims = [];
+for (let n = 1; n <= ROWS; n++) {
+  const el = shots[n]; if (!el) continue;
+  const D = (start[n] ?? Z.sure) - start[n - 1], list = [...el.hooks.map(f => v => f(v, D))];
+  const after = (at, f) => list.push(v => f(v - at));
+  const kids = [...el.children];
+  const base = el.querySelector(":scope>img[data-model]");
+  const ink = el.querySelector("g.ink");
+
+  if (ink) { // chalk board: draw strokes and write words one after another
+    const parts = [...ink.querySelectorAll("path,rect,circle,ellipse,text")].filter(p => !p.closest(".old"));
+    parts.forEach((p, i) => {
+      const at = (.02 + .7 * i / parts.length) * D, dur = clamp(1.4 * D / parts.length, .35, 1.1);
+      const fill = p.getAttribute("fill");
+      if (p.tagName === "text") after(at, v => { const k = ease.sine(prog(v, 0, Math.min(dur, .8))); p.style.clipPath = k < 1 ? `inset(-30% ${(1 - k) * 105}% -30% -5%)` : "none"; p.style.visibility = k > 0 ? "visible" : "hidden"; });
+      else if (p.tagName === "rect" && fill) { const w = +p.getAttribute("width"); after(at, v => p.setAttribute("width", w * ease.out(prog(v, 0, .9)))); }
+      else if (fill) after(at, v => p.style.opacity = .85 * ease.sine(prog(v, 0, .9)));
+      else after(at, v => { const L = p.getTotalLength(); draw(p, L ? ease.sine(prog(v, 0, dur)) : +(v > 0)); });
+      if (/v96$/.test(p.getAttribute("d") || "")) // radio needle: sweeps along the dial and settles
+        list.push(v => { const k = ease.sine(prog(v, .1 * D, .35 * D)); p.style.translate = `${-210 * (1 - k) + 5 * Math.sin(v * 9) * (1 - .7 * k)}px 0`; });
+    });
+  }
+
+  // items in DOM order: cards/photos drop, labels pop, loose overlays appear with the next item
+  const slots = [];
+  let pending = [];
+  for (const k of kids) {
+    if (k === base || k.matches(".note,.clock,.gl,[data-dyn]") || k.querySelector?.("g.ink")) continue;
+    if (k.matches(".tape")) { slots.at(-1)?.push(k); continue; }
+    if (k.tagName.toLowerCase() === "svg") { pending.push(k); continue; }
+    slots.push([k, ...pending]); pending = [];
+  }
+  if (pending.length) slots.push(pending);
+  slots.forEach((s, i) => {
+    const first = i === 0 && s[0].matches(".card,.ph,img") && !AT[n];
+    const at = first ? 0 : (AT[n]?.[i] ?? (slots.length > 1 ? .05 + .55 * i / (slots.length - 1) : .05)) * D;
+    for (const k of s) {
+      const card = k.matches(".card,.ph,.stamp,.title,img");
+      after(at, v => {
+        const p = prog(v, first ? -.12 : 0, card ? .45 : .3);
+        k.style.opacity = ease.out(p);
+        if (card) { const e = ease.back(p); k.style.translate = `0 ${(1 - e) * -50}px`; k.style.scale = 1.1 - .1 * e; }
+        else if (k.matches(".lab")) k.style.scale = .85 + .15 * ease.back(p);
+      });
+    }
+  });
+
+  // marker highlight and red underline follow the voice
+  el.querySelectorAll("mark,.q u").forEach((m, i) => {
+    const mark = m.tagName === "MARK";
+    if (mark) m.style.background = "linear-gradient(#f2c14e,#f2c14e) no-repeat";
+    else { m.style.textDecoration = "none"; m.style.background = "linear-gradient(#b8301f,#b8301f) no-repeat"; }
+    after((.35 + .22 * i) * D, v => { const w = ease.sine(prog(v, 0, 1.4)) * 100; m.style.backgroundSize = mark ? `${w}% 100%` : `${w}% 6px`;
+      if (!mark) m.style.backgroundPosition = "0 100%"; });
+  });
+  // photographs keep moving inside their frame
+  el.querySelectorAll(".ph .win img, img[src*='H04']").forEach(i => { i.style.transformOrigin = "50% 40%"; list.push(v => i.style.scale = 1 + .13 * ease.sine(prog(v, 0, D))); });
+
+  // camera: one slow move over desk and board rows (3D rows move their own camera)
+  if (!base && !el.live) {
+    const cam = document.createElement("div"); cam.className = "cam";
+    for (const k of [...el.children]) if (!k.matches(".note,.clock")) cam.appendChild(k);
+    el.prepend(cam);
+    const amount = ink ? .05 : .075, pull = n % 2 === 0, tilt = ink ? 0 : (n % 3 - 1) * .7;
+    cam.style.transformOrigin = "50% 47%";
+    list.push(v => { const p = ease.sine(prog(v, 0, D)), k = pull ? 1 - p : p; cam.style.scale = 1 + amount * k; cam.style.rotate = `${tilt * (k - .5)}deg`; });
+  }
+  anims[n] = list;
+}
+let on = 0;
+for (const s of shots) if (s) s.style.display = "none";
+// the renderer takes its screenshot after requestAnimationFrame: hold that until swapped frames are decoded
+const raf = window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame = f => Promise.all(pending3d).then(() => raf(f));
+window.seek = t => {
+  let n = 1; while (n < ROWS && t >= start[n]) n++;
+  if (still) n = still;
+  if (n !== on) { if (on) shots[on].style.display = "none"; shots[n].style.display = ""; on = n; }
+  pending3d.length = 0;
+  for (const f of anims[n]) f(t - start[n - 1]);
+  document.body.style.opacity = prog(t, 0, .35) * (1 - prog(t, Z.sure - .8, .8));
+};
+window.__duration = Z.sure;
+window.seek(still ? start[still - 1] + +(new URLSearchParams(location.search).get("v") ?? 3) : 0);
+window.READY = window.__ready = true;
+</script>

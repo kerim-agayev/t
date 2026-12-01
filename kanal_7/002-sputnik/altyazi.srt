@@ -1,0 +1,331 @@
+1
+00:00:00,450 --> 00:00:09,230
+In October 1957, two physicists at the Johns Hopkins Applied Physics Laboratory tuned a radio to twenty megahertz.
+
+2
+00:00:09,530 --> 00:00:14,390
+Out came a tone, clear and loud, and its pitch was sliding.
+
+3
+00:00:14,690 --> 00:00:20,120
+The source was passing over their heads: the first satellite ever put into orbit.
+
+4
+00:00:20,420 --> 00:00:23,310
+It was a ball fifty-eight centimetres wide.
+
+5
+00:00:23,610 --> 00:00:27,580
+So why did something this small cause so much alarm?
+
+6
+00:00:27,880 --> 00:00:34,470
+And keep that sliding tone in mind. It leads somewhere that was not on the satellite's list of goals.
+
+7
+00:00:35,242 --> 00:00:37,322
+The story starts with a weapon.
+
+8
+00:00:37,622 --> 00:00:47,752
+In May 1954, the Soviet government told Sergei Korolev's design bureau to build the R-7, a missile meant to cross continents.
+
+9
+00:00:48,052 --> 00:00:53,942
+Six days later, Korolev sent the government a report on putting a satellite into space.
+
+10
+00:00:54,242 --> 00:01:06,362
+Then, in July 1955, the White House announced that the United States would launch small satellites for a worldwide science programme, the International Geophysical Year.
+
+11
+00:01:06,662 --> 00:01:15,962
+In January 1956, Moscow approved a satellite of its own. It was a heavy science laboratory, weighing a tonne or more.
+
+12
+00:01:16,262 --> 00:01:19,852
+But it fell behind, and the engines were weaker than hoped.
+
+13
+00:01:20,152 --> 00:01:27,882
+So late that year, Korolev's team switched to something far simpler, because they wanted to get there before the Americans.
+
+14
+00:01:28,642 --> 00:01:33,562
+They called it PS-1, short for Simple Satellite Number One.
+
+15
+00:01:33,862 --> 00:01:36,672
+Open it up, and there is not much inside.
+
+16
+00:01:36,972 --> 00:01:46,172
+Three silver-zinc batteries. Two radio transmitters. A fan to control the temperature. Sensors for temperature and pressure.
+
+17
+00:01:46,472 --> 00:01:51,512
+Of its eighty-three point six kilograms, fifty-one were the power supply.
+
+18
+00:01:51,812 --> 00:01:55,562
+There was no camera. It could not spy on anyone.
+
+19
+00:01:55,862 --> 00:02:00,642
+Outside were four antennas, the longest almost three metres.
+
+20
+00:02:00,942 --> 00:02:07,232
+The transmitters sent short pulses on two frequencies, about twenty and forty megahertz.
+
+21
+00:02:07,532 --> 00:02:17,242
+Radio amateurs could receive those. Korolev reportedly insisted that even a run-down receiver should pick them up, so the whole world could hear.
+
+22
+00:02:17,542 --> 00:02:26,342
+He wanted the shell polished, too. When a worker did a poor job on a model, he reportedly shouted that this ball would be exhibited in museums.
+
+23
+00:02:27,108 --> 00:02:29,278
+Getting it up there was the hard part.
+
+24
+00:02:29,578 --> 00:02:35,588
+The R-7's first three launches, between May and July 1957, failed.
+
+25
+00:02:35,888 --> 00:02:48,778
+In August it flew about six and a half thousand kilometres, and Moscow announced it had an intercontinental ballistic missile. Its dummy warhead, though, had broken up before reaching the target.
+
+26
+00:02:49,078 --> 00:02:53,258
+In the American press, that announcement mostly drew little attention.
+
+27
+00:02:53,558 --> 00:03:03,658
+Six weeks later, on the fourth of October, at twenty-eight minutes past ten at night, Moscow time, a modified R-7 lifted off from Tyura-Tam.
+
+28
+00:03:03,958 --> 00:03:09,358
+Four boosters around a central core, about two hundred and seventy tonnes in all.
+
+29
+00:03:09,658 --> 00:03:15,958
+It nearly went wrong. Some engines were late to fire, and a fuel system failed in flight.
+
+30
+00:03:16,258 --> 00:03:19,348
+The core engine shut down about a second early.
+
+31
+00:03:19,648 --> 00:03:24,128
+But just over five minutes after liftoff, the little ball separated.
+
+32
+00:03:24,428 --> 00:03:34,268
+It was in orbit, between two hundred and twenty-eight and nine hundred and forty-seven kilometres up, circling the Earth about every ninety-six minutes.
+
+33
+00:03:34,568 --> 00:03:43,048
+This is the heart of the alarm. The rocket under that ball was a version of a missile built to carry a warhead to another continent.
+
+34
+00:03:43,842 --> 00:03:51,292
+On the ground at the launch site, engineers waited for the satellite to come round again. Then the beeps came in.
+
+35
+00:03:51,592 --> 00:03:58,512
+The Soviet leader, Nikita Khrushchev, later recalled that he congratulated the team and calmly went to bed.
+
+36
+00:03:58,812 --> 00:04:04,822
+The first official announcement was so restrained that it was not even the main headline in Pravda.
+
+37
+00:04:05,122 --> 00:04:08,402
+The rest of the world was listening, and looking up.
+
+38
+00:04:08,702 --> 00:04:15,112
+But here is a twist. Many people who saw a moving light were probably not seeing the satellite.
+
+39
+00:04:15,412 --> 00:04:23,802
+The big, empty core of the rocket had gone into orbit too, and it was far brighter, flashing as it tumbled end over end.
+
+40
+00:04:24,575 --> 00:04:30,495
+Inside the government, you might expect total shock. The records say something more mixed.
+
+41
+00:04:30,795 --> 00:04:39,795
+Six days after the launch, the head of the CIA, Allen Dulles, told the National Security Council that it had not come as a surprise.
+
+42
+00:04:40,095 --> 00:04:51,265
+The previous November, intelligence had estimated that the Soviets could launch a satellite any time after November 1957. They did it before that window even opened.
+
+43
+00:04:51,565 --> 00:05:00,075
+Still, the deputy defence secretary admitted that Soviet long-range rocketry was more advanced than they had given it credit for.
+
+44
+00:05:00,375 --> 00:05:08,565
+He also saw an upside. The satellite had flown over practically every nation, and so far, nobody had protested.
+
+45
+00:05:08,865 --> 00:05:15,965
+That mattered, because the United States wanted space to be open to everyone's satellites, including its own.
+
+46
+00:05:16,265 --> 00:05:21,065
+A day before that meeting, President Eisenhower had faced reporters.
+
+47
+00:05:21,365 --> 00:05:30,295
+He said his government had told the world to expect an American satellite on one hundred and eight megahertz, and had never treated it as a race.
+
+48
+00:05:30,595 --> 00:05:36,885
+Of the Soviet satellite, he said it did not raise his apprehensions, "not one iota".
+
+49
+00:05:37,185 --> 00:05:45,445
+But he added an exception: it did prove that the Russians had a very powerful thrust in their rocketry, and that was important.
+
+50
+00:05:46,242 --> 00:05:48,052
+So did America panic?
+
+51
+00:05:48,352 --> 00:05:55,742
+The New York Times gave the news a huge headline. The Milwaukee Sentinel put a short article on page three.
+
+52
+00:05:56,042 --> 00:06:04,332
+A year later, a social psychologist told a seminar in Washington that the public had generally reacted more like the Milwaukee paper.
+
+53
+00:06:04,632 --> 00:06:09,032
+In one Gallup poll, only about half the people said they were surprised.
+
+54
+00:06:09,332 --> 00:06:22,092
+In another survey, thirteen percent thought America had fallen dangerously behind, thirty-six percent said behind but would catch up, and forty-six percent said it was still at least level.
+
+55
+00:06:22,392 --> 00:06:30,982
+These surveys cannot tell us what everyone felt. And one pollster sensed misgivings beneath the calm among people in New Jersey.
+
+56
+00:06:31,282 --> 00:06:38,102
+And the seminar record says that if there was any trauma, it was in Washington, not among the general public.
+
+57
+00:06:38,402 --> 00:06:44,302
+Historians add a caution: the public was caught off guard, even if it did not panic.
+
+58
+00:06:45,108 --> 00:06:47,328
+Then the pressure doubled.
+
+59
+00:06:47,628 --> 00:06:58,828
+On the third of November, the Soviets launched Sputnik 2. It weighed about half a tonne, six times as much as the first, and it carried a dog named Laika.
+
+60
+00:06:59,128 --> 00:07:06,478
+Laika died of overheating after only a few hours. The real cause did not come out until 2002.
+
+61
+00:07:06,778 --> 00:07:19,318
+NASA historians write that the public already feared that rockets able to launch satellites could also carry nuclear weapons to America. Now a Soviet rocket was lifting far more.
+
+62
+00:07:19,618 --> 00:07:30,278
+On the twenty-fifth of November, Senator Lyndon Johnson opened hearings on a perceived "missile gap". They ran six weeks and heard seventy-three witnesses.
+
+63
+00:07:30,578 --> 00:07:39,328
+On the sixth of December, America tried to launch its own small satellite, about one and a half kilograms, in front of the world's press.
+
+64
+00:07:39,628 --> 00:07:45,218
+The rocket rose about four feet, lost thrust, fell back and exploded.
+
+65
+00:07:45,975 --> 00:07:59,125
+America's first satellite, Explorer 1, reached orbit on the thirty-first of January, 1958. It weighed fourteen kilograms and helped reveal belts of radiation around the Earth.
+
+66
+00:07:59,425 --> 00:08:02,545
+The changes went much further than one satellite.
+
+67
+00:08:02,845 --> 00:08:08,965
+In February, the Pentagon created a new research agency, known today as DARPA.
+
+68
+00:08:09,265 --> 00:08:13,975
+In July, a new law created NASA, which opened that October.
+
+69
+00:08:14,275 --> 00:08:25,135
+And in September, the National Defense Education Act put new federal money into education, including science, mathematics and modern foreign languages.
+
+70
+00:08:25,435 --> 00:08:31,485
+The fear of a missile gap lived on, and it was used in the 1960 presidential campaign.
+
+71
+00:08:31,785 --> 00:08:37,785
+Then spy satellites, along with a source inside the Soviet system, changed the picture.
+
+72
+00:08:38,085 --> 00:08:49,865
+In September 1961, a new intelligence estimate sharply cut the figure: just ten to twenty-five Soviet launchers able to fire missiles at the United States.
+
+73
+00:08:50,165 --> 00:08:55,275
+The gap that had caused so much worry was not there in the way many had feared.
+
+74
+00:08:56,042 --> 00:08:58,562
+Now, back to that sliding tone.
+
+75
+00:08:58,862 --> 00:09:12,752
+The two physicists, William Guier and George Weiffenbach, knew the change in pitch was the Doppler shift, the same effect that changes the sound of a passing siren. Then they realised they could put it to use.
+
+76
+00:09:13,052 --> 00:09:17,302
+Within weeks, they were making rough estimates of the satellite's orbit.
+
+77
+00:09:17,602 --> 00:09:24,242
+In March 1958, a senior colleague, Frank McClure, asked them to turn the problem around.
+
+78
+00:09:24,542 --> 00:09:28,802
+If you know where the satellite is, can the tone tell you where you are?
+
+79
+00:09:29,102 --> 00:09:36,622
+It could. That idea became Transit, a satellite system designed to let submarines fix their position.
+
+80
+00:09:36,922 --> 00:09:47,122
+The two scientists later wrote that today's GPS is the result of their laboratory's work on Transit, progress in electronics, and the global economy.
+
+81
+00:09:47,422 --> 00:09:56,112
+Sputnik's transmitters fell silent after about three weeks. In January 1958, it fell back into the atmosphere.
+
+82
+00:09:56,412 --> 00:10:04,232
+The ball itself did little more than circle and signal. What worried many was what it proved about the rocket underneath it.
+
+83
+00:10:04,532 --> 00:10:09,702
+And the beep from that little ball helped teach us how to find ourselves from space.

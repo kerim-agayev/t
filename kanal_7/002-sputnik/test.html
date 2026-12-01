@@ -1,0 +1,111 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+html,body{margin:0;background:#000;overflow:hidden;width:1920px;height:1080px}
+canvas,#b{position:absolute;left:0;top:0}
+.tag{position:absolute;left:64px;font:700 30px "Courier New",monospace;color:#1d1a14;background:#e9dfc4;padding:12px 22px;box-shadow:0 8px 24px #0009;white-space:nowrap;transform-origin:left}
+#t1{top:56px;font-size:46px}#t2{top:142px}#t3{top:210px}
+#note{position:absolute;right:48px;top:56px;font:24px "Courier New",monospace;color:#e9dfc4;border:2px solid #b5442f;background:#000a;padding:8px 16px}
+</style>
+<canvas id="b" width="1920" height="1080"></canvas>
+<div class="tag" id="t1">SPUTNIK 1 · 4 OCTOBER 1957</div>
+<div class="tag" id="t2"></div>
+<div class="tag" id="t3"></div>
+<div id="note"></div>
+<script type="module">
+// 0-4.5 s: Blender frames (shot1.py). 4.5-9.5 s: Three.js globe, orbit and ground track.
+import * as THREE from "./vendor/three.module.min.js";
+const FPS = 30, CUT = 4.5, DUR = 9.5, N = 135;
+const $ = id => document.getElementById(id);
+const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(src); i.src = src; });
+const frames = await Promise.all([...Array(N)].map((_, i) => img(`media/blender/${String(i).padStart(4, "0")}.jpg`)));
+const ctx = $("b").getContext("2d");
+
+const R = 10, KM = 6371, RAD = Math.PI / 180;
+// orbit from SID: 228 x 947 km, 65.6 deg, 96.17 min. Perigee placement and start phase are approximate.
+const INC = 65.6 * RAD, P = 96.17, A = KM + (228 + 947) / 2, E = (947 - 228) / 2 / A;
+const WE = 2 * Math.PI / 1436.07;                       // Earth rotation, rad/min
+const LAT0 = 45.96 * RAD, LON0 = 63.3 * RAD;            // Tyura-Tam
+const U0 = Math.asin(Math.sin(LAT0) / Math.sin(INC));
+const NODE = LON0 - Math.atan2(Math.cos(INC) * Math.sin(U0), Math.cos(U0));
+function orbit(min) {                                    // inertial lat/lon (at t=0 frame) + radius
+  const M = 2 * Math.PI * min / P; let Ea = M;
+  for (let k = 0; k < 6; k++) Ea -= (Ea - E * Math.sin(Ea) - M) / (1 - E * Math.cos(Ea));
+  const nu = 2 * Math.atan2(Math.sqrt(1 + E) * Math.sin(Ea / 2), Math.sqrt(1 - E) * Math.cos(Ea / 2));
+  const u = U0 + nu;
+  return { lat: Math.asin(Math.sin(INC) * Math.sin(u)), lon: NODE + Math.atan2(Math.cos(INC) * Math.sin(u), Math.cos(u)), r: R * A * (1 - E * Math.cos(Ea)) / KM };
+}
+const xyz = (lat, lon, r) => new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon)).multiplyScalar(r);
+
+const ren = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+ren.setSize(1920, 1080); ren.domElement.style.display = "none"; document.body.prepend(ren.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#010204");
+const cam = new THREE.PerspectiveCamera(30, 16 / 9, .1, 2000);
+scene.add(new THREE.AmbientLight("#8c9ab0", 1.7));
+const sun = new THREE.DirectionalLight("#fff0d6", 2.3); scene.add(sun);
+const tex = await new THREE.TextureLoader().loadAsync("media/earth.png");
+tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+const earth = new THREE.Mesh(new THREE.SphereGeometry(R, 160, 100), new THREE.MeshLambertMaterial({ map: tex })); scene.add(earth);
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.035, 96, 64), new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: "varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}",
+  fragmentShader: "varying vec3 n,v;void main(){float f=max(dot(n,v),0.);float a=smoothstep(0.,.3,f)*(1.-smoothstep(.3,.75,f));gl_FragColor=vec4(.4,.65,.95,a*.38);}" })));
+let seed = 3; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const sp = [...Array(2200)].flatMap(() => new THREE.Vector3(rnd() - .5, rnd() - .5, rnd() - .5).normalize().multiplyScalar(600).toArray());
+scene.add(new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(sp, 3)), new THREE.PointsMaterial({ color: "#cfd8f0", size: 1.6, sizeAttenuation: false })));
+
+const SPAN = 1.5 * P, STEPS = 1200;                      // one and a half orbits
+const tube = (pts, r, color, opacity = 1) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), STEPS, r, 8), new THREE.MeshBasicMaterial({ color, transparent: opacity < 1, opacity }));
+const steps = [...Array(STEPS + 1)].map((_, i) => i / STEPS * SPAN);
+// ground track lives on the turning Earth; the orbit ring stays fixed in space
+const track = tube(steps.map(m => { const o = orbit(m); return xyz(o.lat, o.lon - WE * m, R * 1.006); }), .045, "#ff5a32"); earth.add(track);
+const ring = tube(steps.slice(0, Math.round(STEPS / 1.5) + 1).map(m => { const o = orbit(m); return xyz(o.lat, o.lon, o.r); }), .016, "#ffd9a0", .8); scene.add(ring);
+const site = new THREE.Mesh(new THREE.SphereGeometry(.085, 24, 16), new THREE.MeshBasicMaterial({ color: "#fff2c8" })); site.position.copy(xyz(LAT0, LON0, R * 1.006)); earth.add(site);
+const sat = new THREE.Group(); scene.add(sat);
+const alu = new THREE.MeshStandardMaterial({ color: "#e8ecf2", metalness: .6, roughness: .25, emissive: "#556070" });
+sat.add(new THREE.Mesh(new THREE.SphereGeometry(.2, 32, 20), alu));
+for (const [y, z, l] of [[1, 1, 1.25], [-1, -1, 1.25], [1, -1, 1.05], [-1, 1, 1.05]]) {
+  const d = new THREE.Vector3(-1, y * .36, z * .36).normalize(), m = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, l, 8), alu);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); m.position.copy(d).multiplyScalar(l / 2 + .12); sat.add(m);
+}
+const pulses = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, .022, 8, 96), new THREE.MeshBasicMaterial({ color: "#ffa040", transparent: true })); scene.add(m); return m; });
+
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => (1 - Math.cos(Math.PI * clamp(x))) / 2;
+const slide = (id, t, at) => { const k = 1 - (1 - clamp((t - at) / .45)) ** 3; $(id).style.opacity = clamp((t - at) / .2); $(id).style.transform = `translateX(${(k - 1) * 90}px) rotate(${id === "t1" ? -1 : .5}deg)`; };
+
+window.seek = t => {
+  const b = t >= CUT, s = t - CUT;
+  ren.domElement.style.display = b ? "block" : "none"; $("b").style.display = b ? "none" : "block";
+  slide("t1", t, .8); slide("t2", t, b ? CUT + .3 : 2.2); slide("t3", t, b ? CUT + 1.2 : 99);
+  if (!b) {
+    ctx.drawImage(frames[Math.min(N - 1, Math.floor(t * FPS + 1e-3))], 0, 0);
+    $("t2").textContent = "a 58 cm ball with four antennas";
+    $("note").textContent = "reconstruction · not to scale";
+    return;
+  }
+  const min = SPAN * clamp(s / (DUR - CUT - .25)) ** 1.25;   // slow start, then time races
+  earth.rotation.y = WE * min;
+  const o = orbit(min), p = xyz(o.lat, o.lon, o.r);
+  sat.position.copy(p); sat.lookAt(xyz(orbit(min + .5).lat, orbit(min + .5).lon, orbit(min + .5).r)); sat.rotateY(-Math.PI / 2); sat.rotateX(s * 1.6);
+  sat.scale.setScalar(1.5 - .55 * ease(s / 2.5));
+  track.geometry.setDrawRange(0, Math.floor(min / SPAN * STEPS) * 48);
+  ring.geometry.setDrawRange(0, Math.floor(clamp(min / P) * STEPS) * 48);
+  // camera: leaves the satellite and opens to the whole globe, drifting east
+  const k = ease(s / 2.2), start = orbit(0);
+  const wide = xyz(36 * RAD, LON0 + (24 - 26 * ease(s / 5)) * RAD, 47);
+  const near = xyz(start.lat - 16 * RAD, start.lon - 6 * RAD, 17.5);
+  const follow = xyz(o.lat - 16 * RAD, o.lon - 6 * RAD, 17.5);
+  cam.position.copy(near.lerp(follow, k)).lerp(wide, k).setLength(17.5 + (47 - 17.5) * k);
+  cam.lookAt(p.clone().multiplyScalar(1 - k));
+  cam.setViewOffset(1920, 1080, -150 * k, -50 * k, 1920, 1080);
+  sun.position.copy(cam.position).applyAxisAngle(new THREE.Vector3(0, 1, 0), -.7).add(new THREE.Vector3(0, 12, 0));
+  pulses.forEach((m, i) => { const a = ((s - i * .5) % 1.5) / 1.1, on = s >= i * .5 && a < 1; m.visible = on; m.position.copy(p); m.quaternion.copy(cam.quaternion); m.scale.setScalar(.3 + 2 * a); m.material.opacity = on ? .8 * (1 - a) ** 2 : 0; });
+  $("t2").textContent = "orbit 228 × 947 km · tilted 65.6°";
+  $("t3").textContent = `elapsed ${String(Math.round(min)).padStart(3)} min · orbit ${Math.min(2, Math.floor(min / P) + 1)}`;
+  $("t3").style.whiteSpace = "pre";
+  $("note").textContent = "model · satellite not to scale · time sped up · track approximate";
+  ren.render(scene, cam);
+};
+window.__duration = DUR; window.seek(0); window.__ready = true;
+</script>
