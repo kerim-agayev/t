@@ -51,7 +51,7 @@ Talk to the user **only in Turkish** (short). Write **everything else in English
 ## Niş ve vaat (kullanıcı, 2026-11-28)
 - **Her hafta bir video:** o haftanın en çok konuşulan önemli olayı araştırılıp anlatılır.
 - **Konu araştırması haftalık yapılır;** önceden konu listesi çıkarma.
-- **Öneriler (onaylanmadı):** alan önceliği bilim, matematik, teknoloji; süre 5-7 dk; izleyici haberi duymuş ama anlamamış İngilizce izleyici; vaat "What actually happened, and why it matters".
+- **Öneriler (onaylanmadı):** alan önceliği bilim, matematik, teknoloji; süre 8-10 min when the topic supports it, some videos 10-15 min, never padded (root `CLAUDE.md`, "Video length"); izleyici haberi duymuş ama anlamamış İngilizce izleyici; vaat "What actually happened, and why it matters".
 - **Ad adayları (müsaitliğine bakılmadı):** The Week Explained, This Week's Big Question, Behind the Headline.
 
 ## Videolar

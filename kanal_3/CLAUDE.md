@@ -52,7 +52,7 @@ Talk to the user **only in Turkish** (short). Write **everything else in English
 - **Niş:** oyun teorisi, ekonomi, istatistik, fizik/biyoloji, bilgisayar: **kulağa zor gelen ama küçük bir modelle kolaylaşan** fikirler.
 - **İzleyici:** meraklı, ders almamış veya derste anlamamış İngilizce izleyici.
 - **Vaat:** "Zor sanıyordun; sonunda kendin anlatabileceksin." Formül yok veya en sonda, tek satır.
-- **Süre:** 5-8 dk, uzun video. Bir video = bir fikir.
+- **Süre:** 8-10 min when the topic supports it, some videos 10-15 min, never padded (root `CLAUDE.md`, "Video length"). Bir video = bir fikir.
 - **Ad adayları (müsaitliğine bakılmadı):** Suddenly Simple, The Small Model, Oh That's It.
 - **Kanal 2 ile sınır:** mahkûm ikilemi, Monty Hall, doğum günü, taban oranı, kumarbaz yanılgısı, ortak mallar, ültimatom, Schelling orada; burada yapma.
 

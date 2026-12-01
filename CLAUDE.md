@@ -28,7 +28,7 @@ Sonra Claude Code'u `t/` klasöründe aç ve yaz: ne istiyorsan (ses değiştirm
 - **Kanal 3 = `kanal_3/`**: "zor sanılan, kolay fikirler" (oyun teorisi, ekonomi, bilim); 50 konu ve talimatlar `kanal_3/CLAUDE.md`.
 - **Kanal 4 = `kanal_4/`**: haftanın en önemli olayı, haftalık araştırma; ilk video Riemann hipotezi; talimatlar `kanal_4/CLAUDE.md`.
 - **Kanal 5 = `kanal_5/`**: tarihin zekice makineleri, Three.js ile 3D; 50 konu ve talimatlar `kanal_5/CLAUDE.md`.
-- **Kanal 6 = `kanal_6/`**: her gün gördüğün şeyler neden böyle (Vox tarzı kolaj, ElevenLabs, 5-10 dk); onaylı 50 konu `kanal_6/CLAUDE.md`, video 1 görevi `kanal_6/VIDEO_1_PROMPT.md`.
+- **Kanal 6 = `kanal_6/`**: her gün gördüğün şeyler neden böyle (Vox tarzı kolaj, ElevenLabs, 8-15 min); onaylı 50 konu `kanal_6/CLAUDE.md`, video 1 görevi `kanal_6/VIDEO_1_PROMPT.md`.
 - **Kanal 7 = `kanal_7/`**: 1900-2026 büyük siyasi olaylar, "dosya masası" tarzı (tahta + gerçek belge kolajı + Three.js/Blender maket); 50 konu ve talimatlar `kanal_7/CLAUDE.md`.
 - Klasörler birbirinin dosyasını değiştirmez.
 - **Katı kurallar (doğru bilgi, ses-görüntü uyumu, gömülü altyazı yok, haklar, onay):** her kanalın `CLAUDE.md` başında, kanal 1 için `kanal/CLAUDE.md`. Video işine başlamadan o dosyayı oku; istisnasız uygula.
@@ -43,7 +43,7 @@ Sonra Claude Code'u `t/` klasöründe aç ve yaz: ne istiyorsan (ses değiştirm
 - **Yeni görsel tarz (video 3'ten itibaren, kullanıcı: her video öncekilerden farklı ve daha iyi olsun, gereken yerde kalemle çizme/yazma efekti):** `kanal/kalem.py`, ayrıntı `STIL_REHBERI.md`.
 - **Video 2 durumu (2026-11-27):** `kanal/002-voyager/` üretildi (kapak A). Yayın günü veri kesintisinin son durumunu kontrol et. Belgeler `kanal/belge.py` ile üretilir.
 - **Video 1 durumu (2026-11-27):** üretildi (kapak C). **Bekleyen:** kullanıcı izleyip dinleyecek, sonra yayın (`kanal/001-black-holes/PAKET.md`).
-- **Yayın:** şimdilik yalnız uzun video (kullanıcı, 2026-11-27; Shorts istenince). Plan: haftada 1 uzun video (5-10 dk) + her birinden 2-3 dikey Shorts (30-45 sn, tek soru tek cevap; dikey ayrıca render edilir, kırpılmaz; dikey şablon henüz yok).
+- **Yayın:** şimdilik yalnız uzun video (kullanıcı, 2026-11-27; Shorts istenince). Plan: haftada 1 uzun video (süre: "Video length" bölümü) + her birinden 2-3 dikey Shorts (30-45 sn, tek soru tek cevap; dikey ayrıca render edilir, kırpılmaz; dikey şablon henüz yok).
 - **Kurallar:** her sayı ve iddia kaynaklı, yazmadan önce doğrulanır; kapakta videoda olmayan vaat yok; art arda aynı başlık kalıbı yok.
 - İlk 8 videodan sonra YouTube Studio verisine göre sıra ve türler güncellenir.
 
@@ -249,6 +249,9 @@ Windows 11, i5-12400F, RTX 3060, Python 3.14, Node 26, ffmpeg 9.1, Edge 158, Ble
 
 ## Oturum devri (kullanıcı, 2026-11-29; tüm kanallar)
 Oturum şişmesin: aşama bitince, ağır aşama başlamadan veya konuşma uzayınca **kendin** `.claude/skills/oturum-devri/SKILL.md` skill'ini uygula: kanal klasörüne `DEVAM.md` yaz, kullanıcıya `/clear` sonrası yapıştıracağı promptu ver. Klasörde `DEVAM.md` varsa işe onu okuyarak başla.
+
+## Video length (user, 2026-12-01; all channels)
+Target **8-10 min** when the topic supports it; some videos may run **10-15 min**. Never pad to reach a length: if the topic honestly fills less, keep it shorter and say so. Overrides every older duration note (5-8, 5-10, 6-8 min, type table, old prompts). Why: mid-roll ads can only be turned on for videos of 8:00 or longer ([YouTube Help](https://support.google.com/youtube/answer/6175006)).
 
 ## Videoda yapım notu yok (kullanıcı, 2026-11-30; tüm kanallar)
 Videoya (anlatım, ekran yazısı, altyazı, kapak) "bu video Claude / yapay zekâ yardımıyla hazırlandı" gibi yapımla ilgili cümle koyma; böyle cümle önerme de. Konunun kendisi olan olgular (ör. haberde adı geçen model) anlatılır. YouTube'un yapay içerik beyanı kontrolü `PAKET.md` listesinde kalır.

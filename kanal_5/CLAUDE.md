@@ -61,7 +61,7 @@ Talk to the user **only in Turkish** (short). Write **everything else in English
 ## Niş ve vaat (öneriler, onaylanmadı)
 - **İzleyici:** "bunu o zaman nasıl yapmışlar?" diye merak eden, mühendislik eğitimi olmayan İngilizce izleyici.
 - **Vaat:** "Parçalarına ayır, çalıştır, neyi gerçekten bildiğimizi gör."
-- **Süre:** 5-10 dk (hedef 6-8). Şimdilik yalnız uzun video.
+- **Süre:** 8-10 min when the topic supports it, some videos 10-15 min, never padded (root `CLAUDE.md`, "Video length"). Şimdilik yalnız uzun video.
 - **Ad adayları (müsaitliğine bakılmadı):** Clever Machines, Old Gears, Before Electricity.
 - **Fark:** her videoda "bilinen / yeniden kurgu / tahmin" ayrımı ekranda görünür.
 

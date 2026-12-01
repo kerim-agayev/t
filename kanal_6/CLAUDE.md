@@ -45,7 +45,7 @@ Talk to the user **only in Turkish** (short). Write **everything else in English
 - Bu bilgisayarda aynı anda tek ağır iş; başka oturumun süreçlerine ve kanal klasörlerine dokunma.
 
 ## Durum (2026-11-29)
-- **Tarz (kullanıcı):** Vox tarzı kolaj anlatım. **Seslendirme (kullanıcı):** ElevenLabs. **Süre (kullanıcı):** 5-10 dk.
+- **Tarz (kullanıcı):** Vox tarzı kolaj anlatım. **Seslendirme (kullanıcı):** ElevenLabs. **Süre (kullanıcı):** 8-10 min when the topic supports it, some videos 10-15 min, never padded (root `CLAUDE.md`, "Video length").
 - **Niş (kullanıcı seçti):** A, her gün gördüğün şeyler neden böyle?
 - **50 video listesi onaylandı (kullanıcı).** Video 1 = #1 dur levhası; görev metni **`VIDEO_1_PROMPT.md`**.
 - Henüz video veya örnek kare yok.
@@ -57,7 +57,7 @@ Talk to the user **only in Turkish** (short). Write **everything else in English
 ## Niş ve vaat (öneriler, onaylanmadı)
 - **İzleyici:** her gün gördüğü şeyi hiç sorgulamamış, meraklı İngilizce izleyici.
 - **Vaat:** "Bunu her gün görüyorsun; sonunda neden böyle olduğunu ve neyin hâlâ bilinmediğini anlatabileceksin."
-- **Süre (kullanıcı):** 5-10 dk (öneri: hedef 6-8). Şimdilik yalnız uzun video.
+- **Süre (kullanıcı):** 8-10 min when the topic supports it, some videos 10-15 min, never padded (root `CLAUDE.md`, "Video length"). Şimdilik yalnız uzun video.
 - **Ad adayları (müsaitliğine bakılmadı):** Plain Sight, Why It's Like That, The Everyday File.
 - **Fark:** meşhur açıklama sınanır; belge olmayan yerde "nobody knows" denir.
 - **Sınır:** makineler kanal 5'te, ekonomi ve bilim modelleri kanal 3'te, psikoloji kanal 2'de, uzay kanal 1'de.

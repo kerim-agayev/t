@@ -52,7 +52,7 @@ Talk to the user **only in Turkish** (short). Write **everything else in English
 - **Niş:** İngilizce **"zihnin tuzakları"**: psikoloji deneyleri, sosyoloji, felsefe. Defterde anlatım.
 - **İzleyici:** kendi kararlarını ve toplumu merak eden, ders almamış İngilizce izleyici.
 - **Vaat:** her videoda izleyici önce kendi cevabını verir, sonra şaşırır veya fikrini sınar.
-- **Süre:** 5-10 dk. Şimdilik yalnız uzun video.
+- **Süre:** 8-10 min when the topic supports it, some videos 10-15 min, never padded (root `CLAUDE.md`, "Video length"). Şimdilik yalnız uzun video.
 - **Tarz:** `kalem.py` defter ve gece zemini, kalemle çizme ve yazma. Basit çöp adam, simge, kart, tablo, grafik; ayrıntılı karakter kodla çizilmez (ulaşılamadı); gerekiyorsa `cizgi-karakter` skill'i. Her video öncekilerden farklı ve daha iyi olsun; kanal 1 ile aynı renk ve yazı düzeni olmasın (ilk videoda kullanıcıya 2-3 örnek kare seçtir).
 - **Ad adayları (müsaitliği bakılmadı):** Mind Margins, The Thinking Notebook, Pencil Paradox.
 

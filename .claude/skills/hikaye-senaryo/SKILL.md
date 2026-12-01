@@ -9,6 +9,8 @@ Kanıt düzeyi ve kaynaklar: [references/arastirma.md](references/arastirma.md).
 
 **Tek kalıp yok.** İş sırası ve genel teknikler her videoda aynı; anlatı biçimi konuya, konsepte ve kanal nişine göre seçilir.
 
+**Videos built from still images:** use the `still-image-editing` skill for steps 5-6 (moves, transitions, annotations, sound).
+
 **Narrator patterns** (Saltukhan Ayas, ShockVoice): read [references/narrator-patterns.md](references/narrator-patterns.md) before drafting the flow (step 2) and the narration text (step 4).
 
 ## İş sırası (her adım bir öncekine dayanır, onaysız ilerleme yok)
@@ -77,7 +79,7 @@ Hepsini birden uygulama: konuya uyan **bir omurga** seç, sonra denetim araçlar
 7. **Mayer:** süsü at (tutarlılık), önemliyi işaretle (işaretleme), anlamlı parçalara böl (bölümleme).
 
 ## 2. Akış
-- Süreyi konu belirler; kullanıcı söylemediyse öner (anlatım videosu için 4-6 dk iyi başlangıç).
+- Süreyi konu belirler; in this repo: 8-10 min when the topic supports it, some videos 10-15 min, never padded (root `CLAUDE.md`, "Video length").
 - 3 başlık (somut, merak boşluklu, yaklaşık 60 karakter altı) ve 3 kapak eskizi (tek odak, en fazla 3-4 kelime, sağ alt köşe boş).
 - Pay önerisi: kanca 10% · kurulum 15% · gelişme 45% · zirve 15% · dönüş ve bitiş 15%. Biçime göre değiştir.
 

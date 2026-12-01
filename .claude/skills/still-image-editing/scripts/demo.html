@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;background:#111;font-family:Bahnschrift,sans-serif}
+.layer{position:absolute;left:0;top:0;width:3840px;height:2160px}
+.card{position:absolute;left:1180px;top:640px;width:620px;padding:30px;background:#efe6cc;color:#1d1b17;font:700 34px/1.5 'Courier New';box-shadow:0 16px 34px #0009}
+svg.over{position:absolute;left:0;top:0}
+</style>
+<!-- background layer: stands in for a photo with the subject removed -->
+<svg id="bg" class="layer" viewBox="0 0 3840 2160">
+  <defs><pattern id="g" width="160" height="160" patternUnits="userSpaceOnUse"><path d="M160 0H0V160" fill="none" stroke="#8aa" stroke-width="3"/></pattern></defs>
+  <rect width="3840" height="2160" fill="#33514a"/><rect width="3840" height="2160" fill="url(#g)"/>
+  <circle cx="900" cy="700" r="220" fill="#c9b68a"/><rect x="2500" y="1200" width="520" height="340" fill="#8c5a45"/>
+  <text x="2760" y="1395" font-size="90" text-anchor="middle" fill="#fff">DETAIL</text>
+</svg>
+<!-- foreground layer: stands in for the cut-out subject (transparent PNG) -->
+<svg id="fg" class="layer" viewBox="0 0 3840 2160"><path d="M1500 2160V1500q0-260 230-330-120-70-120-230a200 200 0 11400 0q0 160-120 230 230 70 230 330v660z" fill="#10201c"/></svg>
+<svg class="over" width="1920" height="1080"><ellipse id="ring" cx="960" cy="540" rx="400" ry="250" fill="none" stroke="#e0503c" stroke-width="10"/></svg>
+<div class="card" id="card">“Real quotes go here, <span id="hl">word for word</span>.”</div>
+<script src="shot.js"></script>
+<script>
+const { prog, ease, zoom, fit, layerView, place, draw, highlight, drop } = shot;
+const $ = id => document.getElementById(id);
+const A = [1920, 1080, 3400], B = fit([2760, 1370, 1200], 3840, 2160);
+const move = zoom(A, B);
+window.__duration = 7;
+window.seek = t => {
+  const view = move(ease.inOut(prog(t, 0.5, 3.5)));   // hold, travel, hold
+  place($('bg'), view);
+  place($('fg'), layerView(view, A, 0.18));            // nearer layer moves more
+  draw($('ring'), ease.sine(prog(t, 4.2, 0.8)));
+  drop($('card'), prog(t, 5.0, 0.45));
+  highlight($('hl'), ease.inOut(prog(t, 5.6, 0.9)));
+};
+seek(0); window.__ready = true;
+</script>
