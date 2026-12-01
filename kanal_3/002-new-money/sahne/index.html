@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { use, setup, clamp } from './cizim.js';
+import { scenes } from './sahneler.js';
+
+const main = document.getElementById('c').getContext('2d');
+await setup();
+const S = scenes();
+const L = (await (await fetch('sahne.json')).json()).cumleler;
+const missing = L.filter((c) => !S[c.id]).map((c) => c.id);
+if (missing.length) throw new Error('sentences without a scene: ' + missing);
+const over = Object.assign(document.createElement('canvas'), { width: 1920, height: 1080 }), og = over.getContext('2d');
+const FADE = .32; // soft cut between sentences (s)
+
+function draw(g, i, u) {
+  use(g); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
+  const D = L[i].son - L[i].bas, t = Math.max(0, u);
+  // q(a, b): 0..1 progress between two fractions of the spoken sentence
+  S[L[i].id]((a, b) => clamp((t / D - a) / (b - a)), t);
+}
+window.__duration = (await (await fetch('sahne.json')).json()).sure;
+window.seek = (t) => {
+  let i = 0; while (i < L.length - 1 && t >= L[i + 1].bas) i++;
+  const u = t - L[i].bas;
+  if (i > 0 && u >= 0 && u < FADE) {
+    draw(main, i - 1, t - L[i - 1].bas);
+    draw(og, i, u);
+    main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = u / FADE; main.drawImage(over, 0, 0); main.restore();
+  } else draw(main, i, u);
+};
+window.seek(0); window.__ready = true;
+</script>

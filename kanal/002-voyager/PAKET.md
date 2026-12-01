@@ -41,7 +41,6 @@ https://science.nasa.gov/mission/voyager/golden-record-contents/
 https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/
 https://science.nasa.gov/blogs/voyager/
 
-Narration uses a synthetic voice.
 ```
 Etiketler: Voyager 1, light day, NASA, space, interstellar space, golden record, pale blue dot, how far is Voyager
 

@@ -41,7 +41,6 @@ Wilson et al. (1996), forewarning
 Englich (2006), Law & Policy: https://www.hf.uni-koeln.de/data/dppsenglich/File/PDFSStudien/LawPol28.pdf
 UN regional groups: https://www.un.org/dgacm/en/content/regional-groups
 
-Narration uses a synthetic voice.
 ```
 Etiketler: anchoring effect, cognitive bias, psychology experiments, decision making, Kahneman, Tversky, first number, mind traps
 

@@ -25,6 +25,7 @@
 3. Pushed 2026-12-01: `005-solar-storm/video_kucuk.mp4` (CRF 24, 69 MB, SSIM 0.992, not viewed). On the home PC copy it to Desktop `videolar/kanal 1/05 - 1859 solar storm.mp4`.
 
 ## Not checked / watch out
+- Merged 2026-12-01: six small layout tweaks in `sahneler.py` made on the weak PC on 11-30 (slip, label, line positions) are in the code but **not in the rendered video**; not viewed on the merged code.
 - Only end-of-cue stills have ever been seen (before the fixes): motion, transitions, mid-cue overlaps unchecked. Nothing watched as video or heard.
 - Checker could not open Tsurutani 2003 or the NOAA flares page; patch directions A->C, B->D and positions are schematic.
 - The famous telegraph sparks are 28 Aug, before Carrington's flare (1 Sep).

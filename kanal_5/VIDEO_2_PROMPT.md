@@ -29,7 +29,7 @@ Son cümle: "Next time: how did Romans lift huge stones without any engine?" Bu 
 Her iddiada asıl metni aç; düzeyi (birincil / yazar / ikincil / özet) ve tarihi `ARASTIRMA.md` içine yaz. Açamadığını doğrulandı sayma; reddeden siteyi zorlama. İndirilenler scratchpad'de ayrı boş klasöre; PDF için `araclar/pdftext.py`. Müze fotoğrafı ve yayımlanmış çizim kopyalama.
 
 ## Hikâye
-- Omurga **Ç (Çöz):** imkânsız görünen iş → izleyici tahmin eder (A/B/C, geri sayım) → ama → zekice parça (kaldıraç / tekerlek-aks → makara → çarklı vinç) → çalıştır → en ağır taşlarda yetmiyor → sınır ve açık sorular → tahmine dönüş → soru → köprü (#3 Mekanik Türk).
+- Omurga **Ç (Çöz):** imkânsız görünen iş → izleyici tahmin eder (A/B/C, geri sayım) → ama → zekice parça (kaldıraç / tekerlek-aks → makara → çarklı vinç) → çalıştır → en ağır taşlarda yetmiyor → sınır ve açık sorular → tahmine dönüş → soru.
 - 6-8 dk (video 1: 64 cümle = 7:02). Cümle ≤135 karakter. 3 kanca taslağı, birini seç. Fikri önce en basit hâliyle göster, sonra büyüt. Zirve: vinç tam çalışırken tek plan. 3 başlık, 3 kapak; videoda olmayanı vaat etme.
 - Yapım tarifi verme; fizik ve tarih anlat.
 

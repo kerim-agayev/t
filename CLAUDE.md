@@ -253,9 +253,6 @@ Oturum şişmesin: aşama bitince, ağır aşama başlamadan veya konuşma uzay�
 ## Video length (user, 2026-12-01; all channels)
 Target **8-10 min** when the topic supports it; some videos may run **10-15 min**. Never pad to reach a length: if the topic honestly fills less, keep it shorter and say so. Overrides every older duration note (5-8, 5-10, 6-8 min, type table, old prompts). Why: mid-roll ads can only be turned on for videos of 8:00 or longer ([YouTube Help](https://support.google.com/youtube/answer/6175006)).
 
-## Videoda yapım notu yok (kullanıcı, 2026-11-30; tüm kanallar)
-Videoya (anlatım, ekran yazısı, altyazı, kapak) "bu video Claude / yapay zekâ yardımıyla hazırlandı" gibi yapımla ilgili cümle koyma; böyle cümle önerme de. Konunun kendisi olan olgular (ör. haberde adı geçen model) anlatılır. YouTube'un yapay içerik beyanı kontrolü `PAKET.md` listesinde kalır.
-
 ## Skills: install and use (user, 2026-12-01; all channels)
 When a skill matters for the task, **open it before the work**; if a needed skill is not installed, install it and use it (no need to ask).
 - Relevant ones: `.claude/skills/` (`blender-kutuphanesi`, `hikaye-senaryo`, `still-image-editing`, `cizgi-karakter`), plugin `core-3d-animation:threejs-webgl`; channel 5 third-party list with commits: `kanal_5/KAYNAKLAR.md` (not in git).
@@ -264,3 +261,10 @@ When a skill matters for the task, **open it before the work**; if a needed skil
 
 ## Prefer 3D (user, 2026-12; all channels)
 Favour visible, moving 3D in new videos: the user sees videos with 3D getting watched more (early signal: viewer praise on the channel 5 chess video; not measured). Render budget and GPU rules still apply. Compare views and retention when the user shares YouTube Studio numbers.
+
+## No next-video teasers, no AI notes (user, 2026-11-30; all channels)
+Overrides older notes, including any "bridge to the next video" line in story rules, skills or prompt files.
+- Never announce an upcoming video: no "Next time...", "In the next video...", next-topic card, silhouette or question in narration, on-screen text, subtitles, thumbnail, description or pinned comment. End on the main sentence and/or a question to the viewer. YouTube end screens linking already published videos are fine.
+- Never say that a video was made, written, voiced or illustrated with AI (Claude, ElevenLabs, image models etc.): not in narration, on-screen text, subtitles, thumbnail, title, description, tags or pinned comment, and do not suggest it. Facts that are the topic itself (e.g. a model named in a news story) stay.
+- YouTube's altered/synthetic content disclosure is a Studio setting, not video text: keep it in the `PAKET.md` publish checklist and check the rule on publish day.
+- Do not re-render or trim finished videos unless the user asks.

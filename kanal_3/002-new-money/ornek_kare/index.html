@@ -1,0 +1,115 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// Look samples (not the video): 0 empty town, 1 the loan, 2 count the coins, 3 bank B bust, 4 thumbnails.
+// All numbers come from the transaction model below. Bottom 15% stays free for viewer captions.
+const font = new FontFace('Masa', 'url(yazi.ttf)', { weight: '300 700' }); document.fonts.add(await font.load());
+const g = document.getElementById('c').getContext('2d');
+const INK = '#2b2622', PAPER = '#f7efdc', LOAN = '#d9603f', DEP = '#16808c', CAP = '#7d4a86', GOLD = '#f2bd3d', MUTE = '#8a8071';
+
+// ---- model (dollars) ----
+const start = () => ({ reserves: 50, loans: [], deposits: [['Others', 40]], capital: 10 });
+const clone = (s) => structuredClone(s);
+const sum = (rows) => rows.reduce((t, r) => t + r[1], 0);
+function check(banks) {
+  for (const b of Object.values(banks)) if (b.reserves + sum(b.loans) !== sum(b.deposits) + b.capital) throw new Error('page does not balance');
+  return banks;
+}
+const lend = (s, bank, who, n) => { const t = clone(s); t[bank].loans.push([who, n]); t[bank].deposits.push([who, n]); return check(t); };
+function pay(s, from, payer, to, payee, n) {
+  const t = clone(s), row = t[from].deposits.find((r) => r[0] === payer);
+  row[1] -= n; t[from].deposits = t[from].deposits.filter((r) => r[1] > 0); t[to].deposits.push([payee, n]);
+  t[from].reserves -= n; t[to].reserves += n; return check(t);
+}
+function neverRepaid(s, bank) { // loan written off, owners' capital absorbs first; the rest is a hole
+  const t = clone(s), loss = sum(t[bank].loans); t[bank].loans = [];
+  t[bank].hole = Math.max(0, loss - t[bank].capital); t[bank].capital = Math.max(0, t[bank].capital - loss); return t;
+}
+const s0 = check({ A: start(), B: start() });
+const s1 = lend(s0, 'A', 'Maya', 30);
+const s2 = pay(s1, 'A', 'Maya', 'B', 'Leo', 30);
+const s3 = pay(lend(s2, 'B', 'Noor', 30), 'B', 'Noor', 'A', 'Sam', 30);
+function repay(s, bank, who) {
+  const t = clone(s), n = t[bank].loans.find((r) => r[0] === who)[1];
+  t[bank].loans = t[bank].loans.filter((r) => r[0] !== who); t[bank].deposits.find((r) => r[0] === who)[1] -= n;
+  t[bank].deposits = t[bank].deposits.filter((r) => r[1] > 0); return check(t);
+}
+const s4 = repay(pay(s3, 'A', 'Sam', 'A', 'Maya', 30), 'A', 'Maya');
+const bust = neverRepaid(s4, 'B');
+const money = (s) => sum(s.A.deposits) + sum(s.B.deposits);
+
+// ---- drawing ----
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const text = (s, x, y, size = 44, color = INK, weight = 600, align = 'center') => { g.font = `${weight} ${size}px Masa`; g.fillStyle = color; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x, y); };
+const shadow = (a = .35, k = 10) => { g.shadowColor = `rgba(0,15,8,${a})`; g.shadowBlur = k * 1.6; g.shadowOffsetX = k * .5; g.shadowOffsetY = k; };
+function box(x, y, w, h, r, fill, k = 8) { g.save(); shadow(.35, k); g.fillStyle = fill; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); g.restore(); }
+function ring(x, y, w, h, r, color, dash = []) { g.save(); g.strokeStyle = color; g.lineWidth = 8; g.setLineDash(dash); g.beginPath(); g.roundRect(x, y, w, h, r); g.stroke(); g.restore(); }
+function felt() {
+  seed = 11; g.fillStyle = '#1f5644'; g.fillRect(0, 0, 1920, 1080);
+  for (let i = 0; i < 34000; i++) { g.fillStyle = rnd() < .5 ? 'rgba(0,20,10,.16)' : 'rgba(190,230,200,.07)'; g.fillRect(rnd() * 1920, rnd() * 1080, 2 + rnd() * 3, 2); }
+  const v = g.createRadialGradient(960, 440, 250, 960, 540, 1200); v.addColorStop(0, 'rgba(255,240,200,.08)'); v.addColorStop(1, 'rgba(0,10,5,.5)'); g.fillStyle = v; g.fillRect(0, 0, 1920, 1080);
+}
+function coin(x, y, r = 32) {
+  g.save(); shadow(.4, 5); g.fillStyle = GOLD; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.restore();
+  g.strokeStyle = '#b9831a'; g.lineWidth = 4; g.beginPath(); g.arc(x, y, r * .74, 0, 7); g.stroke(); text('$10', x, y + 2, r * .72, '#6b4a08', 700);
+}
+function slip(x, y, w, h, color, name, n) {
+  box(x, y, w, h, 12, color, 5); text(name, x + 22, y + h / 2 + 2, 34, '#fff', 600, 'left'); text('$' + n, x + w - 22, y + h / 2 + 2, 38, '#fff', 700, 'right');
+}
+function page(x, y, w, name, b, o = {}) { // ledger page; slip height is proportional to dollars
+  const h = 690, half = w / 2, tall = (n) => 20 + n * 2.8, top = y + 150, pad = 26, cw = half - pad * 1.6;
+  box(x, y, w, h, 22, PAPER, 16);
+  text(name, x + half, y + 48, 52, INK, 700);
+  text('OWNS', x + half / 2, y + 112, 36, MUTE, 700); text('OWES', x + half * 1.5, y + 112, 36, MUTE, 700);
+  g.fillStyle = INK; g.fillRect(x + 20, y + 134, w - 40, 4); g.fillRect(x + half - 2, y + 92, 4, h - 190);
+  let l = top;
+  const rows = Math.ceil(b.reserves / 10 / 4), ch = rows * 68 + 56;
+  text('Reserves $' + b.reserves, x + half / 2, l + 22, 34, '#8a6410', 700);
+  for (let i = 0; i < b.reserves / 10; i++) coin(x + pad + 34 + (i % 4) * (cw - 68) / 3, l + 76 + Math.floor(i / 4) * 68);
+  l += ch + 18;
+  for (const [who, n] of b.loans) { slip(x + pad, l, cw, tall(n), LOAN, 'Loan: ' + who, n); if (o.mark === who) ring(x + pad - 7, l - 7, cw + 14, tall(n) + 14, 18, GOLD); l += tall(n) + 12; }
+  if (b.hole) { ring(x + pad, l, cw, 130, 14, '#b3261e', [18, 12]); text('missing $' + b.hole, x + half / 2, l + 67, 44, '#b3261e', 700); l += 142; }
+  let r = top;
+  for (const [who, n] of b.deposits) { const sh = tall(n); slip(x + half + pad * .6, r, cw, sh, DEP, who, n); if (o.mark === who) ring(x + half + pad * .6 - 7, r - 7, cw + 14, sh + 14, 18, GOLD); r += sh + 12; }
+  if (b.capital) { slip(x + half + pad * .6, r, cw, tall(b.capital), CAP, "Owners'", b.capital); } else text("Owners': $0", x + half * 1.5, r + 28, 34, CAP, 700);
+  const left = b.reserves + sum(b.loans), right = sum(b.deposits) + b.capital;
+  g.fillStyle = INK; g.fillRect(x + 20, y + h - 92, w - 40, 4);
+  text('$' + left, x + half / 2, y + h - 46, 50, INK, 700); text('$' + right, x + half * 1.5, y + h - 46, 50, left === right ? INK : '#b3261e', 700);
+}
+function counter(x, label, value, color, from) {
+  box(x, 36, 620, 112, 56, PAPER, 8); text(label, x + 40, 94, 34, MUTE, 700, 'left');
+  text((from ? '$' + from + ' → ' : '') + '$' + value, x + 580, 95, 54, color, 700, 'right');
+}
+function tag(s = 'MODEL') { box(50, 56, 190, 70, 16, PAPER, 5); text(s, 145, 93, 38, INK, 700); }
+function town(state, from, o = {}) {
+  felt(); tag();
+  counter(300, 'MONEY IN TOWN', money(state), DEP, from);
+  counter(990, 'RESERVES, TOTAL', state.A.reserves + state.B.reserves, '#9a6c0c');
+  page(90, 190, 840, 'BANK A', state.A, o.A); page(990, 190, 840, 'BANK B', state.B, o.B);
+}
+function thumb(kind, x, y, k) {
+  g.save(); g.translate(x, y); g.scale(k, k); g.beginPath(); g.rect(0, 0, 1920, 1080); g.clip(); felt();
+  if (kind === 'A') {
+    text('WHOSE', 90, 300, 260, PAPER, 700, 'left'); text('MONEY?', 90, 580, 260, GOLD, 700, 'left');
+    g.save(); g.translate(1500, 450); g.rotate(-.1); box(-300, -170, 600, 340, 36, DEP, 18); text('+$30', 0, 12, 220, '#fff', 700); g.restore();
+  } else if (kind === 'B') {
+    text('+$30?', 960, 260, 330, PAPER, 700); [0, 1, 2].forEach((i) => coin(650 + i * 310, 740, 130));
+  } else {
+    text('FROM', 960, 260, 270, PAPER, 700); text('WHERE?', 960, 560, 270, GOLD, 700); box(560, 750, 800, 200, 30, DEP, 14); text('+$30', 960, 857, 150, '#fff', 700);
+  }
+  g.restore();
+}
+window.__duration = 5;
+window.seek = (t) => {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const n = Math.floor(t);
+  if (n === 0) town(s0);
+  else if (n === 1) town(s1, money(s0), { A: { mark: 'Maya' } });
+  else if (n === 2) town(s3, money(s0));
+  else if (n === 3) { town(bust); box(1640, 56, 230, 70, 16, '#ffe2d8', 5); text('WHAT IF', 1755, 93, 38, '#b3261e', 700); }
+  else { g.fillStyle = '#16201c'; g.fillRect(0, 0, 1920, 1080); [['A', 20, 20], ['B', 980, 20], ['C', 500, 550]].forEach(([k, x, y]) => { thumb(k, x, y, .48); box(x + 12, y + 440, 66, 66, 12, '#fff', 3); text(k, x + 45, y + 475, 46, INK, 700); }); }
+};
+window.seek(0); window.__ready = true;
+</script>

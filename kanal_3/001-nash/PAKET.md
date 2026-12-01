@@ -35,7 +35,6 @@ Van Huyck, Battalio and Beil, "Tacit Coordination Games, Strategic Uncertainty, 
 Statens museer för maritim, transport och militär historia, "Högertrafik" (in Swedish): https://www.statensmuseermtf.se/vara-museer-och-samlingar/vara-samlingar/transporthistoria/vaghistoriska-samlingarna/trafikhistoria/hogertrafik
 Dagen H (Wikipedia): https://en.wikipedia.org/wiki/Dagen_H
 
-The narration is an AI voice (ElevenLabs). The character drawings are AI-generated illustrations. The diagrams are drawn with code.
 Font: Fredoka (SIL Open Font License).
 ```
 

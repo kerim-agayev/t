@@ -40,7 +40,6 @@ https://perso.imcce.fr/jacques-laskar/en/general-audience/earth-without-the-moon
 https://ui.adsabs.harvard.edu/abs/2012Icar..217...77L/abstract
 https://www.scientificamerican.com/article/earth-rotation-summer-solstice/
 
-Narration uses a synthetic voice.
 ```
 Etiketler: moon, what if the moon disappeared, tides, space, astronomy, earth tilt, science explained
 

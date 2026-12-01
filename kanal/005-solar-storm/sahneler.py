@@ -217,7 +217,7 @@ class Hook(Sahne):
                    ("The shock", [FadeIn(zap, scale=.3)], .25))
         old_lbl = self.put("old man", "blue", (5.35, .15), 24)
         arc = bolt((.92, .3), (1.55, .5), 7, 7, .16)
-        quote = slip(["An old man \"said that he saw", "a spark of fire jump", "from my forehead\"", "Royce, 1859"], (5.15, 1.65), 21, tilt=.04)
+        quote = slip(["An old man \"said that he saw", "a spark of fire jump", "from my forehead\"", "Royce, 1859"], (5.15, 1.8), 19, tilt=.04)
         self.play(*self.out(zap), run_time=.3)
         zap2 = self.flicker((1.12, .34), .45)
         self.anlat(2, (0, [FadeIn(r["old"]), FadeIn(old_lbl)]), ("spark of fire", [FadeIn(arc, scale=.4), FadeOut(rec)], .3),
@@ -336,7 +336,7 @@ class August(Sahne):
             return (-3.6 + (lon - 133.4) * .109, -.3 + (lat + 25) * .12)
         land = poly([au(*p) for p in AUSTRALIA], c["ink"], "#27503c", 1, 4)
         sx, sy = au(151.2, -33.87)
-        dot = VGroup(Dot(P(sx, sy), radius=.12, color=c["yellow"]), self.put("Sydney", "yellow", (sx - .95, sy), 30).set_z_index(3))
+        dot = VGroup(Dot(P(sx, sy), radius=.12, color=c["yellow"]), self.put("Sydney", "yellow", (sx + .9, sy - .15), 30).set_z_index(3))
         other = self.put("the other side of the world", "ink", (-3.6, 2.2), 28)
         monday = slip(["Monday, 29 August", "local time"], (-3.6, -3.15), 22)
         k = key((3.1, -1.7), c["ink"], down=True).scale(1.5, about_point=P(3.1, -1.7))
@@ -562,7 +562,7 @@ class Needles(Sahne):
                    ("One swallow", [FadeIn(quote, scale=1.2), FadeIn(bird, shift=LEFT * 2.5)], 1.4))
         sun = VGroup(circle(.45, (-5.2, -2.75), "#c58a1b", 5, "#f6c453", 1), spark((-5.05, -2.62), .24, 8, 1, "#ffffff"),
                      self.put("flare", "ink", (-5.2, -3.4), 28))
-        link = VGroup(DashedVMobject(Line(P(-4.5, -2.75), P(3.7, -2.75), color=ink, stroke_width=6), num_dashes=28))
+        link = VGroup(DashedVMobject(Line(P(-4.5, -2.75), P(3.0, -2.75), color=ink, stroke_width=6), num_dashes=26))
         end = self.put("magnetic storm", "ink", (5.2, -2.75), 28)
         later = self.put("linked firmly only in the 20th century", "red", (-.4, -2.2), 32)
         self.play(*self.out(quote, bird, t1, t2), run_time=.4)
@@ -611,7 +611,7 @@ class Breakfast(Sahne):
         place = self.put("Rocky Mountains", "ink", (-4.7, 2.3), 34)
         clk = clock((5.6, 1.8), 12, 7, ink, .65)
         ct = self.put("just after midnight", "yellow", (5.0, .75), 28)
-        say = slip(["Is it day already?"], (4.9, -.2), 26, tilt=.05)
+        say = slip(["Is it day already?"], (5.3, .05), 24, tilt=.05)
         ill = self.tag("illustration · speech is not a quote", (4.6, -3.4))
         self.anlat(2, (0, [FadeIn(place), FadeIn(ill)], .6), ("campers", self.ciz(beds)), ("just after", [FadeIn(clk), FadeIn(ct)], .7),
                    ("Some decided", [FadeIn(up, shift=UP * .4), FadeIn(say, scale=1.2)], .8),
@@ -737,8 +737,8 @@ class Cloud(Sahne):
         self.anlat(2, (0, [FadeIn(bars[0][0])], .5), ("several days", [GrowFromEdge(bars[0][1], LEFT), FadeIn(bars[0][2])], 1.2),
                    ("In eighteen", [FadeIn(bars[1][0])], .5), ("less than", [GrowFromEdge(bars[1][1], LEFT), FadeIn(bars[1][2])], .8))
         arrow = Arrow(P(-.8, -.15), P(1.1, -.15), buff=0, color="#ff9d5c", stroke_width=8)
-        fast = self.put("> 2,000 km every second", "yellow", (2.75, -.95), 38)
-        avg = self.put("on average", "ink", (2.75, -1.55), 26)
+        fast = self.put("> 2,000 km every second", "yellow", (2.6, -1.2), 38)
+        avg = self.put("on average", "ink", (2.6, -1.78), 26)
         self.anlat(3, (0, [FadeIn(avg), cur.animate.shift(P(.35, 0))], .7), ("more than", [FadeIn(arrow), FadeIn(fast, scale=1.4)], .8))
         self.wait(.5)
 
