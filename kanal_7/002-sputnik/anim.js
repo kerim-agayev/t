@@ -15,7 +15,7 @@ await document.fonts.ready;
 const { prog, ease, draw, clamp } = window.shot;
 // when (fraction of the sentence) each item of a row appears, in the order the row adds them
 const AT = { 16: [.03, .27, .48, .76], 19: [.35, .6, .05], 25: [0, .5, .75], 28: [.05, .3, .65], 29: [.1, .55],
-  33: [.05, .55, .7], 36: [0, .15, .68], 57: [.1, .6, .1, .6], 59: [0, .35, .5, .35, .5], 61: [.42, .55, .06],
+  33: [.05, .55, .7], 36: [0, .15, .68], 39: [.05, 0, 0], 57: [.1, .6, .1, .6], 59: [0, .35, .5, .35, .5], 61: [.42, .55, .06],
   64: [0, .45, .12], 81: [.05, .55], 82: [.04, .6] };
 const start = Z.cumleler.map((c, i) => i ? c.bas - .15 : 0);
 const anims = [];

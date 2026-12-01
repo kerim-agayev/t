@@ -36,6 +36,29 @@ text{font-family:'Ink Free';font-weight:700;fill:#f2efe4}
 .y{stroke:#f2c14e}
 </style>
 <script src="render/labels.js"></script>
+<script src="render/seq/r03.js"></script>
+<script src="render/seq/r04.js"></script>
+<script src="render/seq/r05.js"></script>
+<script src="render/seq/r08.js"></script>
+<script src="render/seq/r14.js"></script>
+<script src="render/seq/r15.js"></script>
+<script src="render/seq/r16.js"></script>
+<script src="render/seq/r17.js"></script>
+<script src="render/seq/r19.js"></script>
+<script src="render/seq/r22.js"></script>
+<script src="render/seq/r23.js"></script>
+<script src="render/seq/r27.js"></script>
+<script src="render/seq/r28.js"></script>
+<script src="render/seq/r29.js"></script>
+<script src="render/seq/r30.js"></script>
+<script src="render/seq/r31.js"></script>
+<script src="render/seq/r33.js"></script>
+<script src="render/seq/r38.js"></script>
+<script src="render/seq/r39.js"></script>
+<script src="render/seq/r61.js"></script>
+<script src="render/seq/r63.js"></script>
+<script src="render/seq/r81.js"></script>
+<script src="render/seq/r82.js"></script>
 <script src="../vendor/shot.js"></script>
 <script type="module">
 import * as THREE from "../vendor/three.module.min.js";
@@ -271,7 +294,7 @@ const R_ = {
   panel(940, 230, 880, 560, "two transmitters");
   const sq = (y, n, c) => `<path d="M1000 ${y}${Array.from({ length: n }, () => `h${380 / n}v-80h${380 / n}v80`).join("")}" fill="none" stroke="${c}" stroke-width="7"/>`;
   dyn((u, v) => [[470, 5, "#f2c14e"], [700, 10, "#7fd0e8"]].map(([y, n, c]) => { const p = 760 / n, off = (v * 90) % p;
-    return `<clipPath id="sq${y}"><rect x="1000" y="${y - 110}" width="760" height="140"/></clipPath><g clip-path="url(#sq${y})"><path d="M${1000 - off - p} ${y}${Array.from({ length: n + 2 }, () => `h${p / 2}v-80h${p / 2}v80`).join("")}" fill="none" stroke="${c}" stroke-width="7"/></g>`; }).join("")); lab(1600, 430, "20.005 MHz"); lab(1600, 660, "40.002 MHz"); note("pulses drawn schematically"); },
+    return `<clipPath id="sq${y}"><rect x="1000" y="${y - 110}" width="480" height="140"/></clipPath><g clip-path="url(#sq${y})"><path d="M${1000 - off - p} ${y}${Array.from({ length: n + 2 }, () => `h${p / 2}v-80h${p / 2}v80`).join("")}" fill="none" stroke="${c}" stroke-width="7"/></g>`; }).join("")); lab(1600, 430, "20.005 MHz"); lab(1600, 660, "40.002 MHz"); note("pulses drawn schematically"); },
 21() { chalk(radio(600, 520, "20 MHz") + P("M600 370V220M600 220l-80 -60M600 220l80 -60") + person(160, 720) + T(600, 800, "radio amateurs", 60));
   card(1020, 280, 780, `<div class="kick">reported · about Korolev</div><p class="q" style="font-size:44px">He wanted even a poor receiver to pick up the signal, so that the world could hear</p><div class="src">Paraphrase · Siddiqi, The Space Review</div>`, 1.2); note("drawing"); },
 22() { model("r22"); quote("reported · Korolev, about a poorly finished mock-up", "“This ball will be exhibited in museums!”", "Quoted by Siddiqi, NASA history", { x: 900, y: 360, w: 900, size: 56 }); },
@@ -348,7 +371,7 @@ const R_ = {
 60() { chalk(T(960, 330, "Laika", 160) + P("M660 390H1260") + T(960, 520, "launched 3 November 1957", 60) + T(960, 620, "died of overheating after a few hours", 60) + T(960, 790, "real cause made public: 2002", 72, YEL)); },
 61() { model("r61", [["s1", "83.6 kg", -40, -170], ["s2", "508 kg", 240, -40, "red"]], "model · block heights proportional to satellite mass"); card(90, 190, 520, `<div class="kick">NASA historians</div><p class="q" style="font-size:34px;margin-top:8px">the public feared that such rockets could also carry nuclear weapons to America</p>`); },
 62() { bg("desk"); card(300, 220, 1320, `<div class="kick">25 November 1957 · U.S. Senate hearings · Lyndon B. Johnson</div><p class="q" style="font-size:80px">the “missile gap”</p><div style="display:flex;gap:160px;margin-top:40px"><div><p class="q" style="font-size:150px;margin:0">6</p><div class="src">weeks</div></div><div><p class="q" style="font-size:150px;margin:0">73</p><div class="src">witnesses</div></div></div><div class="src">Typeset summary card · NASA history</div>`, -1); stamp(1220, 700, "HEARINGS", 60);
-  const nums = [...S.querySelectorAll(".card .q")].slice(1); live(u => { nums[0].textContent = Math.round(6 * sm((u - .38) * 5)); nums[1].textContent = Math.round(73 * sm((u - .6) * 3.5)); }); },
+  const nums = [...S.querySelectorAll(".card .q")].slice(1); live(u => { nums.forEach((q, i) => { const at = [.38, .6][i]; q.style.opacity = clip((u - at) * 20); q.textContent = Math.round([6, 73][i] * sm((u - at) * [5, 3.5][i])); }); }); },
 63() { model("r63", [["v", "Vanguard: about 1.5 kg satellite on top", -520, -20]], "model reconstruction of Vanguard · simplified"); clock("6 DEC", "1957 · VANGUARD TEST"); },
 64() { bg("desk"); photo("H05", 640, 70, 580, { h: 660, rot: -1.2 }); card(1370, 330, 440, `<div class="kick">what happened</div><p class="q" style="font-size:34px">rose about 4 feet<br>lost thrust<br>fell back<br>exploded</p><div class="src">NASA history</div>`, 1.5);
   svg(arrow(470, 780, 470, 640, "y") + P("M400 790H540", "y")); lab(450, 560, "≈ 4 ft (1.2 m)"); },
@@ -371,7 +394,7 @@ const R_ = {
 75() { chalk(T(960, 150, "Doppler shift", 90, YEL) + arrow(1150, 520, 1330, 520, "r")
   + T(1630, 760, "ahead: crests squeezed,", 44) + T(1630, 820, "higher pitch", 56, YEL) + T(260, 760, "behind: stretched,", 44) + T(260, 820, "lower pitch", 56, YEL)); note("schematic · Guier and Weiffenbach");
   dyn((u, v) => { const T0 = .5, c = 130, vs = 75, ph = v % T0;
-    return Array.from({ length: 8 }, (_, i) => { const age = ph + i * T0, r = c * age; return `<circle cx="${1100 - vs * age}" cy="520" r="${r}" fill="none" stroke="#f2efe4" stroke-width="5" opacity="${clip((460 - r) / 160) * clip(r / 30)}"/>`; }).join("")
+    return Array.from({ length: 8 }, (_, i) => { const age = ph + i * T0, r = c * age; return `<circle cx="${1100 - vs * age}" cy="520" r="${r}" fill="none" stroke="#f2efe4" stroke-width="5" opacity="${clip((340 - r) / 120) * clip(r / 30)}"/>`; }).join("")
       + `<g class="c r" style="fill:none;stroke:#e0503c;stroke-width:6">${ballSat(1100, 520, 24, "r")}</g>`; }, 2); },
 76() { const pr = globe({ view: [38, -40, 40], shift: [-430, 40], sat: 78, span: [-10, 8], turn: true, lines: [{ pts: track(66, 90) }], dots: [{ p: [39.2, -76.9], r: .16 }] });
   panel(960, 230, 860, 560, "measured pitch → orbit"); dyn(u => pitch(1130, 310, 630, 390, .08 + .92 * sm(u * 1.3), u > .12)); lab(430, 130, "rough orbit within weeks"); note(GNOTE); },
@@ -425,7 +448,7 @@ await document.fonts.ready;
 const { prog, ease, draw, clamp } = window.shot;
 // when (fraction of the sentence) each item of a row appears, in the order the row adds them
 const AT = { 16: [.03, .27, .48, .76], 19: [.35, .6, .05], 25: [0, .5, .75], 28: [.05, .3, .65], 29: [.1, .55],
-  33: [.05, .55, .7], 36: [0, .15, .68], 57: [.1, .6, .1, .6], 59: [0, .35, .5, .35, .5], 61: [.42, .55, .06],
+  33: [.05, .55, .7], 36: [0, .15, .68], 39: [.05, 0, 0], 57: [.1, .6, .1, .6], 59: [0, .35, .5, .35, .5], 61: [.42, .55, .06],
   64: [0, .45, .12], 81: [.05, .55], 82: [.04, .6] };
 const start = Z.cumleler.map((c, i) => i ? c.bas - .15 : 0);
 const anims = [];

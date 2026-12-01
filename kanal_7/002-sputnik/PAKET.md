@@ -12,7 +12,17 @@ In October 1957 two physicists tuned a radio and heard the first artificial sate
 
 The 3D scenes are simplified model reconstructions, not to scale. Ground tracks and orbit timing are approximate. Documents are shown as our own typeset excerpts. The beep is simulated.
 
-Chapters: from the final timeline, after audio.
+Chapters:
+0:00 A tone from the sky
+0:34 It started with a missile
+1:28 Inside the satellite
+2:26 Launch and orbit
+3:43 Beeps and a moving light
+4:24 What Washington said
+5:45 Did America panic?
+6:44 The pressure doubles
+7:45 What changed
+8:55 Where the sliding tone led
 
 ### Sources
 - Siddiqi, Korolev, Sputnik, and the IGY: https://www.nasa.gov/history/sputnik/siddiqi.html

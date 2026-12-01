@@ -166,13 +166,29 @@ def stars(dist=900, n=1500):
         o = link(bpy.data.objects.new("s", me)); o.location = d * dist; o.scale = (random.uniform(.2, .9) * dist / 900,) * 3
 
 
+SPHERES = {}
+
+
+def uv_sphere(center, r, seg, ring):
+    """Blender's UV sphere, generated once and rebuilt from cached arrays (the operator takes seconds per frame)."""
+    if (seg, ring) not in SPHERES:
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=seg, ring_count=ring)
+        o = bpy.context.object; me = o.data
+        uv = [0.0] * (len(me.loops) * 2); me.uv_layers[0].data.foreach_get("uv", uv)
+        SPHERES[seg, ring] = ([tuple(v.co) for v in me.vertices], [tuple(f.vertices) for f in me.polygons], uv)
+        bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
+    co, faces, uv = SPHERES[seg, ring]
+    me = bpy.data.meshes.new("sphere"); me.from_pydata([(x * r, y * r, z * r) for x, y, z in co], [], faces)
+    me.uv_layers.new(name="UVMap").data.foreach_set("uv", uv)
+    me.polygons.foreach_set("use_smooth", [True] * len(faces)); me.update()
+    o = link(bpy.data.objects.new("sphere", me)); o.location = center; return o
+
+
 def earth(center, r, lon=-163, tilt=0):
     m = mat("earth", rough=.85); nt = m.node_tree
     tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(EARTH_PNG)
     nt.links.new(tx.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=center, segments=256, ring_count=128)
-    o = bpy.context.object; o.data.materials.append(m)
-    for p in o.data.polygons: p.use_smooth = True
+    o = uv_sphere(center, r, 256, 128); o.data.materials.append(m)
     o.rotation_euler = (rad(tilt), 0, rad(lon))
     a = glow("atm", (.15, .45, .9), 1.4)
     n, l = a.node_tree.nodes, a.node_tree.links
@@ -182,9 +198,7 @@ def earth(center, r, lon=-163, tilt=0):
     e[0].position, e[1].position = .45, .75; e[1].color = (.8, .8, .8, 1)
     x = rp.color_ramp.elements.new(1.0); x.color = (0, 0, 0, 1)
     l.new(lw.outputs["Facing"], rp.inputs[0]); l.new(rp.outputs[0], mix.inputs[0])
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=r * 1.025, location=center, segments=192, ring_count=96)
-    s = bpy.context.object; s.data.materials.append(a)
-    for p in s.data.polygons: p.use_smooth = True
+    s = uv_sphere(center, r * 1.025, 192, 96); s.data.materials.append(a)
     return o
 
 
@@ -444,7 +458,7 @@ def r17(u): return exploded(u, .55, 1, "batt")
 @shot(.8)
 def r19(u):  # antennas swing out
     studio(); s, _ = satellite(deploy=ease(u)); s.rotation_euler = (rad(45), 0, rad(4))
-    camera((lerp(-1.6, -1.1, u), -5.4, 2.6), (-1.05, 0, 0), 46)
+    camera((lerp(-1.6, -1.1, u), -5.4, 2.6), (-1.05, 0, lerp(.05, .32, ease(u * 1.2))), lerp(44, 28, ease(u)))
     bpy.context.view_layer.update()
     return {"long": s.matrix_world @ V(s["tips"][0]), "short": s.matrix_world @ V(s["tips"][2])}
 
@@ -525,9 +539,9 @@ def strip_boosters(boosters):
 def r31(u):  # separation, core tumbles away
     high_sky(); earth(V((0, 600, -690)), 620, -140)
     root, core, top, boosters = r7("none"); strip_boosters(boosters)
-    core.location = (lerp(-4, -13, u), 0, lerp(9, 3, u)); core.rotation_euler.y = rad(lerp(52, 100, u))
+    core.location = (lerp(-4, -12, u), 0, lerp(10, 8, u)); core.rotation_euler.y = rad(lerp(52, 100, u))
     s, _ = satellite(); s.scale = (3.2,) * 3                 # enlarged for visibility (label says not to scale)
-    s.location = (lerp(14, 20, u), -3, lerp(20, 27, u)); s.rotation_euler = (u * 2, rad(-35), rad(5))
+    s.location = (lerp(11, 17, u), -3, lerp(18, 22, u)); s.rotation_euler = (u * 2, rad(-35), rad(5))
     camera((6, -66, 12), (3, 0, 14), 42)
     bpy.context.view_layer.update()
     return {"core": core.matrix_world @ V((0, -1.4, 14)), "sat": s.location}
@@ -604,9 +618,11 @@ def r63(u):  # Vanguard on its pad
     box((0, 0, .2), (12, 12, .7), mat("concrete", (150, 146, 136), .9))
     v = vanguard(); v.location.z = .08
     lattice(6, 2.5, 27, .9, mat("redsteel", (150, 60, 44), .6, .4))
-    cyl((5.2, 2.2, 16), (.7, .3, 16), .12, mat("redsteel"))
-    vapour(-.4, 11, -.8, 22); vapour(.4, 3, .8, 14)
-    camera((lerp(-26, -16, u), lerp(-40, -46, u), 3.5), (-5, 0, 10.5), 32)
+    root_ = V((5.2, 2.2, 16)); swing = Matrix.Rotation(rad(75) * ease(u * 1.5 - .15), 3, "Z")
+    cyl(root_, root_ + swing @ (V((.7, .3, 16)) - root_), .12, mat("redsteel"))
+    vapour(-.4, 11, -.8, 34); vapour(.4, 3, .8, 24); vapour(.3, 16, 1.0, 16)
+    k = ease(u)
+    camera((lerp(-32, -9, k), lerp(-42, -40, k), lerp(2, 17, k)), (lerp(-6, -3, k), 0, lerp(10, 11.5, k)), lerp(30, 31, k))
     return {"v": (0, -.5, 19)}
 
 
@@ -645,7 +661,7 @@ def tb(u):  # thumbnail B: satellite beside the far larger R-7 (satellite enlarg
 
 
 # camera drift added over the shot's own move: name -> (orbit degrees, dolly-in fraction)
-DRIFT = {"r08": (16, .12), "r14": (18, .12), "r15": (14, 0), "r16": (16, .08), "r17": (22, .12), "r19": (14, .06),
+DRIFT = {"r08": (16, .12), "r14": (18, .12), "r15": (14, 0), "r16": (16, .08), "r17": (22, .12), "r19": (14, 0),
          "r22": (14, .12), "r28": (0, .16), "r29": (12, .16), "r30": (10, .12), "r31": (8, .06), "r33": (8, 0),
          "r38": (0, .12), "r39": (16, .12), "r61": (14, .14), "r81": (10, 0)}
 

@@ -255,3 +255,9 @@ Target **8-10 min** when the topic supports it; some videos may run **10-15 min*
 
 ## Videoda yapım notu yok (kullanıcı, 2026-11-30; tüm kanallar)
 Videoya (anlatım, ekran yazısı, altyazı, kapak) "bu video Claude / yapay zekâ yardımıyla hazırlandı" gibi yapımla ilgili cümle koyma; böyle cümle önerme de. Konunun kendisi olan olgular (ör. haberde adı geçen model) anlatılır. YouTube'un yapay içerik beyanı kontrolü `PAKET.md` listesinde kalır.
+
+## Skills: install and use (user, 2026-12-01; all channels)
+When a skill matters for the task, **open it before the work**; if a needed skill is not installed, install it and use it (no need to ask).
+- Relevant ones: `.claude/skills/` (`blender-kutuphanesi`, `hikaye-senaryo`, `still-image-editing`, `cizgi-karakter`), plugin `core-3d-animation:threejs-webgl`; channel 5 third-party list with commits: `kanal_5/KAYNAKLAR.md` (not in git).
+- Third-party: review files before use, telemetry off, never commit them (public repo), ask first if it costs money or sends data. Note source, commit and license.
+- Tell the user which skills were used; if one was skipped, say so.

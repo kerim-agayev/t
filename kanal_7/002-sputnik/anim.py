@@ -89,7 +89,7 @@ row(17, '''17() { model("r17", [["batt", "power supply", 0, -290, "red"]], "reco
   lab(765, 831, "51 kg power", "dark"); lab(1265, 831, "rest", "dark"); lab(960, 755, "total 83.6 kg"); },''')
 rep('globe({ view: [35, 60, 36], shift: [-380, 40], sat: 8,', 'globe({ view: [35, 60, 36], shift: [-380, 40], sat: 8, span: [-7, 6],')
 rep('''  svg(sq(470, 5, "#f2c14e") + sq(700, 10, "#7fd0e8"), 6); lab(''', '''  dyn((u, v) => [[470, 5, "#f2c14e"], [700, 10, "#7fd0e8"]].map(([y, n, c]) => { const p = 760 / n, off = (v * 90) % p;
-    return `<clipPath id="sq${y}"><rect x="1000" y="${y - 110}" width="760" height="140"/></clipPath><g clip-path="url(#sq${y})"><path d="M${1000 - off - p} ${y}${Array.from({ length: n + 2 }, () => `h${p / 2}v-80h${p / 2}v80`).join("")}" fill="none" stroke="${c}" stroke-width="7"/></g>`; }).join("")); lab(''')
+    return `<clipPath id="sq${y}"><rect x="1000" y="${y - 110}" width="480" height="140"/></clipPath><g clip-path="url(#sq${y})"><path d="M${1000 - off - p} ${y}${Array.from({ length: n + 2 }, () => `h${p / 2}v-80h${p / 2}v80`).join("")}" fill="none" stroke="${c}" stroke-width="7"/></g>`; }).join("")); lab(''')
 
 # row 25: arc grows, counter climbs, warhead breaks up late
 rep('lines: [{ pts: arc(0, .93), r: .06 }]', 'lines: [{ pts: arc(0, .93), r: .06, at: .04, dur: .68 }]')
@@ -123,7 +123,7 @@ s = s[:a] + '''  dyn(u => { const bar = (x, kg, c, k) => `<rect x="${x}" y="${76
     return bar(1130, 83.6, "#ffd9a0", sm((u - .3) * 4)) + bar(1470, 508, "#ff5a32", sm((u - .45) * 3)) + `<path d="M1060 760H1760" stroke="#efe6cc" stroke-width="5"/>`; });
 ''' + s[b:]
 rep('''stamp(1220, 700, "HEARINGS", 60); },''', '''stamp(1220, 700, "HEARINGS", 60);
-  const nums = [...S.querySelectorAll(".card .q")].slice(1); live(u => { nums[0].textContent = Math.round(6 * sm((u - .38) * 5)); nums[1].textContent = Math.round(73 * sm((u - .6) * 3.5)); }); },''')
+  const nums = [...S.querySelectorAll(".card .q")].slice(1); live(u => { nums.forEach((q, i) => { const at = [.38, .6][i]; q.style.opacity = clip((u - at) * 20); q.textContent = Math.round([6, 73][i] * sm((u - at) * [5, 3.5][i])); }); }); },''')
 rep('globe({ view: [18, -60, 58], shift: [-330, 20], extra: s => { for', 'globe({ view: [18, -60, 58], shift: [-330, 20], move: [14, -50, 1.1], extra: s => { const belts = []; for')
 rep('m.rotation.x = Math.PI / 2; s.add(m); } } });',
     'm.rotation.x = Math.PI / 2; s.add(m); belts.push(m); }\n'
@@ -147,7 +147,7 @@ rep('''74() { bg("board"); lab(960, 130, "back to that sliding tone"); panel(360
 row(75, '''75() { chalk(T(960, 150, "Doppler shift", 90, YEL) + arrow(1150, 520, 1330, 520, "r")
   + T(1630, 760, "ahead: crests squeezed,", 44) + T(1630, 820, "higher pitch", 56, YEL) + T(260, 760, "behind: stretched,", 44) + T(260, 820, "lower pitch", 56, YEL)); note("schematic · Guier and Weiffenbach");
   dyn((u, v) => { const T0 = .5, c = 130, vs = 75, ph = v % T0;
-    return Array.from({ length: 8 }, (_, i) => { const age = ph + i * T0, r = c * age; return `<circle cx="${1100 - vs * age}" cy="520" r="${r}" fill="none" stroke="#f2efe4" stroke-width="5" opacity="${clip((460 - r) / 160) * clip(r / 30)}"/>`; }).join("")
+    return Array.from({ length: 8 }, (_, i) => { const age = ph + i * T0, r = c * age; return `<circle cx="${1100 - vs * age}" cy="520" r="${r}" fill="none" stroke="#f2efe4" stroke-width="5" opacity="${clip((340 - r) / 120) * clip(r / 30)}"/>`; }).join("")
       + `<g class="c r" style="fill:none;stroke:#e0503c;stroke-width:6">${ballSat(1100, 520, 24, "r")}</g>`; }, 2); },''')
 rep('sat: 78, turn: true,', 'sat: 78, span: [-10, 8], turn: true,')
 rep('panel(960, 230, 860, 560, "measured pitch → orbit"); svg(pitch(1130, 310, 630, 390, 1, true), 6);',
