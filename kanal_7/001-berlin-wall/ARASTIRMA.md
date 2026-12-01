@@ -92,6 +92,8 @@ Not reached: Wilson Center node 89307 (host did not resolve; NSA copy used). Not
 - 3 April 1989: troops instructed to stop using firearms against breakthroughs (GOV, German).
 - 22:42: Chronicle adds "A fiction spread by the media takes hold of the masses - and becomes reality." (CHR)
 
+- 2026-12-01: West-Staaken was occupied by GDR police in 1951 and run from the East (https://de.wikipedia.org/wiki/Berlin-Staaken, secondary); maps exclude it from West Berlin. Chronicle month URL that works: `.../_year1989/_monthN/?language=en&month=N&moc=1&year=1989`.
+
 ## Disputed / care
 - "Mistake" alone is too simple: protests, exodus, a rule already liberalising travel, the premature "immediately", media amplification, crowd, officers' decision. Keep the whole chain.
 - Do not say Schabowski had never seen the paper (not established).

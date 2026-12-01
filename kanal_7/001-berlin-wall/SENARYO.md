@@ -1,4 +1,4 @@
-# Video 1 script (draft, NOT approved)
+# Video 1 script (Approval 1 given 2026-12-01)
 
 Title (draft): **How the Berlin Wall Worked, and How It Opened**
 Spine: **M** (mechanism -> weak point -> outcome). Format: real case + concept. Target 8:30-9:00.
@@ -73,9 +73,9 @@ Screen: BOARD = hand-drawn board; COL = photo collage (IDs in `HAKLAR.md`); MODE
 | 35 | Nine days later, the country's longtime leader, Erich Honecker, was out. Egon Krenz took over. | BOARD names; COL H09 (labelled 8 November) | CHR |
 | 36 | On the fourth of November, hundreds of thousands filled Alexanderplatz in East Berlin. Two days later, a draft travel law was published, and people protested against that too. | COL H08 | CHR, BDE |
 | **S6** | | | |
-| 37 | Neighbouring Czechoslovakia, now the way out for thousands, was protesting too. So on the morning of the ninth, officials set to work on a temporary rule. | MAP route via Czechoslovakia; CLOCK 09:00 | CHR (7 and 9 Nov) |
+| 37 | The government of neighbouring Czechoslovakia, now the way out for thousands, was complaining too. So on the morning of the ninth, officials set to work on a temporary rule. | MAP route via Czechoslovakia; CLOCK 09:00 | CHR (7 and 9 Nov) |
 | 38 | It let people apply for private trips without the old conditions, such as proving a reason. Permits were to be issued quickly. People leaving for good could use any crossing into West Germany or West Berlin. | QUOTE points of the draft | NSA |
-| 39 | Read that carefully. You still had to apply. The decree said it took effect at once, but the public was only meant to hear about it the next day, the tenth. | QUOTE "Applications...", "Starting immediately", "press release ... on 10 November" | NSA, HER, CHR |
+| 39 | Read that carefully. You still had to apply. The draft said it took effect at once, but the public was only meant to hear about it the next day, the tenth. | QUOTE "Applications...", "Starting immediately", "press release ... on 10 November" | NSA, HER, CHR |
 | 40 | At half past five, Krenz handed the draft to Günter Schabowski, who was acting as the party's spokesman. Schabowski had not been in the room when Krenz read it to the party's Central Committee that afternoon. | CLOCK 17:30; BOARD handover | CHR, HER, BPB-9 |
 | **S7** | | | |
 | 41 | At six, Schabowski began a press conference, broadcast live. For most of an hour, the new rule did not come up. | COL H01; CLOCK 18:00 | CHR, BPB-9 |
@@ -83,7 +83,7 @@ Screen: BOARD = hand-drawn board; COL = photo collage (IDs in `HAKLAR.md`); MODE
 | 43 | A reporter asked when it would take effect. The answer: "That comes into effect, according to my information, immediately, without delay." | QUOTE exact, CWIHP translation | NSA |
 | 44 | Did it apply to West Berlin as well? Schabowski checked the page again. The line on permanent exit did name West Berlin. | QUOTE full: "Permanent exit can take place via all border crossings from the GDR to the FRG and West Berlin, respectively." | NSA |
 | 45 | Near the end, someone asked what would happen to the Berlin Wall now. Schabowski noted that it was seven o'clock, so this had to be the last question. His answer was long and tangled, and settled very little. | QUOTE question; CLOCK 19:00 | NSA |
-| 46 | Minutes later, the Associated Press sent out a flash: East Germany was opening its border. At eight, West Germany's main evening news led with the story. | CLOCK 19:05, 20:00; QUOTE "GDR opens border" | CHR, BDE |
+| 46 | Minutes later, the Associated Press sent out a flash: East Germany was opening its border. At eight, West Germany's main evening news led with the story. | CLOCK 19:05, 20:00; QUOTE "GDR opens borders" | CHR, BDE |
 | **S8** | | | |
 | 47 | At a quarter past eight, police counted about eighty East Berliners at three crossings. The guards were told to send them back until the next day. | MAP three crossings; CLOCK 20:15 | CHR |
 | 48 | At the Bornholmer Street crossing, a senior passport-control officer of the secret police was Harald Jäger. Years later, he recalled phoning his superior and being told to send the people away. | BOARD phone; label "Jäger's account, 2014" | NPR, CHR |
@@ -91,9 +91,9 @@ Screen: BOARD = hand-drawn board; COL = photo collage (IDs in `HAKLAR.md`); MODE
 | 50 | On orders, those first passports were stamped so that their owners could not come back. The owners were not told. | BOARD stamp (illustration) | BDE, NPR |
 | 51 | The valve did not calm the crowd. At twenty-eight minutes past ten, East German television reminded viewers that they needed to apply first. | CLOCK 22:28 | CHR |
 | 52 | Fourteen minutes later, a West German news programme told its viewers that the gates in the Wall were wide open. | CLOCK 22:42; QUOTE "the gates in the Wall are wide open" | CHR |
-| 53 | They were not. A live report from another crossing showed it still closed. But after that broadcast, a mass rush to the crossings began. | MAP Invalidenstrasse closed; arrows rush | CHR |
+| 53 | They were not. A live report from another crossing showed it still closed. But after that broadcast, a mass rush to the crossings began. | MAP Invalidenstrasse closed; arrows rush from East, and from West at Invalidenstrasse | CHR |
 | 54 | A historians' chronicle of the Wall puts it this way: a fiction spread by the media takes hold of the masses, and becomes reality. | QUOTE exact: "A fiction spread by the media takes hold of the masses – and becomes reality." | CHR |
-| 55 | At Bornholmer Street, thousands were now pressing forward. Still no order to open had come. | MODEL checkpoint, crowd as simple markers; CLOCK 23:00 | CHR, BDE, NPR |
+| 55 | At Bornholmer Street, thousands were now pressing forward. Still no order to open had come. | MODEL checkpoint, crowd as simple markers (no clock: time not sourced) | CHR, BDE, NPR |
 | 56 | At about half past eleven, Jäger told his guards to stop the controls and raise the barrier. | CLOCK ~23:30; MODEL barrier lifts | NPR, CHR, BDE |
 | 57 | In the next hour, around twenty thousand people crossed the bridge there without being checked. | COL H13 (labelled "next day, same bridge") | BDE |
 | 58 | By the early hours, all the crossings between East and West Berlin were open. And at the Brandenburg Gate, people were dancing on the Wall. | CLOCK 01:00-02:00 on board; then COL H15 without clock, labelled "later, in daylight, November 1989" | BPB-9, CHR |
@@ -111,6 +111,9 @@ Screen: BOARD = hand-drawn board; COL = photo collage (IDs in `HAKLAR.md`); MODE
 - Row 56: Bornholmer time about 23:30; BPB-C says 23:14.
 - Row 60 "to ease the pressure": NSA transcript (Schabowski) + BDE.
 - Pronunciation test needed: Schabowski, Jäger, Krenz, Honecker, Bornholmer.
+
+## Review status
+2026-12-01: second independent reviewer on the stills; findings re-checked against CHR, SBM, BPB-9 and applied (rows 11, 25, 37, 39, 40, 46, 53, 55, photo crops, maps, model). AP headline: BPB-9 has the German plural, the CHR summary a singular; plural used.
 
 ## Review status (2026-11-30)
 Own check against downloaded sources and independent reviewer subagent: done; findings applied; changed sentences re-checked against NSA, CHR, LDA, GOV, NPR text.

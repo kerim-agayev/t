@@ -1,2 +1,9 @@
 video/render/*.png
 foto/buyuk/
+video/kareler/*.png
+video/kareler/sayfa_*.jpg
+vendor/
+media/
+onizleme/
+*.mp4
+*.work/

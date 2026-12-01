@@ -1,0 +1,611 @@
+{
+ "kip": "final",
+ "sure": 596.466667,
+ "sahneler": [
+  {
+   "ad": "S1",
+   "bas": 0.0,
+   "son": 32.733333
+  },
+  {
+   "ad": "S2",
+   "bas": 32.733333,
+   "son": 91.266667
+  },
+  {
+   "ad": "S3",
+   "bas": 91.266667,
+   "son": 210.6
+  },
+  {
+   "ad": "S4",
+   "bas": 210.6,
+   "son": 260.066667
+  },
+  {
+   "ad": "S5",
+   "bas": 260.066667,
+   "son": 335.8
+  },
+  {
+   "ad": "S6",
+   "bas": 335.8,
+   "son": 385.8
+  },
+  {
+   "ad": "S7",
+   "bas": 385.8,
+   "son": 449.933333
+  },
+  {
+   "ad": "S8",
+   "bas": 449.933333,
+   "son": 556.6
+  },
+  {
+   "ad": "S9",
+   "bas": 556.6,
+   "son": 596.466667
+  }
+ ],
+ "cumleler": [
+  {
+   "id": "S1_0",
+   "sahne": "S1",
+   "i": 0,
+   "bas": 0.45,
+   "son": 9.53,
+   "ara": 0,
+   "metin": "On the ninth of November, 1989, an East German official put on his glasses and began reading, very quickly, from a sheet of paper."
+  },
+  {
+   "id": "S1_1",
+   "sahne": "S1",
+   "i": 1,
+   "bas": 9.83,
+   "son": 15.11,
+   "ara": 0,
+   "metin": "A few hours later, across town, a border officer ordered a barrier raised."
+  },
+  {
+   "id": "S1_2",
+   "sahne": "S1",
+   "i": 2,
+   "bas": 15.41,
+   "son": 23.85,
+   "ara": 0,
+   "metin": "Between East Berlin and the West stood walls, an alarm fence, raked sand, watchtowers and armed guards."
+  },
+  {
+   "id": "S1_3",
+   "sahne": "S1",
+   "i": 3,
+   "bas": 24.15,
+   "son": 27.27,
+   "ara": 0,
+   "metin": "All of it was designed to stop people from escaping."
+  },
+  {
+   "id": "S1_4",
+   "sahne": "S1",
+   "i": 4,
+   "bas": 27.57,
+   "son": 32.33,
+   "ara": 0,
+   "metin": "So how did the Wall work? And how did it open in a single night?"
+  },
+  {
+   "id": "S2_0",
+   "sahne": "S2",
+   "i": 0,
+   "bas": 33.1083,
+   "son": 42.7483,
+   "ara": 0,
+   "metin": "After the Second World War, Germany was split, and so was Berlin. In the East, the ruling party built a dictatorship with Soviet support."
+  },
+  {
+   "id": "S2_1",
+   "sahne": "S2",
+   "i": 1,
+   "bas": 43.0483,
+   "son": 54.1983,
+   "ara": 0,
+   "metin": "Many people did not want to live under it. From 1949 to the summer of 1961, between two point seven and three million people left East Germany."
+  },
+  {
+   "id": "S2_2",
+   "sahne": "S2",
+   "i": 2,
+   "bas": 54.4983,
+   "son": 63.3783,
+   "ara": 0,
+   "metin": "The government had closed the long border with West Germany in 1952. But inside Berlin, there was still a way through."
+  },
+  {
+   "id": "S2_3",
+   "sahne": "S2",
+   "i": 3,
+   "bas": 63.6783,
+   "son": 75.3083,
+   "ara": 0,
+   "metin": "So in the night to the thirteenth of August, 1961, East German forces began sealing off West Berlin with barbed wire. Walls followed within days."
+  },
+  {
+   "id": "S2_4",
+   "sahne": "S2",
+   "i": 4,
+   "bas": 75.6083,
+   "son": 80.7783,
+   "ara": 0,
+   "metin": "More than fifty thousand people were suddenly cut off from their jobs in West Berlin."
+  },
+  {
+   "id": "S2_5",
+   "sahne": "S2",
+   "i": 5,
+   "bas": 81.0783,
+   "son": 90.8683,
+   "ara": 0,
+   "metin": "But wire and a rough wall did not stop everyone. And in the early years, when an escape succeeded, soldiers added new barriers at that spot."
+  },
+  {
+   "id": "S3_0",
+   "sahne": "S3",
+   "i": 0,
+   "bas": 91.6417,
+   "son": 102.8217,
+   "ara": 0,
+   "metin": "Over the years, that wall became a system. It ran for a hundred and fifty-five kilometres around West Berlin, about forty-three of them between the two halves of the city."
+  },
+  {
+   "id": "S3_1",
+   "sahne": "S3",
+   "i": 1,
+   "bas": 103.1217,
+   "son": 110.7217,
+   "ara": 0,
+   "metin": "And it was not one wall. It was a strip of ground, normally about seventy metres wide, though that varied a lot."
+  },
+  {
+   "id": "S3_2",
+   "sahne": "S3",
+   "i": 2,
+   "bas": 111.0217,
+   "son": 119.3917,
+   "ara": 0,
+   "metin": "Here is a simplified typical section, with the obstacles removed by the nineteen eighties left out. Imagine arriving from the East."
+  },
+  {
+   "id": "S3_3",
+   "sahne": "S3",
+   "i": 3,
+   "bas": 119.6917,
+   "son": 126.1717,
+   "ara": 0,
+   "metin": "First, you would reach a restricted border area, where only authorised people could live or work."
+  },
+  {
+   "id": "S3_4",
+   "sahne": "S3",
+   "i": 4,
+   "bas": 126.4717,
+   "son": 135.3817,
+   "ara": 0,
+   "metin": "Then the inner wall, about three metres high. The side facing the strip was painted white, so that a person would stand out against it."
+  },
+  {
+   "id": "S3_5",
+   "sahne": "S3",
+   "i": 5,
+   "bas": 135.6817,
+   "son": 140.9317,
+   "ara": 0,
+   "metin": "Get over it, and you met a signal fence. Touch it, and it set off an alarm."
+  },
+  {
+   "id": "S3_6",
+   "sahne": "S3",
+   "i": 6,
+   "bas": 141.2317,
+   "son": 148.5217,
+   "ara": 0,
+   "metin": "Beyond that lay a band of raked sand, where footprints would show. Some places also had guard dogs."
+  },
+  {
+   "id": "S3_7",
+   "sahne": "S3",
+   "i": 7,
+   "bas": 148.8217,
+   "son": 154.3617,
+   "ara": 0,
+   "metin": "Watchtowers stood roughly two hundred and fifty metres apart, looking out over the strip."
+  },
+  {
+   "id": "S3_8",
+   "sahne": "S3",
+   "i": 8,
+   "bas": 154.6617,
+   "son": 160.8517,
+   "ara": 0,
+   "metin": "A patrol road let soldiers move along it. At night, a line of lamps lit the ground."
+  },
+  {
+   "id": "S3_9",
+   "sahne": "S3",
+   "i": 9,
+   "bas": 161.1517,
+   "son": 174.1917,
+   "ara": 0,
+   "metin": "Then came a second, wider band of raked sand, where only authorised patrols could go. If escape tracks showed that the soldiers on duty had been careless, they could be harshly punished."
+  },
+  {
+   "id": "S3_10",
+   "sahne": "S3",
+   "i": 10,
+   "bas": 174.4917,
+   "son": 185.9917,
+   "ara": 0,
+   "metin": "And at the end stood the wall the West could see: concrete, roughly three and a half to four metres high in the city, topped with a rounded tube that made it harder to climb."
+  },
+  {
+   "id": "S3_11",
+   "sahne": "S3",
+   "i": 11,
+   "bas": 186.2917,
+   "son": 194.5217,
+   "ara": 0,
+   "metin": "Even that was not quite the border. It stood slightly back, so the ground just in front of it still belonged to East Berlin."
+  },
+  {
+   "id": "S3_12",
+   "sahne": "S3",
+   "i": 12,
+   "bas": 194.8217,
+   "son": 210.2217,
+   "ara": 0,
+   "metin": "Earlier versions had also used obstacles such as vehicle barriers and metal gratings. By 1983, those had been removed from the strip, partly for appearances, and because the newer wall and better surveillance made them less necessary."
+  },
+  {
+   "id": "S4_0",
+   "sahne": "S4",
+   "i": 0,
+   "bas": 210.975,
+   "son": 216.605,
+   "ara": 0,
+   "metin": "But concrete and wire were not enough. Behind them stood people with weapons."
+  },
+  {
+   "id": "S4_1",
+   "sahne": "S4",
+   "i": 1,
+   "bas": 216.905,
+   "son": 230.975,
+   "ara": 0,
+   "metin": "From 1952, a spoken command required border guards to shoot at someone fleeing if they could not stop the escape another way. The troops were told to stop only in April 1989."
+  },
+  {
+   "id": "S4_2",
+   "sahne": "S4",
+   "i": 2,
+   "bas": 231.275,
+   "son": 241.145,
+   "ara": 0,
+   "metin": "Between 1961 and 1989, at least a hundred and forty people were killed at the Wall, or died in direct connection with the border system."
+  },
+  {
+   "id": "S4_3",
+   "sahne": "S4",
+   "i": 3,
+   "bas": 241.445,
+   "son": 250.885,
+   "ara": 0,
+   "metin": "A hundred and one of them were people trying to escape. The others included people with no plan to flee, and East German border soldiers."
+  },
+  {
+   "id": "S4_4",
+   "sahne": "S4",
+   "i": 4,
+   "bas": 251.185,
+   "son": 259.655,
+   "ara": 0,
+   "metin": "Notice what all of this depends on. Every barrier slows a person down. But it is the guard who has to know what to do."
+  },
+  {
+   "id": "S5_0",
+   "sahne": "S5",
+   "i": 0,
+   "bas": 260.4417,
+   "son": 272.7617,
+   "ara": 0,
+   "metin": "In January 1989, East Germany's leader, Erich Honecker, said the Wall would still exist in fifty, even a hundred years, if the reasons for it had not been removed."
+  },
+  {
+   "id": "S5_1",
+   "sahne": "S5",
+   "i": 1,
+   "bas": 273.0617,
+   "son": 281.3417,
+   "ara": 0,
+   "metin": "That same year, cracks opened far from Berlin. In May, Hungary began taking down its border fence with Austria."
+  },
+  {
+   "id": "S5_2",
+   "sahne": "S5",
+   "i": 2,
+   "bas": 281.6417,
+   "son": 295.7517,
+   "ara": 0,
+   "metin": "In the night to the eleventh of September, Hungary opened that border to East Germans. Even before that, in July and August alone, more than fifty thousand people had left East Germany, by various routes."
+  },
+  {
+   "id": "S5_3",
+   "sahne": "S5",
+   "i": 3,
+   "bas": 296.0517,
+   "son": 304.3217,
+   "ara": 0,
+   "metin": "Others crowded into the West German embassy in Prague, about four thousand by the end of September, until they were allowed to leave."
+  },
+  {
+   "id": "S5_4",
+   "sahne": "S5",
+   "i": 4,
+   "bas": 304.6217,
+   "son": 315.6517,
+   "ara": 0,
+   "metin": "Those who stayed began to march. On the ninth of October in Leipzig, seventy thousand people protested peacefully, chanting \"We are the people.\""
+  },
+  {
+   "id": "S5_5",
+   "sahne": "S5",
+   "i": 5,
+   "bas": 315.9517,
+   "son": 323.3017,
+   "ara": 0,
+   "metin": "Nine days later, the country's longtime leader, Erich Honecker, was out. Egon Krenz took over."
+  },
+  {
+   "id": "S5_6",
+   "sahne": "S5",
+   "i": 6,
+   "bas": 323.6017,
+   "son": 335.4017,
+   "ara": 0,
+   "metin": "On the fourth of November, hundreds of thousands filled Alexanderplatz in East Berlin. Two days later, a draft travel law was published, and people protested against that too."
+  },
+  {
+   "id": "S6_0",
+   "sahne": "S6",
+   "i": 0,
+   "bas": 336.175,
+   "son": 347.285,
+   "ara": 0,
+   "metin": "The government of neighbouring Czechoslovakia, now the way out for thousands, was complaining too. So on the morning of the ninth, officials set to work on a temporary rule."
+  },
+  {
+   "id": "S6_1",
+   "sahne": "S6",
+   "i": 1,
+   "bas": 347.585,
+   "son": 361.135,
+   "ara": 0,
+   "metin": "It let people apply for private trips without the old conditions, such as proving a reason. Permits were to be issued quickly. People leaving for good could use any crossing into West Germany or West Berlin."
+  },
+  {
+   "id": "S6_2",
+   "sahne": "S6",
+   "i": 2,
+   "bas": 361.435,
+   "son": 371.745,
+   "ara": 0,
+   "metin": "Read that carefully. You still had to apply. The draft said it took effect at once, but the public was only meant to hear about it the next day, the tenth."
+  },
+  {
+   "id": "S6_3",
+   "sahne": "S6",
+   "i": 3,
+   "bas": 372.045,
+   "son": 385.375,
+   "ara": 0,
+   "metin": "At half past five, Krenz handed the draft to Günter Schabowski, who was acting as the party's spokesman. Schabowski had not been in the room when Krenz read it to the party's Central Committee that afternoon."
+  },
+  {
+   "id": "S7_0",
+   "sahne": "S7",
+   "i": 0,
+   "bas": 386.175,
+   "son": 394.615,
+   "ara": 0,
+   "metin": "At six, Schabowski began a press conference, broadcast live. For most of an hour, the new rule did not come up."
+  },
+  {
+   "id": "S7_1",
+   "sahne": "S7",
+   "i": 1,
+   "bas": 394.915,
+   "son": 404.835,
+   "ara": 0,
+   "metin": "Then, shortly before seven, came a question about the travel law. After a long answer, Schabowski said there was a new decision, and read it aloud."
+  },
+  {
+   "id": "S7_2",
+   "sahne": "S7",
+   "i": 2,
+   "bas": 405.135,
+   "son": 414.215,
+   "ara": 0,
+   "metin": "A reporter asked when it would take effect. The answer: \"That comes into effect, according to my information, immediately, without delay.\""
+  },
+  {
+   "id": "S7_3",
+   "sahne": "S7",
+   "i": 3,
+   "bas": 414.515,
+   "son": 423.135,
+   "ara": 0,
+   "metin": "Did it apply to West Berlin as well? Schabowski checked the page again. The line on permanent exit did name West Berlin."
+  },
+  {
+   "id": "S7_4",
+   "sahne": "S7",
+   "i": 4,
+   "bas": 423.435,
+   "son": 437.565,
+   "ara": 0,
+   "metin": "Near the end, someone asked what would happen to the Berlin Wall now. Schabowski noted that it was seven o'clock, so this had to be the last question. His answer was long and tangled, and settled very little."
+  },
+  {
+   "id": "S7_5",
+   "sahne": "S7",
+   "i": 5,
+   "bas": 437.865,
+   "son": 449.545,
+   "ara": 0,
+   "metin": "Minutes later, the Associated Press sent out a flash: East Germany was opening its border. At eight, West Germany's main evening news led with the story."
+  },
+  {
+   "id": "S8_0",
+   "sahne": "S8",
+   "i": 0,
+   "bas": 450.3083,
+   "son": 459.3983,
+   "ara": 0,
+   "metin": "At a quarter past eight, police counted about eighty East Berliners at three crossings. The guards were told to send them back until the next day."
+  },
+  {
+   "id": "S8_1",
+   "sahne": "S8",
+   "i": 1,
+   "bas": 459.6983,
+   "son": 472.6783,
+   "ara": 0,
+   "metin": "At the Bornholmer Street crossing, a senior passport-control officer of the secret police was Harald Jäger. Years later, he recalled phoning his superior and being told to send the people away."
+  },
+  {
+   "id": "S8_2",
+   "sahne": "S8",
+   "i": 2,
+   "bas": 472.9783,
+   "son": 483.4683,
+   "ara": 0,
+   "metin": "By around half past nine, between five hundred and a thousand people were waiting there. The security service tried a safety valve: let a few through."
+  },
+  {
+   "id": "S8_3",
+   "sahne": "S8",
+   "i": 3,
+   "bas": 483.7683,
+   "son": 491.2283,
+   "ara": 0,
+   "metin": "On orders, those first passports were stamped so that their owners could not come back. The owners were not told."
+  },
+  {
+   "id": "S8_4",
+   "sahne": "S8",
+   "i": 4,
+   "bas": 491.5283,
+   "son": 501.1883,
+   "ara": 0,
+   "metin": "The valve did not calm the crowd. At twenty-eight minutes past ten, East German television reminded viewers that they needed to apply first."
+  },
+  {
+   "id": "S8_5",
+   "sahne": "S8",
+   "i": 5,
+   "bas": 501.4883,
+   "son": 509.1683,
+   "ara": 0,
+   "metin": "Fourteen minutes later, a West German news programme told its viewers that the gates in the Wall were wide open."
+  },
+  {
+   "id": "S8_6",
+   "sahne": "S8",
+   "i": 6,
+   "bas": 509.4683,
+   "son": 518.8483,
+   "ara": 0,
+   "metin": "They were not. A live report from another crossing showed it still closed. But after that broadcast, a mass rush to the crossings began."
+  },
+  {
+   "id": "S8_7",
+   "sahne": "S8",
+   "i": 7,
+   "bas": 519.1483,
+   "son": 527.8983,
+   "ara": 0,
+   "metin": "A historians' chronicle of the Wall puts it this way: a fiction spread by the media takes hold of the masses, and becomes reality."
+  },
+  {
+   "id": "S8_8",
+   "sahne": "S8",
+   "i": 8,
+   "bas": 528.1983,
+   "son": 534.6383,
+   "ara": 0,
+   "metin": "At Bornholmer Street, thousands were now pressing forward. Still no order to open had come."
+  },
+  {
+   "id": "S8_9",
+   "sahne": "S8",
+   "i": 9,
+   "bas": 534.9383,
+   "son": 540.7883,
+   "ara": 0,
+   "metin": "At about half past eleven, Jäger told his guards to stop the controls and raise the barrier."
+  },
+  {
+   "id": "S8_10",
+   "sahne": "S8",
+   "i": 10,
+   "bas": 541.0883,
+   "son": 547.0483,
+   "ara": 0,
+   "metin": "In the next hour, around twenty thousand people crossed the bridge there without being checked."
+  },
+  {
+   "id": "S8_11",
+   "sahne": "S8",
+   "i": 11,
+   "bas": 547.3483,
+   "son": 556.2083,
+   "ara": 0,
+   "metin": "By the early hours, all the crossings between East and West Berlin were open. And at the Brandenburg Gate, people were dancing on the Wall."
+  },
+  {
+   "id": "S9_0",
+   "sahne": "S9",
+   "i": 0,
+   "bas": 556.975,
+   "son": 564.405,
+   "ara": 0,
+   "metin": "Now look at the strip again, as it stood that night. The walls, the fence, the sand, the towers."
+  },
+  {
+   "id": "S9_1",
+   "sahne": "S9",
+   "i": 1,
+   "bas": 564.705,
+   "son": 581.825,
+   "ara": 0,
+   "metin": "People had been leaving. People had been marching. The government wrote a rule to ease the pressure. A spokesman announced it early. West German television went further than the facts. The crowds grew. And officers on the ground had to decide."
+  },
+  {
+   "id": "S9_2",
+   "sahne": "S9",
+   "i": 2,
+   "bas": 582.125,
+   "son": 590.105,
+   "ara": 0,
+   "metin": "Jäger put it like this, twenty-five years later: \"I didn't open the wall. The people who stood here, they did it.\""
+  },
+  {
+   "id": "S9_3",
+   "sahne": "S9",
+   "i": 3,
+   "bas": 590.405,
+   "son": 594.235,
+   "ara": 0,
+   "metin": "The Wall was still standing. It had just stopped working."
+  }
+ ]
+}

@@ -1,0 +1,403 @@
+<!doctype html><meta charset="utf-8">
+<base href="video/">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#14181a;font-family:Bahnschrift,sans-serif}
+html{background:#000}
+.shot,.cam{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.shot{overflow:hidden;background:#14181a}
+.shot>*,.cam>*{position:absolute}
+.desk{background:radial-gradient(circle at 40% 30%,#2f473f,#17241f)}
+.board{background:#14181a}
+.card{background:#efe6cc;box-shadow:0 18px 40px #0009;color:#1d1b17;padding:34px 44px;z-index:4}
+.kick{font:700 24px Consolas;color:#a22a1a;letter-spacing:3px;text-transform:uppercase}
+.q{font:700 54px/1.42 'Courier New';margin-top:18px}
+.q mark{background:#f2c14e}
+.src{font:22px Consolas;color:#555;margin-top:20px}
+.ph{background:#f6f2e8;padding:16px 16px 14px;box-shadow:0 20px 44px #000b;z-index:2}
+.ph .win{overflow:hidden;position:relative}
+.ph img{display:block}
+.ph small{display:block;font:19px/1.35 Consolas;color:#333;margin-top:10px}
+.tape{width:180px;height:46px;background:#d9c98ecc;z-index:5}
+.lab{font:700 36px Bahnschrift;background:#efe6cc;color:#1d1b17;padding:5px 18px;white-space:nowrap;transform:translate(-50%,-50%);z-index:6;box-shadow:0 6px 16px #0008;text-align:center}
+.lab.red{background:#b8301f;color:#fff}
+.lab.dark{background:#10171bdd;color:#f2efe4}
+.note{font:20px Consolas;color:#e8e4d6;background:#0008;padding:5px 12px;right:24px;top:20px;z-index:8}
+.clock{left:40px;top:34px;background:#efe6cc;color:#1d1b17;padding:6px 30px 10px;z-index:9;box-shadow:0 10px 24px #0009}
+.clock b{font:700 104px/1 Bahnschrift;display:block}
+.clock span{font:700 19px Consolas;color:#a22a1a;letter-spacing:3px}
+.stamp{font:700 52px Bahnschrift;color:#c4321f;border:7px solid #c4321f;padding:8px 24px;z-index:7;transform:rotate(8deg)}
+svg{overflow:visible}
+text{font-family:'Ink Free';font-weight:700;fill:#f2efe4}
+.c{fill:none;stroke:#f2efe4;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.r{stroke:#e0503c}
+</style>
+<script src="geo.js"></script>
+<script src="../vendor/shot.js"></script>
+<script src="render/labels.js"></script>
+<script type="module">
+import * as THREE from "../vendor/three.module.min.js";
+let S, N;
+const add = h => S.insertAdjacentHTML("beforeend", h);
+const bg = c => S.classList.add(c);
+const at = (x, y, extra = "") => `style="left:${x}px;top:${y}px;${extra}"`;
+const lab = (x, y, t, cls = "") => add(`<div class="lab ${cls}" ${at(x, y)}>${t}</div>`);
+const note = t => add(`<div class="note">${t}</div>`);
+const clock = (t, d = "9 NOVEMBER 1989") => add(`<div class="clock"><span>${d}</span><b>${t}</b></div>`);
+const stamp = (x, y, t) => add(`<div class="stamp" ${at(x, y)}>${t}</div>`);
+const card = (x, y, w, h, rot = -1) => add(`<div class="card" ${at(x, y, `width:${w}px;transform:rotate(${rot}deg)`)}>${h}</div>`);
+const quote = (kick, q, src, o = {}) => card(o.x ?? 360, o.y ?? 260, o.w ?? 1200,
+  `<div class="kick">${kick}</div><p class="q" style="font-size:${o.size ?? 54}px">${q}</p><div class="src">${src}</div>`, o.rot);
+const svg = (inner, z = 5) => add(`<svg style="left:0;top:0;z-index:${z};pointer-events:none" width="1920" height="1080" viewBox="0 0 1920 1080">${inner}</svg>`);
+const chalk = inner => { bg("board"); svg(`<filter id="w${N}" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><feTurbulence baseFrequency=".03" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter><g class="ink" filter="url(#w${N})">${inner}</g>`, 1); };
+const T = (x, y, t, size = 60, extra = "") => `<text x="${x}" y="${y}" text-anchor="middle" style="font-size:${size}px;${extra}">${t}</text>`;
+const RED = "fill:#e0503c";
+const box = (x, y, w, h, red = "") => `<rect class="c ${red}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const arrow = (x1, y1, x2, y2, cls = "c") => { const a = Math.atan2(y2 - y1, x2 - x1), h = 30, p = d => `${x2 - h * Math.cos(a + d)} ${y2 - h * Math.sin(a + d)}`;
+  return `<path class="${cls}" d="M${x1} ${y1}L${x2} ${y2}M${p(.5)}L${x2} ${y2}L${p(-.5)}"/>`; };
+
+// ---------- photos (credits as in HAKLAR.md) ----------
+const BA = (n, a) => `Bundesarchiv, Bild ${n} / ${a} · CC BY-SA 3.0 DE`;
+const PH = {
+  H01: [BA("183-1989-1109-030", "Lehmann"), "East Berlin press conference, 9 November 1989"],
+  H02: [BA("183-85458-0002", "Junge"), "Brandenburg Gate, 13 August 1961"],
+  H03: [BA("173-1321", "Wolf"), "Berlin, August 1961"],
+  H06: ["Lklundin · CC BY-SA 4.0", "From West Berlin, 1986: patrolling guards"],
+  H08: [BA("183-1989-1104-002", "Link"), "East Berlin, 4 November 1989"],
+  H09: [BA("183-1989-1108-038", "Zimmermann"), "Egon Krenz, 8 November 1989"],
+  H13: [BA("183-1989-1118-028", "Lochmann"), "Next day, 10 November: same bridge"],
+  H15: ["Sue Ream · CC BY 3.0", "Later, in daylight, November 1989"],
+  H16: [BA("173-1288", "Wolf"), "Berlin, August 1961"],
+};
+// crop = [sx, sy, sw] fraction of the image; h = window height
+const photo = (id, x, y, w, o = {}) => {
+  const [cr, cap] = PH[id], cropped = o.crop || o.h ? " · cropped" : "";
+  const [sx, sy, sw] = o.crop ?? [0, 0, 1], iw = w / sw;
+  add(`<div class="ph" ${at(x, y, `width:${w + 32}px;transform:rotate(${o.rot ?? -1.5}deg)`)}>
+  <div class="win" style="width:${w}px;${o.h ? `height:${o.h}px` : ""}"><img src="../foto/buyuk/${id}.jpg" width="${iw}" data-sx="${sx}" data-sy="${sy}" style="margin-left:${-sx * iw}px"></div>
+  <small>${o.cap ?? cap}<br>${cr}${cropped}</small></div><div class="tape" ${at(x + w / 2 - 70, y - 22, "transform:rotate(3deg)")}></div>`);
+};
+
+// ---------- Blender model shots ----------
+const L = window.LABELS;
+const STRIP = "model reconstruction, late 1980s, simplified, not to scale";
+const CP = "model reconstruction: generic checkpoint, not a plan of Bornholmer Straße";
+function model(shot, labs = [], n) {
+  add(`<img src="render/${shot}.png" width="1920" style="left:0;top:0">`);
+  note(n ?? (shot.startsWith("cp") ? CP : STRIP));
+  // [anchor, text, dx, dy, cls] : label offset from the anchor, with a leader line
+  let lines = "";
+  for (const [k, t, dx = 0, dy = -110, cls] of labs) {
+    const [x, y] = L[shot][k];
+    const lx = Math.max(180, Math.min(1740, x + dx)), ly = Math.max(100, Math.min(890, y + dy));
+    lines += `<path d="M${x} ${y}L${lx} ${ly}" stroke="#efe6cc" stroke-width="4"/><circle cx="${x}" cy="${y}" r="8" fill="#efe6cc"/>`;
+    lab(lx, ly, t, cls);
+  }
+  svg(lines);
+}
+const P = (shot, k, dy = 0) => [L[shot][k][0], L[shot][k][1] + dy];
+
+// ---------- Three.js maps ----------
+const G = window.GEO;
+const VIEW = { ger: [11.2, 51.1, 15.5], cen: [14.8, 49.4, 17], ber: [13.36, 52.505, .78], inner: [13.39, 52.52, .17] };
+function map(view, o = {}) {
+  const [lon0, lat0, span] = VIEW[view], W = o.w ?? 1920, H = o.h ?? 1080;
+  const K = 100 / span, cs = Math.cos(lat0 * Math.PI / 180);
+  const pr = ([lon, lat]) => new THREE.Vector2((lon - lon0) * cs * K, (lat - lat0) * K); // shape coords (y = north)
+  const scene = new THREE.Scene(); scene.background = new THREE.Color("#1c2b26");
+  const cam = new THREE.PerspectiveCamera(30, W / H, 1, 1000);
+  const dist = (view === "cen" ? 108 : 112) * (W / H < 1.2 ? 1.1 : 1);
+  cam.position.set(0, dist * .86, dist * .5); cam.lookAt(0, 0, 2);
+  scene.add(new THREE.HemisphereLight("#ffffff", "#445", 2.2));
+  const sun = new THREE.DirectionalLight("#fff0d8", 1.4); sun.position.set(-40, 80, 30); scene.add(sun);
+  const flat = (rings, color, depth, y = 0) => { for (const r of rings) {
+    const g = new THREE.ExtrudeGeometry(new THREE.Shape(r.map(pr)), { depth, bevelEnabled: false });
+    const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color })); m.rotation.x = -Math.PI / 2; m.position.y = y; scene.add(m); } };
+  const line = (rings, color, width, height, y) => { const mat = new THREE.MeshLambertMaterial({ color });
+    for (const r of rings) for (let i = 1; i < r.length; i++) {
+      const a = pr(r[i - 1]), b = pr(r[i]), len = a.distanceTo(b);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(len + width * .8, height, width), mat);
+      m.position.set((a.x + b.x) / 2, y, -(a.y + b.y) / 2); m.rotation.y = Math.atan2(b.y - a.y, b.x - a.x); scene.add(m); } };
+  const C = id => G.countries.find(c => c.id === id)?.r ?? [];
+  if (view === "ber" || view === "inner") {
+    const k = view === "inner" ? .62 : 1;
+    flat([[[12, 51.8], [15, 51.8], [15, 53.2], [12, 53.2]]], "#6f6a58", .5, -1.2);
+    flat(G.be, "#a3755a", .9, -.6); flat(G.bw, "#7f97a3", .9, -.6);
+    for (const r of [...G.be]) line([[...r]], "#8d624a", .08, .1, .33);
+    for (const r of [...G.bw]) line([[...r]], "#6c828d", .08, .1, .33);
+    if (o.wall !== false) {
+      line(G.outer, "#f4f1e6", .55 * k, 1.1, .9);
+      line(G.inner, o.hi ? "#e0301c" : "#f4f1e6", (o.hi ? .85 : .55) * k, o.hi ? 1.6 : 1.1, o.hi ? 1.1 : .9);
+    }
+  } else {
+    for (const c of G.countries) flat(c.r, "#77745f", .6, -.6);
+    flat(G.west, "#7f97a3", 1.2, -.6); flat(G.east, "#a3755a", 1.2, -.6);
+    const outline = (ids, col = "#efe6cc") => { for (const id of ids) line(C(id), col, .18, .2, .12); };
+    if (o.fill) for (const [id, col] of o.fill) flat(C(id), col, .8, -.55);
+    if (o.outline) outline(o.outline);
+    if (o.border) line(G.border, o.border, .8, 1.2, 1.0);
+    if (o.athu) { // shared Austria-Hungary vertices
+      const hk = new Set(C("HUN").flat().map(p => p.join()));
+      for (const r of C("AUT")) { let run = []; const flush = () => { if (run.length > 1) {
+          const cut = o.athu === "open" ? [run.slice(0, run.length * .38 | 0), run.slice(run.length * .62 | 0)] : [run];
+          line(cut, "#e0301c", .7, 1.4, .9); } run = []; };
+        for (const p of r) hk.has(p.join()) ? run.push(p) : flush(); flush(); }
+    }
+  }
+  const ren = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  ren.setSize(W, H); ren.render(scene, cam);
+  const el = ren.domElement; el.style.left = (o.x ?? 0) + "px"; el.style.top = (o.y ?? 0) + "px"; el.style.position = "absolute";
+  if (o.x) el.style.cssText += "border:10px solid #efe6cc;box-shadow:0 18px 40px #000a;z-index:3";
+  const pic = new Image(); pic.src = el.toDataURL(); pic.style.cssText = el.style.cssText; pic.width = W; pic.dataset.map = 1;
+  ren.dispose(); ren.forceContextLoss(); S.appendChild(pic);
+  return (lon, lat, up = 1) => { const p = pr([lon, lat]), v = new THREE.Vector3(p.x, up, -p.y).project(cam);
+    return [(v.x + 1) / 2 * W + (o.x ?? 0), (1 - v.y) / 2 * H + (o.y ?? 0)]; };
+}
+const MAPNOTE = "map: approximate, modern border data";
+const pin = ([x, y], t, dx = 0, dy = -70, cls = "") => { svg(`<circle cx="${x}" cy="${y}" r="17" fill="#e0301c" stroke="#fff" stroke-width="5"/><path d="M${x} ${y}L${x + dx} ${y + dy}" stroke="#efe6cc" stroke-width="4" opacity="${t ? 1 : 0}"/>`); if (t) lab(x + dx, y + dy, t, cls); };
+const marr = (a, b, col = "#f2c14e") => svg(`<path d="M${a}Q${(a[0] + b[0]) / 2} ${Math.min(a[1], b[1]) - 90} ${b}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round"/><g transform="translate(${b}) rotate(${Math.atan2(b[1] - (Math.min(a[1], b[1]) - 90), b[0] - (a[0] + b[0]) / 2) * 180 / Math.PI})"><path d="M12 0L-30 -24L-30 24Z" fill="${col}"/></g>`);
+const berlinLabels = f => { lab(...f(13.22, 52.50), "WEST BERLIN", "dark"); lab(...f(13.52, 52.52), "EAST BERLIN", "dark"); };
+const snap = ([x, y]) => G.inner.flat().reduce((m, p) => Math.hypot((p[0] - x) * .61, p[1] - y) < Math.hypot((m[0] - x) * .61, m[1] - y) ? p : m);
+const crossings = f => ({ born: f(...snap([13.3986, 52.5547])), inv: f(...snap([13.3739, 52.5278])), hein: f(...snap([13.414, 52.508])) });
+const counter = (x, y, w, big, small, kick) => card(x, y, w, `<div class="kick">${kick}</div><div style="font:700 150px/1.1 Bahnschrift">${big}</div><div style="font:700 40px/1.35 Bahnschrift">${small}</div>`);
+const draftPts = hl => `<ol style="font:700 44px/1.4 'Courier New';margin:20px 0 0 56px">${hl.map(t => `<li style="margin-bottom:22px">${t}</li>`).join("")}</ol>`;
+const sheet = (x, y, rot) => `<g transform="translate(${x} ${y}) rotate(${rot})">${box(0, 0, 300, 400)}${[70, 125, 180, 235, 290].map((v, i) => `<path class="c" d="M40 ${v}h${i % 2 ? 190 : 220}"/>`).join("")}</g>`;
+
+// ---------- one still per script row ----------
+const R = {
+1: () => { bg("desk"); photo("H01", 120, 130, 1080, { h: 700 });
+  svg(sheet(1400, 270, 7) + `<g stroke="#f2efe4"><circle class="c" cx="1450" cy="800" r="55"/><circle class="c" cx="1610" cy="800" r="55"/><path class="c" d="M1505 790q25-22 50 0M1395 790l-55-30M1665 790l55-30"/></g>` + T(1555, 190, "illustration", 36));
+  clock("9 Nov", "EAST BERLIN · 1989"); },
+2: () => { model("cp_up", [["barrier_up", "a barrier is raised", 330, -20]]); clock("…later", "THE SAME NIGHT"); },
+3: () => { model("full", [["inner_top", "walls", 110, -250], ["fence", "alarm fence", -230, 190], ["sand1", "raked sand", 60, 150], ["tower_b", "watchtowers", 40, -110], ["front_top", "walls", 190, -190]]);
+  photo("H06", 50, 90, 400, { crop: [.45, .3, .4], h: 160, rot: -2, cap: "guards patrolling the strip, 1986" });
+  svg(`<ellipse cx="211" cy="227" rx="20" ry="28" fill="none" stroke="#e0503c" stroke-width="5"/><ellipse cx="333" cy="224" rx="20" ry="28" fill="none" stroke="#e0503c" stroke-width="5"/>`, 7); },
+4: () => { model("full", [["east", "EAST", 40, 100], ["west", "WEST", 0, 100]]);
+  const a = P("full", "houses", 60), b = P("full", "front_foot", 0);
+  svg(`<path d="M${a}L${b[0] - 70} ${b[1] - 20}" stroke="#e0301c" stroke-width="22" stroke-linecap="round"/><path d="M${b[0] - 40} ${b[1] - 90}l0 140" stroke="#e0301c" stroke-width="26"/>`); lab(960, 160, "built to stop escapes", "red"); },
+5: () => chalk(T(960, 400, "How did the Wall work?", 110) + T(960, 610, "And how did it open", 110) + T(960, 750, "in a single night?", 110, RED) + `<path class="c r" d="M660 800q300 45 600-8"/>`),
+6: () => { const f = map("ger", {}); note(MAPNOTE); lab(...f(9.2, 50.4), "WEST GERMANY"); lab(...f(12.5, 51.15), "EAST GERMANY"); pin(f(13.4, 52.52), "Berlin", 0, -90);
+  const g = map("ber", { x: 1340, y: 560, w: 520, h: 330, wall: false }); lab(...g(13.2, 52.5), "West", "dark"); lab(...g(13.56, 52.5), "East", "dark"); lab(1600, 530, "Berlin was split too"); },
+7: () => chalk(T(960, 250, "Leaving East Germany", 80) + T(960, 560, "2.7 – 3 million", 220, RED) + T(960, 720, "people", 90) + T(960, 850, "September 1949 – August 1961", 60)),
+8: () => { const f = map("ger", { border: "#e0301c" }); note(MAPNOTE); lab(...f(7.0, 52.3), "border closed 1952", "red"); pin(f(13.4, 52.52), "inside Berlin: still a way through", 150, -120); lab(...f(12.3, 51.0), "EAST GERMANY"); },
+9: () => { const f = map("ber", { w: 1200 }); lab(...f(13.22, 52.5), "WEST BERLIN", "dark");
+  photo("H02", 1300, 60, 500, { h: 300, rot: 2 }); photo("H16", 1270, 520, 520, { h: 270, rot: -2 }); clock("13 Aug", "NIGHT TO · 1961"); note(""); S.lastElementChild.remove(); },
+10: () => { bg("desk"); photo("H03", 100, 110, 1000, { h: 720 }); counter(1180, 300, 640, "50,000+", "people suddenly cut off from their jobs in West Berlin", "August 1961"); },
+11: () => chalk(T(960, 170, "Escape, then a new barrier", 80) + box(1250, 330, 60, 460) + T(1280, 870, "the early wall", 48) + T(250, 870, "EAST", 48) + T(1690, 870, "WEST", 48) +
+  arrow(250, 600, 640, 520) + `<path class="c" stroke-dasharray="20 22" d="M680 505q440-420 900 40"/>` + arrow(1560, 525, 1630, 600) +
+  box(830, 380, 55, 410, "r") + `<path class="c r" d="M800 420l115 90M800 540l115 90M800 660l115 90"/>` + T(760, 870, "added behind it, at that spot", 52, RED)),
+12: () => { const f = map("ber", { hi: true }); berlinLabels(f); lab(560, 190, "155 km around West Berlin"); lab(1430, 170, "43.1 km between East and West Berlin", "red"); note("wall course: Geoportal Berlin"); },
+13: () => { model("width", [["inner_top", "inner wall", -330, -90], ["front_top", "front wall", 330, -90]]); const a = P("width", "w_s", 45), b = P("width", "w_e", 45);
+  svg(`<path d="M${a}L${b}M${a[0]} ${a[1] - 30}v60M${b[0]} ${b[1] - 30}v60" stroke="#f2c14e" stroke-width="9" fill="none"/>`); lab(960, 160, "normally about 70 m wide — but it varied a lot"); },
+14: () => { model("east", [["houses", "EAST BERLIN", -60, -230], ["front_top", "WEST", 90, -120]], "model reconstruction, simplified typical section; obstacles removed by the 1980s are left out");
+  svg(`<path d="M190 860L520 720" stroke="#f2c14e" stroke-width="22" stroke-linecap="round"/><path d="M570 700l-85 -12l40 78z" fill="#f2c14e"/>`); lab(300, 935, "you arrive from the East"); },
+15: () => model("restricted", [["houses", "RESTRICTED BORDER AREA<br>authorised people only", 360, -190, "red"]]),
+16: () => model("inner", [["inner_top", "inner wall, about 3 m", -260, -200], ["inner_foot", "painted white on the strip side", 480, 190]]),
+17: () => model("fence", [["alarm", "touch → alarm", 330, -200, "red"], ["fence", "signal fence", -330, 220]]),
+18: () => model("sand1", [["prints", "footprints show", -80, -300], ["sand1", "raked sand", -380, 110]]),
+19: () => { model("towers", [["tower_a", "watchtower", -260, -60], ["tower_b", "watchtower", 260, -40]]); const a = P("towers", "tower_a_foot"), b = P("towers", "tower_b_foot");
+  svg(`<path d="M${a}L${b}" stroke="#f2c14e" stroke-width="9" stroke-dasharray="22 14"/>`); lab((a[0] + b[0]) / 2 + 250, (a[1] + b[1]) / 2 + 40, "about 250 m apart<br><small style='font-size:24px'>distance compressed in model</small>"); },
+20: () => model("road_night", [["road", "patrol road", -260, 90], ["lamps", "lamps", 200, -150]]),
+21: () => model("sand2", [["sand2", "second, wider raked band<br>authorised patrols only", -330, -260]]),
+22: () => { model("front", [["front_foot", "front wall: about 3.5 – 4 m", 330, 150], ["front_top", "rounded tube on top", 170, -310]]); photo("H06", 80, 560, 520, { crop: [0, .42, .62], h: 250, rot: -2, cap: "from West Berlin, 1986" }); },
+23: () => { model("sector", [["sector", "sector line (the border)", 300, -110, "red"], ["gap", "still East Berlin ground", 430, 180], ["front_top", "front wall", -300, -180]]); },
+24: () => chalk(T(960, 170, "Earlier obstacles", 80) +
+  [[330, "metal gratings", `<path class="c" d="M190 400h280M190 450h280M190 500h280M220 370v160M280 370v160M340 370v160M400 370v160M460 370v160" />`],
+   [960, "bunkers", `<path class="c" d="M830 530v-90q130-130 260 0v90z M900 470h120"/>`],
+   [1590, "vehicle obstacles", `<path class="c" d="M1500 380l180 160M1680 380l-180 160M1590 350v210"/>`]]
+  .map(([x, t, d]) => d + T(x, 640, t, 56) + `<path class="c r" style="stroke-width:10" d="M${x - 200} 360L${x + 200} 560"/>`).join("") + T(960, 830, "removed from the strip by 1983", 80, RED)),
+25: () => { bg("desk"); photo("H06", 90, 90, 1180, { h: 790, crop: [0, 0, 1], rot: -1 });
+  add(`<img src="render/tower.png" width="560" ${at(1320, 330, "border:12px solid #efe6cc;box-shadow:0 18px 40px #000a")}>`); lab(1600, 690, "model", "dark");
+  svg(`<ellipse cx="${106 + 1141 * 1180 / 1920}" cy="${106 + 619 * 1180 / 1920}" rx="30" ry="40" fill="none" stroke="#e0301c" stroke-width="6"/><ellipse cx="${106 + 1376 * 1180 / 1920}" cy="${106 + 614 * 1180 / 1920}" rx="30" ry="40" fill="none" stroke="#e0301c" stroke-width="6"/>`); lab(1610, 220, "behind them:<br>people with weapons", "red");  },
+26: () => chalk(T(960, 200, "The order to shoot", 90) + `<path class="c" d="M300 560H1620"/>` + `<path class="c r" style="stroke-width:20" d="M300 560H1620"/>` +
+  [300, 1620].map(x => `<circle class="c" cx="${x}" cy="560" r="26"/>`).join("") + T(300, 460, "1952", 90) + T(1620, 460, "April 1989", 90) +
+  T(300, 660, "spoken command", 48) + T(1620, 660, "troops told to stop", 48) + T(960, 780, "shoot someone fleeing if they cannot be stopped another way", 48)),
+27: () => chalk(T(960, 480, "at least 140", 250, RED) + T(960, 660, "people killed at the Wall, or who died", 70) + T(960, 760, "in direct connection with the border system, 1961 – 1989", 70) + T(960, 880, "Berlin Wall Foundation + ZZF research, status 2017", 38)),
+28: () => chalk(T(960, 160, "at least 140", 80) +
+  [[420, "101", ["trying to escape"]], [960, "31", ["no escape plan", "(one a Soviet soldier)"]], [1500, "8", ["East German", "border soldiers"]]]
+  .map(([x, n, t], i) => box(x - 230, 270, 460, 560, i ? "" : "r") + T(x, 500, n, 200, i ? "" : RED) + t.map((l, j) => T(x, 640 + j * 70, l, 50)).join("")).join("")),
+29: () => chalk(T(960, 250, "What does all of this depend on?", 90) +
+  [[130, "barrier"], [570, "alarm"], [1010, "guard"]].map(([x, t]) => box(x, 440, 300, 200) + T(x + 150, 560, t, 70) + arrow(x + 320, 540, x + 420, 540)).join("") +
+  `<rect class="c r" stroke-dasharray="22 22" x="1450" y="440" width="320" height="200"/>` + T(1610, 570, "order?", 80, RED) + `<path class="c r" d="M1430 690q180 55 360-8"/>`),
+30: () => { bg("desk"); quote("Erich Honecker · 18 January 1989", "The Wall “will still exist in <mark>50 and even in 100 years’ time</mark>, if the reasons for its existence have not been removed.”", "Chronik der Mauer", { y: 250, size: 62 }); },
+31: () => { const f = map("cen", { outline: ["AUT", "HUN"], athu: "closed" }); note(MAPNOTE); lab(...f(14.2, 47.4), "AUSTRIA"); lab(...f(19.6, 47.1), "HUNGARY"); pin(f(16.6, 47.4), "May 1989: Hungary starts removing its fence", 120, -170); lab(...f(12.4, 51.2), "EAST GERMANY"); },
+32: () => { const f = map("cen", { outline: ["AUT", "HUN"], athu: "open" }); note(MAPNOTE); lab(...f(14.2, 47.4), "AUSTRIA"); lab(...f(19.6, 47.1), "HUNGARY"); pin(f(16.6, 47.45), "night to 11 September: opened to East Germans", 100, 120);
+  counter(1230, 130, 620, "50,000+", "left East Germany in July and August alone, by various routes", "1989"); lab(...f(12.4, 51.2), "EAST GERMANY"); },
+33: () => { const f = map("cen", { outline: ["CZE", "SVK"], fill: [["CZE", "#b4a06c"], ["SVK", "#b4a06c"]] }); note(MAPNOTE); lab(...f(18.4, 48.7), "CZECHOSLOVAKIA"); lab(...f(12.4, 51.3), "EAST GERMANY"); pin(f(14.42, 50.08), "Prague", 110, -60);
+  counter(1270, 590, 600, "≈ 4,000", "in the West German embassy by 30 September; then allowed to leave", "Prague · 1989"); },
+34: () => { chalk(T(960, 180, "Leipzig · 9 October 1989", 80) + Array.from({ length: 150 }, (_, i) => { const x = 160 + (i % 30) * 55 + (i * 37 % 23), y = 590 + Math.floor(i / 30) * 58 + (i * 53 % 17); return `<circle class="c" cx="${x}" cy="${y}" r="13"/><path class="c" d="M${x - 18} ${y + 42}q18-45 36 0"/>`; }).join("") +
+  box(560, 280, 800, 140, "r") + T(960, 375, "„Wir sind das Volk“", 80, RED) + `<path class="c" d="M700 420v110M1220 420v110"/>` + T(960, 480, "“We are the people”", 46) + T(1620, 330, "70,000", 90) + T(1620, 400, "peaceful", 50)); },
+35: () => { bg("desk"); photo("H09", 940, 140, 860, { h: 640, rot: 1.5 }); card(110, 240, 720, `<div class="kick">18 October 1989</div><div style="font:700 78px/1.3 Bahnschrift;margin-top:20px"><s style="color:#8a8378">Erich Honecker</s><br>↓<br>Egon Krenz</div><div class="src">general secretary of the ruling party</div>`); },
+36: () => { bg("desk"); photo("H08", 120, 100, 1180, { h: 760 }); card(1380, 200, 440, `<div class="kick">4 November</div><div style="font:700 44px/1.35 Bahnschrift;margin-top:14px">hundreds of thousands on Alexanderplatz</div>`, 1.5); card(1370, 560, 450, `<div class="kick">6 November</div><div style="font:700 44px/1.35 Bahnschrift;margin-top:14px">draft travel law published — protests again</div>`, -1.5); },
+37: () => { const f = map("cen", { outline: ["CZE", "SVK"], fill: [["CZE", "#b4a06c"], ["SVK", "#b4a06c"]] }); note(MAPNOTE); lab(...f(17.6, 48.9), "CZECHOSLOVAKIA"); lab(...f(12.6, 52.0), "EAST GERMANY"); lab(...f(9.3, 50.2), "WEST GERMANY");
+  const a = f(13.7, 51.1), b = f(14.3, 49.7), c = f(11.6, 49.9); marr(a, b); marr(b, c); clock("09:00"); lab(1360, 850, "officials start on a temporary rule"); },
+38: () => { bg("desk"); card(300, 130, 1320, `<div class="kick">Draft temporary travel rule · 9 November 1989</div>` + draftPts(["Applications for private travel abroad <mark style='background:#f2c14e'>without the previous requirements</mark> (such as proving a need)", "Authorisations issued <mark style='background:#f2c14e'>within a short time</mark>", "Permanent exit via <mark style='background:#f2c14e'>all</mark> border crossings to West Germany and West Berlin"]) + `<div class="src">summary of the draft · CWIHP translation (our typeset card, not a scan)</div>`, -.6); },
+39: () => { bg("desk"); const s = "CWIHP translation"; quote("Draft resolution · point 2a", "“<mark>Applications</mark> by private individuals …”", s + " · you still had to apply", { y: 90, w: 1200, size: 50, rot: -1 }); quote("Draft resolution · point 2", "“<mark>Starting immediately</mark>, …”", s, { y: 430, x: 240, w: 900, size: 50, rot: 1 }); quote("Draft resolution · point 3", "“The attached press release … will be issued <mark>on 10 November</mark>.”", s, { y: 670, x: 700, w: 1120, size: 44, rot: -1 }); },
+40: () => { chalk(box(260, 470, 380, 190) + T(450, 590, "Krenz", 80) + arrow(670, 560, 1230, 560) + sheet(845, 200, -5).replace("translate(845 200)", "translate(850 190) scale(.7)") + box(1270, 470, 420, 190) + T(1480, 590, "Schabowski", 76) + T(1480, 740, "acting as party spokesman", 46) + T(1480, 810, "not there when Krenz read it", 46, RED)); clock("17:30"); },
+41: () => { bg("desk"); photo("H01", 420, 110, 1300, { h: 760, rot: 1 }); clock("18:00"); lab(300, 640, "live press conference"); },
+42: () => { chalk(sheet(760, 240, -4).replace("translate(760 240)", "translate(720 230) scale(1.5)") + T(1520, 420, "a new decision", 70) + T(1520, 520, "read aloud", 70, RED) + T(1500, 880, "illustration", 36)); clock("≈18:53"); },
+43: () => { bg("desk"); quote("Reporter", "“When does it come into effect?”", "", { y: 130, x: 200, w: 1150, size: 50, rot: -1 }); quote("Schabowski", "“That comes into effect, according to my information, <mark>immediately, without delay</mark>.”", "press conference transcript · CWIHP translation", { y: 420, x: 420, w: 1300, size: 62, rot: 1 }); },
+44: () => { bg("desk"); quote("Read from the page", "“Permanent exit can take place via all border crossings from the GDR to the FRG and <mark>West Berlin</mark>, respectively.”", "press conference transcript · CWIHP translation", { y: 270, size: 62 }); },
+45: () => { bg("desk"); quote("Last question", "“Mr. Schabowski, <mark>what is going to happen to the Berlin Wall now?</mark>”", "press conference transcript · CWIHP translation", { y: 330, x: 420, w: 1300, size: 62 }); clock("19:00"); stamp(1380, 760, "LONG ANSWER"); },
+46: () => { bg("desk"); card(180, 220, 740, `<div class="kick">19:05 · Associated Press</div><div style="font:700 96px/1.2 'Courier New';margin-top:30px">“GDR opens borders”</div><div class="src">news flash</div>`, -2); card(1040, 380, 700, `<div class="kick">20:00 · West German TV</div><div style="font:700 62px/1.3 Bahnschrift;margin-top:24px">the main evening news leads with the story</div>`, 2); },
+47: () => { const f = map("inner", { }); const c = crossings(f); pin(c.born, "Bornholmer Straße", 300, 20); pin(c.inv, "Invalidenstraße", -330, -30); pin(c.hein, "Heinrich-Heine-Straße", 340, 40); clock("20:15"); lab(520, 220, "about 80 East Berliners at three crossings"); lab(300, 560, "WEST BERLIN", "dark"); lab(1660, 500, "EAST BERLIN", "dark"); lab(430, 860, "guards told: send them back until tomorrow", "red"); note("wall course: Geoportal Berlin; crossing points approximate"); },
+48: () => { chalk(`<path class="c" style="stroke-width:12" d="M520 330q-110 30-70 170q70 220 260 280q130 20 150-90l-130-90l-80 60q-90-50-130-150l70-60l-70-120z"/>` + `<path class="c" d="M860 360q70 60 70 160M930 290q130 100 130 260"/>` + T(1420, 450, "told: send the people away", 62) + T(1420, 580, "Harald Jäger, passport control,", 48) + T(1420, 650, "Ministry of State Security", 48) + T(1420, 770, "Jäger’s account, 2014", 54, RED)); },
+49: () => { model("cp_some", [["barrier", "barrier closed", 330, -240], ["near", "500 – 1,000 people", -330, -290]]); clock("≈21:30"); lab(1450, 860, "safety valve: let a few through"); },
+50: () => chalk(box(330, 230, 560, 700 - 40) + `<path class="c" d="M610 230v660"/>` + box(390, 330, 160, 200) + [600, 660, 720].map(y => `<path class="c" d="M390 ${y}h160M670 ${y - 260}h160"/>`).join("") +
+  `<g transform="rotate(-14 760 640)"><circle class="c r" cx="750" cy="640" r="105"/><circle class="c r" cx="750" cy="640" r="75"/>${T(750, 660, "stamp", 50, RED)}</g>` + T(1390, 390, "first passports stamped:", 66) + T(1390, 490, "no way back", 100, RED) + T(1390, 640, "the owners were not told", 66) + T(1390, 860, "illustration", 36)),
+51: () => { bg("desk"); counter(460, 240, 1000, "22:28", "East German TV: you need to apply first", "East German television"); },
+52: () => { bg("desk"); card(330, 200, 1260, `<div class="kick">West German television · news programme Tagesthemen</div><div style="font:700 220px/1.1 Bahnschrift">22:42</div><div style="font:700 66px/1.3 Bahnschrift">“the gates in the Wall are wide open”</div>`); },
+53: () => { const f = map("inner", {}); const c = crossings(f); pin(c.inv, "Invalidenstraße: still closed", -380, -60, "red"); pin(c.born); pin(c.hein);
+  svg([c.inv, c.born, c.hein].map(([x, y]) => [0, 40, -40].map(d => `<path d="M${x + 230} ${y + d * 2}L${x + 60} ${y + d * .6}" stroke="#f2c14e" stroke-width="11" stroke-linecap="round"/><path d="M${x + 38} ${y + d * .45}l34 -16l0 34z" fill="#f2c14e"/>`).join("")).join(""), 4);
+  svg([0, 55, -55].map(d => `<path d="M${c.inv[0] - 250} ${c.inv[1] + 90 + d}L${c.inv[0] - 75} ${c.inv[1] + 27 + d * .3}" stroke="#f2c14e" stroke-width="11" stroke-linecap="round"/>`).join("") + `<path transform="translate(${c.inv[0] - 38} ${c.inv[1] + 14}) rotate(-20)" d="M0 0l-40 -22v44z" fill="#f2c14e"/>`, 4);
+  stamp(130, 120, "NOT YET"); lab(330, 560, "WEST BERLIN", "dark"); lab(1700, 560, "EAST BERLIN", "dark"); lab(1500, 150, "then: a mass rush to the crossings"); note("wall course: Geoportal Berlin; arrows show the rush, not routes"); },
+54: () => { bg("desk"); quote("A historians’ chronicle of the Wall", "“A fiction spread by the media takes hold of the masses – and <mark>becomes reality</mark>.”", "Chronik der Mauer", { y: 300, size: 68 }); },
+55: () => { model("cp_mass", [["barrier", "still no order to open", 380, -300, "red"], ["crowd", "thousands", -330, -280]]); },
+56: () => { model("cp_open", [["barrier_up", "barrier raised", 330, 10]]); clock("≈23:30"); lab(1460, 860, "Jäger: stop the controls"); },
+57: () => { bg("desk"); photo("H13", 100, 100, 1150, { h: 760 }); counter(1290, 280, 600, "≈20,000", "crossed the bridge in the next hour, unchecked", "that night"); },
+58: () => { bg("desk"); photo("H15", 1140, 50, 600, { h: 830, rot: 1.5 }); card(130, 270, 820, `<div class="kick">Early hours · 10 November</div><div style="font:700 70px/1.3 Bahnschrift;margin-top:20px">all crossings between East and West Berlin open</div><div style="font:700 44px/1.4 Bahnschrift;margin-top:30px">people dance on the Wall at the Brandenburg Gate</div>`); },
+59: () => model("night", [["inner_top", "walls", -100, -220], ["fence", "fence", -180, 200], ["sand2", "sand", 60, 150], ["tower_b", "towers", 40, -110], ["front_top", "walls", 190, -190]], STRIP + " · the structures that night"),
+60: () => chalk(["People were leaving", "People were marching", "The government wrote a rule", "A spokesman announced it early", "West German TV went further than the facts", "The crowds grew", "Officers on the ground had to decide"]
+  .map((t, i) => { const x = 130 + i * 150, y = 70 + i * 128, red = i === 6 ? "r" : ""; return box(x, y, 880, 90, red) + T(x + 440, y + 62, t, 44, red ? RED : "") + (i < 6 ? arrow(x + 60, y + 96, x + 140, y + 124) : ""); }).join("")),
+61: () => { bg("desk"); quote("Harald Jäger", "“I didn’t open the wall. <mark>The people who stood here, they did it.</mark>”", "NPR interview, 2014", { y: 300, size: 68 }); },
+62: () => { model("night", [], STRIP); lab(1550, 940, "generic checkpoint, not Bornholmer", "dark"); add(`<img src="render/cp_open.png" width="620" ${at(1230, 560, "border:12px solid #efe6cc;box-shadow:0 18px 40px #000a")}>`); lab(960, 150, "still standing"); },
+};
+
+// ---------- thumbnails (?n=101..103); lower right stays empty ----------
+const big = (x, y, t, size, red) => add(`<div ${at(x, y, `font:700 ${size}px/1.05 Bahnschrift;z-index:9;white-space:nowrap;padding:6px 36px 16px;box-shadow:0 16px 36px #000a;background:${red ? "#c4321f;color:#fff" : "#efe6cc;color:#1d1b17"}`)}>${t}</div>`);
+const img = (shot, x, y, w) => add(`<img src="render/${shot}.png" width="${w}" style="left:${x}px;top:${y}px">`);
+Object.assign(R, {
+101: () => { img("cp_open", -420, -60, 2500); note("model"); big(60, 790, "ONE NIGHT", 230, true);
+  const [x, y] = L.cp_open.barrier_up.map((v, i) => v * 2500 / 1920 + [-420, -60][i]);
+  svg(`<ellipse cx="${x}" cy="${y + 130}" rx="110" ry="300" transform="rotate(-8 ${x} ${y + 130})" fill="none" stroke="#f2c14e" stroke-width="22"/>`); },
+102: () => { bg("desk"); photo("H01", 60, 70, 1500, { h: 900, rot: -2.5, cap: "" }); big(80, 730, "“IMMEDIATELY”?", 180, false); },
+103: () => { img("front", -80, 0, 2080); note("model"); big(70, 60, "HOW IT", 220, false); big(70, 340, "OPENED", 220, true); },
+});
+
+// ---------- build ----------
+const q = new URLSearchParams(location.search);
+const still = +q.get("n");
+const Z = still ? null : await (await fetch("../zaman.json", { cache: "no-store" })).json();
+const shots = [];
+for (const n of still ? [still] : Array.from({ length: 62 }, (_, i) => i + 1)) {
+  S = document.createElement("div"); S.className = "shot"; N = n; document.body.appendChild(S);
+  R[n]();
+  shots[n] = S;
+}
+await Promise.all([...document.images].map(i => i.decode()));
+for (const i of document.querySelectorAll("img[data-sy]")) i.style.marginTop = -i.dataset.sy * i.height + "px";
+await document.fonts.ready;
+
+// ---------- animation (window.seek(t), everything a function of t) ----------
+if (!still) {
+  const { prog, ease, draw } = window.shot;
+  // when (fraction of the sentence) the first and last item of a shot appear
+  const SPAN = { default: [.04, .6], 3: [.06, .86], 32: [.05, .7], 40: [.05, .75], 53: [0, .75], 58: [.02, .62] };
+  const cues = Z.cumleler;
+  const start = cues.map((c, i) => i ? c.bas - .15 : 0);
+  const anims = [];
+  for (let n = 1; n <= 62; n++) {
+    const el = shots[n], D = (start[n] ?? Z.sure) - start[n - 1], list = [];
+    const after = (at, f) => list.push(u => f(u - at));
+    const [a0, a1] = SPAN[n] ?? SPAN.default;
+    const kids = [...el.children];
+    const base = kids.find(k => k.tagName === "IMG" && (k.dataset.map || /render\//.test(k.getAttribute("src"))) && parseFloat(k.style.left || 0) === 0 && +k.getAttribute("width") === 1920);
+    const ink = el.querySelector("g.ink");
+
+    if (ink) { // chalk board: draw strokes and write words one after another
+      const parts = [...ink.querySelectorAll("path,rect,circle,ellipse,text")];
+      const per = n === 60 ? 3 : 1, groups = Math.ceil(parts.length / per);
+      // row 60: one chain link per spoken sentence (position by character offset)
+      const text = cues[n - 1].metin, offs = [0, ...[...text.matchAll(/\. /g)].map(m => (m.index + 2) / text.length)];
+      const spoken = cues[n - 1].son - cues[n - 1].bas;
+      parts.forEach((p, i) => {
+        const g = Math.floor(i / per);
+        const at = n === 60 ? .15 + offs[Math.min(g, offs.length - 1)] * spoken + (i % per) * .12 : (.02 + .72 * i / parts.length) * D;
+        const dur = Math.max(.35, Math.min(1.1, .72 * D / groups * 1.6));
+        if (p.tagName === "text") after(at, v => { const k = ease.sine(prog(v, 0, Math.min(dur, .8))); p.style.clipPath = k < 1 ? `inset(-30% ${(1 - k) * 105}% -30% -5%)` : "none"; p.style.visibility = k > 0 ? "visible" : "hidden"; });
+        else if (p.hasAttribute("stroke-dasharray")) after(at, v => p.style.opacity = prog(v, 0, .4));
+        else { const L = p.getTotalLength(); after(at, v => draw(p, L ? ease.sine(prog(v, 0, dur)) : +(v > 0))); }
+      });
+    }
+
+    // items in DOM order: cards/photos drop, labels pop, loose overlays fade with the next item
+    const slots = [];
+    let pending = [];
+    for (const k of kids) {
+      if (k === base || k.matches(".note,.clock") || k.querySelector?.("g.ink")) continue;
+      if (k.matches(".tape")) { slots.at(-1)?.push(k); continue; }
+      if (k.tagName.toLowerCase() === "svg") { pending.push(k); continue; }
+      slots.push([k, ...pending]); pending = [];
+    }
+    // model(): one svg of leader lines added after its labels -> split into (line, dot) pairs
+    const labs = slots.filter(s => s[0].matches(".lab"));
+    const lead = base && pending.find(s => s.children.length === labs.length * 2 && s.querySelectorAll(":scope>circle").length === labs.length);
+    if (lead) {
+      const c = [...lead.children];
+      labs.forEach((s, i) => s.push(c[2 * i], c[2 * i + 1]));
+      pending = pending.filter(s => s !== lead);
+    }
+    if (pending.length) slots.push(pending);
+    slots.forEach((s, i) => {
+      const isCard = s[0].matches(".card,.ph,img");
+      const first = i === 0 && isCard;
+      let at = (slots.length > 1 ? a0 + (a1 - a0) * i / (slots.length - 1) : a0) * D;
+      if (first) at = 0;
+      if (n === 58) at = s[0].matches(".ph") ? .6 * D : 0; // card opens the sentence, photo on "dancing"
+      if (n === 62) at = (s[0].textContent.includes("standing") ? .08 : .52) * D;
+      for (const k of s) {
+        const card = k.matches(".card,.ph,.stamp,img");
+        after(at, v => {
+          const p = prog(v, first ? -.12 : 0, card ? .45 : .3);
+          k.style.opacity = ease.out(p);
+          if (card) { const e = ease.back(p); k.style.translate = `0 ${(1 - e) * -50}px`; k.style.scale = 1.1 - .1 * e; }
+          else if (k.matches(".lab")) k.style.scale = .85 + .15 * ease.back(p);
+        });
+      }
+    });
+
+    // marker highlight follows the voice
+    el.querySelectorAll("mark").forEach((m, i) => {
+      m.style.background = "linear-gradient(#f2c14e,#f2c14e) no-repeat";
+      after((.35 + .17 * i) * D, v => m.style.backgroundSize = `${ease.sine(prog(v, 0, 1)) * 100}% 100%`);
+    });
+
+    // barrier: closed -> raised (dissolve between two renders of the same camera)
+    const swap = { 2: ["cp_down", .62], 56: ["cp_mass", .68] }[n];
+    if (swap) {
+      const old = new Image(); old.src = `render/${swap[0]}.png`; old.width = 1920; old.style.cssText = "left:0;top:0";
+      base.after(old); await old.decode();
+      after(swap[1] * D, v => old.style.opacity = 1 - ease.sine(prog(v, 0, .9)));
+    }
+    if (n === 17) { // alarm blink
+      const [x, y] = L.fence.alarm;
+      base.insertAdjacentHTML("afterend", `<div style="left:${x - 60}px;top:${y - 60}px;width:120px;height:120px;border-radius:60px;background:radial-gradient(#ff3020cc,#ff302000 70%)"></div>`);
+      const g = base.nextElementSibling; after(.45 * D, v => g.style.opacity = v > 0 ? .5 + .5 * Math.sin(v * 9) : 0);
+    }
+    if (n === 20) after(.5 * D, v => base.style.filter = `brightness(${.72 + .28 * ease.sine(prog(v, 0, 1.2))})`); // lamps come on
+
+    // camera: one slow move per picture shot; notes and clock stay fixed
+    if (!ink) {
+      const cam = document.createElement("div"); cam.className = "cam";
+      for (const k of [...el.children]) if (!k.matches(".note,.clock")) cam.appendChild(k);
+      el.prepend(cam);
+      const amount = n === 62 ? .16 : base ? .055 : .025, pull = n === 62 || n % 3 === 0;
+      const l0 = cam.querySelector(":scope>.lab");
+      cam.style.transformOrigin = n !== 62 && base && l0 ? `${(960 + parseFloat(l0.style.left)) / 2}px ${(540 + parseFloat(l0.style.top)) / 2}px` : "50% 48%";
+      list.push(u => { const p = ease.sine(prog(u, .25, D - .5)); cam.style.scale = 1 + amount * (pull ? 1 - p : p); });
+    }
+    anims[n] = list;
+  }
+  let on = 0;
+  for (let n = 1; n <= 62; n++) shots[n].style.display = "none";
+  window.seek = t => {
+    let n = 1; while (n < 62 && t >= start[n]) n++;
+    if (n !== on) { if (on) shots[on].style.display = "none"; shots[n].style.display = ""; on = n; }
+    for (const f of anims[n]) f(t - start[n - 1]);
+    document.body.style.opacity = prog(t, 0, .35) * (1 - prog(t, Z.sure - .8, .8));
+  };
+  window.__duration = Z.sure;
+  window.seek(0);
+}
+window.READY = window.__ready = true;
+</script>

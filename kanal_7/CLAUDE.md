@@ -103,4 +103,4 @@ Order: the first 8 favour topics that looked strong in the demand sample and str
 Deliberately excluded (proposal): ongoing wars and fresh 2015-2026 political events (unsettled sources, ad and side-taking risk), so the list ends in 2014; add if the user wants.
 
 ## Status (2026-11-30)
-Set up: rules, style, 50 topics. No production. **Video 1 = #1 Berlin Wall** started 2026-11-30; handoff in `DEVAM.md`.
+Set up: rules, style, 50 topics. Video 1 (#1 Berlin Wall): produced 2026-12-01 (`001-berlin-wall/video.mp4`, 9:56, voice Daniel); user to watch before publishing. Handoff in `DEVAM.md`.

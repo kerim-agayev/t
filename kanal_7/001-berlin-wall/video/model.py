@@ -120,6 +120,7 @@ def strip(night=False, prints=False, alarm=False):
         for s in (-1, 1):
             box(6.9 + s * .085, -D / 2 + k * D / 24, .68, .012, .02, 1.34, "metal", 0)
     cyl(6.9, 0, 1.42, .17, D, "concrete", (math.pi / 2, 0, 0))
+    box(6.78, 0, .64, .012, D - .02, 1.24, "whiteface", 0)      # East face towards the strip: white
     for k in range(int(D / .5)):                               # sector line, West of the wall
         box(7.9, -D / 2 + .25 + k * .5, .03, .1, .28, .03, "red", 0)
 
@@ -163,7 +164,7 @@ def checkpoint(up, crowd=0):
             person(x, y); placed += 1
 
 CP_PTS = dict(barrier=(.9, 0, .75), barrier_up=(.9, -1.0, 3.0), hut=(1.1, 3.0, 1.35), booth=(.2, -2.1, 1.0),
-              crowd=(-2.2, 0, .75), east=(-7.6, -4.9, 0), west=(7.4, -4.9, 0), wall=(3.6, 3.4, 1.6))
+              crowd=(-2.2, 0, .75), near=(-.35, 0, .6), east=(-7.6, -4.9, 0), west=(7.4, -4.9, 0), wall=(3.6, 3.4, 1.6))
 
 # shot: scene, scene kwargs, camera location, look-at, lens
 HERO = ((10.5, -33, 21), (0, 0, -.8), 56)

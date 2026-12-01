@@ -35,7 +35,10 @@ const ot = load("ortsteile.json"), isWest = f => {
   return ["04", "05", "06", "07", "08", "12"].includes(b) || n === "Kreuzberg" || (b === "01" && n !== "Mitte");
 };
 const bw = [], be = [];
-for (const f of ot) (isWest(f) ? bw : be).push(...rings(f.geometry).map(r => round(simp(r, .0004))));
+// ponytail: West-Staaken (GDR-run from 1951) removed by a straight cut at lon 13.14; use sector line data if a close-up needs it
+const cut = (r, x0) => r.flatMap((p, i) => { const q = r[(i + 1) % r.length], a = p[0] >= x0, b = q[0] >= x0, o = a ? [p] : [];
+  if (a !== b) o.push([x0, p[1] + (q[1] - p[1]) * (x0 - p[0]) / (q[0] - p[0])]); return o; });
+for (const f of ot) (isWest(f) ? bw : be).push(...rings(f.geometry).map(r => f.properties.nam === "Staaken" ? cut(r, 13.14) : r).map(r => round(simp(r, .0004))));
 const km = (a, b) => Math.hypot((a[0] - b[0]) * 111.32 * Math.cos(52.5 * Math.PI / 180), (a[1] - b[1]) * 111.2);
 const eastPts = be.flat().length ? ot.filter(f => !isWest(f)).flatMap(f => rings(f.geometry).flat()) : [];
 const inner = [], outer = []; let li = 0, lo = 0;
