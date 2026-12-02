@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<!-- Built on the Bang Motion skill starter (MIT, Bang Tutorial, https://github.com/bangtutorial/bang-motion) -->
+<head>
+<meta charset="utf-8">
+<title>Puppet Show Words</title>
+<!--
+  STYLE BRIEF
+  Theme + 3 adjectives : history of puppetry / classical philosophy — warm, theatrical, handmade
+  Concept              : kinetic typography on VO; words are marionettes lowered on strings
+  Palette              : velvet #7d1a1e (theatre curtain) · base #2a0b0d · accent gold #eab95e (stage light)
+                         screen #f6e7c8 (lit shadow-play screen) · ink #2b130b · red accent #8e1f1b
+  Fonts                : Fraunces (display, 500/600 + italic) only
+  Emphasis             : colour only (gold on velvet, deep red italic on screen); no punctuation
+  Background language  : seg 1 closed velvet curtain + roaming spotlight + rising dust (§7c #7 + #1)
+                         seg 2 lit shadow screen + flickering oil lamp that moves word shadows (§7c #1)
+                         change trigger: the curtain parts on "puppet show"
+  Surface (§7d)        : folds gradient + spotlight + vertical shade + grain (>= 3 layers)
+  Signature motion     : every word is lowered on strings, bounces, then sways like a marionette;
+                         exits are pulled back up
+  Special moment       : "philosophy" — each letter on its own string
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+:root{
+  --velvet:#7d1a1e; --velvet-dk:#3e0a0d; --velvet-lt:#a32a2a;
+  --base:#2a0b0d; --gold:#eab95e; --ivory:#f6e7c8;
+  --screen:#f8ead0; --screen-edge:#d7a96a; --ink:#2b130b; --red:#8e1f1b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;
+  font-family:"Fraunces",Georgia,serif;color:var(--ivory)}
+#filters{position:fixed;width:0;height:0;opacity:0;pointer-events:none}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;
+  transform:translate(-50%,-50%);overflow:hidden;background:var(--base)}
+#world{position:absolute;inset:0;will-change:transform}
+.bg{position:absolute;left:-240px;top:-200px;width:2400px;height:1480px}
+
+/* seg 2: lit shadow-play screen (behind the curtain) */
+#screen{background:
+  radial-gradient(60% 70% at 50% 45%,var(--screen) 0%,#f3dfba 55%,var(--screen-edge) 100%)}
+#screen .weave{position:absolute;inset:0;opacity:.18;mix-blend-mode:multiply;
+  background:repeating-linear-gradient(90deg,rgba(120,80,40,.18) 0 2px,transparent 2px 7px),
+             repeating-linear-gradient(0deg,rgba(120,80,40,.12) 0 2px,transparent 2px 9px)}
+#lamp{position:absolute;left:0;top:0;width:1800px;height:1400px;margin:-700px 0 0 -900px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,236,190,.95) 0%,rgba(255,214,150,.45) 35%,transparent 68%);
+  mix-blend-mode:soft-light}
+
+/* seg 1: closed velvet curtain, two halves */
+.cur{position:absolute;top:-200px;height:1480px;width:1200px;overflow:hidden}
+.cur.l{left:-240px;transform-origin:0 50%}
+.cur.r{left:960px;transform-origin:100% 50%}
+.cur .folds{position:absolute;inset:0 -60px;
+  background:repeating-linear-gradient(90deg,var(--velvet-dk) 0px,var(--velvet) 46px,var(--velvet-lt) 78px,var(--velvet) 108px,var(--velvet-dk) 150px)}
+.cur .shade{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 32%,transparent 68%,rgba(0,0,0,.6))}
+.cur.l .edge{position:absolute;right:0;top:0;bottom:0;width:60px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.45))}
+.cur.r .edge{position:absolute;left:0;top:0;bottom:0;width:60px;background:linear-gradient(270deg,transparent,rgba(0,0,0,.45))}
+#spot{position:absolute;left:0;top:0;width:1500px;height:1150px;margin:-575px 0 0 -750px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,196,120,.34),rgba(255,170,90,.14) 55%,transparent 100%);
+  mix-blend-mode:screen;pointer-events:none}
+#dust{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+
+/* puppets: slot (place) > pup (GSAP y) > sw (sway, render) > word + strings */
+.slot{position:absolute;transform:translateX(-50%)}
+.pup{display:inline-block;will-change:transform,opacity;opacity:0}
+.sw{position:relative;display:inline-block;transform-origin:50% -1100px}
+.word{display:block;white-space:nowrap;font-weight:500;line-height:1.08;letter-spacing:-.01em;
+  color:var(--ivory);text-shadow:0 10px 26px rgba(0,0,0,.6)}
+.word .g{color:var(--gold)}
+.ink .word{color:var(--ink)}
+.ink .word.red{color:var(--red)}
+.it{font-style:italic;font-weight:600}
+.str{position:absolute;bottom:88%;width:2px;height:1500px;margin-left:-1px;
+  background:linear-gradient(0deg,rgba(246,231,200,.7),rgba(246,231,200,.25))}
+.ink .str{background:linear-gradient(0deg,rgba(43,19,11,.6),rgba(43,19,11,.22))}
+.row{display:flex;gap:2px}
+
+/* frame (in front of camera): proscenium valance, side drapes, footlights */
+#frame{position:absolute;inset:0;pointer-events:none;z-index:20}
+#valance{position:absolute;left:-40px;right:-40px;top:-10px;height:120px;
+  background:repeating-linear-gradient(90deg,#4a0d10 0 30px,#7d1a1e 30px 60px,#5e1215 60px 90px);
+  border-bottom:6px solid #b8893f;box-shadow:0 18px 40px rgba(0,0,0,.6);
+  -webkit-mask:radial-gradient(60px 40px at 60px 120px,transparent 98%,#000) 0 0/120px 100% repeat-x;
+          mask:radial-gradient(60px 40px at 60px 120px,transparent 98%,#000) 0 0/120px 100% repeat-x}
+.drape{position:absolute;top:0;bottom:0;width:120px;
+  background:repeating-linear-gradient(90deg,#3a090c 0 22px,#6e161a 22px 40px,#3a090c 40px 60px)}
+.drape.l{left:0;box-shadow:16px 0 40px rgba(0,0,0,.6)}
+.drape.r{right:0;box-shadow:-16px 0 40px rgba(0,0,0,.6)}
+#foot{position:absolute;left:0;right:0;bottom:-40px;height:140px;
+  background:radial-gradient(40% 100% at 50% 100%,rgba(255,190,110,.32),transparent 70%)}
+#grain{position:absolute;inset:0;width:1920px;height:1080px;opacity:.13;mix-blend-mode:overlay;z-index:21;pointer-events:none}
+.vignette{position:absolute;inset:0;pointer-events:none;z-index:19;
+  background:radial-gradient(ellipse 80% 72% at 50% 48%,transparent 50%,rgba(20,5,5,.55) 100%)}
+#ui{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:none;gap:14px;padding:11px 18px;
+  border-radius:16px;background:rgba(14,10,10,.9);font:13px system-ui;color:#c9b;z-index:50;align-items:center}
+#ui.on{display:flex}
+#scrub{width:340px}
+#clock{font-variant-numeric:tabular-nums;min-width:5.2ch;text-align:right}
+</style>
+</head>
+<body>
+<svg id="filters"><defs></defs></svg>
+<div id="stage">
+  <div id="world">
+    <div class="bg" id="screen"><i class="weave"></i><div id="lamp"></div></div>
+    <div class="cur l" id="curL"><i class="folds"></i><i class="shade"></i><i class="edge"></i></div>
+    <div class="cur r" id="curR"><i class="folds"></i><i class="shade"></i><i class="edge"></i></div>
+    <div id="spot"></div>
+    <canvas id="dust" width="1920" height="1080"></canvas>
+    <div id="words"></div>
+  </div>
+  <div class="vignette"></div>
+  <div id="frame"><div class="drape l"></div><div class="drape r"></div><div id="valance"></div><div id="foot"></div></div>
+  <svg id="grain" viewBox="0 0 1920 1080"><filter id="gr"><feTurbulence id="turb" type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="1"/></filter><rect width="1920" height="1080" filter="url(#gr)"/></svg>
+</div>
+<audio id="vo" src="vo.wav" preload="auto"></audio>
+<div id="ui"><button id="btn-play">Pause</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00s</span></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const Q=new URLSearchParams(location.search);
+const CLEAN=Q.has('clean');
+
+/* ===== directional motion blur (starter util) ===== */
+const defs=$('#filters defs'); let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';
+  const f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);
+  return {url:`url(#${id})`,node:g};}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=.08,ay=1}={}){
+  const b=makeBlur(),o={v:from};
+  tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);
+  tl.set(targets,{filter:'none'},at+dur);}
+
+/* ===== deterministic PRNG (init only) ===== */
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const rnd=mulberry(1859);
+
+/* ===== puppet specs (word times from VO, char-weighted) ===== */
+// seg 1 on velvet (ivory/gold), seg 2 on lit screen (ink)
+const SPEC=[
+ {html:'famous',            x:640, y:230, size:124, in:1.22, out:3.12, cls:'g'},
+ {html:'images',            x:1210,y:300, size:124, in:1.66, out:3.20},
+ {html:'philosophy',        x:960, y:470, size:178, in:2.28, out:4.12, letters:true},
+ {html:'borrowed from',     x:960, y:735, size:62,  in:3.30, out:4.18},
+ {html:'a <span class="g">puppet show</span>', x:960, y:440, size:128, in:4.30, out:5.12},
+ {html:'By',                x:420, y:300, size:66,  in:5.56, out:7.42, ink:true},
+ {html:'Plato’s time',      x:860, y:250, size:136, in:5.86, out:7.50, ink:true},
+ {html:'puppets were',      x:960, y:520, size:68,  in:6.86, out:9.10, ink:true},
+ {html:'familiar',          x:1420,y:600, size:156, in:7.78, out:9.18, ink:true, it:true},
+ {html:'an',                x:470, y:390, size:72,  in:9.52, ink:true},
+ {html:'everyday',          x:1000,y:300, size:196, in:9.80, ink:true, it:true, red:true},
+ {html:'example',           x:1540,y:610, size:100, in:10.42,ink:true, one:true},
+];
+const host=$('#words'), PUPS=[];
+function makePup(parent,html,size,strings,spec,land){
+  const pup=document.createElement('span');pup.className='pup';
+  const sw=document.createElement('span');sw.className='sw';
+  const w=document.createElement('span');w.className='word'+(spec.it?' it':'')+(spec.red?' red':'');
+  w.style.fontSize=size+'px';w.innerHTML=html;sw.appendChild(w);
+  for(const s of strings){const st=document.createElement('i');st.className='str';st.style.left=(s*100)+'%';sw.appendChild(st);}
+  pup.appendChild(sw);parent.appendChild(pup);
+  const p={pup,sw,w,land,amp:2.2+rnd()*1.6,dir:rnd()<.5?-1:1,ph:rnd()*6.28,ink:!!spec.ink,x:spec.x};
+  PUPS.push(p);return p;}
+
+/* ===== timeline ===== */
+const DURATION=12.02;
+const tl=gsap.timeline({paused:true});
+const rig=$('#world');
+const S={spotX:700,spotY:380,spotO:1,dust:1,lampX:900,lampY:380,cur:0};
+
+function lower(p,at,{drop=-760,dur=.85}={}){         // signature: lowered on strings
+  tl.fromTo(p.pup,{y:drop,opacity:1},{y:0,opacity:1,duration:dur,ease:'back.out(1.5)',immediateRender:false},at);
+  tl.set(p.pup,{opacity:0},0);}
+function raise(p,at,{dur=.55}={}){                     // exit: pulled back up
+  tl.to(p.pup,{y:-900,duration:dur,ease:'power2.in'},at);}
+
+for(const s of SPEC){
+  const slot=document.createElement('div');slot.className='slot'+(s.ink?' ink':'');
+  slot.style.left=s.x+'px';slot.style.top=s.y+'px';host.appendChild(slot);
+  if(s.letters){
+    const row=document.createElement('div');row.className='row';slot.appendChild(row);
+    const list=[...s.html].map((c,i)=>{const p=makePup(row,c,s.size,[.5],s,s.in+i*.055+.45);p.amp=1.2;p.dir=1;p.ph=i*.35;p.sw.style.transformOrigin='50% -420px';return p;});
+    list.forEach((p,i)=>lower(p,s.in+i*.055,{dur:.9}));
+    blurTween(tl,row,s.in,40,0,.9+list.length*.055);
+    if(s.out!=null){list.forEach((p,i)=>raise(p,s.out+i*.02));blurTween(tl,row,s.out,0,50,.75,{ease:'power2.in'});}
+  }else{
+    const strs=(s.size<90||s.one)?[.5]:[.18,.82];
+    const p=makePup(slot,s.html,s.size,strs,s,s.in+.45);
+    lower(p,s.in);blurTween(tl,p.pup,s.in,36,0,.85);
+    if(s.out!=null){raise(p,s.out);blurTween(tl,p.pup,s.out,0,46,.6,{ease:'power2.in'});}
+  }
+}
+
+/* spotlight follows the words (seg 1) */
+tl.set(S,{spotX:640,spotY:330,spotO:1,dust:1,cur:0},0);
+tl.to(S,{spotX:900,spotY:380,duration:1.0,ease:'sine.inOut'},1.5);
+tl.to(S,{spotX:960,spotY:560,duration:1.0,ease:'sine.inOut'},2.4);
+tl.to(S,{spotY:600,duration:1.2,ease:'sine.inOut'},3.4);
+tl.to(S,{spotY:520,duration:.8,ease:'sine.inOut'},4.3);
+/* curtain parts on "puppet show" -> lit shadow screen */
+tl.to(S,{cur:1,duration:1.15,ease:'power2.inOut'},5.0);
+tl.to(S,{spotO:0,dust:0,duration:.7,ease:'sine.in'},5.05);
+/* oil lamp drifts across the screen (moves word shadows) */
+tl.set(S,{lampX:520,lampY:340},0);
+tl.to(S,{lampX:1100,lampY:420,duration:3.4,ease:'sine.inOut'},5.6);
+tl.to(S,{lampX:800,lampY:360,duration:3.0,ease:'sine.inOut'},9.0);
+
+/* camera: shot sizes follow the words */
+tl.set(rig,{transformOrigin:'50% 50%',scale:1.16,x:120,y:70},0);
+tl.to(rig,{scale:1.0,x:0,y:0,duration:1.6,ease:'sine.inOut'},1.9);
+tl.to(rig,{scale:1.06,y:-30,duration:1.6,ease:'sine.inOut'},3.5);
+tl.to(rig,{scale:1.0,y:0,duration:1.2,ease:'power2.inOut'},5.0);
+tl.to(rig,{scale:1.08,x:70,y:60,duration:1.6,ease:'sine.inOut'},6.1);
+tl.to(rig,{scale:1.1,x:-140,y:10,duration:1.4,ease:'sine.inOut'},7.6);
+tl.to(rig,{scale:1.0,x:0,y:0,duration:1.0,ease:'power2.inOut'},9.2);
+tl.to(rig,{scale:1.07,y:30,duration:2.8,ease:'sine.inOut'},10.2);
+tl.to({},{duration:.001},DURATION-.001);
+
+/* ===== per-frame render: pure function of t ===== */
+const curL=$('#curL'),curR=$('#curR'),spot=$('#spot'),lamp=$('#lamp'),turb=$('#turb');
+const dc=$('#dust'),dx=dc.getContext('2d');
+const DUST=Array.from({length:110},()=>({x:rnd()*1920,y:rnd()*1080,v:18+rnd()*34,r:1+rnd()*2.4,ph:rnd()*6.28}));
+const folds=[...document.querySelectorAll('.cur .folds')];
+function render(t){
+  // curtain halves gather to the sides; folds ripple
+  const c=S.cur;
+  curL.style.transform=`translateX(${-c*1080}px) scaleX(${1-c*.55})`;
+  curR.style.transform=`translateX(${c*1080}px) scaleX(${1-c*.55})`;
+  const rip=Math.sin(t*.45)*10+Math.sin(t*1.1)*3;
+  folds.forEach((f,i)=>f.style.transform=`translateX(${i?-rip:rip}px)`);
+  // spotlight
+  spot.style.left=(S.spotX+Math.sin(t*.7)*18)+'px';spot.style.top=(S.spotY+Math.cos(t*.5)*12)+'px';
+  spot.style.opacity=S.spotO*(.92+.08*Math.sin(t*2.3));
+  // dust rising inside the spot
+  dx.clearRect(0,0,1920,1080);
+  if(S.dust>.01){for(const d of DUST){const y=((d.y-t*d.v)%1080+1080)%1080,x=d.x+Math.sin(t*.6+d.ph)*14;
+    const dd=Math.hypot((x-S.spotX)/700,(y-S.spotY)/520);const a=Math.max(0,1-dd)*S.dust*.5;
+    if(a<.01)continue;dx.fillStyle=`rgba(255,214,150,${a.toFixed(3)})`;dx.beginPath();dx.arc(x,y,d.r,0,6.283);dx.fill();}}
+  // oil lamp flicker
+  const fl=.86+.07*Math.sin(t*7.3)+.04*Math.sin(t*13.7+1)+.03*Math.sin(t*3.1);
+  lamp.style.left=S.lampX+'px';lamp.style.top=S.lampY+'px';lamp.style.opacity=fl;
+  // marionette sway + cast shadows
+  for(const p of PUPS){const u=t-p.land;
+    let a=Math.sin(t*1.25+p.ph)*.7;
+    if(u>0)a+=p.dir*p.amp*Math.exp(-1.5*u)*Math.sin(5.2*u);
+    p.sw.style.transform=`rotate(${a.toFixed(3)}deg)`;
+    if(p.ink){const sx=((p.x-S.lampX)*.045).toFixed(1);
+      p.w.style.textShadow=`${sx}px 20px 9px rgba(70,30,10,${(.26*fl).toFixed(3)})`;}}
+  turb.setAttribute('seed',String(Math.floor(t*24)%97+1));
+}
+
+/* ===== glue ===== */
+const stage=$('#stage');
+const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;};
+addEventListener('resize',fit);fit();
+const vo=$('#vo'),clock=$('#clock'),scrub=$('#scrub');
+let seeking=CLEAN;
+(function frame(){if(!seeking){const t=tl.time();render(t);clock.textContent=t.toFixed(2)+'s';scrub.value=String(t/DURATION*1000);}
+  requestAnimationFrame(frame);})();
+function seek(t){seeking=true;tl.pause();try{vo.pause();}catch(e){}tl.time(t,false);render(t);}
+window.seek=seek;window.__duration=DURATION;
+function start(){tl.play(0);vo.currentTime=0;vo.play().catch(()=>{tl.pause(0);
+  addEventListener('pointerdown',()=>{tl.play(0);vo.currentTime=0;vo.play().catch(()=>{});},{once:true});});}
+tl.eventCallback('onComplete',()=>{if(!seeking)start();});
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(tl.paused()){tl.play();vo.currentTime=tl.time();vo.play().catch(()=>{});}else{tl.pause();vo.pause();}}
+  if(/^[rR]$/.test(e.key)){seeking=false;start();}});
+if(Q.has('debug'))$('#ui').classList.add('on');
+scrub.addEventListener('input',()=>{tl.pause();vo.pause();tl.time(scrub.value/1000*DURATION);});
+$('#btn-play').onclick=()=>{if(tl.paused()){tl.play();vo.currentTime=tl.time();vo.play().catch(()=>{});}else{tl.pause();vo.pause();}};
+document.fonts.ready.then(()=>{tl.time(0);render(0);window.__ready=true;if(!CLEAN)start();});
+</script>
+</body>
+</html>

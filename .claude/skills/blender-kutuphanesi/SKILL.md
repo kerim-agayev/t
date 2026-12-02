@@ -10,3 +10,5 @@ Kütüphane: `~/.claude/blender-skills/` (kaynak: https://github.com/arjun988/bl
 3. Skill'ler Blender MCP ve oyun varlığı hattı varsayar. Bu depoda MCP kurulu değil: `blender/domino.py` gibi `blender -b -P` Python betiği yaz. CLAUDE.md kuralları önceliklidir.
 
 Klasör yoksa (başka bilgisayar): depoyu geçici klasöre klonla, içindeki `.claude/skills/` içeriğini `~/.claude/blender-skills/` altına kopyala.
+
+**Kurs kütüphanesi:** `C:\Users\user\Desktop\my_documents\blender_files\KATALOG.md` (hazır oda, eşya, karakter, ağaç, fizik, malzeme, HDRI, eklenti listesi ve ekleme tarifi). Sıfırdan model yapmadan önce oraya bak; dosyalar yalnız bu bilgisayarda, repoya girmez.

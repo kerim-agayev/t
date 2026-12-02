@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<!-- Built from the Bang Motion skill starter-explainer-sketsa (MIT, Bang Tutorial). Test scene: Plato's cave. -->
+<head>
+<meta charset="utf-8">
+<title>Plato's Cave Sketch</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2E2115;--ink2:#5B4634;--rust:#9A3B22;--gold:#B8862B;--paper:#EFE4CC}
+html,body{margin:0;height:100%;background:#0a0a0a;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:var(--paper);font-family:"EB Garamond",Georgia,serif;color:var(--ink)}
+#world{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+#filters{position:fixed;width:0;height:0;opacity:0;pointer-events:none}
+.w{display:inline-block;white-space:nowrap;margin:0 .1em;opacity:0;will-change:transform,opacity}
+.paper{position:absolute;inset:-1400px;right:-3800px;background:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .25 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");background-size:800px 800px,300px 300px}
+.cut{position:absolute;opacity:0;will-change:transform,filter;mix-blend-mode:multiply}
+.cut svg,.layer svg{display:block;width:100%;height:100%;overflow:visible}
+.layer{position:absolute;mix-blend-mode:multiply}
+.line{position:absolute;font-family:"Playfair Display",serif;font-weight:900;font-size:88px;line-height:1.02;letter-spacing:-.01em;color:var(--ink);opacity:0;white-space:nowrap}
+.line.it{font-family:"EB Garamond",serif;font-style:italic;font-weight:500;font-size:68px;line-height:1.12;white-space:normal;letter-spacing:0}
+.hl{position:relative;display:inline-block;padding:0 .08em}
+.hl i{position:absolute;left:0;right:0;top:.58em;bottom:.02em;background:rgba(184,134,43,.45);transform:scaleX(0);transform-origin:0 50%;z-index:-1}
+.name{position:absolute;font-family:"Cinzel",serif;font-weight:600;font-size:34px;letter-spacing:.16em;color:var(--ink);opacity:0;white-space:nowrap}
+.hand{position:absolute;font-style:italic;font-size:54px;color:var(--rust);opacity:0;white-space:nowrap}
+.ghost{position:absolute;font-family:"Playfair Display",serif;font-weight:900;font-size:150px;line-height:.85;letter-spacing:-.03em;color:rgba(154,59,34,.2);white-space:nowrap;opacity:0}
+.anno{position:absolute;overflow:visible;opacity:0}
+.anno *{fill:none;stroke:var(--rust);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.glow{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(214,128,44,.42) 0%,rgba(214,128,44,.16) 40%,rgba(214,128,44,0) 70%);opacity:0}
+#motes{position:absolute;inset:0;pointer-events:none}
+#motes b{position:absolute;border-radius:50%;background:rgba(92,62,30,.32)}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 62% at 50% 50%,transparent 55%,rgba(60,40,20,.3) 100%)}
+#dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50}
+#dbg input{width:360px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
+</style>
+</head>
+<body>
+<svg id="filters"><defs>
+  <pattern id="h45" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#2E2115" stroke-width="1.7"/></pattern>
+  <pattern id="h45b" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><line x1="0" y1="0" x2="0" y2="5" stroke="#2E2115" stroke-width="1.5"/></pattern>
+  <pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V6M0 0H6" stroke="#2E2115" stroke-width="1.4"/></pattern>
+  <pattern id="hh" width="9" height="9" patternUnits="userSpaceOnUse"><line x1="0" y1="4" x2="9" y2="4" stroke="#5B4634" stroke-width="1.2"/></pattern>
+  <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+  <!-- puppet shapes (fill/stroke inherited from <use>) -->
+  <symbol id="amph" overflow="visible"><path d="M-9 0H9L13-10C32-26 33-56 15-70L11-82L17-87H-17L-11-82L-15-70C-33-56-32-26-13-10Z"/><path d="M15-70C33-74 34-52 24-46L21-49C28-54 27-66 14-64Z"/><path d="M-15-70C-33-74-34-52-24-46L-21-49C-28-54-27-66-14-64Z"/></symbol>
+  <symbol id="fig" overflow="visible"><circle cx="0" cy="-84" r="11"/><path d="M-15-71H15L11-34L20 0H9L0-24L-9 0H-20L-11-34Z"/><path d="M-15-70L-34-42L-29-39L-11-58Z"/><path d="M15-70L32-96L36-92L11-58Z"/></symbol>
+  <symbol id="bird" overflow="visible"><path d="M-44-46C-26-70-10-64 0-48C10-64 26-70 44-46C24-54 10-50 4-40L18-34H-2L-8-30L-4-42C-10-50-24-54-44-46Z"/></symbol>
+  <symbol id="carrier" overflow="visible"><circle cx="0" cy="-150" r="21"/><path d="M-30 0C-36-60-30-110-8-122H10C30-112 36-60 30 0Z"/><path d="M12-118L26-150L30-148L20-112Z"/></symbol>
+  <symbol id="prisoner" overflow="visible">
+    <path d="M-34 0C-46-44-38-92-6-106C18-112 34-96 30-66L66-56C86-50 98-34 96-10L98 0Z" fill="url(#h45)" stroke="#2E2115" stroke-width="3"/>
+    <path d="M78-40L106-4L94 0" fill="none" stroke="#2E2115" stroke-width="3"/>
+    <circle cx="12" cy="-128" r="23" fill="url(#hx)" stroke="#2E2115" stroke-width="3"/>
+    <path d="M-10-138C0-156 24-156 34-140" fill="none" stroke="#2E2115" stroke-width="3"/>
+    <path d="M-8-104C4-98 20-98 30-106" fill="none" stroke="#9A3B22" stroke-width="5"/>
+    <path d="M30-62L58-76L76-70" fill="none" stroke="#2E2115" stroke-width="3"/>
+  </symbol>
+</defs></svg>
+<div id="stage">
+  <div id="world">
+    <div class="paper"></div>
+
+    <!-- ===== SCENE 1: Plato, shadow and reality (world 0..1920) ===== -->
+    <div class="ghost" id="ghost" style="left:700px;top:70px">24 centuries ago</div>
+
+    <div class="cut" id="bust" style="left:130px;top:110px;width:500px;height:660px">
+      <svg viewBox="0 0 500 660"><g filter="url(#ink)">
+        <ellipse cx="250" cy="290" rx="212" ry="262" fill="url(#hh)" stroke="#2E2115" stroke-width="5"/>
+        <ellipse cx="250" cy="290" rx="196" ry="246" fill="none" stroke="#2E2115" stroke-width="2"/>
+        <!-- toga / shoulders -->
+        <path d="M120 520C130 450 175 420 222 410L300 408C352 420 388 460 392 520C360 540 140 540 120 520Z" fill="#EFE4CC" stroke="#2E2115" stroke-width="4"/>
+        <path d="M120 520C130 450 175 420 222 410L240 430C200 452 170 490 160 532Z" fill="url(#h45)" stroke="none"/>
+        <path d="M232 414C262 452 300 474 360 482M250 412C280 440 320 452 372 458M214 436C226 480 222 510 212 534" fill="none" stroke="#2E2115" stroke-width="3"/>
+        <!-- neck -->
+        <path d="M222 340L218 414H296L286 352Z" fill="#EFE4CC" stroke="#2E2115" stroke-width="4"/>
+        <path d="M222 350L220 412H246L242 356Z" fill="url(#h45b)"/>
+        <!-- head profile facing right -->
+        <path d="M176 184C184 134 236 104 290 112C330 118 350 150 346 186L344 204C350 214 360 236 368 254C372 262 364 266 352 266L350 278C354 284 352 292 346 294L348 304C350 322 340 330 326 332L318 336C300 342 280 340 268 336L240 344C214 340 190 316 182 286C170 252 170 214 176 184Z" fill="#F3EAD6" stroke="#2E2115" stroke-width="4"/>
+        <path d="M176 184C170 214 170 252 182 286C190 316 214 340 240 344L250 300C230 280 220 240 226 200Z" fill="url(#h45)" opacity=".85"/>
+        <!-- hair + fillet band -->
+        <path d="M180 182C196 150 236 128 292 128M190 168C204 150 220 142 244 136M182 200C196 186 214 176 236 170" fill="none" stroke="#2E2115" stroke-width="3"/>
+        <path d="M178 196C230 170 290 158 340 168" fill="none" stroke="#9A3B22" stroke-width="7"/>
+        <!-- eye, brow, ear -->
+        <path d="M306 208C314 200 326 200 334 206" fill="none" stroke="#2E2115" stroke-width="4"/>
+        <path d="M312 220C318 214 326 214 330 220C324 224 318 224 312 220Z" fill="#2E2115"/>
+        <path d="M232 214C218 214 214 238 222 252C228 262 240 258 240 248" fill="none" stroke="#2E2115" stroke-width="3.5"/>
+        <!-- beard curls -->
+        <path d="M268 336C262 362 270 392 300 404C326 410 346 390 340 360C338 346 332 336 326 332" fill="url(#hx)" stroke="#2E2115" stroke-width="3.5"/>
+        <path d="M248 300C244 330 252 352 268 336M282 300C290 312 300 314 310 306M300 350C306 362 318 364 324 356M282 372C290 386 304 388 312 380M300 392C310 402 324 400 330 390" fill="none" stroke="#2E2115" stroke-width="3"/>
+        <path d="M344 300C330 298 318 296 304 300" fill="none" stroke="#2E2115" stroke-width="3"/>
+        <!-- plinth -->
+        <path d="M150 560H350L366 600H134Z" fill="#EFE4CC" stroke="#2E2115" stroke-width="4"/>
+        <rect x="120" y="600" width="260" height="52" fill="url(#h45)" stroke="#2E2115" stroke-width="4"/>
+      </g>
+      <text id="plato" x="250" y="590" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="34" letter-spacing="8" fill="#2E2115" opacity="0">PLATO</text>
+      </svg>
+    </div>
+
+    <!-- lamp, vase and the vase's shadow on a wall -->
+    <div class="cut" id="demo" style="left:760px;top:250px;width:1080px;height:520px">
+      <svg viewBox="0 0 1080 520">
+        <g filter="url(#ink)">
+          <!-- wall plane -->
+          <path d="M560 10L1060 0L1070 500L566 510Z" fill="none" stroke="#2E2115" stroke-width="4"/>
+          <path d="M566 510L1070 500L1076 512L560 520Z" fill="url(#h45)"/>
+          <!-- table line -->
+          <path d="M0 470H540" stroke="#2E2115" stroke-width="4"/>
+          <path d="M0 470H540V492H0Z" fill="url(#hh)"/>
+          <!-- oil lamp -->
+          <path d="M60 470C50 440 70 420 120 420C160 420 186 432 196 444L222 444C230 446 230 456 222 458L190 462C180 470 150 472 120 472Z" fill="url(#hx)" stroke="#2E2115" stroke-width="4"/>
+          <ellipse cx="118" cy="428" rx="16" ry="5" fill="#2E2115"/><path d="M66 462L56 474H186L176 462" fill="none" stroke="#2E2115" stroke-width="4"/>
+          <!-- pedestal + vase figurine -->
+          <path d="M300 470L310 440H390L400 470Z" fill="url(#h45b)" stroke="#2E2115" stroke-width="4"/>
+          <use href="#amph" transform="translate(350 440) scale(1.25)" fill="url(#h45)" stroke="#2E2115" stroke-width="3"/>
+        </g>
+        <!-- dotted light rays -->
+        <path id="rays" d="M226 432L830 160M226 432L840 470" fill="none" stroke="#9A3B22" stroke-width="3" stroke-dasharray="4 12" opacity="0"/>
+        <!-- flame (flickers) -->
+        <g id="lampFlame" transform="translate(226 440)"><path d="M0 0C-12-8-14-26 0-46C14-26 12-8 0 0Z" fill="#C8782E" stroke="#2E2115" stroke-width="2.5"/></g>
+        <!-- shadow on wall -->
+        <g id="dShadow" opacity="0"><use href="#amph" transform="translate(830 470) scale(3.6)" fill="#2a1d12" filter="url(#soft)"/></g>
+      </svg>
+    </div>
+    <div class="glow" id="lampGlow" style="left:686px;top:390px;width:600px;height:600px"></div>
+
+    <div class="line" id="line1" style="left:150px;top:800px">people mistake <span class="hl"><i></i>shadows</span> for reality</div>
+
+    <!-- ===== SCENE 2: the cave (world 2400..4320) ===== -->
+    <div class="glow" id="fireGlow" style="left:2190px;top:120px;width:1000px;height:1000px"></div>
+    <div class="layer" id="arch" style="left:2400px;top:0;width:1920px;height:1080px">
+      <svg viewBox="0 0 1920 1080"><g filter="url(#ink)">
+        <path class="drawp" pathLength="1" d="M70 900C58 720 76 520 160 420C280 270 540 222 900 220C1300 216 1630 254 1770 364C1850 444 1866 660 1860 900" fill="none" stroke="url(#hx)" stroke-width="60"/>
+        <path class="drawp" pathLength="1" d="M112 900C100 720 120 540 200 450C320 310 560 262 900 260C1290 258 1590 292 1730 392C1810 464 1822 660 1818 900" fill="none" stroke="#2E2115" stroke-width="5"/>
+        <path class="drawp" pathLength="1" d="M60 900H1880" fill="none" stroke="#2E2115" stroke-width="5"/>
+        <path class="drawp" pathLength="1" d="M200 880C400 872 700 884 900 876M1000 882C1200 874 1500 886 1700 878" fill="none" stroke="#5B4634" stroke-width="2.5"/>
+      </g></svg>
+    </div>
+    <div class="layer" id="ground" style="left:2460px;top:900px;width:1800px;height:60px;opacity:0"><svg viewBox="0 0 1800 60"><rect width="1800" height="60" fill="url(#h45b)" filter="url(#ink)"/></svg></div>
+
+    <div class="cut" id="fire" style="left:2580px;top:470px;width:240px;height:240px">
+      <svg viewBox="0 0 240 240"><g filter="url(#ink)">
+        <path d="M40 222L200 196M44 196L196 224" stroke="#2E2115" stroke-width="16" stroke-linecap="round"/>
+        <path d="M40 222L200 196M44 196L196 224" stroke="url(#h45)" stroke-width="10" stroke-linecap="round"/>
+        <g id="flA" transform="translate(120 206)"><path d="M0 0C-44-10-56-70-6-150C4-110 30-96 36-70C44-40 30-6 0 0Z" fill="url(#h45b)" stroke="#2E2115" stroke-width="4"/></g>
+        <g id="flB" transform="translate(96 208)"><path d="M0 0C-26-8-30-46 -4-90C8-62 22-48 20-28C18-10 10-2 0 0Z" fill="#D7893B" stroke="#2E2115" stroke-width="3"/></g>
+        <g id="flC" transform="translate(146 208)"><path d="M0 0C-20-6-24-40 2-80C10-56 24-42 20-24C16-8 8-2 0 0Z" fill="#C46A2C" stroke="#2E2115" stroke-width="3"/></g>
+      </g></svg>
+    </div>
+
+    <!-- low wall with carriers walking behind it (carriers clipped to the wall's length) -->
+    <div class="cut" id="wallL" style="left:2780px;top:370px;width:760px;height:400px">
+      <svg viewBox="0 0 760 400">
+        <defs><linearGradient id="wg"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="walkClip" maskUnits="userSpaceOnUse" x="0" y="-100" width="760" height="500"><rect x="40" y="-100" width="670" height="400" fill="url(#wg)"/></mask></defs>
+        <g mask="url(#walkClip)" filter="url(#ink)">
+          <g id="car0"><use href="#carrier" fill="url(#hx)" stroke="#2E2115" stroke-width="3" transform="translate(0 300)"/><line x1="28" y1="150" x2="28" y2="100" stroke="#2E2115" stroke-width="5"/><use href="#amph" transform="translate(28 104)" fill="url(#h45)" stroke="#2E2115" stroke-width="3"/></g>
+          <g id="car1"><use href="#carrier" fill="url(#hx)" stroke="#2E2115" stroke-width="3" transform="translate(0 300)"/><line x1="28" y1="150" x2="28" y2="100" stroke="#2E2115" stroke-width="5"/><use href="#fig" transform="translate(28 104)" fill="url(#h45)" stroke="#2E2115" stroke-width="3"/></g>
+          <g id="car2"><use href="#carrier" fill="url(#hx)" stroke="#2E2115" stroke-width="3" transform="translate(0 300)"/><line x1="28" y1="150" x2="28" y2="100" stroke="#2E2115" stroke-width="5"/><use href="#bird" transform="translate(28 104)" fill="url(#h45)" stroke="#2E2115" stroke-width="3"/></g>
+        </g>
+        <g filter="url(#ink)">
+          <rect x="40" y="290" width="670" height="80" fill="#EFE4CC" stroke="#2E2115" stroke-width="5"/>
+          <path d="M40 316H710M40 344H710M120 290V316M260 290V316M400 290V316M540 290V316M660 290V316M190 316V344M330 316V344M470 316V344M610 316V344M120 344V370M260 344V370M400 344V370M540 344V370M660 344V370" stroke="#2E2115" stroke-width="3"/>
+          <rect x="40" y="344" width="670" height="26" fill="url(#h45)"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- shadows on the cave wall (mirror the puppets) -->
+    <div class="cut" id="shadows" style="left:3640px;top:330px;width:560px;height:460px">
+      <svg viewBox="0 0 560 460">
+        <defs><mask id="wallClip" maskUnits="userSpaceOnUse" x="-50" y="-50" width="660" height="560"><rect x="0" y="-50" width="440" height="560" fill="url(#wg)"/></mask></defs>
+        <g mask="url(#wallClip)" filter="url(#soft)" id="shWrap">
+          <use id="sh0" href="#amph" fill="#2a1d12"/>
+          <use id="sh1" href="#fig" fill="#2a1d12"/>
+          <use id="sh2" href="#bird" fill="#2a1d12"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="cut" id="pris" style="left:3220px;top:640px;width:520px;height:290px">
+      <svg viewBox="0 0 520 290"><g filter="url(#ink)">
+        <use href="#prisoner" transform="translate(70 250) scale(.95)"/>
+        <use href="#prisoner" transform="translate(230 262)"/>
+        <use href="#prisoner" transform="translate(390 252) scale(.92)"/>
+        <!-- chain along the ground -->
+        <path d="M20 262C120 272 300 276 500 266" fill="none" stroke="#2E2115" stroke-width="3" stroke-dasharray="14 6"/>
+        <path d="M14 230V272M8 232H20" stroke="#2E2115" stroke-width="6"/>
+      </g></svg>
+    </div>
+
+    <!-- hand notes -->
+    <div class="hand" id="hPris" style="left:3790px;top:790px">prisoners</div>
+    <svg class="anno" id="aPris" style="transform:scaleX(-1);left:3680px;top:752px;width:120px;height:80px" viewBox="0 0 120 80"><path d="M6 60C40 64 70 50 100 24M100 24L82 26M100 24L98 42"/></svg>
+    <div class="hand" id="hSh" style="left:3800px;top:650px">shadows</div>
+    <svg class="anno" id="aSh" style="left:4000px;top:590px;width:120px;height:90px" viewBox="0 0 120 90"><path d="M8 80C40 70 70 50 92 14M92 14L76 22M92 14L96 32"/></svg>
+    <div class="hand" id="hWall" style="left:2830px;top:752px">a low wall</div>
+    <svg class="anno" id="aWall" style="left:3090px;top:694px;width:120px;height:90px" viewBox="0 0 120 90"><path d="M6 70C36 70 64 56 86 28M86 28L70 32M86 28L88 46"/></svg>
+
+    <div class="line it" id="quote" style="left:2560px;top:34px;width:1180px">&ldquo;like the screen which <span class="hl"><i></i>marionette players</span> have in front of them&rdquo;</div>
+    <div class="name" id="src" style="left:3780px;top:150px">PLATO, REPUBLIC VII</div>
+  </div>
+  <div id="motes"></div>
+  <div class="vig"></div>
+  <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+</div>
+<audio id="vo" src="vo.wav" preload="auto"></audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1920,H=1080,DUR=17.39;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+/* directional motion blur */
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);tl.set(targets,{filter:'none'},at+dur);}
+const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
+
+/* split lines into words */
+$$('.line').forEach(el=>{const out=[];el.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);});}
+  else{const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);}});el.textContent='';out.forEach(s=>el.appendChild(s));});
+
+const tl=gsap.timeline({paused:true});const rig=$('#world');
+const words=el=>$$('.w',el);
+const say=(sel,at,{dur=.55,st=.08}={})=>{const el=$(sel),ws=words(el);tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,yPercent:60,scaleY:1.25},{opacity:1,yPercent:0,scaleY:1,duration:dur,ease:'power4.out',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,22,0,dur+st*ws.length,VERT);
+  $$('.hl i',el).forEach((h,i)=>tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.45,ease:'power3.out',immediateRender:false},at+st*ws.length+.15+i*.2));};
+const unsay=(sel,at,{dur=.3}={})=>{const el=$(sel),ws=words(el);tl.to(ws,{opacity:0,yPercent:-50,duration:dur,ease:'power2.in',stagger:.02},at);
+  blurTween(tl,el,at,0,30,dur+.1,{ease:'power2.in',...VERT});tl.set(el,{opacity:0},at+dur+.15);};
+/* assets fly in and keep floating (finite repeats so the timeline ends) */
+const fly=(sel,at,{from={x:0,y:120,rotate:0,scale:.94},dur=.9,ease='power4.out',amp=24,rot=1.5,per=1.5}={})=>{const el=$(sel);
+  tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,rotate:0,scale:1,duration:dur,ease,immediateRender:false},at);
+  blurTween(tl,el,at,34,0,dur*.7,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+  if(amp){const p=per+((at*7)%1)*.3,n=Math.ceil((DUR-at-dur)/p)+1;tl.to(el,{y:-amp,rotate:rot,scale:1.03,duration:p,ease:'sine.inOut',yoyo:true,repeat:n},at+dur);}};
+/* annotations drawn with a clip reveal */
+const draw=(sel,at,dur=.6)=>{const p=$(sel);tl.set(p,{opacity:1},at);const o={v:0};
+  tl.fromTo(o,{v:0},{v:1,duration:dur,ease:'power2.inOut',immediateRender:false,onUpdate(){p.style.clipPath=`inset(-300px ${(1-o.v)*100}% -300px -300px)`;}},at);};
+const label=(sel,at)=>tl.fromTo($(sel),{opacity:0,y:14},{opacity:1,y:0,duration:.45,ease:'power3.out',immediateRender:false},at);
+
+/* camera rig */
+const C={x:960,y:540,z:1};
+function applyCam(){rig.style.transform=`translate(${960-C.x*C.z}px,${540-C.y*C.z}px) scale(${C.z})`;}
+const look=(at,x,y,z,dur=1.6,ease='sine.inOut')=>tl.to(C,{x,y,z,duration:dur,ease,onUpdate:applyCam},at);
+const home=(at,x=960,y=540,dur=1.1)=>look(at,x,y,1,dur,'power2.inOut');
+
+/* ---------- deterministic "life": fire, lamp, carriers, shadows, dust (pure function of t) ---------- */
+const motes=$('#motes'),M=[];
+for(let i=0;i<26;i++){const b=document.createElement('b');const s=3+((i*37)%5);b.style.width=b.style.height=s+'px';motes.appendChild(b);
+  M.push({b,x0:(i*263)%1920,y0:(i*419)%1080,sp:14+((i*13)%20),ph:i*1.7});}
+const fl=[ $('#flA'),$('#flB'),$('#flC') ],lampF=$('#lampFlame');
+const cars=[0,1,2].map(i=>$('#car'+i)),shs=[0,1,2].map(i=>$('#sh'+i));
+function life(t){
+  const f1=Math.sin(t*13.1)*.5+Math.sin(t*7.3+1)*.35+Math.sin(t*23.7)*.15;
+  const f2=Math.sin(t*11.3+2)*.5+Math.sin(t*5.9)*.3+Math.sin(t*19.1+.5)*.2;
+  fl[0].setAttribute('transform',`translate(120 206) scale(${1+f1*.07} ${1+f2*.12}) skewX(${f1*6})`);
+  fl[1].setAttribute('transform',`translate(96 208) scale(${1+f2*.08} ${1+f1*.16}) skewX(${-f2*7})`);
+  fl[2].setAttribute('transform',`translate(146 208) scale(1 ${1+f2*.18}) skewX(${f1*8})`);
+  lampF.setAttribute('transform',`translate(226 440) scale(${1+f2*.06} ${1+f1*.14}) skewX(${f2*6})`);
+  // carriers walk left -> right behind the wall; distance is a pure function of t
+  for(let i=0;i<3;i++){const x=((i*290+62*t)%870)-60;const bob=Math.abs(Math.sin((t*62+i*290)/40))*6;
+    cars[i].setAttribute('transform',`translate(${x.toFixed(1)} ${(-bob).toFixed(1)})`);
+    // shadow on cave wall: mapped from wall span (50..700) to wall shadow span, enlarged, flickering
+    const sx=20+(x-50)/650*400, sc=2.1+f1*.04;
+    shs[i].setAttribute('transform',`translate(${sx.toFixed(1)} ${(300-bob*1.6).toFixed(1)}) scale(${sc.toFixed(3)})`);}
+  $('#shWrap').setAttribute('opacity',(.82+f2*.08).toFixed(3));
+  for(const m of M){const y=((m.y0-m.sp*t)%1080+1080)%1080;const x=m.x0+Math.sin(t*.6+m.ph)*30;m.b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;}
+}
+const LIFE={t:0};tl.to(LIFE,{t:DUR,duration:DUR,ease:'none',onUpdate(){life(LIFE.t);}},0);
+tl.to('#lampGlow',{opacity:.9,duration:.6},3.0);
+tl.to('#fireGlow',{opacity:1,duration:.8},7.2);
+tl.to(['#lampGlow','#fireGlow'],{scale:1.06,duration:.23,ease:'sine.inOut',yoyo:true,repeat:Math.ceil(DUR/.23)},0);
+
+/* ================= SCENE 1 (0 - 7.3) ================= */
+tl.set(C,{x:380,y:430,z:1.62,onUpdate:applyCam},0);
+look(0,390,440,1.72,2.5,'sine.out');                          // slow push on the bust
+fly('#bust',.05,{from:{x:0,y:140,rotate:-3,scale:.92},amp:20});
+tl.fromTo('#ghost',{opacity:0,x:-60},{opacity:1,x:0,duration:1.4,ease:'power2.out',immediateRender:false},.44);
+tl.fromTo('#plato',{opacity:0,letterSpacing:30},{opacity:1,letterSpacing:8,duration:.8,ease:'power3.out',immediateRender:false},2.45);
+look(2.55,1290,500,1.42,1.4);                                 // glide to lamp + vase + shadow
+fly('#demo',2.6,{from:{x:420,y:0,rotate:-4,scale:.92},amp:14,rot:.6,per:1.7});
+tl.fromTo('#rays',{opacity:0},{opacity:1,duration:.5,immediateRender:false},3.3);
+tl.fromTo('#dShadow',{opacity:0,scale:.6,transformOrigin:'830px 470px'},{opacity:.9,scale:1,duration:1.1,ease:'power3.out',immediateRender:false},3.4);
+home(3.95,960,540,1.0);                                       // zoom out ends 4.95, then text
+say('#line1',5.0,{st:.12});
+/* push-through into the shadow, cut into the cave */
+unsay('#line1',6.25);
+tl.to(C,{x:1590,y:600,z:2.7,duration:.9,ease:'power2.in',onUpdate:applyCam},6.4);
+
+/* ================= SCENE 2 (7.3 - 17.39), world origin x 2400 ================= */
+tl.set(C,{x:3480,y:770,z:2.3,onUpdate:applyCam},7.3);
+look(7.3,3470,790,1.52,1.3,'power3.out');                     // land on the prisoners
+fly('#pris',7.22,{from:{x:0,y:90,rotate:0,scale:.96},amp:6,rot:.3,per:1.8});
+fly('#fire',7.25,{from:{x:0,y:60,rotate:0,scale:.9},amp:5,rot:.4});
+{const ps=$$('#arch .drawp');tl.fromTo(ps,{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:1.6,ease:'power2.inOut',stagger:.15,immediateRender:false},7.25);tl.set('#arch',{opacity:1},0);}
+tl.fromTo('#ground',{opacity:0},{opacity:1,duration:.8,immediateRender:false},7.6);
+label('#hPris',7.95);draw('#aPris',8.15);
+look(9.4,3920,590,1.42,1.3);                                  // "watching shadows"
+fly('#shadows',9.55,{from:{x:-200,y:0,rotate:0,scale:.9},dur:1.1,amp:0});
+label('#hSh',10.2);draw('#aSh',10.4);
+look(10.85,3170,540,1.36,1.2);                                // "cast from behind a low wall"
+fly('#wallL',10.9,{from:{x:0,y:160,rotate:2,scale:.92},amp:5,rot:.2,per:1.9});
+label('#hWall',11.75);draw('#aWall',11.95);
+home(12.15,3360,540,0.95);                                    // zoom out ends 13.1, then the quote
+say('#quote',13.15,{st:.28,dur:.6});
+label('#src',15.95);
+look(13.1,3360,560,1.05,DUR-13.1,'sine.inOut');              // slow push while the quote lands
+tl.to({},{duration:.01},DUR-.01);
+
+/* ---------- control: autoplay + loop; ?debug=1 panel; ?clean=1 for export ---------- */
+const q=new URLSearchParams(location.search),vo=$('#vo'),hasVO=!!vo.getAttribute('src');let audioOn=false;
+function start(){tl.play(0);if(hasVO){vo.currentTime=0;vo.play().then(()=>audioOn=true).catch(()=>{});}}
+tl.eventCallback('onComplete',()=>start());
+gsap.ticker.add(()=>{if(!audioOn||tl.paused())return;if(Math.abs(vo.currentTime-tl.time())>.12)vo.currentTime=tl.time();});
+function seekTo(t){tl.pause();tl.seek(t,false);life(Math.min(t,DUR));applyCam();}
+window.seek=seekTo;window.__duration=DUR;
+window.OPENER={W,H,DURATION:DUR,tl,ready:false,seek:seekTo,play:start};
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
+if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});$('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();}
+document.fonts.ready.then(()=>{seekTo(0);window.OPENER.ready=true;window.__ready=true;if(q.has('clean'))return;
+  if(!hasVO){start();return;}
+  vo.play().then(()=>{audioOn=true;vo.currentTime=0;tl.play(0);}).catch(()=>{const go=()=>{removeEventListener('pointerdown',go);removeEventListener('keydown',go);start();};addEventListener('pointerdown',go);addEventListener('keydown',go);});});
+</script>
+</body>
+</html>

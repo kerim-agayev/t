@@ -217,7 +217,7 @@ Video için MCP kullanılmadı; VRoid MCP kurulmadı. Figma kullanılmaz.
 ## Blender hattı
 ```bash
 cd blender
-B="/c/Program Files/Blender Foundation/Blender 5.1/blender.exe"
+B="/c/Program Files/Blender Foundation/Blender 5.2/blender.exe"   # 5.1 still present for old scenes
 "$B" -b --factory-startup -P domino.py -- kare 2.9 13 29.5   # örnek kareler (kare/)
 "$B" -b --factory-startup -P domino.py -- video              # 900 kare, bu PC'de yaklaşık 9 dk (Eevee)
 ../trigonometri/.venv/Scripts/python son.py                  # ses + yazı + domino.mp4
@@ -240,7 +240,7 @@ SVG + düz JS (`index.html`: oynatıcı, `?render` video modu) + `make_video.py`
 - Bilgileri yayından önce kaynaktan doğrula. ElevenLabs ücretsiz planı ticari kullanım için uygun olmayabilir; edge-tts şartlarını da kontrol et.
 
 ## Ortam (üretimde kullanılan)
-Windows 11, i5-12400F, RTX 3060, Python 3.14, Node 26, ffmpeg 9.1, Edge 158, Blender 5.1, Unity 6. Gerekli olanlar: Python, Node, ffmpeg (PATH'te), Edge, internet (font ve ses). Video araçları için skill/MCP/yapay zekâ görsel modeli kullanılmadı (ses hariç).
+Windows 11, i5-12400F, RTX 3060, Python 3.14, Node 26, ffmpeg 9.1, Edge 158, Blender 5.2.3 LTS (2026-12-02; old 5.1.1 still runs from `Blender 5.1/`), Unity 6. Gerekli olanlar: Python, Node, ffmpeg (PATH'te), Edge, internet (font ve ses). Video araçları için skill/MCP/yapay zekâ görsel modeli kullanılmadı (ses hariç).
 
 ## Araştırılan ama kurulmayan araçlar
 `iart-ai/explainer-video-skills`, `brandonvant/claude-skill-whiteboard-explainer`, `zhuyansen/awesome-claude-video-skills` (dizin), `remotion-dev/skills` (lisansı kontrol et), `rough-stuff/rough`.
@@ -261,6 +261,7 @@ Every new or changed title (topic list, `PAKET.md`, Test & Compare options) is w
 ## Skills: install and use (user, 2026-12-01; all channels)
 When a skill matters for the task, **open it before the work**; if a needed skill is not installed, install it and use it (no need to ask).
 - Relevant ones: `.claude/skills/` (`blender-kutuphanesi`, `hikaye-senaryo`, `still-image-editing`, `cizgi-karakter`), plugin `core-3d-animation:threejs-webgl`; channel 5 third-party list with commits: `kanal_5/KAYNAKLAR.md` (not in git).
+- Installed third-party skills (2026-12-02, MIT, git-ignored, local only; on another PC re-clone at these commits): `bang-motion` (bangtutorial/bang-motion @ c1aa65e: HTML+GSAP motion graphics, 6 explainer styles; tests in `kanal_8/deneme_bang/`), `manim-composer` + `manimce-best-practices` (adithya-s-k/manim_skill @ cef0450), `map-animation` (iart-ai/map-animation-skills @ c8ef846: Vox-style animated maps), `ffmpeg-skill` (kajisho5/ffmpeg-skill @ e710a9a: SKILL.md, scripts, references only; stdlib ffmpeg tools for cuts, loudness, ducking, checks). Second batch 2026-12-02 (MIT, git-ignored; commits in `.gitignore` comments): `shorts` (claude-shorts), `earshot` + `real-sound` (code SFX, licensed real sound), `video-skill` (word-timestamp sync), `narrated-documentary-video`, `map-documentary-maker`, `map-history-video`, `animated-documentary`, `2d-character-rig-animation`, `media-provenance-rights`, `video-pacing-audit`. Openverse: search only, no skill; licence must be confirmed on the source page. Rejected 2026-12-02: PolyForm-Noncommercial or unlicensed repos (anything2explainer, video-talkcraft, oil-subtitle) and ones needing paid APIs.
 - Third-party: review files before use, telemetry off, never commit them (public repo), ask first if it costs money or sends data. Note source, commit and license.
 - Tell the user which skills were used; if one was skipped, say so.
 
@@ -272,6 +273,13 @@ Favour visible, moving 3D in new videos: the user sees videos with 3D getting wa
 
 ## End-screen outro (user, 2026-12-02; all channels, default for every new video)
 After the last narration line, add a calm **10-15 s closing shot** for YouTube end-screen elements: no narration, no new facts, no on-screen text except the channel's own visual; gentle motion (slow camera or ambient, never static), soft fade of any background sound. Keep the centre and right side free of detail so end-screen boxes can sit there. It is not padding and not a next-video teaser. In YouTube Studio, the end screen (1 playlist of the same topic + 1 "best for viewer" video + subscribe) goes on these last seconds; list it in `PAKET.md` "Before publishing". Do not add it to finished videos unless the user asks.
+
+## Shorts (user, 2026-12-02; all channels)
+- Every finished long video gets 2-3 Shorts (30-45 s, one question one answer), starting with channel 1 (`kanal/`) in video order, then the other channels.
+- All Shorts live in the root folder `shorts/<channel folder>/<NNN-name>/` (e.g. `shorts/kanal/001-black-holes/short_1.mp4`), not inside channel folders.
+- **Native vertical re-render** (1080x1920) of the scene code: re-frame camera, text and layout for 9:16; never crop the 16:9 video. Reuse the long video's verified narration audio; new lines only from its verified research.
+- **Burned-in captions are allowed in Shorts** (exception to the channels' "no burned-in subtitles" rule, which still holds for long videos): use whatever raises retention, e.g. large word-by-word captions in the centre third, clear of YouTube's Shorts UI (right edge and bottom). Skill `shorts` (claude-shorts) has caption styles; ignore its crop/face-tracking.
+- No next-video teasers, no AI notes; title scored with `video-basligi`; facts as in the long video.
 
 ## No next-video teasers, no AI notes (user, 2026-11-30; all channels)
 Overrides older notes, including any "bridge to the next video" line in story rules, skills or prompt files.

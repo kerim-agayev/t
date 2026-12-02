@@ -124,3 +124,6 @@ kanal_8/*/taslak_oynat.mp4
 .claude/skills/media-provenance-rights/
 .claude/skills/animated-documentary/
 .claude/skills/video-pacing-audit/
+# shorts: manim build output and caches stay local
+shorts/**/media/videos/
+shorts/**/media/texts/

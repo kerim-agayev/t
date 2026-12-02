@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<!-- Built from the Bang Motion skill starter-explainer-panggung (MIT, https://github.com/bangtutorial/bang-motion) -->
+<head>
+<meta charset="utf-8">
+<title>Bunraku Stage</title>
+<!-- Kartun panggung test: one stage, Bunraku puppet + three puppeteers. Zero captions.
+     Deterministic: every visual is a function of tl.time(); puppeteer arms solved by 2-bone IK after each seek. -->
+<style>
+html,body{margin:0;height:100%;background:#1D303C;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:#F4EFE0}
+#world{position:absolute;inset:0}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world"><svg id="scene" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0"></svg></div></div>
+<audio id="vo" src="vo.wav" preload="auto"></audio>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const W=1920,H=1080,DUR=13.46,NS='http://www.w3.org/2000/svg';
+const C={cream:'#FFF3DC',white:'#FFFDF5',navy:'#345867',deep:'#172E3C',teal:'#237C80',mint:'#8DD3C3',blue:'#5AABB8',gold:'#F4BC52',
+  coral:'#E0714F',rust:'#C86545',ink:'#263746',skin:'#CB895F',skyA:'#BFDDE3',skyB:'#F6EFDD',hill:'#CFE0CC',
+  wood:'#B97A4E',wood2:'#8F5A38',floor:'#D88560',kuro:'#23242C',kuro2:'#1B1C23',hood:'#202128',gauze:'#30313A',night:'#16171D',
+  doll:'#FBF1E4',petal:'#F3B9B0'};
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}addEventListener('resize',fit);fit();
+
+/* ---------- shape helpers ---------- */
+const S=$('#scene');
+function N(tag,a={},p=S){const n=document.createElementNS(NS,tag);for(const k in a)n.setAttribute(k,a[k]);p.appendChild(n);return n;}
+const G=(a={},p=S)=>N('g',a,p),R=(x,y,w,h,f,rx=0,p=S,a={})=>N('rect',{x,y,width:w,height:h,rx,fill:f,...a},p),
+  CI=(cx,cy,r,f,p=S,a={})=>N('circle',{cx,cy,r,fill:f,...a},p),EL=(cx,cy,rx,ry,f,p=S,a={})=>N('ellipse',{cx,cy,rx,ry,fill:f,...a},p),
+  PA=(d,f,p=S,a={})=>N('path',{d,fill:f||'none',...a},p),
+  LN=(d,st,w,p=S,a={})=>N('path',{d,fill:'none',stroke:st,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round',...a},p),
+  sh=(hex,f)=>{const n=parseInt(hex.slice(1),16);const r=Math.round(((n>>16)&255)*f),g=Math.round(((n>>8)&255)*f),b=Math.round((n&255)*f);return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);};
+/* JOINT: manual transform, pivot = local origin (never GSAP transformOrigin on joints) */
+function J(el,tx=0,ty=0){const j={el,tx,ty,x:0,y:0,r:0,sx:1,sy:1,apply(){el.setAttribute('transform',`translate(${j.tx+j.x},${j.ty+j.y}) rotate(${j.r}) scale(${j.sx},${j.sy})`);}};j.apply();return j;}
+const defsS=N('defs',{},S);
+const lin=(id,a,b)=>{const g=N('linearGradient',{id,x1:0,y1:0,x2:0,y2:1},defsS);N('stop',{offset:0,'stop-color':a},g);N('stop',{offset:1,'stop-color':b},g);};
+lin('skyG',C.skyA,C.skyB);
+const rad=N('radialGradient',{id:'spotG'},defsS);N('stop',{offset:0,'stop-color':'#FFE7B0','stop-opacity':.9},rad);N('stop',{offset:1,'stop-color':'#FFE7B0','stop-opacity':0},rad);
+const coneG=N('linearGradient',{id:'coneG',x1:0,y1:0,x2:0,y2:1},defsS);N('stop',{offset:0,'stop-color':'#FFF1C8','stop-opacity':.05},coneG);N('stop',{offset:1,'stop-color':'#FFF1C8','stop-opacity':.32},coneG);
+
+/* ---------- stage with its own camera ---------- */
+const scenes=[];
+function scene(name){const g=G({'data-name':name},S);const sc={name,g,cam:{x:960,y:540,z:1.1,ox:0,oy:0},
+  apply(){const c=sc.cam;g.setAttribute('transform',`translate(${960-(c.x+c.ox)*c.z},${540-(c.y+c.oy)*c.z}) scale(${c.z})`);}};sc.apply();scenes.push(sc);return sc;}
+
+/* ---------- PUPPETEER rig (starter character(), kurogo black + hood, feet at y=0) ---------- */
+function puppeteer(p,x,ground,scale,seed){
+  const shirt=C.kuro,pants=C.kuro2,shoes='#15161B';
+  const sd=EL(x,ground+4,72*scale,16,C.deep,p,{opacity:.13}),place=G({transform:`translate(${x},${ground}) scale(${scale})`},p),rootEl=G({},place),root=J(rootEl),ref={root,place,sd,seed};
+  for(const side of ['R','L']){const sx=side==='L'?-26:26,dk=side==='R'?.86:1;
+    const tEl=G({},rootEl),thigh=J(tEl,sx,-214);R(-30,-10,60,118,sh(pants,dk),24,tEl);
+    const sEl=G({},tEl),shin=J(sEl,0,102);R(-26,-8,52,108,sh(pants,dk),20,sEl);
+    const fEl=G({},sEl),foot=J(fEl,0,96);PA('M -24 -10 L 16 -10 C 24 4 46 4 50 16 L 50 26 L -26 26 Z',sh(shoes,dk),fEl);
+    ref[side+'thigh']=thigh;ref[side+'shin']=shin;ref[side+'foot']=foot;}
+  const tEl=G({},rootEl),torso=J(tEl,0,-214);ref.torso=torso;
+  const arm=(side,front)=>{const s=side==='L'?-1:1,aEl=G({},tEl),a=J(aEl,50*s,-126);R(-19,-16,38,98,front?sh(shirt,1.4):sh(shirt,1.15),17,aEl);
+    const fEl=G({},aEl),f=J(fEl,0,78);R(-16,-12,32,90,front?sh(shirt,1.4):sh(shirt,1.15),15,fEl);const hEl=G({},fEl),h=J(hEl,0,74);EL(0,6,16,20,front?C.skin:sh(C.skin,.88),hEl);
+    ref[side+'arm']=a;ref[side+'fore']=f;ref[side+'hand']=h;};
+  arm('R',false);
+  PA('M -50 -152 C -66 -144 -72 -112 -68 -76 L -60 8 C -28 22 32 22 62 8 L 69 -76 C 73 -112 62 -144 47 -152 Z',shirt,tEl);
+  PA('M 46 -146 C 64 -130 68 -100 64 -62 L 57 8 L 36 12 L 40 -140 Z',sh(shirt,.8),tEl);R(-60,-2,121,22,sh(shirt,.7),9,tEl);
+  arm('L',true);
+  /* hood: no face at all, a slightly lighter gauze panel that sways */
+  const hEl=G({},tEl),head=J(hEl,0,-160);ref.head=head;
+  PA('M -80 -112 C -82 -186 82 -186 80 -112 L 82 -40 C 84 0 96 10 104 24 L -104 24 C -96 10 -84 0 -82 -40 Z',C.hood,hEl);
+  const pEl=G({},hEl),panel=J(pEl,0,-138);ref.panel=panel;
+  PA('M -52 0 L 52 0 L 58 130 C 20 140 -20 140 -58 130 Z',C.gauze,pEl);
+  LN('M -40 22 L 40 22',sh(C.gauze,1.12),3,pEl,{opacity:.6});
+  return ref;}
+
+/* ---------- PUPPET rig (doll, waist at y=0) ---------- */
+function puppet(p,x,y){
+  const place=G({transform:`translate(${x},${y})`},p),rootEl=G({},place),root=J(rootEl),ref={root,place,mark:{}};
+  const mark=(name,par,mx,my)=>{ref.mark[name]=G({transform:`translate(${mx},${my})`},par);};
+  for(const [side,s] of [['A',-1],['B',1]]){const fEl=G({},rootEl),foot=J(fEl,s*14,118);
+    R(-8,0,16,30,C.doll,6,fEl);PA(`M -10 26 L 10 26 C ${s>0?24:10} 28 ${s>0?26:4} 40 ${s>0?16:-4} 42 L -12 42 Z`.replace('-4 42','-12 42'),C.white,fEl);
+    mark('heel'+side,fEl,0,34);ref['foot'+side]=foot;}
+  /* lower kimono on root */
+  const sEl=G({},rootEl),skirt=J(sEl,0,0);ref.skirt=skirt;
+  PA('M -50 -6 L 50 -6 L 70 150 L -70 150 Z',C.coral,sEl);PA('M 6 -6 L 50 -6 L 70 150 L 18 150 Z',sh(C.coral,.88),sEl);
+  R(-71,132,142,18,C.gold,4,sEl);[-44,-16,30,52].forEach((cx,i)=>CI(cx,40+i*22,8,C.cream,sEl,{opacity:.85}));
+  const tEl=G({},rootEl),torso=J(tEl,0,0);ref.torso=torso;
+  PA('M -56 -128 C -62 -100 -58 -40 -50 0 L 50 0 C 58 -40 62 -100 56 -128 Z',C.coral,tEl);
+  PA('M 22 -128 L 56 -128 C 62 -100 58 -40 50 0 L 14 0 Z',sh(C.coral,.88),tEl);
+  PA('M -24 -128 L 0 -70 L 24 -128 L 14 -128 L 0 -92 L -14 -128 Z',C.white,tEl);
+  R(-52,-48,104,34,C.gold,4,tEl);R(-14,-52,28,42,C.teal,6,tEl);
+  mark('back',tEl,0,-96);
+  const head=J(G({},tEl),0,-126);ref.head=head;const hEl=head.el;
+  R(-9,-22,18,26,C.doll,6,hEl);
+  CI(0,-112,20,C.ink,hEl);LN('M -26 -118 L 26 -106',C.gold,4,hEl);
+  EL(0,-60,36,44,C.doll,hEl);
+  PA('M -40 -60 C -46 -112 46 -112 40 -60 C 34 -90 -6 -96 -40 -60 Z',C.ink,hEl);
+  EL(-20,-44,8,5,C.petal,hEl,{opacity:.8});EL(20,-44,8,5,C.petal,hEl,{opacity:.8});
+  const eyes=J(G({},hEl),0,-56);ref.eyes=eyes;CI(-14,0,4.5,C.ink,eyes.el);CI(14,0,4.5,C.ink,eyes.el);
+  LN('M -6 -32 C -2 -29 2 -29 6 -32',C.rust,3,hEl);
+  const arm=(side,s)=>{const aEl=G({},tEl),a=J(aEl,s*54,-116);
+    const fEl=G({},aEl),f=J(fEl,0,58);R(-6,0,12,48,C.doll,6,fEl);CI(0,54,10,C.doll,fEl);mark('hand'+side,fEl,0,54);
+    PA(`M -20 -12 L 20 -12 L ${32*s>0?34:30} 70 L ${s>0?-26:-34} 76 Z`,sh(C.coral,s>0?.92:1),aEl);
+    R(-28,62,58,12,C.gold,4,aEl,{transform:`rotate(${-s*4} 0 68)`});
+    ref['arm'+side]=a;ref['fore'+side]=f;};
+  arm('A',-1);arm('B',1);
+  return ref;}
+
+/* ---------- 2-bone IK: puppeteer hands follow the puppet (deterministic, pure geometry) ---------- */
+let P;
+const wpt=(el)=>{const m=P.g.getCTM().inverse().multiply(el.getCTM());return {x:m.e,y:m.f};};
+const toLocal=(el,p)=>{const m=P.g.getCTM().inverse().multiply(el.getCTM()).inverse();return {x:m.a*p.x+m.c*p.y+m.e,y:m.b*p.x+m.d*p.y+m.f};};
+function ik(ch,side,target,bend,L1=78,L2=80){const arm=ch[side+'arm'],fore=ch[side+'fore'],t=toLocal(ch.torso.el,target);
+  const sx=arm.tx,sy=arm.ty,dx=t.x-sx,dy=t.y-sy,D=Math.min(Math.max(Math.hypot(dx,dy),4),L1+L2-.5),base=Math.atan2(dy,dx);
+  const a=Math.acos(Math.max(-1,Math.min(1,(L1*L1+D*D-L2*L2)/(2*L1*D)))),th1=base+bend*a,ex=sx+L1*Math.cos(th1),ey=sy+L1*Math.sin(th1),th2=Math.atan2(t.y-ey,t.x-ex);
+  arm.r=th1*180/Math.PI-90;fore.r=(th2-th1)*180/Math.PI;arm.apply();fore.apply();}
+
+/* ================= STAGE — Bunraku theatre ================= */
+const gy=860;P=scene('bunraku');const p=P.g;
+const env=G({},p);
+R(-600,-300,3200,1200,'url(#skyG)',0,env);
+const cloud=J(G({},env),1250,190);PA('M -120 0 C -120 -40 -60 -50 -40 -30 C -20 -70 50 -70 70 -34 C 100 -50 150 -30 140 0 Z',C.white,cloud.el,{opacity:.9});
+CI(1560,300,92,'#F1A07E',env);
+PA('M -600 700 L -200 560 L 250 640 L 700 520 L 1150 620 L 1600 500 L 2100 610 L 2500 560 L 2500 900 L -600 900 Z',C.hill,env);
+PA('M -600 760 L 0 680 L 600 730 L 1300 660 L 1900 720 L 2500 680 L 2500 900 L -600 900 Z',sh(C.hill,.9),env);
+/* painted pine on the backdrop; branch clusters breathe */
+R(330,360,40,420,'#8A5A3C',10,env);PA('M 350 520 C 420 470 520 450 600 420',null,env,{stroke:'#8A5A3C','stroke-width':24,'stroke-linecap':'round'});
+PA('M 350 430 C 300 400 230 390 170 380',null,env,{stroke:'#8A5A3C','stroke-width':20,'stroke-linecap':'round'});
+const pines=[[350,300,150],[600,400,120],[180,370,100],[470,250,90]].map(([x,y,w])=>{const b=J(G({},env),x,y);EL(0,0,w,w*.34,C.teal,b.el);EL(-w*.2,-w*.18,w*.6,w*.24,sh(C.teal,1.18),b.el);return b;});
+/* stage floor behind the railing */
+R(-600,770,3200,200,C.floor,0,env);R(-600,770,3200,10,sh(C.floor,.86),0,env);
+/* black curtain (kuromaku) that drops over the backdrop for the "invisible" beat */
+const curtain=J(G({},env),0,-1200);R(-600,-300,3200,1080,C.night,0,curtain.el);for(let i=0;i<34;i++)R(-600+i*96,-300,34,1080,'#1B1C23',0,curtain.el);
+/* top valance with gold rope tassels */
+PA('M -600 -300 L 2500 -300 L 2500 96 '+Array.from({length:32},(_,i)=>`Q ${2500-i*97-48} 140 ${2500-(i+1)*97} 96`).join(' ')+' Z',C.navy,env);
+R(-600,60,3200,12,C.gold,0,env);
+const tassels=[130,560,980,1400,1830].map((x,i)=>{const t=J(G({},env),x,70);LN('M 0 0 L 0 70',C.gold,5,t.el);CI(0,74,11,C.gold,t.el);R(-9,78,18,34,sh(C.gold,.9),4,t.el);return t;});
+/* hanging paper lanterns with flickering glow */
+const lanterns=[[330,90],[770,90],[1190,90],[1640,90]].map(([x,y],i)=>{const l=J(G({},env),x,y);LN('M 0 0 L 0 40',C.ink,3,l.el);
+  R(-20,36,40,10,C.ink,3,l.el);const glow=EL(0,96,58,64,'#FFD68A',l.el,{opacity:.25});EL(0,96,38,50,i%2?C.coral:C.cream,l.el);
+  [80,96,112].forEach(yy=>LN(`M -36 ${yy} Q 0 ${yy+6} 36 ${yy}`,sh(i%2?C.coral:C.cream,.82),3,l.el));R(-20,142,40,10,C.ink,3,l.el);
+  return {l,glow};});
+/* falling paper petals (stage effect) */
+const petals=Array.from({length:12},(_,i)=>EL(140+((i*263)%1700),60,9,5,C.petal,env,{opacity:0}));
+/* dim overlay for the dark beat */
+const dim=R(-600,-300,3200,1300,'#0E0F14',0,p,{opacity:0});
+/* spotlight cone + pool behind the puppet */
+const cone=PA('M 930 -300 L 1040 -300 L 1150 780 L 820 780 Z','url(#coneG)',p,{opacity:0});
+const pool=EL(985,520,230,300,'url(#spotG)',p,{opacity:0});
+const motes=Array.from({length:10},(_,i)=>CI(880+((i*53)%210),700-((i*97)%260),3+(i%3),'#FFF1C8',p,{opacity:0}));
+
+/* actors: main puppeteer behind, feet puppeteer crouched behind, puppet, left puppeteer beside */
+const gMain=G({},p),gFeet=G({},p);
+const main=puppeteer(gMain,880,gy,1.0,0);
+const feet=puppeteer(gFeet,1085,gy,.95,1);
+const pup=puppet(p,985,560);
+const gLeft=G({},p);const left=puppeteer(gLeft,1245,gy,.98,2);
+const rod=LN('M 0 0 L 1 1','#6B4A33',6,p);
+/* crouch pose for the feet puppeteer (front view: knees out, low root) */
+feet.root.y=128;feet.root.apply();
+[['L',1],['R',-1]].forEach(([s,k])=>{feet[s+'thigh'].r=72*k;feet[s+'shin'].r=-136*k;feet[s+'foot'].r=64*k;['thigh','shin','foot'].forEach(n=>feet[s+n].apply());});
+feet.torso.r=-6;feet.torso.apply();
+/* railing (tesuri) hides the puppeteers' feet, like the real stage */
+const rail=G({},p);R(-600,790,3200,400,C.wood2,0,rail);R(-600,780,3200,22,C.wood,6,rail);R(-600,802,3200,8,sh(C.wood2,.85),0,rail);
+const railDim=R(-600,778,3200,420,'#0E0F14',0,p,{opacity:0});
+
+function solve(){
+  {const ha=wpt(pup.mark.handA);ik(main,'L',{x:ha.x+4,y:ha.y+18},1);}
+  ik(main,'R',wpt(pup.mark.back),-1);
+  const hb=wpt(pup.mark.handB),tgt={x:hb.x+84,y:hb.y+34};
+  ik(left,'L',tgt,1);
+  ik(feet,'L',wpt(pup.mark.heelB),-1);
+  ik(feet,'R',wpt(pup.mark.heelA),-1);
+  const lh=wpt(left.Lhand.el),dx=hb.x-lh.x,dy=hb.y-lh.y,d=Math.hypot(dx,dy)||1;
+  rod.setAttribute('d',`M ${hb.x} ${hb.y} L ${lh.x-dx/d*26} ${lh.y-dy/d*26}`);}
+
+/* ---------- animation engine ---------- */
+const tl=gsap.timeline({paused:true});
+const rot=(j,at,v,dur,ease='power2.inOut')=>tl.to(j,{r:v,duration:dur,ease,onUpdate:j.apply},at);
+const sway=(j,at,v,dur)=>tl.fromTo(j,{r:-v},{r:v,duration:dur,ease:'sine.inOut',yoyo:true,repeat:-1,onUpdate:j.apply,immediateRender:false},at);
+const cam=(at,x,y,z,dur=1.6,ease='sine.inOut')=>tl.to(P.cam,{x,y,z,duration:dur,ease,onUpdate:P.apply},at);
+
+/* ambient life (≥10 moving things) */
+pines.forEach((b,i)=>sway(b,i*.3,1.6,2.2+i*.35));
+tl.fromTo(cloud,{x:0},{x:-160,duration:DUR,ease:'none',onUpdate:cloud.apply},0);
+tassels.forEach((t,i)=>sway(t,i*.17,4,1.5+i*.12));
+lanterns.forEach(({l,glow},i)=>{sway(l,i*.25,3,1.9+i*.2);tl.to(glow,{keyframes:{opacity:[.25,.42,.3,.48,.25],easeEach:'none'},duration:1.3+i*.17,repeat:-1,ease:'none'},0);});
+petals.forEach((pe,i)=>{const at=((i*.71)%3.2),dur=4.2+(i%4)*.5;
+  tl.fromTo(pe,{y:0},{y:700,duration:dur,ease:'none',repeat:-1,immediateRender:false},at);
+  tl.fromTo(pe,{x:-26,rotation:-30},{x:26,rotation:40,duration:.9+(i%3)*.2,ease:'sine.inOut',yoyo:true,repeat:-1,immediateRender:false},at);
+  tl.to(pe,{keyframes:{opacity:[0,.95,.95,0],easeEach:'none'},duration:dur,repeat:-1,ease:'none'},at);});
+/* puppeteers idle: torso breath, hood head turns, gauze panel sway */
+[main,feet,left].forEach((c,i)=>{sway(c.torso,i*.4,1.1,1.7+i*.2);sway(c.head,.3+i*.5,2,2.3+i*.3);sway(c.panel,i*.2,2.5,1.4+i*.15);});
+sway(left.Rarm,.5,2,1.9);
+/* puppet idle: breathing, skirt swing, blink */
+sway(pup.torso,0,1.6,1.6);sway(pup.skirt,.2,1.2,1.3);
+tl.fromTo(pup.root,{y:0},{y:-4,duration:.8,ease:'sine.inOut',yoyo:true,repeat:-1,onUpdate:pup.root.apply,immediateRender:false},0);
+tl.to(pup.eyes,{keyframes:[{sy:1,duration:3.1},{sy:.08,duration:.01},{sy:.08,duration:.13},{sy:1,duration:.01}],repeat:-1,ease:'none',onUpdate:pup.eyes.apply},.4);
+
+/* ===== Sentence 1 (0.40–4.97): three puppeteers in full view, right next to the puppet ===== */
+P.cam.x=985;P.cam.y=500;P.cam.z=1.62;P.apply();
+cam(.7,1050,540,1.12,1.9,'power2.inOut');                 // hold -> reveal all three -> hold
+rot(pup.head,1.1,-9,.6);rot(pup.head,2.6,6,.7);
+rot(pup.armA,1.9,62,.8);rot(pup.foreA,1.95,38,.8);          // puppet's right hand rises (main puppeteer follows via IK)
+rot(pup.armB,2.7,-40,.7);rot(pup.foreB,2.75,-30,.7);        // left hand via the rod
+rot(pup.armA,3.9,8,.7);rot(pup.foreA,3.9,6,.7);
+[pup.footA,pup.footB].forEach((f,k)=>tl.fromTo(f,{y:0},{y:-16,duration:.32,ease:'sine.inOut',yoyo:true,repeat:5,onUpdate:f.apply,immediateRender:false},3.1+k*.32));
+cam(3.2,1060,540,1.2,1.6);
+
+/* ===== Sentence 2a (5.27–8.4): most wear black, faces covered ===== */
+cam(5.3,1070,470,1.82,1.3,'power2.inOut');                 // push in to the three hoods
+rot(main.head,5.6,-7,.6);rot(left.head,5.8,6,.6);
+rot(pup.armB,5.6,-10,.6);rot(pup.foreB,5.6,-6,.6);
+cam(6.9,960,440,1.9,1.3);                                  // drift along the hoods toward the lead puppeteer
+rot(pup.head,7.0,-5,.6);
+
+/* ===== Sentence 2b (8.4–12.66): black means invisible ===== */
+cam(8.3,1040,520,1.14,1.3,'power2.inOut');
+tl.to(curtain,{y:1200,duration:1.1,ease:'power2.inOut',onUpdate:curtain.apply},8.8);
+tl.to(dim,{opacity:.55,duration:1,ease:'power1.inOut'},9.2);tl.to(railDim,{opacity:.45,duration:1},9.2);
+tl.to(cone,{opacity:1,duration:.8},9.5);tl.to(pool,{opacity:.55,duration:.8},9.5);
+[gMain,gFeet,gLeft,rod].forEach((g,i)=>tl.to(g,{opacity:.1,duration:1.1,ease:'power2.inOut'},10.0+i*.12));
+motes.forEach((m,i)=>{const at=9.6+(i*.37)%1.6;tl.fromTo(m,{y:0},{y:-220,duration:2.6,ease:'none',repeat:-1,immediateRender:false},at);
+  tl.to(m,{keyframes:{opacity:[0,.8,.8,0],easeEach:'none'},duration:2.6,repeat:-1,ease:'none'},at);});
+/* the puppet now seems to move by itself */
+rot(pup.armA,10.4,70,.8);rot(pup.foreA,10.45,45,.8);rot(pup.armB,10.6,-70,.8);rot(pup.foreB,10.65,-45,.8);
+rot(pup.head,10.5,-10,.7);rot(pup.head,11.4,8,.8);
+tl.to(pup.root,{x:-18,duration:1.2,ease:'sine.inOut',yoyo:true,repeat:1,onUpdate:pup.root.apply},10.5);
+rot(pup.armA,12.2,30,.8);rot(pup.armB,12.2,-30,.8);
+cam(11.5,985,520,1.36,1.9,'sine.inOut');
+tl.to({},{duration:.01},DUR);
+
+/* ---------- controls: autoplay with VO; ?clean=1 holds for export; window.seek for the renderer ---------- */
+const q=new URLSearchParams(location.search),vo=$('#vo');let audioOn=false,live=!q.has('clean');
+function applyAll(){scenes.forEach(s=>s.apply());solve();}
+function start(){if(!live)return;tl.play(0);vo.currentTime=0;vo.play().then(()=>audioOn=true).catch(()=>{});}
+gsap.ticker.add(()=>{if(tl.paused())return;solve();if(tl.time()>=DUR){start();return;}if(audioOn&&Math.abs(vo.currentTime-tl.time())>.12)vo.currentTime=tl.time();});
+window.__duration=DUR;
+window.seek=t=>{live=false;vo.pause();tl.pause(t,false);applyAll();};
+window.OPENER={W,H,DURATION:DUR,tl,seek:window.seek,play:start};
+addEventListener('pointerdown',()=>{if(live&&!audioOn)start();});
+document.fonts.ready.then(()=>{tl.pause(0);applyAll();window.__ready=true;if(live)start();});
+</script>
+</body>
+</html>
