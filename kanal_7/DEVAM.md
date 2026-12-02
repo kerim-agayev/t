@@ -1,50 +1,36 @@
-# Channel 7 handoff (2026-12-01, 22nd handoff): video 3, Hiroshima (topic #21): final rendered, waiting for the user to watch
+# Channel 7 handoff (2026-12-02, 25th handoff): video 4, Iraq 2003 (#46): PRODUCED, user to watch
 
-Language: talk to the user only in Turkish (short, few tokens); all files in English.
+## Produced (2026-12-02)
+User said continue after stills (Approval 1). Audio: ElevenLabs key 2, Daniel, 65 lines; transcription check: only number/spelling format diffs; S5_7 ([softly]) +4 dB. `zaman.json` final, 9:36. Blender sequences (12 rows, 983 frames) rendered with GPU under `video/gpu_guard.ps1` (user asked; max 63 C, no driver event). Final `video.mp4` (1920x1080, 115 MB) and `video_kucuk.mp4` (crf 24, 66 MB, for GitHub). Checks: technical (no black, freezes 2-5.6 s on page rows, -16.5 LUFS), 65 sentence-end frames viewed, interval frames viewed (low res), sync whisper OK (4 format diffs). Fixed row 51 late text, S4 re-rendered. Desktop `videolar/kanal 7` missing on this PC (home PC copies `video_kucuk.mp4` as `04 - iraq 2003.mp4`). User: 3D amount is enough (2026-12-02). Next: user watches/listens (PAKET listen list), publish; commit/push only on request.
 
-## Task (user, 2026-12-01)
-Topic #21 "Hiroshima: How Was the Decision Made?". Blender, **very important** video, **10-15 min**, **spectacular 3D**. Quality bar: hooks, edit effects, visuals and narration must all be excellent.
+## Older notes (step 5)
 
-## Approved
-Outline + script, 15 minutes (`003-hiroshima/SENARYO.md`, 100 sentences). Thumbnail not chosen (A recommended). **Approval 1 not given: no ElevenLabs audio, no video.**
+Language: talk to the user only in Turkish (short, few tokens); all files in English. No parallel agents (user scolded); reviewer agent declined by user.
 
-## Read first
-`kanal_7/CLAUDE.md`, `003-hiroshima/SENARYO.md`, `003-hiroshima/HAKLAR.md`. `ARASTIRMA.md` only as needed. Open skills: `hikaye-senaryo`, `still-image-editing` (`blender-kutuphanesi`, `threejs-webgl` only for new 3D); tell the user which were used.
+## State
+Script approved + own verification pass done (`004-iraq-2003/SCRIPT.md`, 65 lines, about 10.9 min estimated). **Step 5 done this session:**
+- Engine copied from 003 into `004-iraq-2003/video/` (`engine.js` without map/relief, `rows.js` = 65 rows + 3 thumbnail rows 66-68, `render.mjs`, `sheet.py`, `sheetl.py n n n` custom contact sheet). Placeholder `zaman.json` from `fake_zaman.py` (13.7 chars/s; replaced after audio).
+- Robb pages rendered by `prep_pages.py` -> `kaynak/png/pNNN.png` + `video/marks.json` (highlight boxes). **Page images viewed** for p3, 28, 65, 69, 93, 108 (quotes R1, R2, R7, R11, R13 match). R3 is the Commission charter text, now used on row 5.
+- Blender stills (`video/iq_models.py`, CPU, ~8 s each): b1 cut tube, b2c centrifuge housing + rotor, b2r rocket, b3 truck + rail car. Output `video/render/`.
+- Stills: `video/kareler/001..068.jpg` (`node render.mjs [rows]`), thumbnails `kapak_A/B/C.png` (A recommended), `PAKET.md`, `HAKLAR.md` written. Rejected/known flaws: rail car mostly hidden behind the truck in b3 (rows 37, 48); row 29 circle covers only "forged documents" (banner text "transparently forged documents"); models use generic placeholder sizes, labelled simplified.
+- Skills: `hikaye-senaryo` used earlier; `still-image-editing` and `blender-kutuphanesi` NOT opened this session (mentioned to user).
 
-## Done this session
-- All 100 stills in `003-hiroshima/video/kareler/` (`NNN.jpg`, `sayfa_1..5.jpg`; delete leftovers `_s.jpg`, `_074a.jpg` if wanted: user only). All viewed; layout faults fixed. **User approved the stills** ("hepsi okey").
-- Code: `video/engine.js` (desk, cards, document scans with highlight/circle, chalk boards, Three.js relief/flat maps, Blender sequence player, `window.seek(t)`), `video/rows.js` (one function per sentence; animation already built in), `video/index.html`, `video/models.py` (B shots b10 b11 b27 b28 b65 b66 b67 b74, `still` and `seq` modes, CPU only), `video/render.mjs` (stills: `node render.mjs [rows] [--u 0.4]`).
-- `ses_hazirla.py` writes `sahneler.py` and an **estimated** `zaman.json` (15.2 min guess).
-- Gitignored `media/land.geojson` is a copy of Natural Earth land from `002-sputnik/test/`.
+## Next
+1. User approves stills, thumbnails, PAKET (Approval 1). Fix what they ask.
+2. Then: credit query (two keys in `../.env`, query both; voice Daniel `onwK4e9ZLuTAKqWW03F9`), audio (`ses_hazirla.py` from 003 as pattern; DUYGU tags), audio transcription check (`../kanal_5/araclar/`), real `zaman.json`.
+3. Blender sequences (moving 3D, `seq` mode still to write in `iq_models.py`: rotation swing + camera orbit exist in `upd(u,t)`), render 3 in parallel, CPU only, 1-2 h budget. Rows with b1/b2c/b2r/b3 use `window.SEQ` after that.
+4. Draft, final, frame and sync checks, `altyazi.srt`, chapters in `PAKET.md`, copy to Desktop `videolar/kanal 7/04 - iraq 2003.mp4` (ask if the folder is missing).
 
-## Done after stills approval
-- Moving frames checked (u 0.15 / 0.55 for all rows); late card drops and rows 42, 68, 92 fixed.
-- Independent fact check run; findings confirmed in source text and applied to narration and screen (list in `SENARYO.md`, last notes). Changed narration not yet seen by the user.
-- Relief replaced with ETOPO 2022 (CC0, `HAKLAR.md`). Thumbnails `kapak_A/B/C.png` (rows 101-103 in `rows.js`); A redesigned after the user disliked the first one. `PAKET.md` written.
-- Skills used: `hikaye-senaryo`, `still-image-editing`.
+## Rules to keep
+No accusations of lying; the Commission found no instance of analysts changing judgments under pressure and did not review how policymakers used intelligence. Scope excludes the al-Qaeda link, UK dossier, the war. No war or casualty images, no press/agency images. No ElevenLabs audio and no video before Approval 1. 3D early + alternating (channel 7 CLAUDE.md experiment).
 
-## Production (Approval 1 given by user 2026-12-01: "new A is fine, keep the length, start production")
-- `ses_hazirla.py` rewritten (44 emotion tags). Audio done: Daniel, eleven_v4, **key 2** (`ELEVENLABS_API_KEY_2`, 30,836 left before; set `ELEVENLABS_VOICE_ID=onwK4e9ZLuTAKqWW03F9`, `.env` voice differs). Real `zaman.json` / `altyazi.srt`: 15:29.6.
-- Audio check (whisper small.en + medium.en): S3_6, S7_5, S9_1 regenerated; S3_6, S7_5 now correct. **S9_1** still transcribes "a 509th" for "the 509th": user to listen. Names (Spaatz, Bockscar, Tsuyoshi Hasegawa, Tibbets) differ only in spelling or unheard: user to listen.
-- Blender sequences done (699 frames) on **GPU on user request** (2026-12-01): `powershell -File video/gpu_guard.ps1 seq` (Cycles OptiX, 29 min, max 67 C, no driver events). Default stays CPU; GPU only with the user's go-ahead.
-- Draft: root `003-hiroshima/index.html` (generated from `video/index.html` plus `<base href="video/">` and a zoom script) is what `kanal_5/araclar/video.py ../kanal_7/003-hiroshima taslak|final` renders. About 12 frames/s at draft; browser capture uses the GPU.
-
-## Final (2026-12-01)
-- `003-hiroshima/video.mp4` (1920x1080, 30 fps, 15:29, 413 MB, -16.3 LUFS) and `video_kucuk.mp4` (under 100 MB, for GitHub). `altyazi.srt`, chapters in `PAKET.md`.
-- Checked: one frame of all 100 sentences, frames around scene cuts, per-sentence transcription at timeline positions (base.en, 100/100 match; one spelling difference). Not checked: listening, real-time viewing.
-- 3D shots are 960x540 renders upscaled; user was offered a full-resolution GPU re-render (4 scenes: S2, S4, S10, S11), no answer yet.
-
-## Published
-- User uploaded `video.mp4` to the Chalk Orbit channel (channel 1) with `youtube_aciklama.txt`. Custom thumbnail `kapak_A.png` needs account verification (user doing it); check that it is applied.
-
-## Next steps
-1. Compare YouTube Studio numbers when the user shares them (user expects this to be the most watched).
-2. Home PC: copy `003-hiroshima/video_kucuk.mp4` to Desktop `videolar/kanal 7/03 - hiroshima.mp4`.
-
+## Not verified / limits
+Quotes verified from PDF text and (for the six pages above) page images. Not read: SSCI 2004 report (403), the October 2002 NIE, the Duelfer (ISG) report, the IAEA statement (all via the Commission's quotes), the Guardian 2011 article (via NPR), Butler, Chilcot, critics of the Commission. `scratch/robb.pdf` is local only (re-download from the govinfo URL if missing).
 
 ## Channel (pending user)
-- Video 2 pushed `25c8b3f`. Open: `S3_3` (1:46) transcribes "51 with a power supply" vs script "fifty-one were the power supply" (also "polished", "Tyura-Tam"); fix only after the user listens. Home PC: copy `video_kucuk.mp4` to Desktop `videolar/kanal 7/02 - sputnik.mp4`. `PAKET.md` checklist open.
-- Video 1 `001-berlin-wall`: pushed, user to watch. Channel name not chosen.
+- Video 3 `003-hiroshima`: published; custom thumbnail needed phone verification. Home PC: copy `video_kucuk.mp4` to Desktop `videolar/kanal 7/03 - hiroshima.mp4`. Listen-check list in its `PAKET.md`.
+- YouTube stats: `analiz/youtube_stats.py` needs `~/.youtube_stats/client_secret.json`; user said "forget it for now". Alternative: Studio screenshots at 7 days (about 8 Dec).
+- Videos 1 and 2: `youtube_aciklama.txt` files untracked (not mine; leave).
 
 ## Other
-Nothing running.
+Nothing running. Uncommitted: `004-iraq-2003/` (scratch/ and video/render, kareler are local work files; do not commit the PDF), this file. Commit only on request.

@@ -1,0 +1,623 @@
+{
+ "kip": "final",
+ "sure": 575.6,
+ "sahneler": [
+  {
+   "ad": "S1",
+   "bas": 0.0,
+   "son": 70.2
+  },
+  {
+   "ad": "S2",
+   "bas": 70.2,
+   "son": 218.533333
+  },
+  {
+   "ad": "S3",
+   "bas": 218.533333,
+   "son": 294.466667
+  },
+  {
+   "ad": "S4",
+   "bas": 294.466667,
+   "son": 436.933333
+  },
+  {
+   "ad": "S5",
+   "bas": 436.933333,
+   "son": 546.533333
+  },
+  {
+   "ad": "S6",
+   "bas": 546.533333,
+   "son": 575.6
+  }
+ ],
+ "cumleler": [
+  {
+   "id": "S1_0",
+   "sahne": "S1",
+   "i": 0,
+   "bas": 0.45,
+   "son": 5.58,
+   "ara": 0,
+   "metin": "This is a model of a high-strength aluminum tube. Watch what happens when we cut it open."
+  },
+  {
+   "id": "S1_1",
+   "sahne": "S1",
+   "i": 1,
+   "bas": 5.88,
+   "son": 18.04,
+   "ara": 0,
+   "metin": "On the fifth of February, 2003, Secretary of State Colin Powell told the UN Security Council that most U.S. experts thought tubes like this were meant to serve as rotors in centrifuges."
+  },
+  {
+   "id": "S1_2",
+   "sahne": "S1",
+   "i": 2,
+   "bas": 18.34,
+   "son": 30.22,
+   "ara": 0,
+   "metin": "Two years later, an official commission looked back, and wrote that the Intelligence Community had been, in its words, \"dead wrong in almost all of its pre-war judgments about Iraq's weapons of mass destruction.\""
+  },
+  {
+   "id": "S1_3",
+   "sahne": "S1",
+   "i": 3,
+   "bas": 30.52,
+   "son": 32.2,
+   "ara": 0,
+   "metin": "How does that happen?"
+  },
+  {
+   "id": "S1_4",
+   "sahne": "S1",
+   "i": 4,
+   "bas": 32.5,
+   "son": 43.9,
+   "ara": 0,
+   "metin": "Not the way you might expect. The analysts all said that in no instance did political pressure make them change a judgment. And the commission did not examine how policymakers used what they were given."
+  },
+  {
+   "id": "S1_5",
+   "sahne": "S1",
+   "i": 5,
+   "bas": 44.2,
+   "son": 51.83,
+   "ara": 0,
+   "metin": "So this is not a video about who lied. It is about how a whole system can agree, and still stand on very little."
+  },
+  {
+   "id": "S1_6",
+   "sahne": "S1",
+   "i": 6,
+   "bas": 52.13,
+   "son": 62.24,
+   "ara": 0,
+   "metin": "We will open three case files from the commission's report: the tubes, a forged paper, and a man known as Curveball. Then we will ask why the chain held."
+  },
+  {
+   "id": "S1_7",
+   "sahne": "S1",
+   "i": 7,
+   "bas": 62.54,
+   "son": 69.8,
+   "ara": 0,
+   "metin": "We stay with those three claims. The link to al-Qaeda, the British dossier and the war itself are outside this video."
+  },
+  {
+   "id": "S2_0",
+   "sahne": "S2",
+   "i": 0,
+   "bas": 70.575,
+   "son": 72.495,
+   "ara": 0,
+   "metin": "File one: the tubes."
+  },
+  {
+   "id": "S2_1",
+   "sahne": "S2",
+   "i": 1,
+   "bas": 72.795,
+   "son": 81.525,
+   "ara": 0,
+   "metin": "In October 2002, the National Intelligence Estimate said Baghdad had reconstituted its nuclear weapons program, with moderate confidence."
+  },
+  {
+   "id": "S2_2",
+   "sahne": "S2",
+   "i": 2,
+   "bas": 81.825,
+   "son": 90.395,
+   "ara": 0,
+   "metin": "Most of the agencies called Iraq's aggressive pursuit of high-strength aluminum tubes compelling evidence. The Department of Energy did not."
+  },
+  {
+   "id": "S2_3",
+   "sahne": "S2",
+   "i": 3,
+   "bas": 90.695,
+   "son": 98.935,
+   "ara": 0,
+   "metin": "Here is why. Machined precisely, a tube like this can serve as the rotor of a gas centrifuge, a machine that enriches uranium."
+  },
+  {
+   "id": "S2_4",
+   "sahne": "S2",
+   "i": 4,
+   "bas": 99.235,
+   "son": 105.045,
+   "ara": 0,
+   "metin": "The CIA reasoned that the tubes could be used that way, and that Iraq was good at hiding its programs."
+  },
+  {
+   "id": "S2_5",
+   "sahne": "S2",
+   "i": 5,
+   "bas": 105.345,
+   "son": 111.075,
+   "ara": 0,
+   "metin": "But a tube is also just a tube. The same cylinder can be the body of a conventional rocket."
+  },
+  {
+   "id": "S2_6",
+   "sahne": "S2",
+   "i": 6,
+   "bas": 111.375,
+   "son": 118.675,
+   "ara": 0,
+   "metin": "The Department of Energy said the tubes could be modified for rotors, but that other conventional military uses were \"more plausible.\""
+  },
+  {
+   "id": "S2_7",
+   "sahne": "S2",
+   "i": 7,
+   "bas": 118.975,
+   "son": 129.805,
+   "ara": 0,
+   "metin": "The State Department's intelligence bureau agreed. The International Atomic Energy Agency said the tubes were usable in a gas centrifuge, but \"not directly suited to that use.\""
+  },
+  {
+   "id": "S2_8",
+   "sahne": "S2",
+   "i": 8,
+   "bas": 130.105,
+   "son": 138.475,
+   "ara": 0,
+   "metin": "Another analytic group, NGIC, put it the other way: a \"very low probability\" that the tubes were for conventional rockets."
+  },
+  {
+   "id": "S2_9",
+   "sahne": "S2",
+   "i": 9,
+   "bas": 138.775,
+   "son": 144.045,
+   "ara": 0,
+   "metin": "The CIA still told senior policymakers it believed the tubes were for centrifuges."
+  },
+  {
+   "id": "S2_10",
+   "sahne": "S2",
+   "i": 10,
+   "bas": 144.345,
+   "son": 157.325,
+   "ara": 0,
+   "metin": "At the UN, Powell did not hide the dispute. \"There is controversy about what these tubes are for,\" he said. \"Most U.S. experts think they are intended to serve as rotors in centrifuges used to enrich uranium.\""
+  },
+  {
+   "id": "S2_11",
+   "sahne": "S2",
+   "i": 11,
+   "bas": 157.625,
+   "son": 171.175,
+   "ara": 0,
+   "metin": "He added that other experts, and the Iraqis themselves, argued the tubes were for rocket bodies. But he asked why anyone would keep refining such specifications for something that, if it was a rocket, would soon be blown into shrapnel."
+  },
+  {
+   "id": "S2_12",
+   "sahne": "S2",
+   "i": 12,
+   "bas": 171.475,
+   "son": 183.325,
+   "ara": 0,
+   "metin": "After the war, the Iraq Survey Group concluded that the effort to buy the tubes was \"best explained by its efforts to produce 81-millimeter rockets,\" and found no evidence they were meant for a gas centrifuge."
+  },
+  {
+   "id": "S2_13",
+   "sahne": "S2",
+   "i": 13,
+   "bas": 183.625,
+   "son": 194.105,
+   "ara": 0,
+   "metin": "The commission called this \"what many would view as the single most important judgment\" the Community made, and wrote: the Community was, in brief, \"decidedly wrong.\""
+  },
+  {
+   "id": "S2_14",
+   "sahne": "S2",
+   "i": 14,
+   "bas": 194.405,
+   "son": 210.665,
+   "ara": 0,
+   "metin": "Look at what went wrong. By asking only whether the tubes could be used for centrifuges, analysts set aside evidence that the tubes were better suited for use in rockets, such as the fact that they had precisely the same dimensions and material as tubes in rockets Iraq had declared."
+  },
+  {
+   "id": "S2_15",
+   "sahne": "S2",
+   "i": 15,
+   "bas": 210.965,
+   "son": 218.135,
+   "ara": 0,
+   "metin": "Could it work as a rotor? Yes. The question that mattered was what it was for. Keep \"could it?\" in your pocket."
+  },
+  {
+   "id": "S3_0",
+   "sahne": "S3",
+   "i": 0,
+   "bas": 218.9083,
+   "son": 220.6583,
+   "ara": 0,
+   "metin": "File two: a paper."
+  },
+  {
+   "id": "S3_1",
+   "sahne": "S3",
+   "i": 1,
+   "bas": 220.9583,
+   "son": 233.3283,
+   "ara": 0,
+   "metin": "On the twenty-eighth of January, 2003, in the State of the Union address, the President said: \"The British government has learned that Saddam Hussein recently sought significant quantities of uranium from Africa.\""
+  },
+  {
+   "id": "S3_2",
+   "sahne": "S3",
+   "i": 2,
+   "bas": 233.6283,
+   "son": 236.4783,
+   "ara": 0,
+   "metin": "One sentence. Sixteen words."
+  },
+  {
+   "id": "S3_3",
+   "sahne": "S3",
+   "i": 3,
+   "bas": 236.7783,
+   "son": 240.8183,
+   "ara": 0,
+   "metin": "The reporting behind it was about Niger, and it rested on documents."
+  },
+  {
+   "id": "S3_4",
+   "sahne": "S3",
+   "i": 4,
+   "bas": 241.1183,
+   "son": 249.4683,
+   "ara": 0,
+   "metin": "The commission wrote that the Intelligence Community failed to authenticate \"in a timely fashion\" what it called \"transparently forged documents.\""
+  },
+  {
+   "id": "S3_5",
+   "sahne": "S3",
+   "i": 5,
+   "bas": 249.7683,
+   "son": 257.9283,
+   "ara": 0,
+   "metin": "When the United States gave the documents to the International Atomic Energy Agency, the agency immediately concluded they were forgeries."
+  },
+  {
+   "id": "S3_6",
+   "sahne": "S3",
+   "i": 6,
+   "bas": 258.2283,
+   "son": 267.9283,
+   "ara": 0,
+   "metin": "The flaws included problems in the letterhead, forged signatures, misspelled words, wrong titles, odd stamps, and a reference to a law that was out of date."
+  },
+  {
+   "id": "S3_7",
+   "sahne": "S3",
+   "i": 7,
+   "bas": 268.2283,
+   "son": 278.1883,
+   "ara": 0,
+   "metin": "The Niger claim was not among the Estimate's key judgments. And several months after the Estimate, the reporting was judged to be based on forged documents, and it was recalled."
+  },
+  {
+   "id": "S3_8",
+   "sahne": "S3",
+   "i": 8,
+   "bas": 278.4883,
+   "son": 285.6683,
+   "ara": 0,
+   "metin": "We have read only the American commission's account. The sentence credits the British government, and we have not examined the British side."
+  },
+  {
+   "id": "S3_9",
+   "sahne": "S3",
+   "i": 9,
+   "bas": 285.9683,
+   "son": 294.0783,
+   "ara": 0,
+   "metin": "A forged paper is something you can hold up to the light. The next claim rested on something harder to check: one man."
+  },
+  {
+   "id": "S4_0",
+   "sahne": "S4",
+   "i": 0,
+   "bas": 294.8417,
+   "son": 296.9017,
+   "ara": 0,
+   "metin": "File three: the trailers."
+  },
+  {
+   "id": "S4_1",
+   "sahne": "S4",
+   "i": 1,
+   "bas": 297.2017,
+   "son": 304.4317,
+   "ara": 0,
+   "metin": "At the UN, Powell said: \"We have firsthand descriptions of biological weapons factories on wheels and on rails.\""
+  },
+  {
+   "id": "S4_2",
+   "sahne": "S4",
+   "i": 2,
+   "bas": 304.7317,
+   "son": 309.9217,
+   "ara": 0,
+   "metin": "He showed drawings based on those descriptions, and said: \"we know what the fermenters look like.\""
+  },
+  {
+   "id": "S4_3",
+   "sahne": "S4",
+   "i": 3,
+   "bas": 310.2217,
+   "son": 317.1717,
+   "ara": 0,
+   "metin": "He also made a promise to the Council: \"every statement I make today is backed up by sources, solid sources.\""
+  },
+  {
+   "id": "S4_4",
+   "sahne": "S4",
+   "i": 4,
+   "bas": 317.4717,
+   "son": 328.9817,
+   "ara": 0,
+   "metin": "In the speech there was an eyewitness, an Iraqi chemical engineer. A second source, an Iraqi civil engineer. A third source. And a fourth, an Iraqi major who had defected."
+  },
+  {
+   "id": "S4_5",
+   "sahne": "S4",
+   "i": 5,
+   "bas": 329.2817,
+   "son": 332.5717,
+   "ara": 0,
+   "metin": "That sounds like four voices. Hold on to that number."
+  },
+  {
+   "id": "S4_6",
+   "sahne": "S4",
+   "i": 6,
+   "bas": 332.8717,
+   "son": 344.7117,
+   "ara": 0,
+   "metin": "Now the commission: \"Virtually all of the Intelligence Community's information on Iraq's alleged mobile biological weapons facilities was supplied by a source, code-named Curveball, who was a fabricator.\""
+  },
+  {
+   "id": "S4_7",
+   "sahne": "S4",
+   "i": 7,
+   "bas": 345.0117,
+   "son": 354.3617,
+   "ara": 0,
+   "metin": "The Defense Intelligence Agency's human intelligence service passed on almost one hundred reports from him, between January 2000 and September 2001."
+  },
+  {
+   "id": "S4_8",
+   "sahne": "S4",
+   "i": 8,
+   "bas": 354.6617,
+   "son": 363.6917,
+   "ara": 0,
+   "metin": "A foreign intelligence service handled him. The CIA got direct access to Curveball only in December 2003, ten months after the speech."
+  },
+  {
+   "id": "S4_9",
+   "sahne": "S4",
+   "i": 9,
+   "bas": 363.9917,
+   "son": 377.6317,
+   "ara": 0,
+   "metin": "Doubts did surface. On the fourth of February, 2003, an e-mail reached supervisors in the CIA's operations directorate. It asked how deeply he had been vetted, and mentioned \"a terrible hangover\" at a meeting."
+  },
+  {
+   "id": "S4_10",
+   "sahne": "S4",
+   "i": 10,
+   "bas": 377.9317,
+   "son": 382.6917,
+   "ara": 0,
+   "metin": "The commission called the timing \"literally on the eve of Secretary Powell's speech.\""
+  },
+  {
+   "id": "S4_11",
+   "sahne": "S4",
+   "i": 11,
+   "bas": 382.9917,
+   "son": 388.8817,
+   "ara": 0,
+   "metin": "Those serious doubts, it found, were not communicated to Powell before his United Nations address."
+  },
+  {
+   "id": "S4_12",
+   "sahne": "S4",
+   "i": 12,
+   "bas": 389.1817,
+   "son": 401.7817,
+   "ara": 0,
+   "metin": "To be fair, the commission wrote that Powell worked to strip every dubious piece of information out of his speech. But the Community still failed to give policymakers a full understanding of the frailties of the intelligence."
+  },
+  {
+   "id": "S4_13",
+   "sahne": "S4",
+   "i": 13,
+   "bas": 402.0817,
+   "son": 411.0217,
+   "ara": 0,
+   "metin": "After the war, the Iraq Survey Group examined the two trailers. It judged them almost certainly designed and built exclusively for generating hydrogen."
+  },
+  {
+   "id": "S4_14",
+   "sahne": "S4",
+   "i": 14,
+   "bas": 411.3217,
+   "son": 423.3317,
+   "ara": 0,
+   "metin": "It found no evidence that Iraq had production systems on road vehicles or railway wagons, and concluded that Iraq had destroyed its biological stocks, probably in 1991 and 1992."
+  },
+  {
+   "id": "S4_15",
+   "sahne": "S4",
+   "i": 15,
+   "bas": 423.6317,
+   "son": 429.7117,
+   "ara": 0,
+   "metin": "Years later, NPR reported that Curveball told the Guardian he had wanted to bring down Saddam Hussein."
+  },
+  {
+   "id": "S4_16",
+   "sahne": "S4",
+   "i": 16,
+   "bas": 430.0117,
+   "son": 436.5517,
+   "ara": 0,
+   "metin": "Four sources in the speech. According to the commission, one source behind virtually all of the information."
+  },
+  {
+   "id": "S5_0",
+   "sahne": "S5",
+   "i": 0,
+   "bas": 437.3083,
+   "son": 448.5083,
+   "ara": 0,
+   "metin": "Three files, three thin points. The tubes hung on one question: could it? The paper hung on a check that came too late. The factories hung on one man."
+  },
+  {
+   "id": "S5_1",
+   "sahne": "S5",
+   "i": 1,
+   "bas": 448.8083,
+   "son": 450.6383,
+   "ara": 0,
+   "metin": "So why did the chain hold?"
+  },
+  {
+   "id": "S5_2",
+   "sahne": "S5",
+   "i": 2,
+   "bas": 450.9383,
+   "son": 464.6183,
+   "ara": 0,
+   "metin": "The commission named three failures: an inability to collect good information, serious errors in analyzing what it did gather, and a failure to make clear how much of its analysis rested on assumptions rather than good evidence."
+  },
+  {
+   "id": "S5_3",
+   "sahne": "S5",
+   "i": 3,
+   "bas": 464.9183,
+   "son": 474.0983,
+   "ara": 0,
+   "metin": "Collection was Curveball. Analysis was the tubes. And the third is the quietest: assumptions that were never labeled as assumptions."
+  },
+  {
+   "id": "S5_4",
+   "sahne": "S5",
+   "i": 4,
+   "bas": 474.3983,
+   "son": 483.4083,
+   "ara": 0,
+   "metin": "Some doubts were on record: the State Department's intelligence bureau dissented on the nuclear judgment. Others, like that e-mail, never reached the speech."
+  },
+  {
+   "id": "S5_5",
+   "sahne": "S5",
+   "i": 5,
+   "bas": 483.7083,
+   "son": 494.5583,
+   "ara": 0,
+   "metin": "What about pressure? The commission wrote that the analysts \"universally agreed that in no instance did political pressure cause them to skew or alter any of their analytical judgments.\""
+  },
+  {
+   "id": "S5_6",
+   "sahne": "S5",
+   "i": 6,
+   "bas": 494.8583,
+   "son": 507.5783,
+   "ara": 0,
+   "metin": "And in the same summary comes the sentence that is easy to skip: \"That said, it is hard to deny the conclusion that intelligence analysts worked in an environment that did not encourage skepticism about the conventional wisdom.\""
+  },
+  {
+   "id": "S5_7",
+   "sahne": "S5",
+   "i": 7,
+   "bas": 507.8783,
+   "son": 514.8383,
+   "ara": 0,
+   "metin": "Two sentences, side by side. No one was ordered to change an answer. But the room did not invite doubt."
+  },
+  {
+   "id": "S5_8",
+   "sahne": "S5",
+   "i": 8,
+   "bas": 515.1383,
+   "son": 534.7383,
+   "ara": 0,
+   "metin": "Now count the voices again. Many agencies, many papers, one speech. Behind the tubes, one question. Behind the paper, one forged set of documents. Behind the factories, one man. Agreement is not evidence when the agreeing voices share one source or one assumption."
+  },
+  {
+   "id": "S5_9",
+   "sahne": "S5",
+   "i": 9,
+   "bas": 535.0383,
+   "son": 546.0983,
+   "ara": 0,
+   "metin": "One limit on all of this. The commission looked at how the Intelligence Community reached and communicated its judgments. It did not review how policymakers used them, and neither did we."
+  },
+  {
+   "id": "S6_0",
+   "sahne": "S6",
+   "i": 0,
+   "bas": 546.9083,
+   "son": 548.2483,
+   "ara": 0,
+   "metin": "Back to the tube."
+  },
+  {
+   "id": "S6_1",
+   "sahne": "S6",
+   "i": 1,
+   "bas": 548.5483,
+   "son": 558.9583,
+   "ara": 0,
+   "metin": "Cut it open and it still holds two answers: a rotor, or a rocket. One was possible. The other, said the Iraq Survey Group, was what it was for."
+  },
+  {
+   "id": "S6_2",
+   "sahne": "S6",
+   "i": 2,
+   "bas": 559.2583,
+   "son": 566.4783,
+   "ara": 0,
+   "metin": "A tube, a paper, a man. Each one was thin. Each one was repeated until it sounded like many."
+  },
+  {
+   "id": "S6_3",
+   "sahne": "S6",
+   "i": 3,
+   "bas": 566.7783,
+   "son": 573.3383,
+   "ara": 0,
+   "metin": "The next time you hear that everyone agrees, ask what this file asks: how many voices were there, really?"
+  }
+ ]
+}

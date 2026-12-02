@@ -1,0 +1,259 @@
+1
+00:00:00,450 --> 00:00:05,580
+This is a model of a high-strength aluminum tube. Watch what happens when we cut it open.
+
+2
+00:00:05,880 --> 00:00:18,040
+On the fifth of February, 2003, Secretary of State Colin Powell told the UN Security Council that most U.S. experts thought tubes like this were meant to serve as rotors in centrifuges.
+
+3
+00:00:18,340 --> 00:00:30,220
+Two years later, an official commission looked back, and wrote that the Intelligence Community had been, in its words, "dead wrong in almost all of its pre-war judgments about Iraq's weapons of mass destruction."
+
+4
+00:00:30,520 --> 00:00:32,200
+How does that happen?
+
+5
+00:00:32,500 --> 00:00:43,900
+Not the way you might expect. The analysts all said that in no instance did political pressure make them change a judgment. And the commission did not examine how policymakers used what they were given.
+
+6
+00:00:44,200 --> 00:00:51,830
+So this is not a video about who lied. It is about how a whole system can agree, and still stand on very little.
+
+7
+00:00:52,130 --> 00:01:02,240
+We will open three case files from the commission's report: the tubes, a forged paper, and a man known as Curveball. Then we will ask why the chain held.
+
+8
+00:01:02,540 --> 00:01:09,800
+We stay with those three claims. The link to al-Qaeda, the British dossier and the war itself are outside this video.
+
+9
+00:01:10,575 --> 00:01:12,495
+File one: the tubes.
+
+10
+00:01:12,795 --> 00:01:21,525
+In October 2002, the National Intelligence Estimate said Baghdad had reconstituted its nuclear weapons program, with moderate confidence.
+
+11
+00:01:21,825 --> 00:01:30,395
+Most of the agencies called Iraq's aggressive pursuit of high-strength aluminum tubes compelling evidence. The Department of Energy did not.
+
+12
+00:01:30,695 --> 00:01:38,935
+Here is why. Machined precisely, a tube like this can serve as the rotor of a gas centrifuge, a machine that enriches uranium.
+
+13
+00:01:39,235 --> 00:01:45,045
+The CIA reasoned that the tubes could be used that way, and that Iraq was good at hiding its programs.
+
+14
+00:01:45,345 --> 00:01:51,075
+But a tube is also just a tube. The same cylinder can be the body of a conventional rocket.
+
+15
+00:01:51,375 --> 00:01:58,675
+The Department of Energy said the tubes could be modified for rotors, but that other conventional military uses were "more plausible."
+
+16
+00:01:58,975 --> 00:02:09,805
+The State Department's intelligence bureau agreed. The International Atomic Energy Agency said the tubes were usable in a gas centrifuge, but "not directly suited to that use."
+
+17
+00:02:10,105 --> 00:02:18,475
+Another analytic group, NGIC, put it the other way: a "very low probability" that the tubes were for conventional rockets.
+
+18
+00:02:18,775 --> 00:02:24,045
+The CIA still told senior policymakers it believed the tubes were for centrifuges.
+
+19
+00:02:24,345 --> 00:02:37,325
+At the UN, Powell did not hide the dispute. "There is controversy about what these tubes are for," he said. "Most U.S. experts think they are intended to serve as rotors in centrifuges used to enrich uranium."
+
+20
+00:02:37,625 --> 00:02:51,175
+He added that other experts, and the Iraqis themselves, argued the tubes were for rocket bodies. But he asked why anyone would keep refining such specifications for something that, if it was a rocket, would soon be blown into shrapnel.
+
+21
+00:02:51,475 --> 00:03:03,325
+After the war, the Iraq Survey Group concluded that the effort to buy the tubes was "best explained by its efforts to produce 81-millimeter rockets," and found no evidence they were meant for a gas centrifuge.
+
+22
+00:03:03,625 --> 00:03:14,105
+The commission called this "what many would view as the single most important judgment" the Community made, and wrote: the Community was, in brief, "decidedly wrong."
+
+23
+00:03:14,405 --> 00:03:30,665
+Look at what went wrong. By asking only whether the tubes could be used for centrifuges, analysts set aside evidence that the tubes were better suited for use in rockets, such as the fact that they had precisely the same dimensions and material as tubes in rockets Iraq had declared.
+
+24
+00:03:30,965 --> 00:03:38,135
+Could it work as a rotor? Yes. The question that mattered was what it was for. Keep "could it?" in your pocket.
+
+25
+00:03:38,908 --> 00:03:40,658
+File two: a paper.
+
+26
+00:03:40,958 --> 00:03:53,328
+On the twenty-eighth of January, 2003, in the State of the Union address, the President said: "The British government has learned that Saddam Hussein recently sought significant quantities of uranium from Africa."
+
+27
+00:03:53,628 --> 00:03:56,478
+One sentence. Sixteen words.
+
+28
+00:03:56,778 --> 00:04:00,818
+The reporting behind it was about Niger, and it rested on documents.
+
+29
+00:04:01,118 --> 00:04:09,468
+The commission wrote that the Intelligence Community failed to authenticate "in a timely fashion" what it called "transparently forged documents."
+
+30
+00:04:09,768 --> 00:04:17,928
+When the United States gave the documents to the International Atomic Energy Agency, the agency immediately concluded they were forgeries.
+
+31
+00:04:18,228 --> 00:04:27,928
+The flaws included problems in the letterhead, forged signatures, misspelled words, wrong titles, odd stamps, and a reference to a law that was out of date.
+
+32
+00:04:28,228 --> 00:04:38,188
+The Niger claim was not among the Estimate's key judgments. And several months after the Estimate, the reporting was judged to be based on forged documents, and it was recalled.
+
+33
+00:04:38,488 --> 00:04:45,668
+We have read only the American commission's account. The sentence credits the British government, and we have not examined the British side.
+
+34
+00:04:45,968 --> 00:04:54,078
+A forged paper is something you can hold up to the light. The next claim rested on something harder to check: one man.
+
+35
+00:04:54,842 --> 00:04:56,902
+File three: the trailers.
+
+36
+00:04:57,202 --> 00:05:04,432
+At the UN, Powell said: "We have firsthand descriptions of biological weapons factories on wheels and on rails."
+
+37
+00:05:04,732 --> 00:05:09,922
+He showed drawings based on those descriptions, and said: "we know what the fermenters look like."
+
+38
+00:05:10,222 --> 00:05:17,172
+He also made a promise to the Council: "every statement I make today is backed up by sources, solid sources."
+
+39
+00:05:17,472 --> 00:05:28,982
+In the speech there was an eyewitness, an Iraqi chemical engineer. A second source, an Iraqi civil engineer. A third source. And a fourth, an Iraqi major who had defected.
+
+40
+00:05:29,282 --> 00:05:32,572
+That sounds like four voices. Hold on to that number.
+
+41
+00:05:32,872 --> 00:05:44,712
+Now the commission: "Virtually all of the Intelligence Community's information on Iraq's alleged mobile biological weapons facilities was supplied by a source, code-named Curveball, who was a fabricator."
+
+42
+00:05:45,012 --> 00:05:54,362
+The Defense Intelligence Agency's human intelligence service passed on almost one hundred reports from him, between January 2000 and September 2001.
+
+43
+00:05:54,662 --> 00:06:03,692
+A foreign intelligence service handled him. The CIA got direct access to Curveball only in December 2003, ten months after the speech.
+
+44
+00:06:03,992 --> 00:06:17,632
+Doubts did surface. On the fourth of February, 2003, an e-mail reached supervisors in the CIA's operations directorate. It asked how deeply he had been vetted, and mentioned "a terrible hangover" at a meeting.
+
+45
+00:06:17,932 --> 00:06:22,692
+The commission called the timing "literally on the eve of Secretary Powell's speech."
+
+46
+00:06:22,992 --> 00:06:28,882
+Those serious doubts, it found, were not communicated to Powell before his United Nations address.
+
+47
+00:06:29,182 --> 00:06:41,782
+To be fair, the commission wrote that Powell worked to strip every dubious piece of information out of his speech. But the Community still failed to give policymakers a full understanding of the frailties of the intelligence.
+
+48
+00:06:42,082 --> 00:06:51,022
+After the war, the Iraq Survey Group examined the two trailers. It judged them almost certainly designed and built exclusively for generating hydrogen.
+
+49
+00:06:51,322 --> 00:07:03,332
+It found no evidence that Iraq had production systems on road vehicles or railway wagons, and concluded that Iraq had destroyed its biological stocks, probably in 1991 and 1992.
+
+50
+00:07:03,632 --> 00:07:09,712
+Years later, NPR reported that Curveball told the Guardian he had wanted to bring down Saddam Hussein.
+
+51
+00:07:10,012 --> 00:07:16,552
+Four sources in the speech. According to the commission, one source behind virtually all of the information.
+
+52
+00:07:17,308 --> 00:07:28,508
+Three files, three thin points. The tubes hung on one question: could it? The paper hung on a check that came too late. The factories hung on one man.
+
+53
+00:07:28,808 --> 00:07:30,638
+So why did the chain hold?
+
+54
+00:07:30,938 --> 00:07:44,618
+The commission named three failures: an inability to collect good information, serious errors in analyzing what it did gather, and a failure to make clear how much of its analysis rested on assumptions rather than good evidence.
+
+55
+00:07:44,918 --> 00:07:54,098
+Collection was Curveball. Analysis was the tubes. And the third is the quietest: assumptions that were never labeled as assumptions.
+
+56
+00:07:54,398 --> 00:08:03,408
+Some doubts were on record: the State Department's intelligence bureau dissented on the nuclear judgment. Others, like that e-mail, never reached the speech.
+
+57
+00:08:03,708 --> 00:08:14,558
+What about pressure? The commission wrote that the analysts "universally agreed that in no instance did political pressure cause them to skew or alter any of their analytical judgments."
+
+58
+00:08:14,858 --> 00:08:27,578
+And in the same summary comes the sentence that is easy to skip: "That said, it is hard to deny the conclusion that intelligence analysts worked in an environment that did not encourage skepticism about the conventional wisdom."
+
+59
+00:08:27,878 --> 00:08:34,838
+Two sentences, side by side. No one was ordered to change an answer. But the room did not invite doubt.
+
+60
+00:08:35,138 --> 00:08:54,738
+Now count the voices again. Many agencies, many papers, one speech. Behind the tubes, one question. Behind the paper, one forged set of documents. Behind the factories, one man. Agreement is not evidence when the agreeing voices share one source or one assumption.
+
+61
+00:08:55,038 --> 00:09:06,098
+One limit on all of this. The commission looked at how the Intelligence Community reached and communicated its judgments. It did not review how policymakers used them, and neither did we.
+
+62
+00:09:06,908 --> 00:09:08,248
+Back to the tube.
+
+63
+00:09:08,548 --> 00:09:18,958
+Cut it open and it still holds two answers: a rotor, or a rocket. One was possible. The other, said the Iraq Survey Group, was what it was for.
+
+64
+00:09:19,258 --> 00:09:26,478
+A tube, a paper, a man. Each one was thin. Each one was repeated until it sounded like many.
+
+65
+00:09:26,778 --> 00:09:33,338
+The next time you hear that everyone agrees, ask what this file asks: how many voices were there, really?
