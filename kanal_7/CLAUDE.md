@@ -32,6 +32,7 @@ No exceptions; they override older notes. Never hide a check you could not do; t
   - Blender 5.1 (work PC): model shots needing materials, light, physics. Skill: `../.claude/skills/blender-kutuphanesi/`. Save the `.blend` before running code in an open Blender.
 - Colours and type must differ from channel 4 (newspaper) and 6 (Vox collage); submit a style frame in video 1.
 - **3D must move (user, 2026-12-01, after video 1):** static 3D shots were the thing they disliked. Every 3D shot needs real subject motion (not just a slow zoom on a still render) plus camera movement, with visible change every few seconds. Animate in Blender (rendered sequences) or Three.js.
+- **Experiment: 3D early and alternating (user, 2026-12-02, hypothesis, not measured):** in video 3 the first Blender model appeared at 1:04 (a Three.js relief map at 0:26), and viewers may have left before it. From video 4 on, show a moving 3D model within the first 20-30 s and alternate 3D / documents / boards / 3D through the whole video. After 7 days compare the retention curve against `zaman.json` with `analiz/youtube_stats.py --retention <videoId> --timeline <klasör>/zaman.json`.
 - Render: frame capture is CPU-bound; render scenes 3 in parallel (example `../kanal_5/araclar/paralel.sh`).
 
 ## Per-video steps (no progress without approval)
