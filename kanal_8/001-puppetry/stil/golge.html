@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Style frame: how a shadow play works</title>
+<style>
+@font-face { font-family: Fell; src: url(../lib/fonts/IMFellEnglish.ttf); }
+@font-face { font-family: Oswald; src: url(../lib/fonts/Oswald.ttf); }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0c0a10; }
+canvas { display: block; }
+#ui { position: fixed; inset: 0; pointer-events: none; }
+.tag { position: absolute; left: 5%; top: 6%; font: 500 30px Oswald; letter-spacing: .18em; color: #e8b04a; }
+.tag b { color: #efe4cc; font-weight: 400; margin-left: .6em; }
+.sub { position: absolute; left: 5%; top: 11.5%; font: 27px Fell; color: #efe4cc; }
+.credit { position: absolute; right: 4%; top: 6%; font: 15px Oswald; letter-spacing: .08em; color: #9a8a74; text-align: right; }
+.lbl { position: absolute; transform: translate(-50%, -100%); font: 500 24px Oswald; letter-spacing: .14em; color: #efe4cc;
+  white-space: nowrap; background: rgba(12,10,16,.82); padding: 6px 14px 8px; border-radius: 4px; }
+.lbl i { display: block; font: 21px Fell; letter-spacing: 0; color: #e8b04a; font-style: normal; text-align: center; }
+.lbl::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 36px; background: #e8b04a; }
+</style>
+<script type="importmap">{ "imports": { "three": "../lib/three/three.module.js", "three/addons/": "../lib/three/addons/" } }</script>
+</head>
+<body>
+<div id="ui">
+  <div class="tag">III<b>LIGHT AND LEATHER</b></div>
+  <div class="sub" id="sub"></div>
+  <div class="credit">RECONSTRUCTION<br>FIGURE: WAYANG KULIT, JAVA, 19TH C. · COOPER HEWITT · CC0</div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+
+const W = innerWidth, H = innerHeight;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(devicePixelRatio || 1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0c0a10);
+const cam = new THREE.PerspectiveCamera(34, W / H, .1, 60);
+
+const tex = await new THREE.TextureLoader().loadAsync('img/wayang_cut.png'); tex.colorSpace = THREE.SRGBColorSpace;
+const FH = 1.95, FW = FH * tex.image.width / tex.image.height;
+
+// screen glow (warm hotspot where the lamp is), weave lines
+const c = document.createElement('canvas'); c.width = 640; c.height = 440; const g = c.getContext('2d');
+const r = g.createRadialGradient(320, 150, 10, 320, 200, 400);
+r.addColorStop(0, '#fff3cf'); r.addColorStop(.4, '#f3cf8a'); r.addColorStop(1, '#8a5626');
+g.fillStyle = r; g.fillRect(0, 0, 640, 440);
+g.globalAlpha = .06; g.fillStyle = '#5a3a1a'; for (let y = 0; y < 440; y += 3) g.fillRect(0, y, 640, 1);
+const glow = new THREE.CanvasTexture(c); glow.colorSpace = THREE.SRGBColorSpace;
+
+const SW = 3.0, SH = 2.2;
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: glow, side: THREE.DoubleSide }));
+screen.position.y = 1.5; scene.add(screen);
+const wood = new THREE.MeshStandardMaterial({ color: 0x4a2c16, roughness: .75 });
+for (const [w, h, x, y] of [[SW + .2, .1, 0, 1.5 + SH / 2 + .05], [SW + .2, .1, 0, 1.5 - SH / 2 - .05], [.1, SH + .2, -SW / 2 - .05, 1.5], [.1, SH + .2, SW / 2 + .05, 1.5]]) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, .08), wood); m.position.set(x, y, 0); scene.add(m);
+}
+// posts to the floor
+for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(.1, .4, .1), wood); m.position.set(s * (SW / 2 + .05), .1, 0); scene.add(m); }
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: 0x1a120c, roughness: .95 }));
+floor.rotation.x = -Math.PI / 2; scene.add(floor);
+scene.add(new THREE.HemisphereLight(0x2c2638, 0x0a0606, .5));
+
+// oil lamp behind the screen
+const LAMP = new THREE.Vector3(-.2, 2.35, -1.3);
+const lamp = new THREE.Group(); lamp.position.copy(LAMP); scene.add(lamp);
+const brass = new THREE.MeshStandardMaterial({ color: 0xb08030, emissive: 0x5a3810, metalness: .6, roughness: .4 });
+lamp.add(new THREE.Mesh(new THREE.SphereGeometry(.12, 24, 12, 0, 7, Math.PI / 2, Math.PI / 2), brass));
+const chain = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, 1.4), brass); chain.position.y = .7; lamp.add(chain);
+const flame = new THREE.Mesh(new THREE.SphereGeometry(.05, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffe2a0 }));
+flame.scale.set(.6, 1.6, .6); flame.position.y = .1; lamp.add(flame);
+const halo = new THREE.Mesh(new THREE.PlaneGeometry(.9, .9), new THREE.MeshBasicMaterial({ map: (() => {
+  const k = document.createElement('canvas'); k.width = k.height = 128; const q = k.getContext('2d'); const rr = q.createRadialGradient(64, 64, 2, 64, 64, 64);
+  rr.addColorStop(0, 'rgba(255,220,150,.9)'); rr.addColorStop(1, 'rgba(255,180,90,0)'); q.fillStyle = rr; q.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(k); })(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+halo.position.y = .1; lamp.add(halo);
+const light = new THREE.PointLight(0xffc27a, 9, 8, 1.4); light.position.copy(LAMP).add(new THREE.Vector3(0, .1, 0)); scene.add(light);
+
+// the leather figure (real object photo), held close behind the screen
+const FIG_Z = -.22;
+const fig = new THREE.Mesh(new THREE.PlaneGeometry(FW, FH), new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: .4, side: THREE.DoubleSide, roughness: .8 }));
+scene.add(fig);
+// its shadow on the cloth, seen from the audience: projected from the lamp
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(FW, FH), new THREE.MeshBasicMaterial({ map: tex, color: 0x000000, transparent: true, opacity: .85, depthWrite: false }));
+shadow.renderOrder = 2; scene.add(shadow);
+// puppeteer's hand on the rod (plain block shape)
+const hand = new THREE.Mesh(new THREE.CapsuleGeometry(.07, .22, 6, 12), new THREE.MeshStandardMaterial({ color: 0x8a5a3a, roughness: .7 }));
+hand.visible = false;
+
+const k = (LAMP.z - 0.005) / (LAMP.z - FIG_Z);        // projection scale lamp -> screen
+const labels = [
+  ['lamp', 'LAMP', 'the only light', () => LAMP.clone().add(new THREE.Vector3(0, .25, 0))],
+  ['scr', 'SCREEN', 'stretched cotton', () => new THREE.Vector3(1.0, .75, 0)],
+  ['fig', 'FIGURE', 'painted, punched leather', () => fig.position.clone().add(new THREE.Vector3(-.15, FH / 2 + .05, 0))],
+  ['rod', 'ROD', 'held from below', () => hand.position.clone().add(new THREE.Vector3(.1, -.05, 0))],
+].map(([id, t, s, p]) => { const d = document.createElement('div'); d.className = 'lbl'; d.innerHTML = `${t}<i>${s}</i>`; document.getElementById('ui').appendChild(d); return { d, p }; });
+
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const sub = document.getElementById('sub');
+window.__duration = 12;
+window.seek = (t) => {
+  // figure walks and dips
+  const x = -.2 + .45 * Math.sin(t * .45), y = 1.5 + .04 * Math.sin(t * 2.1);
+  fig.position.set(x, y, FIG_Z); fig.rotation.z = .05 * Math.sin(t * 1.3);
+  shadow.position.set(LAMP.x + (x - LAMP.x) * k, LAMP.y + (y - LAMP.y) * k, .006);
+  shadow.scale.setScalar(k); shadow.rotation.z = fig.rotation.z;
+  hand.position.set(x + .02, y - FH / 2 + .08 - .02, FIG_Z - .03);
+  // lamp flicker
+  const f = .5 + .5 * Math.sin(t * 9) * Math.sin(t * 3.7);
+  light.intensity = 8 + 2 * f; flame.scale.y = 1.4 + .4 * f; halo.material.opacity = .8 + .2 * f;
+  // camera: front (audience) -> orbit to behind the screen
+  const o = ease((t - 3) / 5);
+  const ang = o * 2.25;                                  // radians around the screen
+  const R = 5.6 - .4 * o;
+  cam.position.set(Math.sin(ang) * R, 1.6 + .6 * o, Math.cos(ang) * R);
+  cam.lookAt(0, 1.55, -.7 * o);
+  sub.textContent = t < 5 ? 'What the audience sees' : 'What is really behind the screen';
+  const show = ease((t - 8) / 1.2);
+  renderer.render(scene, cam);
+  for (const { d, p } of labels) {
+    const v = p().project(cam);
+    d.style.left = (v.x * .5 + .5) * W + 'px'; d.style.top = (-v.y * .5 + .5) * H - 36 + 'px';
+    d.style.opacity = show;
+  }
+};
+await document.fonts.ready;
+window.seek(0); window.__ready = true;
+</script>
+</body>
+</html>

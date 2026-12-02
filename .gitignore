@@ -95,3 +95,11 @@ kanal_7/004-iraq-2003/kaynak/
 kanal_7/004-iraq-2003/video.mp4
 kanal_7/004-iraq-2003/video/render/seq/
 kanal_7/004-iraq-2003/video/render/seq_all.js
+# channel 8: full video, drafts and regenerable previews stay local (video_github.mp4 is the pushed copy)
+kanal_8/*/video.mp4
+kanal_8/*/taslak.mp4
+kanal_8/*/onizleme/
+kanal_8/*/media/final_*/
+kanal_8/*/media/taslak_*/
+kanal_8/*/media/kontrol_*/
+kanal_8/*/media/anlatim.wav

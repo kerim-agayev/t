@@ -1,0 +1,764 @@
+{
+ "kip": "final",
+ "sure": 716.466667,
+ "sahneler": [
+  {
+   "ad": "Hook",
+   "bas": 0.0,
+   "son": 53.0
+  },
+  {
+   "ad": "Origins",
+   "bas": 53.0,
+   "son": 152.866667
+  },
+  {
+   "ad": "Mario",
+   "bas": 152.866667,
+   "son": 216.2
+  },
+  {
+   "ad": "Shadow",
+   "bas": 216.2,
+   "son": 381.266667
+  },
+  {
+   "ad": "Rod",
+   "bas": 381.266667,
+   "son": 408.2
+  },
+  {
+   "ad": "Bunraku",
+   "bas": 408.2,
+   "son": 514.666667
+  },
+  {
+   "ad": "Glove",
+   "bas": 514.666667,
+   "son": 613.333333
+  },
+  {
+   "ad": "Modern",
+   "bas": 613.333333,
+   "son": 686.466667
+  },
+  {
+   "ad": "End",
+   "bas": 686.466667,
+   "son": 716.466667
+  }
+ ],
+ "cumleler": [
+  {
+   "id": "Hook_0",
+   "sahne": "Hook",
+   "i": 0,
+   "bas": 0.45,
+   "son": 6.69,
+   "ara": 0,
+   "metin": "Twenty-four centuries ago, Plato wanted to explain how people mistake shadows for reality."
+  },
+  {
+   "id": "Hook_1",
+   "sahne": "Hook",
+   "i": 1,
+   "bas": 6.99,
+   "son": 16.64,
+   "ara": 0,
+   "metin": "So he described prisoners in a cave, watching shadows cast from behind a low wall, \"like the screen which marionette players have in front of them.\""
+  },
+  {
+   "id": "Hook_2",
+   "sahne": "Hook",
+   "i": 2,
+   "bas": 16.94,
+   "son": 21.83,
+   "ara": 0,
+   "metin": "One of the most famous images in philosophy was borrowed from a puppet show."
+  },
+  {
+   "id": "Hook_3",
+   "sahne": "Hook",
+   "i": 3,
+   "bas": 22.13,
+   "son": 27.76,
+   "ara": 0,
+   "metin": "So by Plato's time, puppets were familiar enough to use as an everyday example."
+  },
+  {
+   "id": "Hook_4",
+   "sahne": "Hook",
+   "i": 4,
+   "bas": 28.06,
+   "son": 40.01,
+   "ara": 0,
+   "metin": "So how old are they? Who made the first one? And why do strings, gloves, rods and leather shadows still fool us, when we know perfectly well that someone is moving them?"
+  },
+  {
+   "id": "Hook_5",
+   "sahne": "Hook",
+   "i": 5,
+   "bas": 40.31,
+   "son": 52.62,
+   "ara": 0,
+   "metin": "Let's open six kinds of puppet, one by one, from the front and from behind. And keep one date in your pocket: the ninth of May, 1662. We'll need it later."
+  },
+  {
+   "id": "Origins_0",
+   "sahne": "Origins",
+   "i": 0,
+   "bas": 53.375,
+   "son": 61.745,
+   "ara": 0,
+   "metin": "First, the honest answer: nobody knows where puppets began. They are probably much older than any proof we have."
+  },
+  {
+   "id": "Origins_1",
+   "sahne": "Origins",
+   "i": 1,
+   "bas": 62.045,
+   "son": 69.935,
+   "ara": 0,
+   "metin": "One early hint is a tiny ivory dancer from an Egyptian burial at Lisht, nearly four thousand years old."
+  },
+  {
+   "id": "Origins_2",
+   "sahne": "Origins",
+   "i": 2,
+   "bas": 70.235,
+   "son": 81.505,
+   "ara": 0,
+   "metin": "The Metropolitan Museum says a young woman named Hepy was given an automaton: a board of dancing figures that turned when you pulled strings wound around their bases."
+  },
+  {
+   "id": "Origins_3",
+   "sahne": "Origins",
+   "i": 3,
+   "bas": 81.805,
+   "son": 90.875,
+   "ara": 0,
+   "metin": "It's a mechanical toy, not a theatre. But the trick is already there: pull a string here, and something comes alive over there."
+  },
+  {
+   "id": "Origins_4",
+   "sahne": "Origins",
+   "i": 4,
+   "bas": 91.175,
+   "son": 100.625,
+   "ara": 0,
+   "metin": "The Greek historian Herodotus describes Egyptian festival figures about a cubit high, \"pulled by strings\", carried round the villages."
+  },
+  {
+   "id": "Origins_5",
+   "sahne": "Origins",
+   "i": 5,
+   "bas": 100.925,
+   "son": 112.885,
+   "ara": 0,
+   "metin": "Xenophon puts a puppet showman from Syracuse at a dinner party. Asked what he values most, he answers: fools. \"They give me a livelihood by coming to view my marionettes.\""
+  },
+  {
+   "id": "Origins_6",
+   "sahne": "Origins",
+   "i": 6,
+   "bas": 113.185,
+   "son": 118.895,
+   "ara": 0,
+   "metin": "And Aristotle, explaining how animals move, compares them to automatic puppets."
+  },
+  {
+   "id": "Origins_7",
+   "sahne": "Origins",
+   "i": 7,
+   "bas": 119.195,
+   "son": 131.055,
+   "ara": 0,
+   "metin": "In India, the scholar Richard Pischel noted, a puppet player was called sutradhara, \"threadholder\". And the same word named the stage manager of classical Sanskrit drama."
+  },
+  {
+   "id": "Origins_8",
+   "sahne": "Origins",
+   "i": 8,
+   "bas": 131.355,
+   "son": 143.565,
+   "ara": 0,
+   "metin": "In a lecture in 1900, Pischel went further. He argued that \"the Indian drama was developed out of the puppet-play\", and that India was the home of puppetry itself."
+  },
+  {
+   "id": "Origins_9",
+   "sahne": "Origins",
+   "i": 9,
+   "bas": 143.865,
+   "son": 152.475,
+   "ara": 0,
+   "metin": "It remains one scholar's theory. What the record does show is that, wherever we look, someone was already pulling strings."
+  },
+  {
+   "id": "Mario_0",
+   "sahne": "Mario",
+   "i": 0,
+   "bas": 153.2417,
+   "son": 158.8717,
+   "ara": 0,
+   "metin": "So let's start with strings. From the audience, a marionette simply walks."
+  },
+  {
+   "id": "Mario_1",
+   "sahne": "Mario",
+   "i": 1,
+   "bas": 159.1717,
+   "son": 167.3317,
+   "ara": 0,
+   "metin": "From above, each string runs to one part of the body, and they all meet on a wooden control held in the puppeteer's hand."
+  },
+  {
+   "id": "Mario_2",
+   "sahne": "Mario",
+   "i": 2,
+   "bas": 167.6317,
+   "son": 172.7817,
+   "ara": 0,
+   "metin": "Strings make a figure light and graceful. But some stories need weight."
+  },
+  {
+   "id": "Mario_3",
+   "sahne": "Mario",
+   "i": 3,
+   "bas": 173.0817,
+   "son": 179.6617,
+   "ara": 0,
+   "metin": "In Sicily, at the start of the nineteenth century, a heavier kind appeared: the Opera dei Pupi."
+  },
+  {
+   "id": "Mario_4",
+   "sahne": "Mario",
+   "i": 4,
+   "bas": 179.9617,
+   "son": 189.8217,
+   "ara": 0,
+   "metin": "Its heroes are the armoured knights of Charlemagne, taken from medieval tales and Renaissance epics like Orlando Furioso, printed in 1516."
+  },
+  {
+   "id": "Mario_5",
+   "sahne": "Mario",
+   "i": 5,
+   "bas": 190.1217,
+   "son": 196.5317,
+   "ara": 0,
+   "metin": "A thick iron rod runs down to the head, another to the sword arm, and strings do the rest."
+  },
+  {
+   "id": "Mario_6",
+   "sahne": "Mario",
+   "i": 6,
+   "bas": 196.8317,
+   "son": 208.7517,
+   "ara": 0,
+   "metin": "In Palermo the knights stand up to about a metre tall and weigh around eight kilograms. In Catania they can reach one point four metres, and sixteen kilograms or more."
+  },
+  {
+   "id": "Mario_7",
+   "sahne": "Mario",
+   "i": 7,
+   "bas": 209.0517,
+   "son": 215.8017,
+   "ara": 0,
+   "metin": "That is a lot of metal to swing over your head, night after night. And the audience still cheers."
+  },
+  {
+   "id": "Shadow_0",
+   "sahne": "Shadow",
+   "i": 0,
+   "bas": 216.575,
+   "son": 218.645,
+   "ara": 0,
+   "metin": "Now take away the body altogether."
+  },
+  {
+   "id": "Shadow_1",
+   "sahne": "Shadow",
+   "i": 1,
+   "bas": 218.945,
+   "son": 223.215,
+   "ara": 0,
+   "metin": "This is what the audience sees: a shadow on glowing cloth."
+  },
+  {
+   "id": "Shadow_2",
+   "sahne": "Shadow",
+   "i": 2,
+   "bas": 223.515,
+   "son": 231.085,
+   "ara": 0,
+   "metin": "And this is what is really there: a lamp, a stretched cotton screen, and a flat leather figure on a rod."
+  },
+  {
+   "id": "Shadow_3",
+   "sahne": "Shadow",
+   "i": 3,
+   "bas": 231.385,
+   "son": 235.395,
+   "ara": 0,
+   "metin": "Where did it start? There is a famous story."
+  },
+  {
+   "id": "Shadow_4",
+   "sahne": "Shadow",
+   "i": 4,
+   "bas": 235.695,
+   "son": 250.675,
+   "ara": 0,
+   "metin": "A grieving Han emperor is shown the figure of his dead wife, Li, inside a tent, by an alchemist. But that story was only called the origin of shadow play centuries later, and historians warn against making too much of it."
+  },
+  {
+   "id": "Shadow_5",
+   "sahne": "Shadow",
+   "i": 5,
+   "bas": 250.975,
+   "son": 263.355,
+   "ara": 0,
+   "metin": "The first solid record comes from the Song dynasty. A memoir of the capital Kaifeng, written in 1147, lists professional shadow players among the city's entertainers."
+  },
+  {
+   "id": "Shadow_6",
+   "sahne": "Shadow",
+   "i": 6,
+   "bas": 263.655,
+   "son": 279.765,
+   "ara": 0,
+   "metin": "About a century later, the trail reaches Cairo. A poet called Ibn Daniyal, who had fled there from Mosul ahead of the Mongol invasion, wrote three shadow plays. They are the only complete Arabic plays from the Middle Ages that survive."
+  },
+  {
+   "id": "Shadow_7",
+   "sahne": "Shadow",
+   "i": 7,
+   "bas": 280.065,
+   "son": 294.835,
+   "ara": 0,
+   "metin": "How the art reached the Ottoman world is debated. Turkey's Ministry of Culture gives two views: it came with migrations, or with artists brought back after Sultan Selim the First conquered Egypt in 1517."
+  },
+  {
+   "id": "Shadow_8",
+   "sahne": "Shadow",
+   "i": 8,
+   "bas": 295.135,
+   "son": 306.025,
+   "ara": 0,
+   "metin": "The traveller Evliya Çelebi even claims Selim watched a shadow play in Cairo. But Evliya is known for mixing imagination with fact, so we hold that one loosely."
+  },
+  {
+   "id": "Shadow_9",
+   "sahne": "Shadow",
+   "i": 9,
+   "bas": 306.325,
+   "son": 314.815,
+   "ara": 0,
+   "metin": "What grew from it is Karagöz: figures of camel or ox hide, held on rods against a cotton screen, with a lamp behind."
+  },
+  {
+   "id": "Shadow_10",
+   "sahne": "Shadow",
+   "i": 10,
+   "bas": 315.115,
+   "son": 321.155,
+   "ara": 0,
+   "metin": "Its stars are two men, Karagöz and Hacivat, and their endless arguments."
+  },
+  {
+   "id": "Shadow_11",
+   "sahne": "Shadow",
+   "i": 11,
+   "bas": 321.455,
+   "son": 334.425,
+   "ara": 0,
+   "metin": "Legend says they were real: two workers on a mosque in Bursa who, the story goes, delayed the work, until the sultan had them put to death. Even the legend can't agree which sultan it was."
+  },
+  {
+   "id": "Shadow_12",
+   "sahne": "Shadow",
+   "i": 12,
+   "bas": 334.725,
+   "son": 339.995,
+   "ara": 0,
+   "metin": "UNESCO added Karagöz to its intangible heritage list in 2009."
+  },
+  {
+   "id": "Shadow_13",
+   "sahne": "Shadow",
+   "i": 13,
+   "bas": 340.295,
+   "son": 347.305,
+   "ara": 0,
+   "metin": "On Java, shadow play has its own long tradition. UNESCO says wayang originated there."
+  },
+  {
+   "id": "Shadow_14",
+   "sahne": "Shadow",
+   "i": 14,
+   "bas": 347.605,
+   "son": 359.905,
+   "ara": 0,
+   "metin": "In wayang kulit, flat leather figures stand before a back-lit screen. One master puppeteer, the dalang, moves their arms with slender sticks, while a gamelan orchestra plays."
+  },
+  {
+   "id": "Shadow_15",
+   "sahne": "Shadow",
+   "i": 15,
+   "bas": 360.205,
+   "son": 369.965,
+   "ara": 0,
+   "metin": "A royal charter from the early tenth century already mentions a wayang performance, and UNESCO says the art has flourished for about ten centuries."
+  },
+  {
+   "id": "Shadow_16",
+   "sahne": "Shadow",
+   "i": 16,
+   "bas": 370.265,
+   "son": 380.865,
+   "ara": 0,
+   "metin": "So the same idea appears in China, Egypt, Istanbul and Java. Did it travel, or was it invented more than once? Honestly, we don't know."
+  },
+  {
+   "id": "Rod_0",
+   "sahne": "Rod",
+   "i": 0,
+   "bas": 381.6417,
+   "son": 384.1017,
+   "ara": 0,
+   "metin": "Java also has puppets in the round."
+  },
+  {
+   "id": "Rod_1",
+   "sahne": "Rod",
+   "i": 1,
+   "bas": 384.4017,
+   "son": 390.0117,
+   "ara": 0,
+   "metin": "Wayang golek are carved from soft wood, fully round, with a neck that swivels."
+  },
+  {
+   "id": "Rod_2",
+   "sahne": "Rod",
+   "i": 2,
+   "bas": 390.3117,
+   "son": 398.3717,
+   "ara": 0,
+   "metin": "Here the hand works from below: a central rod runs up through the body to the head, and thin rods move the hands."
+  },
+  {
+   "id": "Rod_3",
+   "sahne": "Rod",
+   "i": 3,
+   "bas": 398.6717,
+   "son": 407.7917,
+   "ara": 0,
+   "metin": "Turn the central rod, and the head looks around. Same stage, same stories, but now the figure has a face from every side."
+  },
+  {
+   "id": "Bunraku_0",
+   "sahne": "Bunraku",
+   "i": 0,
+   "bas": 408.575,
+   "son": 417.385,
+   "ara": 0,
+   "metin": "Every puppet so far has one thing in common: its puppeteer is hidden. Above the stage, below it, or behind a screen."
+  },
+  {
+   "id": "Bunraku_1",
+   "sahne": "Bunraku",
+   "i": 1,
+   "bas": 417.685,
+   "son": 419.845,
+   "ara": 0,
+   "metin": "Japan did something stranger."
+  },
+  {
+   "id": "Bunraku_2",
+   "sahne": "Bunraku",
+   "i": 2,
+   "bas": 420.145,
+   "son": 429.395,
+   "ara": 0,
+   "metin": "In Osaka, in 1684, the narrator Takemoto Gidayu opened his own theatre, and the playwright Chikamatsu wrote for it."
+  },
+  {
+   "id": "Bunraku_3",
+   "sahne": "Bunraku",
+   "i": 3,
+   "bas": 429.695,
+   "son": 439.215,
+   "ara": 0,
+   "metin": "In 1703 Chikamatsu staged The Love Suicides at Sonezaki, a story about ordinary townspeople rather than heroes."
+  },
+  {
+   "id": "Bunraku_4",
+   "sahne": "Bunraku",
+   "i": 4,
+   "bas": 439.515,
+   "son": 447.155,
+   "ara": 0,
+   "metin": "Then, in 1734, it is said, a new method appeared: three puppeteers for one puppet."
+  },
+  {
+   "id": "Bunraku_5",
+   "sahne": "Bunraku",
+   "i": 5,
+   "bas": 447.455,
+   "son": 457.745,
+   "ara": 0,
+   "metin": "The main puppeteer supports the torso and moves the head and the right hand. The second works the left hand. The third, bent over, moves the feet."
+  },
+  {
+   "id": "Bunraku_6",
+   "sahne": "Bunraku",
+   "i": 6,
+   "bas": 458.045,
+   "son": 467.285,
+   "ara": 0,
+   "metin": "They signal to each other without speaking. It is said to take ten years on the feet, and another ten on the left hand, before you hold the head."
+  },
+  {
+   "id": "Bunraku_7",
+   "sahne": "Bunraku",
+   "i": 7,
+   "bas": 467.585,
+   "son": 482.305,
+   "ara": 0,
+   "metin": "The puppets are mostly wood, about 130 to 150 centimetres long, some over ten kilograms. Inside the head, strings run to levers on the grip, so the eyes and eyebrows can move."
+  },
+  {
+   "id": "Bunraku_8",
+   "sahne": "Bunraku",
+   "i": 8,
+   "bas": 482.605,
+   "son": 487.175,
+   "ara": 0,
+   "metin": "And the three puppeteers stand in full view, right next to the puppet."
+  },
+  {
+   "id": "Bunraku_9",
+   "sahne": "Bunraku",
+   "i": 9,
+   "bas": 487.475,
+   "son": 494.865,
+   "ara": 0,
+   "metin": "Most wear black, with their faces covered. In Japanese theatre, black is understood to mean invisible."
+  },
+  {
+   "id": "Bunraku_10",
+   "sahne": "Bunraku",
+   "i": 10,
+   "bas": 495.165,
+   "son": 501.965,
+   "ara": 0,
+   "metin": "So the audience can see the hands. It simply agrees not to. And the puppet carries the story."
+  },
+  {
+   "id": "Bunraku_11",
+   "sahne": "Bunraku",
+   "i": 11,
+   "bas": 502.265,
+   "son": 514.285,
+   "ara": 0,
+   "metin": "The name came last. A troupe that grew from Uemura Bunrakuken's school in Osaka became the Bunrakuza, and in the Meiji era the art took its name: Bunraku."
+  },
+  {
+   "id": "Glove_0",
+   "sahne": "Glove",
+   "i": 0,
+   "bas": 515.0417,
+   "son": 518.5017,
+   "ara": 0,
+   "metin": "Remember the ninth of May, 1662?"
+  },
+  {
+   "id": "Glove_1",
+   "sahne": "Glove",
+   "i": 1,
+   "bas": 518.8017,
+   "son": 529.0617,
+   "ara": 0,
+   "metin": "That day in London, the diarist Samuel Pepys went to Covent Garden to see \"a Italian puppet play\", and called it \"the best that ever I saw\"."
+  },
+  {
+   "id": "Glove_2",
+   "sahne": "Glove",
+   "i": 2,
+   "bas": 529.3617,
+   "son": 539.3717,
+   "ara": 0,
+   "metin": "Pepys doesn't describe the characters. But the showman's stage name tells us more: he was known as Signor Bologna, alias Pollicinella."
+  },
+  {
+   "id": "Glove_3",
+   "sahne": "Glove",
+   "i": 3,
+   "bas": 539.6717,
+   "son": 549.4017,
+   "ara": 0,
+   "metin": "He worked marionettes. Not a glove in sight. That October he performed for the King at Whitehall, and was rewarded with a gold chain and medal."
+  },
+  {
+   "id": "Glove_4",
+   "sahne": "Glove",
+   "i": 4,
+   "bas": 549.7017,
+   "son": 561.7417,
+   "ara": 0,
+   "metin": "Pollicinella, or Pulcinella, a figure of Italian comedy, is where Punch comes from. In 1962, Covent Garden celebrated three hundred years of Punch."
+  },
+  {
+   "id": "Glove_5",
+   "sahne": "Glove",
+   "i": 5,
+   "bas": 562.0417,
+   "son": 572.9917,
+   "ara": 0,
+   "metin": "Towards the end of the eighteenth century, Punch moved onto London's streets, and into a glove. The earliest record of a glove Punch is from 1785."
+  },
+  {
+   "id": "Glove_6",
+   "sahne": "Glove",
+   "i": 6,
+   "bas": 573.2917,
+   "son": 584.8917,
+   "ara": 0,
+   "metin": "A glove puppet is the simplest machine of all. The index finger goes into the head, the thumb and middle finger into the arms. The puppeteer's hand becomes the body."
+  },
+  {
+   "id": "Glove_7",
+   "sahne": "Glove",
+   "i": 7,
+   "bas": 585.1917,
+   "son": 592.2117,
+   "ara": 0,
+   "metin": "So the whole show fits into a portable booth, with the puppeteer inside, hands raised, completely hidden."
+  },
+  {
+   "id": "Glove_8",
+   "sahne": "Glove",
+   "i": 8,
+   "bas": 592.5117,
+   "son": 603.6517,
+   "ara": 0,
+   "metin": "Punch's wife Joan had become Judy by 1818. And his famous squawk comes from a swazzle: two metal strips bound around a tape, held in the mouth."
+  },
+  {
+   "id": "Glove_9",
+   "sahne": "Glove",
+   "i": 9,
+   "bas": 603.9517,
+   "son": 612.8917,
+   "ara": 0,
+   "metin": "Across the Channel, in Lyon, around 1808, Laurent Mourguet created Guignol, a glove puppet dressed as a silk weaver."
+  },
+  {
+   "id": "Modern_0",
+   "sahne": "Modern",
+   "i": 0,
+   "bas": 613.7083,
+   "son": 615.8483,
+   "ara": 0,
+   "metin": "Then puppets met the camera."
+  },
+  {
+   "id": "Modern_1",
+   "sahne": "Modern",
+   "i": 1,
+   "bas": 616.1483,
+   "son": 627.6883,
+   "ara": 0,
+   "metin": "The ventriloquist's figure came first. The word comes from Latin, venter, belly, and loquor, to speak, from an old belief that the voice came from the stomach."
+  },
+  {
+   "id": "Modern_2",
+   "sahne": "Modern",
+   "i": 2,
+   "bas": 627.9883,
+   "son": 638.8283,
+   "ara": 0,
+   "metin": "Inside, a stick runs from the neck into a hollow body, with levers that open a slotted jaw. The hand is hidden in plain sight, in the figure's back."
+  },
+  {
+   "id": "Modern_3",
+   "sahne": "Modern",
+   "i": 3,
+   "bas": 639.1283,
+   "son": 647.2083,
+   "ara": 0,
+   "metin": "In 1955, a university student named Jim Henson got a short puppet show on a Washington TV station."
+  },
+  {
+   "id": "Modern_4",
+   "sahne": "Modern",
+   "i": 4,
+   "bas": 647.5083,
+   "son": 653.7183,
+   "ara": 0,
+   "metin": "One of his first characters was made from his mother's old coat and two halves of a ping-pong ball."
+  },
+  {
+   "id": "Modern_5",
+   "sahne": "Modern",
+   "i": 5,
+   "bas": 654.0183,
+   "son": 668.7983,
+   "ara": 0,
+   "metin": "Television changed the machine. With soft foam puppets, one hand works the head and mouth, the other moves thin rods to the arms. The puppeteer stands below the frame, watching the puppet on a TV monitor."
+  },
+  {
+   "id": "Modern_6",
+   "sahne": "Modern",
+   "i": 6,
+   "bas": 669.0983,
+   "son": 674.1083,
+   "ara": 0,
+   "metin": "The hidden hand moved from behind a cloth to just outside the camera's view."
+  },
+  {
+   "id": "Modern_7",
+   "sahne": "Modern",
+   "i": 7,
+   "bas": 674.4083,
+   "son": 686.0883,
+   "ara": 0,
+   "metin": "And some performers went the other way. In object theatre, which spread from France in the 1980s, a teacup or a spoon becomes the hero, with no disguise at all."
+  },
+  {
+   "id": "End_0",
+   "sahne": "End",
+   "i": 0,
+   "bas": 686.8417,
+   "son": 690.9917,
+   "ara": 0,
+   "metin": "So, where did puppets begin? We still don't know."
+  },
+  {
+   "id": "End_1",
+   "sahne": "End",
+   "i": 1,
+   "bas": 691.2917,
+   "son": 701.7017,
+   "ara": 0,
+   "metin": "But we know how the trick works. A lamp behind cloth. A hand inside a glove. Iron rods, strings, three people dressed in black."
+  },
+  {
+   "id": "End_2",
+   "sahne": "End",
+   "i": 2,
+   "bas": 702.0017,
+   "son": 711.8817,
+   "ara": 0,
+   "metin": "Every tradition hides the hand in its own way. And every audience, from Plato's cave to a TV screen, agrees to look at the puppet instead."
+  },
+  {
+   "id": "End_3",
+   "sahne": "End",
+   "i": 3,
+   "bas": 712.1817,
+   "son": 714.2617,
+   "ara": 0,
+   "metin": "Which puppet did you grow up with?"
+  }
+ ]
+}

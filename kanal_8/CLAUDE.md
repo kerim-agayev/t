@@ -32,9 +32,9 @@ Each video alternates three layers; change layer every 20-40 s and show moving 3
 ## Per-video steps (no progress without approval)
 1. Research -> `NNN-name/ARASTIRMA.md` and `HAKLAR.md`.
 2. `../.claude/skills/hikaye-senaryo` (narrator patterns + `video-basligi`): outline, script, narration, style frame and scene stills, thumbnail, title, `PAKET.md`; both reviews. **Approval 1.**
-3. Credit query -> audio -> audio check -> draft -> final -> frame and sync checks -> copy to the desktop `videolar/kanal 8/` folder (root rule).
+3. Credit query -> audio -> audio check -> draft -> final -> frame and sync checks -> copy to the desktop `videolar/kanal 8/` folder on the home PC only (root rule).
 
-Length: 8-10 min, big wars/empires 10-15 min, never padded. Voice and channel name: not chosen; ask in video 1 (do not reuse another channel's voice without asking).
+Length: 8-10 min, big wars/empires 10-15 min, never padded. Voice: Daniel `onwK4e9ZLuTAKqWW03F9` (user, 2026-12-02). Channel name: the user decides it; do not propose or ask (user, 2026-12-02).
 
 ## First 50 videos (publish order; drafted 2026-12-02)
 **No row is verified; titles are drafts scored by `video-basligi` (judgement, 90+ intended) and must be re-scored against each video's research.** Demand evidence is per pattern (peer outliers in `NIS_ARASTIRMASI.md`), not per topic. Check column: **N** army sizes or casualties disputed, **S** national/religious sensitivity, **L** legend vs evidence.

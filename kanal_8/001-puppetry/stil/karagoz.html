@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Style frame: shadow screen</title>
+<style>
+@font-face { font-family: Fell; src: url(../lib/fonts/IMFellEnglish.ttf); }
+@font-face { font-family: Oswald; src: url(../lib/fonts/Oswald.ttf); }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0c0a10; }
+canvas { display: block; }
+#ui { position: fixed; inset: 0; pointer-events: none; }
+.tag { position: absolute; left: 6%; top: 7%; font: 500 30px Oswald; letter-spacing: .18em; color: #e8b04a; }
+.tag b { color: #efe4cc; font-weight: 400; margin-left: .6em; }
+.card { position: absolute; right: 6%; top: 11%; width: 25%; padding: 22px 22px 18px; transform: rotate(2.2deg);
+  background: #e6d8b8; box-shadow: 0 18px 40px rgba(0,0,0,.55); }
+.card::before { content: ""; position: absolute; inset: 0;  mix-blend-mode: multiply; opacity: .55; }
+.card img { display: block; width: 100%; height: 470px; object-fit: cover; object-position: 50% 18%; filter: sepia(.25) contrast(1.05); }
+.card p { position: relative; margin: 14px 0 0; font: 25px/1.25 Fell; color: #2a1d14; }
+.card small { display: block; font: 15px Oswald; letter-spacing: .08em; color: #6d5a44; margin-top: 6px; }
+.tape { position: absolute; width: 120px; height: 34px; background: rgba(236,226,196,.75); top: -14px; left: 38%; transform: rotate(-4deg); }
+.stamp { position: absolute; left: 6%; top: 12.5%; font: 26px Fell; color: #efe4cc; opacity: .9; }
+.stamp span { color: #e8b04a; font: 500 22px Oswald; letter-spacing: .12em; margin-right: .7em; }
+</style>
+<script type="importmap">{ "imports": { "three": "../lib/three/three.module.js", "three/addons/": "../lib/three/addons/" } }</script>
+</head>
+<body>
+<div id="ui">
+  <div class="tag">III<b>LIGHT AND LEATHER</b></div>
+  <div class="card"><div class="tape"></div>
+    <img src="img/wayang_kulit_ch.jpg" alt="">
+    <p>Wayang kulit figure, Java<small>19TH CENTURY · COOPER HEWITT · CC0</small></p></div>
+  <div class="stamp"><span>RECONSTRUCTION</span>a lamp, a cotton screen, a painted figure</div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+
+// aged-paper grain for the card (generated, no external file)
+{ const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  const d = g.createImageData(256, 256);
+  for (let i = 0; i < d.data.length; i += 4) { const v = 200 + Math.random() * 55; d.data[i] = v; d.data[i+1] = v * .95; d.data[i+2] = v * .85; d.data[i+3] = 255; }
+  g.putImageData(d, 0, 0);
+  const s = document.createElement('style'); s.textContent = `.card::before{background:url(${c.toDataURL()})}`; document.head.appendChild(s); }
+
+const W = innerWidth, H = innerHeight;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(devicePixelRatio || 1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0c0a10);
+scene.fog = new THREE.Fog(0x0c0a10, 6, 16);
+const cam = new THREE.PerspectiveCamera(32, W / H, .1, 50);
+
+// screen glow texture: warm hotspot where the lamp sits behind the cloth
+function glowTex(f) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 384; const g = c.getContext('2d');
+  const r = g.createRadialGradient(256, 250, 10, 256, 210, 330);
+  r.addColorStop(0, `rgb(255,${226 + 10 * f},170)`); r.addColorStop(.45, '#f0c27a'); r.addColorStop(1, '#7a4a22');
+  g.fillStyle = r; g.fillRect(0, 0, 512, 384);
+  g.globalAlpha = .05; for (let y = 0; y < 384; y += 3) { g.fillStyle = '#5a3a1a'; g.fillRect(0, y, 512, 1); } // weave
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const screenMat = new THREE.MeshBasicMaterial({ map: glowTex(0) });
+const SW = 3.2, SH = 2.4;
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), screenMat);
+scene.add(screen);
+
+// wooden frame
+const wood = new THREE.MeshStandardMaterial({ color: 0x3b2414, roughness: .8 });
+for (const [w, h, x, y] of [[SW + .3, .15, 0, SH / 2 + .07], [SW + .3, .5, 0, -SH / 2 - .25], [.15, SH, -SW / 2 - .07, 0], [.15, SH, SW / 2 + .07, 0]]) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, .12), wood); m.position.set(x, y, .02); scene.add(m);
+}
+// red curtain wings
+const cloth = new THREE.MeshStandardMaterial({ color: 0x6e1420, roughness: .9 });
+for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(1.4, 3.6, .05), cloth); m.position.set(s * 2.4, .1, .06); scene.add(m); }
+const warm = new THREE.PointLight(0xffc07a, 6, 6); warm.position.set(0, 0, .8); scene.add(warm);
+scene.add(new THREE.HemisphereLight(0x302840, 0x100808, .6));
+
+// coloured translucent figure parts (generic design, our own): body, head, arm on a pivot
+function part(draw, w, h) {
+  const c = document.createElement('canvas'); c.width = w * 200; c.height = h * 200; const g = c.getContext('2d');
+  g.scale(200, 200); g.filter = 'blur(1.2px)'; draw(g);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: .88, depthWrite: false }));
+}
+const holes = (g, x0, y0, x1, y1) => { g.fillStyle = 'rgba(255,240,200,.9)'; for (let x = x0; x < x1; x += .06) for (let y = y0; y < y1; y += .09) { g.beginPath(); g.arc(x, y, .012, 0, 7); g.fill(); } };
+const body = part(g => {
+  g.fillStyle = '#8a2318'; g.beginPath(); g.moveTo(.42, .08); g.quadraticCurveTo(.55, .02, .7, .08); g.quadraticCurveTo(.82, .6, 1.0, 1.22); g.quadraticCurveTo(.55, 1.3, .1, 1.22); g.quadraticCurveTo(.3, .6, .42, .08); g.fill(); // robe
+  g.fillStyle = '#2f5a78'; g.fillRect(.3, .5, .5, .09);                                   // sash
+  g.fillStyle = '#d2952a'; g.beginPath(); g.moveTo(.5,.1); g.lineTo(.62,.1); g.lineTo(.7,1.2); g.lineTo(.44,1.2); g.fill();                                  // front panel
+  holes(g, .22, .75, .9, 1.2);
+  g.fillStyle = '#1c120c'; g.beginPath(); g.ellipse(.38,1.3,.12,.05,0,0,7); g.ellipse(.74,1.3,.12,.05,0,0,7); g.fill();     // feet
+}, 1.1, 1.4);
+const head = part(g => {
+  g.fillStyle = '#d9a35a'; g.beginPath(); g.ellipse(.3, .5, .16, .2, 0, 0, 7); g.fill();     // face
+  g.fillStyle = '#1c120c'; g.beginPath(); g.arc(.4, .45, .035, 0, 7); g.fill();             // eye
+  g.fillStyle = '#1c120c'; g.fillRect(.12, .62, .3, .05);                                  // beard line
+  g.fillStyle = '#d9a35a'; g.beginPath(); g.moveTo(.44,.42); g.quadraticCurveTo(.58,.5,.45,.56); g.fill(); g.fillStyle = '#3a2a40'; g.beginPath(); g.moveTo(.1, .38); g.quadraticCurveTo(.3,.3,.5, .38); g.lineTo(.42, .04); g.quadraticCurveTo(.3,-.02,.18,.04); g.fill(); // tall hat
+  holes(g, .2, .1, .42, .3);
+}, .6, .8);
+const arm = part(g => { g.fillStyle = '#7a1e1a'; g.fillRect(.02, .0, .12, .6); g.fillStyle = '#d9a35a'; g.beginPath(); g.arc(.08, .64, .07, 0, 7); g.fill(); }, .16, .72);
+const fig = new THREE.Group(); scene.add(fig);
+body.position.set(0, -.2, .005); head.position.set(-.02, .78, .006);
+const pivot = new THREE.Group(); pivot.position.set(.3, .32, .007); arm.position.set(0, -.34, 0); pivot.add(arm);
+fig.add(body, head, pivot); fig.scale.setScalar(.72); fig.position.set(.2, -.25, .01);
+
+let lastF = -1;
+window.__duration = 8;
+window.seek = (t) => {
+  cam.position.set(-1.2 + .3 * t / 8, .3, 8.2 - .6 * t / 8); cam.lookAt(1.55, .1, 0);   // slow push in
+  fig.position.x = .2 - .5 * Math.sin(t * .5); fig.position.y = -.25 + .04 * Math.abs(Math.sin(t * 2.2)); // walk + bob
+  pivot.rotation.z = .5 * Math.sin(t * 1.6) + .3;                                         // arm swing
+  head.rotation.z = .06 * Math.sin(t * 2.2);
+  const f = Math.round((.5 + .5 * Math.sin(t * 7) * Math.sin(t * 3.1)) * 4) / 4;           // lamp flicker
+  if (f !== lastF) { screenMat.map.dispose(); screenMat.map = glowTex(f); lastF = f; }
+  warm.intensity = 5.5 + f;
+  renderer.render(scene, cam);
+};
+await document.fonts.ready;
+await Promise.all([...document.images].map(i => i.decode()));
+window.seek(0); window.__ready = true;
+</script>
+</body>
+</html>

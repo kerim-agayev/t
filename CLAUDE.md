@@ -11,7 +11,8 @@ Talk to the user **only in Turkish** (short). Write **everything else in English
 - Büyük işten önce tek kare / önizleme sayfası ile onay al; render'ı arka planda çalıştır, yoklama; gereksiz alt ajan ve görsel kontrolü yok (katı kurallardaki denetimler gereklidir).
 - API anahtarlarını dosyaya veya commit'e yazma (**bu depo herkese açık**).
 - **Görsel üretimi (kullanıcı, 2026-11-29):** karakter ve benzeri yapay zekâ görsellerini kullanıcı kendisi üretir; oturum İngilizce prompt ve dosya adı verir. Ücretli görsel API'si istenmeden kullanılmaz (`.claude/skills/cizgi-karakter/SKILL.md`).
-- **Biten videolar (kullanıcı, 2026-11-29; tüm kanallar):** final denetimlerinden sonra videoyu Masaüstündeki `videolar/kanal N/` klasörüne `NN - kisa ingilizce ad.mp4` adıyla **kopyala** (asıl dosya kanal klasöründe kalır); boyutu/içeriği doğrula ve teslimde yolu yaz. Video yeniden üretilirse kopyayı da güncelle. Masaüstünde `videolar` klasörü yoksa (başka bilgisayar) kullanıcıya sor.
+- **Biten videolar (kullanıcı, 2026-11-29; tüm kanallar):** final denetimlerinden sonra videoyu Masaüstündeki `videolar/kanal N/` klasörüne `NN - kisa ingilizce ad.mp4` adıyla **kopyala** (asıl dosya kanal klasöründe kalır); boyutu/içeriği doğrula ve teslimde yolu yaz. Video yeniden üretilirse kopyayı da güncelle.
+  - **Home PC only (user, 2026-12-02):** the copy rule applies only on the user's home PC. On the work PC (i5-12400F, RTX 3060; no Desktop `videolar` folder) never copy and never ask: give the channel-folder path; push to GitHub only when the user asks.
 
 ## Evde sıfırdan başlama (git clone sonrası)
 Gerekenler (PATH'te): [uv](https://docs.astral.sh/uv/), ffmpeg, internet; Windows (Segoe Print yazı tipi). Blender yalnız 3D sahne gerekirse.
