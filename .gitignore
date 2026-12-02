@@ -103,3 +103,24 @@ kanal_8/*/media/final_*/
 kanal_8/*/media/taslak_*/
 kanal_8/*/media/kontrol_*/
 kanal_8/*/media/anlatim.wav
+kanal_8/*/ses_taslak/
+kanal_8/*/taslak_oynat.mp4
+# third-party skill (MIT, bangtutorial/bang-motion @ c1aa65e), not committed
+.claude/skills/bang-motion/
+# third-party skills (MIT), not committed: adithya-s-k/manim_skill @ cef0450, iart-ai/map-animation-skills @ c8ef846, kajisho5/ffmpeg-skill @ e710a9a
+.claude/skills/manim-composer/
+.claude/skills/manimce-best-practices/
+.claude/skills/map-animation/
+.claude/skills/ffmpeg-skill/
+# third-party skills (MIT), local only, 2026-12-02: AgriciDaniel/claude-shorts @ a369fad (as shorts), Leonxlnx/earshot @ 7a7f7c5 (earshot, real-sound), 2510aaae4/video_skill @ bf5ae20, eddie-fqh/narrated-documentary-video @ 4df41bd, lililati-hue/map-documentary-maker @ 20429eb, pandeymynk/map-history-video-skill @ 6f04818, calesthio/generative-media-skills @ 8c85352 (2 skills), generalizingai/claude-animated-documentary-skill @ 70419b1, getrich67/claude-skill-video-pacing-audit @ f5d23b7
+.claude/skills/shorts/
+.claude/skills/earshot/
+.claude/skills/real-sound/
+.claude/skills/video-skill/
+.claude/skills/narrated-documentary-video/
+.claude/skills/map-documentary-maker/
+.claude/skills/map-history-video/
+.claude/skills/2d-character-rig-animation/
+.claude/skills/media-provenance-rights/
+.claude/skills/animated-documentary/
+.claude/skills/video-pacing-audit/

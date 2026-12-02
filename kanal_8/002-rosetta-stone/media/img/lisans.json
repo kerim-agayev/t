@@ -1,0 +1,110 @@
+{
+ "cogniet": {
+  "file": "Jean-François Champollion, by Léon Cogniet.jpg",
+  "licence": "Public domain",
+  "artist": "Léon Cogniet",
+  "path": "cogniet.jpg"
+ },
+ "young": {
+  "file": "Thomas Young by Briggs.jpg",
+  "licence": "Public domain",
+  "artist": "Henry Perronet Briggs",
+  "path": "young.jpg"
+ },
+ "lettre": {
+  "file": "Jean-François Champollion - Lettre à M. Dacier relative à l'alphabet des hiéroglyphes phonétiques, p.54.jpg",
+  "licence": "Public domain",
+  "artist": "Jean-François Champollion",
+  "path": "lettre.jpg"
+ },
+ "precis": {
+  "file": "Précis-du-système-hiéroglyphique-des-anciens-Égyptiens-p43-planche-III.jpg",
+  "licence": "Public domain",
+  "artist": "Imprimerie Royale (de France)",
+  "path": "precis.jpg"
+ },
+ "abusimbel": {
+  "file": "The Great Temple of Aboo-Simble, Nubia - David Roberts, R.A. LCCN2002717575.jpg",
+  "licence": "Public domain",
+  "artist": "Haghe, Louis, 1806-1885, lithographer; Roberts, David, 1796-1864, artist",
+  "path": "abusimbel.jpg"
+ },
+ "philae": {
+  "file": "General view of the island of Philae Nubia Nov 18th 1838 - David Roberts, R.A. LCCN2002717593.jpg",
+  "licence": "Public domain",
+  "artist": "Haghe, Louis, 1806-1885, lithographer; Roberts, David, 1796-1864, artist",
+  "path": "philae.jpg"
+ },
+ "esmet": {
+  "file": "Agilkia Esmet-Achom 02.jpg",
+  "licence": "CC BY 3.0",
+  "artist": "Olaf Tausch",
+  "path": "esmet.jpg"
+ },
+ "todd_hiero": {
+  "file": "Egyptian Hieroglyphics from Rosetta Stone (35727746273).jpg",
+  "licence": "CC0",
+  "artist": "Gary Todd from Xinzheng, China",
+  "path": "todd_hiero.jpg"
+ },
+ "todd_cart": {
+  "file": "Egyptian Hieroglyphics with Royal Cartouche from Rosetta Stone (35483685014).jpg",
+  "licence": "CC0",
+  "artist": "Gary Todd from Xinzheng, China",
+  "path": "todd_cart.jpg"
+ },
+ "todd_demotic": {
+  "file": "Egyptian Demotic Script from Rosetta Stone (35727742693).jpg",
+  "licence": "CC0",
+  "artist": "Gary Todd from Xinzheng, China",
+  "path": "todd_demotic.jpg"
+ },
+ "todd_greek": {
+  "file": "Greek Script from Rosetta Stone (36536704245).jpg",
+  "licence": "CC0",
+  "artist": "Gary Todd from Xinzheng, China",
+  "path": "todd_greek.jpg"
+ },
+ "rosette": {
+  "file": "Rosette (Rosetta) and environs. 1.2. Vue de la ville de Rosette et de l'île de Farcheh; 2. Vue de Boghâz ou embouchure du Nil (NYPL b14212718-1268792).jpg",
+  "licence": "Public domain",
+  "artist": "Impr. impériale",
+  "path": "rosette.jpg"
+ },
+ "desc_hiero": {
+  "file": "Papyrus, hiéroglyphes, inscriptions et médailles. Pierre trouvée à Rosette, (partie supérieure, en écriture hiéroglyphique) (NYPL b14212718-1268220).jpg",
+  "licence": "Public domain",
+  "artist": "Impr. impériale",
+  "path": "desc_hiero.jpg"
+ },
+ "obelisk": {
+  "file": "Egyptian Obelisk Kingston Lacy House.jpg",
+  "licence": "CC BY-SA 4.0",
+  "artist": "Vauxford",
+  "path": "obelisk.jpg"
+ },
+ "sides": {
+  "file": "RosettaStone-LeftAndRightSides-BritishMuseum-August21-08.jpg",
+  "licence": "CC BY-SA 3.0",
+  "artist": "",
+  "path": "sides.jpg"
+ },
+ "kircher": {
+  "file": "Kircher oedipus aegyptiacus 3 elogium aegypti prisca.png",
+  "licence": "Public domain",
+  "artist": "Athanasius Kircher",
+  "path": "kircher.jpg"
+ },
+ "ramesses": {
+  "file": "Polisher with Cartouche of Ramesses II MET 69.31.2 01.jpg",
+  "licence": "CC0",
+  "artist": "",
+  "path": "ramesses.jpg"
+ },
+ "apk": {
+  "file": "Rosetta Stone, British Museum.jpg",
+  "licence": "CC BY 4.0",
+  "artist": "APK",
+  "path": "apk.jpg"
+ }
+}

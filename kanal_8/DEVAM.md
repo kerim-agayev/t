@@ -1,32 +1,50 @@
-# Handoff: channel 8, video 1 (puppetry) - 2026-12-02 (end of session 3)
+# Handoff: channel 8 - 2026-12-02 (session 4)
 
 ## Task (user's words, translated)
-"A video on this topic in channel 8; it must suit 3D; include all of these": marionette (Opera dei Pupi), glove (Punch and Judy), rod (wayang golek), shadow play (Karagöz, wayang kulit), Bunraku, modern (mouth puppets, ventriloquist, object theatre) + history. ~12 min (11:56 audio), never padded.
+"Start on channel 8: Rosetta Stone, 1822 - how did Champollion solve a script unread for 1,400 years? (spine: mechanism)". User: continue with Rosetta (video 2) first; video 1 waits.
 
-## Decisions and approvals
-- Approval 1 given: narration `001-puppetry/SENARYO.md`, title "Puppets Are Older Than Plato. Here's How Every Kind Works" (90), thumbnail text "WHO MOVES IT?". Style frame `stil/golge.html` approved.
-- Voice Daniel, ElevenLabs key 2 (`--key2`), audio done (79 lines, `zaman.json`, `media/anlatim.wav`). Channel name: user decides, never ask.
-- Session 4 (2026-12-02): stills approved, motion test OK, draft watched and approved by user, **final rendered** `001-puppetry/video.mp4` (1080p30, 11:56, 196.7 MB, 33.7 min). Checks: teknik clean (static stretches only on cards/maps, narration continues), senkron 5/79 flagged = digits/foreign-name spelling only, kare pages match stills. `altyazi.srt` split to 114 cues <=135 chars (sentence-level copy `media/altyazi_cumle.srt`; zaman.py would overwrite the split). `PAKET.md` written. Extra topics: `EK_KONULAR.md` (unverified).
-- **Open:** thumbnail `?cover=A` not produced (user did not ask yet); GitHub push only on request (needs <100 MB copy: `ffmpeg -crf 24 -tune animation`); user listens to Opera dei Pupi (whisper heard "des poops") and Bunraku_11.
-- Old: waiting for user approval of the scene stills `001-puppetry/onizleme/sayfa_1..7.png` (one still per sentence end, 79). Not approved yet: draft, thumbnail.
+## Video 2: `002-rosetta-stone/` (active)
+Read: `002-rosetta-stone/SENARYO.md` (flow + full narration), `002-rosetta-stone/stil/stil.html` (approved style), `001-puppetry/lib/main.js` + `001-puppetry/lib/shots.js` header (pipeline to copy). Open `ARASTIRMA.md` / `HAKLAR.md` only to check a fact or a licence.
 
-## Done in session 3
-- Scene code: `001-puppetry/index.html` + `lib/` (`main.js` timeline/overlays/cuts, `kit.js` helpers + jointed figure, `sets.js` 8 Three.js sets: marionette, pupi, shadow, golek, bunraku (+ head close-up at x=6), glove (+ glove close-up x=4, swazzle x=-4), vent, foam (+ TV camera/monitor render target, teacup x=6), `map.js` Natural Earth map with pins/routes, `paper.js` aged-paper collage, `shots.js` one shot per sentence id; `[[fromP, shot], ...]` = several cuts in one sentence; `?cover=A` thumbnail; `?live` plays in browser).
-- Images downloaded and licences checked (Commons API / Met API): see `HAKLAR.md` "Used in the video". AIC Bunraku prints blocked by Cloudflare: Bunraku uses 3D only.
-- Stills: `python araclar/kare.py 001-puppetry` (from `kanal_8/`, system Python with Pillow; ~30 s) -> `onizleme/sayfa_*.png`; single ids -> `onizleme/secim/`. Layout warnings 0.
+### Approved (user, 2026-12-02)
+- Flow, title **"Why the Rosetta Stone Took 23 Years to Crack"** (95; runners-up in SENARYO.md for Test & Compare), thumbnail A (3D stone, glowing cartouche, text "ONE NAME").
+- Narration (SENARYO.md "3-4. Narration", 1,339 words, ~9:34 at 140 wpm): own CHECK pass (ARASTIRMA sect. 10) + independent reviewer (63 groups, 10 fixed). Approval 1 for text is given.
+- Style frame `stil/stil.html` -> `stil/kare/*.png`: 3D stone (face + outline from PD Jomard 1822 engraving via `stil/prep.py`; bands glow; labels right) and cartouche tiles on aged paper (Noto Sans Egyptian Hieroglyphs, OFL; gold match lines; teal note for the T puzzle). Same colours/fonts as video 1.
 
-## Next steps
-1. Apply the user's still feedback (edit `lib/shots.js` cameras/overlays, `lib/sets.js` models), re-render stills.
-2. Motion test: `python araclar/video.py 001-puppetry taslak --aralik 150 230` -> check moves settle, labels track. Then draft `video.py 001-puppetry taslak` (640x360) -> user watches -> final `zaman.py ... final` already final, `video.py 001-puppetry final` (render budget 1-2 h; one heavy job at a time).
-3. Before final: split the 32 subtitle lines > 135 chars in `altyazi.srt`; checks `final_kontrol.py` (kare/aralik/teknik/senkron); `PAKET.md` (title, description with CC BY-SA credits: Ji-Elle, Tropenmuseum; sources list; Studio synthetic-content checklist); thumbnail `?cover=A` (refine). Desktop copy only on the home PC (`videolar/kanal 8/01 - puppetry history.mp4`); not on the work PC.
+### Done in session 5 (2026-12-02)
+- `sahneler.py` (63 lines, DUYGU, SESLE built from a pronunciation map, `ARA = {'End_8': 12}` = wordless end-screen outro), draft timing `zaman.json` (edge-tts, 9:31 incl. outro; edge-tts often fails with NoAudioReceived: just rerun `zaman.py`, it resumes).
+- `index.html` + `lib/` (main/kit/map/paper copied from video 1; `sets.js` = stone, tiles, obelisk; map bounds -18..48 E, 14..64 N + Natural Earth Nile; `shots.js` one shot per line). Images: `indir.py` -> `media/img/` (licences logged in HAKLAR.md "Used in the scene stills").
+- Stills `onizleme/sayfa_1..6.png` checked page by page and fixed; **awaiting user approval**. Not done: back view of the stone, Rosetta town plate (downloaded, unused), cover `COVER` is empty.
 
-## Known weak spots (tell the user)
-- Models are simple primitive "reconstruction" figures; Bunraku puppeteers are block figures; Karagöz/Hacivat are our own generic drawings (badge says so).
-- Word timing is estimated by sentence fraction (no word timestamps); montage cuts in Hook_4, Bunraku_0, End_1, Glove_8/9, Shadow_14 may need nudging after the draft.
-- Paper shots Shadow_8, Shadow_11, Modern_3/4 are text-only cards (no images available with clear rights).
+### Done in session 5, part 2 (user approved stills, 2026-12-02)
+- Cover `kapak_A.png` (stone, Ptolemy ring glowing gold, "ONE NAME"; `?cover=A`). `PAKET.md` written (chapters from final timing, credits, checklist).
+- ElevenLabs audio `ses/` (Daniel, key 2; ~6,800 credits left on key 2 after this). Transcription check done: only number/name spellings differ; Silence_5 and Ramesses_1 regenerated via SESLE overrides at the end of `sahneler.py`. Champollion is heard as "Shom-pol-yon" (variously transcribed): user should listen.
+- Final timeline `zaman.json` + `altyazi.srt`: 10:24 incl. 12 s outro. Draft `taslak.mp4` done 18:31 (10:24, 20 MB); user has not watched it yet.
 
-## Rules to keep
-Every on-screen fact from ARASTIRMA.md; no AI notes, no next-video teasers; subtitles only as srt; bottom 15% empty; commit/push only when asked; uncommitted user files in other channels: do not touch.
+### Tomorrow (in order, one heavy job at a time)
+1. User watches `taslak.mp4` (done, 10:24) and gives notes.
+2. (done 18:34) `zaman.py` now splits long lines into cues of max 2 x 42 chars timed by character share: 125 cues, zaman.json unchanged. Video 1 gets the same split when its `zaman.py final` is rerun.
+3. Final: `../kanal/.venv/Scripts/python -u araclar/video.py 002-rosetta-stone final` (background), then `araclar/final_kontrol.py`, small copy if >100 MB (`ffmpeg -crf 24 -tune animation`).
+3b. `araclar/video.py` writes yuvj420p (full range): the user could not open `taslak.mp4` on Windows; `taslak_oynat.mp4` (yuv420p, tv range) works around it. Fix video.py output (`-vf scale=in_range=pc:out_range=tv,format=yuv420p`) before the final.
+4. Video 1 (`001-puppetry`) final is still unfinished (see below); do not run both at once.
 
-## Unverified / open
-Modern_3/4 (Henson 1955, mother's coat) rest on Wikipedia/CBS + WEPA only. Pepys quote checked in pass 1 only. Bunraku_11 pronunciation ("Bundaku" in whisper): user must listen.
+### Next steps (old, for reference)
+1. (done, see above; keep for reference) Build scene stills (one per sentence end), copying video 1's pipeline into `002-rosetta-stone/`:
+   - `sahneler.py` (TEXT = narration split per sentence; scene ids Hook, Silence, Find, Fail, Young, Names, Ramesses, End; DUYGU tags; SESLE for "Champollion", "Åkerblad", "Horapollo", "Kircher", "Dacier", "Huyot", "Esmet-Akhom" if used, "Ra-mes-su", "lion en repos").
+   - Timing for stills: `../araclar/zaman.py 002-rosetta-stone taslak` (free edge-tts draft voice) -> `zaman.json`; ElevenLabs only after stills approval (credit query first, Daniel, key 2 `--key2`).
+   - `index.html` + `lib/` (copy `001-puppetry/lib/main.js`, `kit.js`, `map.js`, `paper.js`; replace `sets.js` with: `stone` (from stil.html shot A; add broken-top/back views, painted side text only after checking the APK/BM photo), `tiles` (shot B; add Ramesses tiles: sun N5, ms F31, s S29 x2 - Gardiner codes **unverified**, label "simplified"), `obelisk` (plain Philae obelisk + base, `reconstruction`), map (Nile delta Rashid, Philae, Memphis, Abu Simbel, Paris/London). Paper collage: Cogniet portrait, Young portrait, Lettre plate p.54, Précis plates, Roberts Abu Simbel/Philae, Esmet-Akhom photo (CC BY-SA), Gary Todd close-ups (CC0); download each via Commons API and log in HAKLAR.md "Used".
+   - `lib/shots.js`: one shot per sentence, 3D in first 10 s, layer change every 20-40 s, bottom 15% free, every on-screen fact from ARASTIRMA.md.
+   - Stills: `python araclar/kare.py 002-rosetta-stone` (from `kanal_8/`) -> `onizleme/sayfa_*.png`; look at every page; fix overlaps; show the user.
+2. After stills approval: thumbnail (`?cover=A`), PAKET.md (description with credits: APK CC BY 4.0, any CC BY-SA files), ElevenLabs audio, audio transcription check, draft, final (1-2 h budget, one heavy job at a time).
+
+### Unverified (tell the user)
+- BM object page never opened (size, granodiorite, painted side texts, find day). Depth ratio of the 3D stone uses WP-RS size (summary).
+- Abu Simbel copies "by September 1822" and the meaning of "Ramesses" rest on secondary/summary sources.
+- Ramesses Gardiner codes and modern sign names (stool, loaf, lasso) not checked against a sign list.
+- Repatriation: re-check 2023-2026 news on publish day.
+
+## Video 1: `001-puppetry/` (paused, unfinished)
+`DEVAM.md` session 3 said stills awaited approval, but files show a draft `taslak.mp4` (16:34) and a final render started 17:06 that stopped mid-way (`media/final_1920x1080_30/`: sections up to Glove done, `Modern.mp4.work` incomplete). Ask the user whether the final should be resumed; never run it while another heavy job runs. Remaining items from session 3: split 32 long srt lines, `final_kontrol.py`, PAKET.md credits, thumbnail.
+
+## Rules
+No AI notes, no next-video teasers, subtitles only as srt, bottom 15% free, commit/push only on request, desktop copy only on the home PC (this is the work PC: never copy). Do not touch other channels' uncommitted files.

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Style frame: Rosetta Stone (3D stone 0-7 s, cartouche match 7-14 s)</title>
+<style>
+@font-face { font-family: Fell; src: url(../lib/fonts/IMFellEnglish.ttf); }
+@font-face { font-family: Oswald; src: url(../lib/fonts/Oswald.ttf); }
+@font-face { font-family: Hiero; src: url(../lib/fonts/NotoSansEgyptianHieroglyphs-Regular.ttf); }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0c0a10; }
+canvas { display: block; }
+#ui { position: fixed; inset: 0; pointer-events: none; }
+.tag { position: absolute; left: 5%; top: 6%; font: 500 30px Oswald; letter-spacing: .18em; color: #e8b04a; }
+.tag b { color: #efe4cc; font-weight: 400; margin-left: .6em; }
+.sub { position: absolute; left: 5%; top: 11.5%; font: 27px Fell; color: #efe4cc; }
+.credit { position: absolute; right: 4%; top: 6%; font: 15px Oswald; letter-spacing: .08em; color: #9a8a74; text-align: right; }
+.lbl { position: absolute; transform: translate(0, -50%); font: 500 24px Oswald; letter-spacing: .14em; color: #efe4cc;
+  white-space: nowrap; background: rgba(12,10,16,.82); padding: 6px 14px 8px; border-left: 3px solid #e8b04a; }
+.lbl i { display: block; font: 21px Fell; letter-spacing: 0; color: #e8b04a; font-style: normal; }
+</style>
+<script type="importmap">{ "imports": { "three": "../lib/three/three.module.js" } }</script>
+</head>
+<body>
+<div id="ui">
+  <div class="tag" id="tag"></div>
+  <div class="sub" id="sub"></div>
+  <div class="credit" id="credit"></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+await document.fonts.load('80px Hiero', '\u{132AA}'); await document.fonts.ready;
+
+const W = innerWidth, H = innerHeight;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(devicePixelRatio || 1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+document.body.prepend(renderer.domElement);
+const ui = document.getElementById('ui');
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const label = (html) => { const d = document.createElement('div'); d.className = 'lbl'; d.innerHTML = html; ui.appendChild(d); return d; };
+const place = (d, v3, cam, dx = 0, dy = 0) => { const v = v3.clone().project(cam); d.style.left = (v.x * .5 + .5) * W + dx + 'px'; d.style.top = (-v.y * .5 + .5) * H + dy + 'px'; };
+
+// ---------- shot A: the stone (reconstruction; face = Jomard engraving, 1822, PD) ----------
+const A = new THREE.Scene(); A.background = new THREE.Color(0x0c0a10);
+const camA = new THREE.PerspectiveCamera(30, W / H, .1, 80);
+const outline = await (await fetch('img/outline.json')).json();
+const shape = new THREE.Shape(outline.pts.map(([u, v]) => new THREE.Vector2(u, v)));
+const geo = new THREE.ExtrudeGeometry(shape, { depth: 1, bevelEnabled: false, steps: 1 });
+const SH = 2.2, SW = SH * outline.aspect, SD = SH * 28.4 / 112.3;   // depth ratio from WP-RS size (summary level)
+const face = await new THREE.TextureLoader().loadAsync('img/stone_face.png'); face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 8;
+const faceMat = new THREE.MeshStandardMaterial({ map: face, bumpMap: face, bumpScale: -1.5, roughness: .6, metalness: 0, color: 0xb8bcc4 });
+const sideMat = new THREE.MeshStandardMaterial({ color: 0x2b2d31, roughness: .9 });
+const stone = new THREE.Mesh(geo, [faceMat, sideMat]);
+stone.scale.set(SW, SH, SD); stone.position.set(-SW / 2, 0, -SD / 2); stone.castShadow = true;
+const pivot = new THREE.Group(); pivot.add(stone); A.add(pivot);
+// glowing band overlays, clipped to the outline (bands from the engraving: hieroglyphs top, demotic middle, Greek bottom)
+const BANDS = [['HIEROGLYPHS', '“sacred” characters', .735, 1.0], ['DEMOTIC', '“native” characters', .43, .735], ['GREEK', 'the one scholars could read', 0, .43]];
+const bands = BANDS.map(([name, note, v0, v1]) => {
+  const tex = canvasTex(512, 512, (g, w, h) => {
+    g.beginPath(); outline.pts.forEach(([u, v], i) => g[i ? 'lineTo' : 'moveTo'](u * w, (1 - v) * h)); g.closePath(); g.clip();
+    const gr = g.createLinearGradient(0, (1 - v1) * h, 0, (1 - v0) * h); gr.addColorStop(0, 'rgba(232,176,74,.0)'); gr.addColorStop(.15, 'rgba(232,176,74,.32)'); gr.addColorStop(.85, 'rgba(232,176,74,.32)'); gr.addColorStop(1, 'rgba(232,176,74,0)');
+    g.fillStyle = gr; g.fillRect(0, (1 - v1) * h, w, (v1 - v0) * h);
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+  m.position.set(0, SH / 2, SD / 2 + .004); pivot.add(m);
+  return { m, d: label(`${name}<i>${note}</i>`), at: new THREE.Vector3(SW / 2 + .08, SH * (v0 + v1) / 2, SD / 2) };
+});
+const plinth = new THREE.Mesh(new THREE.BoxGeometry(SW + .5, .25, SD + .6), new THREE.MeshStandardMaterial({ color: 0x3a2a1c, roughness: .8 }));
+plinth.position.y = -.125; plinth.receiveShadow = true; A.add(plinth);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0x15100c, roughness: 1 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -.25; floor.receiveShadow = true; A.add(floor);
+A.add(new THREE.HemisphereLight(0x4a4a58, 0x0a0606, .9));
+const key = new THREE.SpotLight(0xfff0e0, 48, 20, .5, .6, 1.5); key.position.set(-3.5, 4.5, 4); key.target.position.set(0, 1.1, 0); key.castShadow = true; A.add(key, key.target);
+const rim = new THREE.DirectionalLight(0x8fa6d8, .8); rim.position.set(4, 2, -3); A.add(rim);
+
+// ---------- shot B: two names side by side (sign tiles; Noto Sans Egyptian Hieroglyphs, OFL) ----------
+const B = new THREE.Scene(); B.background = new THREE.Color(0x0c0a10);
+const camB = new THREE.PerspectiveCamera(30, W / H, .1, 80);
+const paper = canvasTex(1024, 640, (g, w, h) => {
+  g.fillStyle = '#d9c9a3'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(90,60,30,${Math.random() * .05})`; g.fillRect(Math.random() * w, Math.random() * h, 2 + Math.random() * 6, 2 + Math.random() * 6); }
+  const r = g.createRadialGradient(w / 2, h / 2, h * .3, w / 2, h / 2, w * .7); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(60,35,10,.45)'); g.fillStyle = r; g.fillRect(0, 0, w, h);
+});
+const table = new THREE.Mesh(new THREE.PlaneGeometry(9, 5.6), new THREE.MeshStandardMaterial({ map: paper, roughness: .95 }));
+table.rotation.x = -Math.PI / 2; table.receiveShadow = true; B.add(table);
+B.add(new THREE.HemisphereLight(0xfff1d6, 0x3a2a1c, .7));
+const sun = new THREE.DirectionalLight(0xffe2b0, 2.2); sun.position.set(-3, 6, 3); sun.castShadow = true;
+Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 4, bottom: -4 }); B.add(sun);
+const glyphTex = (ch, ink) => canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#e9dcc0'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(60,40,20,.35)'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6);
+  g.fillStyle = ink; g.font = '150px Hiero'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ch, w / 2, h / 2 + 6);
+});
+const T = .4, GAP = .06;
+const row = (signs, z) => signs.map(([cp, sound, quiet], i) => {
+  const ch = String.fromCodePoint(...[cp].flat());
+  const m = new THREE.Mesh(new THREE.BoxGeometry(T, .12, T), [0, 0, new THREE.MeshStandardMaterial({ map: glyphTex(ch, quiet ? '#8a7a64' : '#1d1712'), roughness: .7 }), 0, 0, 0]
+    .map(x => x || new THREE.MeshStandardMaterial({ color: 0xcdbb98, roughness: .8 })));
+  const x = (i - (signs.length - 1) / 2) * (T + GAP);
+  m.position.set(x, .06, z); m.castShadow = true; B.add(m);
+  const s = document.createElement('div'); s.className = 'lbl'; s.style.borderLeft = 'none'; s.style.background = 'none'; s.style.color = quiet ? '#7d6e5a' : '#2a1e14'; s.style.font = '600 30px Oswald'; s.textContent = sound; ui.appendChild(s);
+  return { m, s, x, z, sound };
+});
+const cartouche = (n, z, name) => {   // oval ring around the row
+  const w = n * (T + GAP) + .3, h = T + .3, r = h / 2;
+  const sh = new THREE.Shape(); sh.absarc(-w / 2 + r, 0, r, Math.PI / 2, 3 * Math.PI / 2); sh.absarc(w / 2 - r, 0, r, -Math.PI / 2, Math.PI / 2);
+  const hole = new THREE.Path(); const r2 = r - .05; hole.absarc(-w / 2 + r, 0, r2, Math.PI / 2, 3 * Math.PI / 2); hole.absarc(w / 2 - r, 0, r2, -Math.PI / 2, Math.PI / 2); sh.holes.push(hole);
+  const m = new THREE.Mesh(new THREE.ShapeGeometry(sh, 32), new THREE.MeshBasicMaterial({ color: 0x2a1e14 })); m.rotation.x = -Math.PI / 2; m.position.set(0, .003, z); B.add(m);
+  const bar = new THREE.Mesh(new THREE.PlaneGeometry(.05, h), m.material); bar.rotation.x = -Math.PI / 2; bar.position.set(w / 2 + .06, .003, z); B.add(bar);
+  const d = label(name); d.style.borderLeft = 'none'; d.style.background = 'none'; d.style.color = '#2a1e14'; d.style.font = '27px Fell';
+  return { d, at: new THREE.Vector3(-w / 2 - .1, 0, z) };
+};
+// Ptolemy: Q3 X1 V4 E23 Aa15 M17 M17 S29 ; Cleopatra: N29 E23 M17 V4 Q3 G1 D46 D21 G1 X1 H8 (ARASTIRMA sect. 9)
+const P = row([[0x132AA, 'P'], [0x133CF, 'T'], [0x1336F, 'O'], [0x130ED, 'L'], [0x1341D, 'M'], [[0x131CB, 0x131CB], 'Y'], [0x132F4, 'S']], -.75);
+const C = row([[0x1320E, 'K'], [0x130ED, 'L'], [0x131CB, 'E'], [0x1336F, 'O'], [0x132AA, 'P'], [0x1313F, 'A'], [0x130A7, 'T'], [0x1308B, 'R'], [0x1313F, 'A'], [0x133CF, '–', 1], [0x13187, '–', 1]], .85);
+const cP = cartouche(P.length, -.75, 'Ptolemy'), cC = cartouche(C.length, .85, 'Cleopatra');
+const MATCH = [[0, 4, 'P', '"parallelogram"'], [2, 3, 'O', '"flower"'], [3, 1, 'L', '"lion en repos"']];
+const goldMat = new THREE.MeshBasicMaterial({ color: 0xe8b04a, transparent: true });
+const links = MATCH.map(([i, j]) => {
+  const a = new THREE.Vector3(P[i].x, .13, P[i].z + T / 2), b = new THREE.Vector3(C[j].x, .13, C[j].z - T / 2);
+  const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(a, b), 1, .018, 8), goldMat.clone()); B.add(m); return m;
+});
+const lionNote = label('LION<i>Champollion: “lion en repos”</i>');
+const tNote = label('T = T?<i>half-circle in one name, open hand in the other</i>'); tNote.style.borderLeftColor = '#5fb3a8';
+
+const tag = document.getElementById('tag'), sub = document.getElementById('sub'), credit = document.getElementById('credit');
+window.__duration = 14;
+window.seek = (t) => {
+  const inA = t < 7;
+  for (const b of bands) b.d.style.display = inA ? '' : 'none';
+  for (const x of [...P, ...C]) x.s.style.display = inA ? 'none' : '';
+  for (const d of [cP.d, cC.d, lionNote, tNote]) d.style.display = inA ? 'none' : '';
+  if (inA) {
+    tag.innerHTML = 'I<b>ONE TEXT, THREE TIMES</b>'; sub.textContent = 'Memphis decree, 196 BC';
+    credit.innerHTML = 'RECONSTRUCTION<br>FACE: JOMARD / BIGAND ENGRAVING, DESCRIPTION DE L\'ÉGYPTE, 1822 · PUBLIC DOMAIN';
+    pivot.rotation.y = -.55 + .5 * ease(t / 6.5);
+    const R = 7.2 - .9 * ease(t / 7);
+    camA.position.set(.6, 1.5 + .3 * ease(t / 7), R); camA.lookAt(0, 1.1, 0);
+    BANDS.forEach((_, i) => { const o = ease((t - 1.5 - i * 1.4) / .6) * (1 - ease((t - 2.9 - i * 1.4) / .6)); bands[i].m.material.opacity = o; bands[i].d.style.opacity = ease((t - 1.5 - i * 1.4) / .6); });
+    renderer.render(A, camA);
+    for (const b of bands) place(b.d, pivot.localToWorld(b.at.clone()), camA, 12);
+  } else {
+    const u = t - 7;
+    tag.innerHTML = 'V<b>TWO NAMES, SIDE BY SIDE</b>'; sub.textContent = 'If the signs are sounds, the shared letters should match';
+    credit.style.color = inA ? '' : '#5a4630'; sub.style.color = inA ? '' : '#2a1e14'; credit.innerHTML = 'SIGNS: NOTO SANS EGYPTIAN HIEROGLYPHS (OFL) · SIMPLIFIED SPELLINGS';
+    camB.position.set(.3 - .3 * ease(u / 6), 8.6 - .5 * ease(u / 6), 2.9); camB.lookAt(0, 0, .25);
+    MATCH.forEach(([i, j], k) => {
+      const o = ease((u - 1 - k * 1.1) / .6);
+      P[i].m.position.y = C[j].m.position.y = .06 + .12 * o; links[k].material.opacity = o; links[k].visible = o > .01;
+    });
+    lionNote.style.opacity = ease((u - 3.4) / .5); tNote.style.opacity = ease((u - 4.6) / .5);
+    renderer.render(B, camB);
+    for (const x of [...P, ...C]) place(x.s, new THREE.Vector3(x.x, 0, x.z + T * 1.25), camB, -9);
+    place(cP.d, cP.at, camB, -130); place(cC.d, cC.at, camB, -150);
+    place(lionNote, new THREE.Vector3(C[1].x, .2, C[1].z + .95), camB, -90, -40);
+    place(tNote, new THREE.Vector3(C[6].x, .2, C[6].z + .95), camB, -40, -40);
+  }
+};
+window.seek(0); window.__ready = true;
+</script>
+</body>
+</html>

@@ -174,14 +174,46 @@ ham_yol.unlink()
 
 veri = {"kip": kip, "sure": toplam, "sahneler": sahne_listesi, "cumleler": cumleler}
 (klasor / "zaman.json").write_text(json.dumps(veri, indent=1, ensure_ascii=False), encoding="utf-8")
+SATIR = 42   # subtitle: max 2 lines of 42 chars per cue
+
+
+def bol(metin, sinir, ayirac):
+    """Split at the last separator before the limit (sentence end first, then comma, then space)."""
+    if len(metin) <= sinir:
+        return [metin]
+    for a in ayirac:
+        k = metin.rfind(a, 0, sinir + 1)
+        if k > sinir // 3:
+            return [metin[:k + len(a)].strip()] + bol(metin[k + len(a):].strip(), sinir, ayirac)
+    return [metin]
+
+
+def ikiye(p):
+    """One cue -> at most two balanced lines."""
+    if len(p) <= SATIR:
+        return p
+    orta = len(p) // 2
+    bosluk = [i for i, ch in enumerate(p) if ch == " "]
+    k = min(bosluk, key=lambda i: abs(i - orta))
+    return p[:k] + "\n" + p[k + 1:]
+
+
+ipucu = []   # long lines become several cues, timed by character share
+for c in cumleler:
+    parca = bol(c["metin"], 2 * SATIR, ['. ', '? ', '! ', ': ', '; ', ', ', ' '])
+    t0, d, n = c["bas"], c["son"] - c["bas"], sum(len(p) for p in parca)
+    for p in parca:
+        t1 = t0 + d * len(p) / n
+        ipucu.append((t0, t1, ikiye(p)))
+        t0 = t1
 (klasor / "altyazi.srt").write_text("\n".join(
-    f"{n}\n{srt_zaman(c['bas'])} --> {srt_zaman(c['son'])}\n{c['metin']}\n" for n, c in enumerate(cumleler, 1)), encoding="utf-8")
+    f"{n}\n{srt_zaman(a)} --> {srt_zaman(b)}\n{m}\n" for n, (a, b, m) in enumerate(ipucu, 1)), encoding="utf-8")
 karakter = sum(len(c["metin"]) for c in cumleler)
 konusma = sum(c["son"] - c["bas"] for c in cumleler)
-uzun = [c["id"] for c in cumleler if len(c["metin"]) > 135]
+uzun = [m for _, _, m in ipucu if any(len(s) > SATIR + 8 for s in m.split("\n"))]
 print(f"{kip}: {len(cumleler)} cümle, {karakter} karakter, süre {int(toplam // 60)}:{toplam % 60:04.1f}, "
       f"konuşma {konusma:.0f} sn ({karakter / konusma:.1f} k/sn)")
 for s in sahne_listesi:
     print(f"  {int(s['bas'] // 60)}:{s['bas'] % 60:04.1f}  {s['ad']}  {s['son'] - s['bas']:.1f} sn")
 if uzun:
-    print("UYARI 135 karakterden uzun:", ", ".join(uzun))
+    print("UYARI uzun altyazı satırı:", " | ".join(uzun))

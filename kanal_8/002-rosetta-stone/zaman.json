@@ -1,0 +1,615 @@
+{
+ "kip": "final",
+ "sure": 624.466667,
+ "sahneler": [
+  {
+   "ad": "Hook",
+   "bas": 0.0,
+   "son": 47.6
+  },
+  {
+   "ad": "Silence",
+   "bas": 47.6,
+   "son": 124.4
+  },
+  {
+   "ad": "Find",
+   "bas": 124.4,
+   "son": 180.266667
+  },
+  {
+   "ad": "Fail",
+   "bas": 180.266667,
+   "son": 243.733333
+  },
+  {
+   "ad": "Young",
+   "bas": 243.733333,
+   "son": 306.533333
+  },
+  {
+   "ad": "Names",
+   "bas": 306.533333,
+   "son": 428.533333
+  },
+  {
+   "ad": "Ramesses",
+   "bas": 428.533333,
+   "son": 530.133333
+  },
+  {
+   "ad": "End",
+   "bas": 530.133333,
+   "son": 624.466667
+  }
+ ],
+ "cumleler": [
+  {
+   "id": "Hook_0",
+   "sahne": "Hook",
+   "i": 0,
+   "bas": 0.45,
+   "son": 11.08,
+   "ara": 0,
+   "metin": "In the summer of 1799, French soldiers working on an old fort near the Egyptian town of Rosetta pulled a broken slab of dark stone out of a wall."
+  },
+  {
+   "id": "Hook_1",
+   "sahne": "Hook",
+   "i": 1,
+   "bas": 11.38,
+   "son": 21.6,
+   "ara": 0,
+   "metin": "On its face, one text was carved three times. The top in hieroglyphs. The middle in a flowing script. The bottom in Greek."
+  },
+  {
+   "id": "Hook_2",
+   "sahne": "Hook",
+   "i": 2,
+   "bas": 21.9,
+   "son": 27.69,
+   "ara": 0,
+   "metin": "And scholars could read Greek. So the oldest puzzle in Egypt was solved by lunchtime, right?"
+  },
+  {
+   "id": "Hook_3",
+   "sahne": "Hook",
+   "i": 3,
+   "bas": 27.99,
+   "son": 38.72,
+   "ara": 0,
+   "metin": "It took twenty-three more years. It took a second stone, a dead king's name, and a long detour through an old Egyptian language written with Greek letters."
+  },
+  {
+   "id": "Hook_4",
+   "sahne": "Hook",
+   "i": 4,
+   "bas": 39.02,
+   "son": 47.21,
+   "ara": 0,
+   "metin": "Today you'll see how the code was broken, sign by sign. And before the end, you'll read a pharaoh's name yourself."
+  },
+  {
+   "id": "Silence_0",
+   "sahne": "Silence",
+   "i": 0,
+   "bas": 47.975,
+   "son": 53.185,
+   "ara": 0,
+   "metin": "To see why it was so hard, go back to an island in the Nile called Philae."
+  },
+  {
+   "id": "Silence_1",
+   "sahne": "Silence",
+   "i": 1,
+   "bas": 53.485,
+   "son": 65.145,
+   "ara": 0,
+   "metin": "On the twenty-fourth of August, 394, someone carved a figure of a god there, with a short text in hieroglyphs. It hopes to last \"for all time and eternity\"."
+  },
+  {
+   "id": "Silence_2",
+   "sahne": "Silence",
+   "i": 2,
+   "bas": 65.445,
+   "son": 77.685,
+   "ara": 0,
+   "metin": "It is the last dated hieroglyphic inscription we know. The everyday script, demotic, lasted a little longer: its last known line at Philae dates from 452."
+  },
+  {
+   "id": "Silence_3",
+   "sahne": "Silence",
+   "i": 3,
+   "bas": 77.985,
+   "son": 87.395,
+   "ara": 0,
+   "metin": "Egypt became Christian. The temples lost their priests. And Coptic, Egyptian written in an alphabet borrowed from Greek, took over."
+  },
+  {
+   "id": "Silence_4",
+   "sahne": "Silence",
+   "i": 4,
+   "bas": 87.695,
+   "son": 93.705,
+   "ara": 0,
+   "metin": "From the last dated inscription to 1822 is more than fourteen hundred years."
+  },
+  {
+   "id": "Silence_5",
+   "sahne": "Silence",
+   "i": 5,
+   "bas": 94.005,
+   "son": 105.965,
+   "ara": 0,
+   "metin": "But people never stopped staring at the signs. In late antiquity, a writer called Horapollo explained them as symbols. A goose, he said, meant \"son\"."
+  },
+  {
+   "id": "Silence_6",
+   "sahne": "Silence",
+   "i": 6,
+   "bas": 106.265,
+   "son": 115.885,
+   "ara": 0,
+   "metin": "In the 1600s, the Jesuit scholar Athanasius Kircher filled books with grand translations. Almost all of them were guesswork."
+  },
+  {
+   "id": "Silence_7",
+   "sahne": "Silence",
+   "i": 7,
+   "bas": 116.185,
+   "son": 123.995,
+   "ara": 0,
+   "metin": "They all made the same assumption: that each picture was an idea. Keep that in your pocket. It's the trap."
+  },
+  {
+   "id": "Find_0",
+   "sahne": "Find",
+   "i": 0,
+   "bas": 124.775,
+   "son": 129.105,
+   "ara": 0,
+   "metin": "The stone from Rosetta changed the game, because of what it says."
+  },
+  {
+   "id": "Find_1",
+   "sahne": "Find",
+   "i": 1,
+   "bas": 129.405,
+   "son": 139.015,
+   "ara": 0,
+   "metin": "It's a decree. On the twenty-seventh of March, 196 BC, priests gathered at Memphis to honour the young king Ptolemy the Fifth."
+  },
+  {
+   "id": "Find_2",
+   "sahne": "Find",
+   "i": 2,
+   "bas": 139.315,
+   "son": 149.075,
+   "ara": 0,
+   "metin": "And the Greek text ends by ordering the decree to be set up on a stela of hard stone, \"in sacred and native and Greek characters\"."
+  },
+  {
+   "id": "Find_3",
+   "sahne": "Find",
+   "i": 3,
+   "bas": 149.375,
+   "son": 159.215,
+   "ara": 0,
+   "metin": "Sacred: hieroglyphs. Native: demotic. So the three bands were the same decree. A translation, carved in stone."
+  },
+  {
+   "id": "Find_4",
+   "sahne": "Find",
+   "i": 4,
+   "bas": 159.515,
+   "son": 170.465,
+   "ara": 0,
+   "metin": "The French did not keep it. After their army surrendered in Egypt in 1801, the stone went to Britain, and by 1802 it was in the British Museum."
+  },
+  {
+   "id": "Find_5",
+   "sahne": "Find",
+   "i": 5,
+   "bas": 170.765,
+   "son": 179.855,
+   "ara": 0,
+   "metin": "But copies of the inscription travelled: drawings, prints, plaster casts. Across Europe, scholars sat down to crack it."
+  },
+  {
+   "id": "Fail_0",
+   "sahne": "Fail",
+   "i": 0,
+   "bas": 180.6417,
+   "son": 188.6117,
+   "ara": 0,
+   "metin": "Their first idea was the obvious one. Find a word in the Greek. Find the same spot in the hieroglyphs. Match them up."
+  },
+  {
+   "id": "Fail_1",
+   "sahne": "Fail",
+   "i": 1,
+   "bas": 188.9117,
+   "son": 191.1917,
+   "ara": 0,
+   "metin": "It didn't work. Here's why."
+  },
+  {
+   "id": "Fail_2",
+   "sahne": "Fail",
+   "i": 2,
+   "bas": 191.4917,
+   "son": 201.2017,
+   "ara": 0,
+   "metin": "The top of the stone is broken off. Only fourteen lines of hieroglyphs survive, against thirty-two of demotic and fifty-four of Greek."
+  },
+  {
+   "id": "Fail_3",
+   "sahne": "Fail",
+   "i": 3,
+   "bas": 201.5017,
+   "son": 216.9817,
+   "ara": 0,
+   "metin": "Champollion later counted. The surviving hieroglyphs use one thousand four hundred and nineteen signs, for a passage of about four hundred and eighty-six Greek words. If every picture were a word, the numbers would not fit."
+  },
+  {
+   "id": "Fail_4",
+   "sahne": "Fail",
+   "i": 4,
+   "bas": 217.2817,
+   "son": 226.2917,
+   "ara": 0,
+   "metin": "In 1802, two scholars had more luck with the middle script. Silvestre de Sacy found a few names in the demotic."
+  },
+  {
+   "id": "Fail_5",
+   "sahne": "Fail",
+   "i": 5,
+   "bas": 226.5917,
+   "son": 235.0517,
+   "ara": 0,
+   "metin": "The Swedish diplomat Johan Åkerblad went further and drew up a demotic alphabet. About half of his letters were right."
+  },
+  {
+   "id": "Fail_6",
+   "sahne": "Fail",
+   "i": 6,
+   "bas": 235.3517,
+   "son": 243.3417,
+   "ara": 0,
+   "metin": "Notice what worked: names. A name has to be spelled out by sound. You can't draw a picture of \"Ptolemy\"."
+  },
+  {
+   "id": "Young_0",
+   "sahne": "Young",
+   "i": 0,
+   "bas": 244.1083,
+   "son": 249.1383,
+   "ara": 0,
+   "metin": "That was the opening the English scholar Thomas Young used, from 1814."
+  },
+  {
+   "id": "Young_1",
+   "sahne": "Young",
+   "i": 1,
+   "bas": 249.4383,
+   "son": 257.5883,
+   "ara": 0,
+   "metin": "On the stone, a few groups of signs sit inside an oval ring. Where they appear, the Greek mentions Ptolemy."
+  },
+  {
+   "id": "Young_2",
+   "sahne": "Young",
+   "i": 2,
+   "bas": 257.8883,
+   "son": 263.9783,
+   "ara": 0,
+   "metin": "Young matched the ring to the name and gave sound values to its signs. Several were right."
+  },
+  {
+   "id": "Young_3",
+   "sahne": "Young",
+   "i": 3,
+   "bas": 264.2783,
+   "son": 281.7883,
+   "ara": 0,
+   "metin": "But he went wrong in two ways. He thought some signs stood for whole syllables. And he thought sound-signs were used only to spell foreign names, like Greek kings. Underneath, he believed, the real Egyptian script was still symbolic."
+  },
+  {
+   "id": "Young_4",
+   "sahne": "Young",
+   "i": 4,
+   "bas": 282.0883,
+   "son": 300.5083,
+   "ara": 0,
+   "metin": "Years earlier, in France, a young man was getting nowhere. In 1809, Jean-François Champollion, eighteen years old, wrote to his brother about the stone's Egyptian text: \"I am convinced that no one will ever manage to explain it entirely.\""
+  },
+  {
+   "id": "Young_5",
+   "sahne": "Young",
+   "i": 5,
+   "bas": 300.8083,
+   "son": 306.1583,
+   "ara": 0,
+   "metin": "His brother had a suggestion. Translate the Greek into Coptic, and compare."
+  },
+  {
+   "id": "Names_0",
+   "sahne": "Names",
+   "i": 0,
+   "bas": 306.9083,
+   "son": 315.8583,
+   "ara": 0,
+   "metin": "Coptic was the key that Champollion carried. He studied it for years. But he still needed a second name to test against Ptolemy."
+  },
+  {
+   "id": "Names_1",
+   "sahne": "Names",
+   "i": 1,
+   "bas": 316.1583,
+   "son": 328.7983,
+   "ara": 0,
+   "metin": "It came from another stone. In 1815, the collector William Bankes acquired an obelisk at Philae. It came with a Greek inscription on its base, and hieroglyphs on the shaft."
+  },
+  {
+   "id": "Names_2",
+   "sahne": "Names",
+   "i": 2,
+   "bas": 329.0983,
+   "son": 338.6783,
+   "ara": 0,
+   "metin": "The Greek, a petition from priests, named King Ptolemy and two queens called Cleopatra. And on the obelisk there were two rings."
+  },
+  {
+   "id": "Names_3",
+   "sahne": "Names",
+   "i": 3,
+   "bas": 338.9783,
+   "son": 346.6483,
+   "ara": 0,
+   "metin": "In January 1822, Champollion got a copy. Now he could lay two names side by side."
+  },
+  {
+   "id": "Names_4",
+   "sahne": "Names",
+   "i": 4,
+   "bas": 346.9483,
+   "son": 357.3483,
+   "ara": 0,
+   "metin": "Ptolemy: P, T, O, L, M, Y, S. Cleopatra: K, L, E, O, P, A, T, R, A."
+  },
+  {
+   "id": "Names_5",
+   "sahne": "Names",
+   "i": 5,
+   "bas": 357.6483,
+   "son": 363.4883,
+   "ara": 0,
+   "metin": "If the signs are sounds, the shared letters should match. P, O, L."
+  },
+  {
+   "id": "Names_6",
+   "sahne": "Names",
+   "i": 6,
+   "bas": 363.7883,
+   "son": 372.9583,
+   "ara": 0,
+   "metin": "Try it. In \"Ptolemy\" the L is the fourth sign. In \"Cleopatra\" it's the second. Which picture sits in both places?"
+  },
+  {
+   "id": "Names_7",
+   "sahne": "Names",
+   "i": 7,
+   "bas": 373.2583,
+   "son": 378.9183,
+   "ara": 0,
+   "metin": "A lion at rest. Champollion's own words: \"lion en repos\"."
+  },
+  {
+   "id": "Names_8",
+   "sahne": "Names",
+   "i": 8,
+   "bas": 379.2183,
+   "son": 384.9483,
+   "ara": 0,
+   "metin": "The rectangle for P matches. The loop he called a flower, for O, matches."
+  },
+  {
+   "id": "Names_9",
+   "sahne": "Names",
+   "i": 9,
+   "bas": 385.2483,
+   "son": 398.5383,
+   "ara": 0,
+   "metin": "And the T? In Ptolemy it's a half-circle. In Cleopatra, an open hand. Two signs, one sound, Champollion concluded. So this was no neat alphabet either."
+  },
+  {
+   "id": "Names_10",
+   "sahne": "Names",
+   "i": 10,
+   "bas": 398.8383,
+   "son": 415.6783,
+   "ara": 0,
+   "metin": "Letter by letter, he built a short list of sound-signs. He wrote it up in a letter to the Academy's permanent secretary, Bon-Joseph Dacier, dated the twenty-second of September 1822, and read it aloud to the Academy five days later."
+  },
+  {
+   "id": "Names_11",
+   "sahne": "Names",
+   "i": 11,
+   "bas": 415.9783,
+   "son": 428.1383,
+   "ara": 0,
+   "metin": "There's a story that on the day it clicked, he shouted \"I've got it!\" and fainted. It was first printed in 1856, by an early biographer. Nice. But it's a story."
+  },
+  {
+   "id": "Ramesses_0",
+   "sahne": "Ramesses",
+   "i": 0,
+   "bas": 428.9083,
+   "son": 435.1883,
+   "ara": 0,
+   "metin": "But look at whose names he had read. Ptolemy. Cleopatra. Greek rulers of Egypt."
+  },
+  {
+   "id": "Ramesses_1",
+   "sahne": "Ramesses",
+   "i": 1,
+   "bas": 435.4883,
+   "son": 450.2383,
+   "ara": 0,
+   "metin": "That was exactly Young's theory: sounds for foreigners. In his 1822 letter, Champollion said the older monuments still resisted him, though he already suspected sound-signs were far older."
+  },
+  {
+   "id": "Ramesses_2",
+   "sahne": "Ramesses",
+   "i": 2,
+   "bas": 450.5383,
+   "son": 454.7383,
+   "ara": 0,
+   "metin": "The real test was a native pharaoh, centuries older."
+  },
+  {
+   "id": "Ramesses_3",
+   "sahne": "Ramesses",
+   "i": 3,
+   "bas": 455.0383,
+   "son": 463.6983,
+   "ara": 0,
+   "metin": "By September 1822, he had copies from the temple of Abu Simbel, drawn by the architect Jean-Nicolas Huyot."
+  },
+  {
+   "id": "Ramesses_4",
+   "sahne": "Ramesses",
+   "i": 4,
+   "bas": 463.9983,
+   "son": 475.1983,
+   "ara": 0,
+   "metin": "In one ring: a sun disc. In Coptic, the sun is \"Ray\", Ra. Then a sign he read as M, and two signs for S."
+  },
+  {
+   "id": "Ramesses_5",
+   "sahne": "Ramesses",
+   "i": 5,
+   "bas": 475.4983,
+   "son": 488.7783,
+   "ara": 0,
+   "metin": "Ra, M, S, S. And \"mise\", in Coptic, means \"to give birth\". Ra-mes-su: \"Ra is the one who bore him\". Ramesses."
+  },
+  {
+   "id": "Ramesses_6",
+   "sahne": "Ramesses",
+   "i": 6,
+   "bas": 489.0783,
+   "son": 496.1583,
+   "ara": 0,
+   "metin": "This was the turn. An Egyptian name, from long before the Greeks, spelled partly in sounds."
+  },
+  {
+   "id": "Ramesses_7",
+   "sahne": "Ramesses",
+   "i": 7,
+   "bas": 496.4583,
+   "son": 507.7683,
+   "ara": 0,
+   "metin": "So the sound-signs ran through the whole script. In 1824 Champollion described the system as \"figurative, symbolic and phonetic, all at once\"."
+  },
+  {
+   "id": "Ramesses_8",
+   "sahne": "Ramesses",
+   "i": 8,
+   "bas": 508.0683,
+   "son": 518.8783,
+   "ara": 0,
+   "metin": "Go back to the stone. Some signs spell sounds. Some stand for whole words. Some are silent markers that tell you what kind of word you are reading."
+  },
+  {
+   "id": "Ramesses_9",
+   "sahne": "Ramesses",
+   "i": 9,
+   "bas": 519.1783,
+   "son": 529.7483,
+   "ara": 0,
+   "metin": "Horapollo was partly right: some signs are ideas. Young was partly right: some are sounds. The answer was both, at once."
+  },
+  {
+   "id": "End_0",
+   "sahne": "End",
+   "i": 0,
+   "bas": 530.5083,
+   "son": 533.7683,
+   "ara": 0,
+   "metin": "Who deserves the credit? People still argue."
+  },
+  {
+   "id": "End_1",
+   "sahne": "End",
+   "i": 1,
+   "bas": 534.0683,
+   "son": 543.4283,
+   "ara": 0,
+   "metin": "Champollion wrote that guessing a ring says Ptolemy is no discovery. \"A real discovery would be to have actually read this name.\""
+  },
+  {
+   "id": "End_2",
+   "sahne": "End",
+   "i": 2,
+   "bas": 543.7283,
+   "son": 556.7683,
+   "ara": 0,
+   "metin": "Back in 1822, Young had written to a friend that if Champollion had borrowed an English key, \"the lock was so dreadfully rusty that no common arm would have had strength enough to turn it\"."
+  },
+  {
+   "id": "End_3",
+   "sahne": "End",
+   "i": 3,
+   "bas": 557.0683,
+   "son": 563.7783,
+   "ara": 0,
+   "metin": "And in his own 1822 letter, Champollion credits Young with the values of four signs."
+  },
+  {
+   "id": "End_4",
+   "sahne": "End",
+   "i": 4,
+   "bas": 564.0783,
+   "son": 572.6283,
+   "ara": 0,
+   "metin": "Champollion finally saw Egypt in 1828. He died in Paris in 1832, aged forty-one."
+  },
+  {
+   "id": "End_5",
+   "sahne": "End",
+   "i": 5,
+   "bas": 572.9283,
+   "son": 581.4483,
+   "ara": 0,
+   "metin": "The stone is still in London. The British Museum says twenty-eight copies of the decree are known, twenty-one of them in Egypt."
+  },
+  {
+   "id": "End_6",
+   "sahne": "End",
+   "i": 6,
+   "bas": 581.7483,
+   "son": 596.2183,
+   "ara": 0,
+   "metin": "In 2022, Egyptian scholars petitioned for its return, calling it a spoil of war. The Museum points to the 1801 surrender treaty, and says Egypt's government has not asked for it back."
+  },
+  {
+   "id": "End_7",
+   "sahne": "End",
+   "i": 7,
+   "bas": 596.5183,
+   "son": 606.1483,
+   "ara": 0,
+   "metin": "In 1809, Champollion wrote that no one would ever explain it entirely. Thirteen years later, he read a pharaoh's name."
+  },
+  {
+   "id": "End_8",
+   "sahne": "End",
+   "i": 8,
+   "bas": 606.4483,
+   "son": 610.2383,
+   "ara": 12,
+   "metin": "So was the stone the key? Or just the first clue?"
+  }
+ ]
+}
