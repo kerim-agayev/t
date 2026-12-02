@@ -1,5 +1,6 @@
 """Channel 1 board style in a 9:16 frame (9 wide x 16 tall, y -8..8). Safe area for drawings: x within +-3.3, y -1.9..6.6;
 captions are burned later around y=-2.75 (px 1290); keep y < -4.8 (Shorts UI) and the right edge clear."""
+import sys
 from pathlib import Path
 
 from manim import *
@@ -22,11 +23,18 @@ class Dikey(Tahta):
         yerel = Path(self.modul.__file__).parent / "ses" / f"{ad}.wav"     # cut sentence (part of an original line)
         return yerel if yerel.exists() else KANAL / self.video / "ses" / f"{ad}.mp3"
 
-    def say(self, ad, *steps, extra=0.25):
+    def say(self, ad, *steps, extra=0.25, metin=None):
         """Plays one sentence audio; steps share its length (as in Tahta.say)."""
         f = self.ses(ad)
         dur = File(str(f)).info.length
         self.add_sound(str(f))
+        if metin is None:                     # script text -> media/<Scene>.txt, yap.py fixes misheard caption words with it
+            sahne, i = ad.rsplit("_", 1)
+            metin = sys.modules["sahneler"].TEXT[sahne][int(i)]
+        kayit = Path(self.modul.__file__).parent / "media" / f"{type(self).__name__}.txt"
+        kayit.parent.mkdir(exist_ok=True)
+        self.metinler = getattr(self, "metinler", []) + [metin]
+        kayit.write_text(" ".join(self.metinler), encoding="utf-8")
         used = 0
         for step in steps:
             anims = step if isinstance(step, (list, tuple)) else [step]
@@ -40,3 +48,7 @@ class Dikey(Tahta):
         if t.width > 7.6:
             t.scale_to_fit_width(7.6)
         return VGroup(t, self.ln(t.get_corner(DL) + DOWN * .12, t.get_corner(DR) + DOWN * .12, "yellow", 7))
+
+    def label(self, s, color, pos, size=40):
+        """Multi-line labels as separate lines (one Text with \n renders too small)."""
+        return VGroup(*[text(x, self.c[color], size) for x in s.split("|")]).arrange(DOWN, buff=.14).move_to(pos)

@@ -22,6 +22,30 @@ def kelimeler(dosya):
     return [(w.word.strip(), w.start, w.end) for s in seg for w in s.words]
 
 
+def duzelt(words, metin):
+    """Whisper timings, script spelling: replace misheard alphabetic words where the word counts line up; keep digits."""
+    import difflib
+    birlesik = []
+    for w in words:                                   # "Earth" "-Sun" -> "Earth-Sun"
+        if birlesik and w[0].startswith("-"):
+            birlesik[-1] = (birlesik[-1][0] + w[0], birlesik[-1][1], w[2])
+        else:
+            birlesik.append(w)
+    yaz = metin.split()
+    def sade(x):
+        return re.sub(r"[^a-z0-9]", "", x.lower())
+    sm = difflib.SequenceMatcher(None, [sade(w[0]) for w in birlesik], [sade(x) for x in yaz], autojunk=False)
+    out = list(birlesik)
+    for op, a1, a2, b1, b2 in sm.get_opcodes():
+        if op == "replace" and a2 - a1 == b2 - b1:
+            for k in range(a2 - a1):
+                w, x = birlesik[a1 + k], yaz[b1 + k]
+                if not re.search(r"\d", w[0]) and re.search(r"[A-Za-z]", x):
+                    print(f"caption fix: {w[0]} -> {x}")
+                    out[a1 + k] = (x, w[1], w[2])
+    return out
+
+
 def zaman(t):
     return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
@@ -71,9 +95,9 @@ if r.returncode:
     sys.exit((r.stderr or r.stdout)[-2500:])
 ham = klasor / "media/videos/dikey" / dizin / f"{sahne}.mp4"
 if taslak:                                            # one still per second -> contact sheet
-    subprocess.run(FF + ["-i", str(ham), "-vf", "fps=1,tile=8x5:padding=4:color=red", "-frames:v", "1", str(klasor / f"{sahne}_kareler.png")], check=True)
+    subprocess.run(FF + ["-i", str(ham), "-vf", "fps=1,tile=8x6:padding=4:color=red", "-frames:v", "1", str(klasor / f"{sahne}_kareler.png")], check=True)
     sys.exit(f"OK {sahne}_kareler.png")
-words = kelimeler(ham)
+words = duzelt(kelimeler(ham), (klasor / "media" / f"{sahne}.txt").read_text(encoding="utf-8"))
 ass(words, klasor / f"{sahne}.ass")
 (klasor / f"{sahne}.srt").write_text("".join(f"{i + 1}\n{srt_zaman(a)} --> {srt_zaman(b)}\n{w}\n\n" for i, (w, a, b) in enumerate(words)), encoding="utf-8")
 print("heard:", " ".join(w[0] for w in words))
