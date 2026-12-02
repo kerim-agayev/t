@@ -270,6 +270,9 @@ The user's Udemy Blender course files (311 .blend: rooms, props, rigged characte
 ## Prefer 3D (user, 2026-12; all channels)
 Favour visible, moving 3D in new videos: the user sees videos with 3D getting watched more (early signal: viewer praise on the channel 5 chess video; not measured). Render budget and GPU rules still apply. Compare views and retention when the user shares YouTube Studio numbers.
 
+## End-screen outro (user, 2026-12-02; all channels, default for every new video)
+After the last narration line, add a calm **10-15 s closing shot** for YouTube end-screen elements: no narration, no new facts, no on-screen text except the channel's own visual; gentle motion (slow camera or ambient, never static), soft fade of any background sound. Keep the centre and right side free of detail so end-screen boxes can sit there. It is not padding and not a next-video teaser. In YouTube Studio, the end screen (1 playlist of the same topic + 1 "best for viewer" video + subscribe) goes on these last seconds; list it in `PAKET.md` "Before publishing". Do not add it to finished videos unless the user asks.
+
 ## No next-video teasers, no AI notes (user, 2026-11-30; all channels)
 Overrides older notes, including any "bridge to the next video" line in story rules, skills or prompt files.
 - Never announce an upcoming video: no "Next time...", "In the next video...", next-topic card, silhouette or question in narration, on-screen text, subtitles, thumbnail, description or pinned comment. End on the main sentence and/or a question to the viewer. YouTube end screens linking already published videos are fine.
