@@ -1,0 +1,768 @@
+{
+ "kip": "final",
+ "sure": 515.0,
+ "sahneler": [
+  {
+   "ad": "Hook",
+   "bas": 0.0,
+   "son": 44.333333
+  },
+  {
+   "ad": "Sheet",
+   "bas": 44.333333,
+   "son": 82.466667
+  },
+  {
+   "ad": "Car",
+   "bas": 82.466667,
+   "son": 149.533333
+  },
+  {
+   "ad": "Turn",
+   "bas": 149.533333,
+   "son": 211.666667
+  },
+  {
+   "ad": "Robot",
+   "bas": 211.666667,
+   "son": 268.266667
+  },
+  {
+   "ad": "Today",
+   "bas": 268.266667,
+   "son": 346.733333
+  },
+  {
+   "ad": "Lion",
+   "bas": 346.733333,
+   "son": 439.4
+  },
+  {
+   "ad": "End",
+   "bas": 439.4,
+   "son": 515.0
+  }
+ ],
+ "cumleler": [
+  {
+   "id": "Hook_0",
+   "sahne": "Hook",
+   "i": 0,
+   "bas": 0.45,
+   "son": 6.91,
+   "ara": 0,
+   "metin": "A small wooden cart sits on a workbench. Nobody pushes it. Then it starts to roll."
+  },
+  {
+   "id": "Hook_1",
+   "sahne": "Hook",
+   "i": 1,
+   "bas": 7.21,
+   "son": 12.34,
+   "ara": 0,
+   "metin": "This is a model, built from a drawing Leonardo da Vinci made around 1478."
+  },
+  {
+   "id": "Hook_2",
+   "sahne": "Hook",
+   "i": 2,
+   "bas": 12.64,
+   "son": 17.06,
+   "ara": 0,
+   "metin": "For about a hundred years, people have argued about what that drawing shows."
+  },
+  {
+   "id": "Hook_3",
+   "sahne": "Hook",
+   "i": 3,
+   "bas": 17.36,
+   "son": 25.14,
+   "ara": 0,
+   "metin": "Some called it the first car. One engineer calls it a programmable robot. Others say it was a prop for a court festival."
+  },
+  {
+   "id": "Hook_4",
+   "sahne": "Hook",
+   "i": 4,
+   "bas": 25.44,
+   "son": 29.32,
+   "ara": 0,
+   "metin": "Here is the strange part. They were all looking at the same sheet."
+  },
+  {
+   "id": "Hook_5",
+   "sahne": "Hook",
+   "i": 5,
+   "bas": 29.62,
+   "son": 33.49,
+   "ara": 0,
+   "metin": "And the argument comes down to one question: what makes it move?"
+  },
+  {
+   "id": "Hook_6",
+   "sahne": "Hook",
+   "i": 6,
+   "bas": 33.79,
+   "son": 38.88,
+   "ara": 0,
+   "metin": "Make a guess now. The big curved springs on top? Or something you can barely see?"
+  },
+  {
+   "id": "Hook_7",
+   "sahne": "Hook",
+   "i": 7,
+   "bas": 39.18,
+   "son": 43.92,
+   "ara": 0,
+   "metin": "We will build each version, run it, and mark what is evidence and what is a guess."
+  },
+  {
+   "id": "Sheet_0",
+   "sahne": "Sheet",
+   "i": 0,
+   "bas": 44.7083,
+   "son": 52.5483,
+   "ara": 0,
+   "metin": "The drawing is in the Codex Atlanticus, a vast collection of Leonardo's papers kept in Milan, on a sheet numbered 812."
+  },
+  {
+   "id": "Sheet_1",
+   "sahne": "Sheet",
+   "i": 1,
+   "bas": 52.8483,
+   "son": 56.6383,
+   "ara": 0,
+   "metin": "What you see here is our own redrawing, not the original page."
+  },
+  {
+   "id": "Sheet_2",
+   "sahne": "Sheet",
+   "i": 2,
+   "bas": 56.9383,
+   "son": 63.9683,
+   "ara": 0,
+   "metin": "The sheet shows the cart twice: once at an angle, and once from above, which looks like the more developed design."
+  },
+  {
+   "id": "Sheet_3",
+   "sahne": "Sheet",
+   "i": 3,
+   "bas": 64.2683,
+   "son": 71.2783,
+   "ara": 0,
+   "metin": "Some parts are drawn clearly: wheels, two big toothed wheels, and two groups of long bent springs."
+  },
+  {
+   "id": "Sheet_4",
+   "sahne": "Sheet",
+   "i": 4,
+   "bas": 71.5783,
+   "son": 78.1783,
+   "ara": 0,
+   "metin": "Other parts are only hinted at. Under the big wheels, something round is sketched so faintly you could miss it."
+  },
+  {
+   "id": "Sheet_5",
+   "sahne": "Sheet",
+   "i": 5,
+   "bas": 78.4783,
+   "son": 82.0383,
+   "ara": 0,
+   "metin": "Keep that faint sketch in mind. Everything depends on it."
+  },
+  {
+   "id": "Car_0",
+   "sahne": "Car",
+   "i": 0,
+   "bas": 82.8417,
+   "son": 90.1417,
+   "ara": 0,
+   "metin": "The first serious reading came in 1928. A scholar, Semenza, looked at the sheet and saw an automobile."
+  },
+  {
+   "id": "Car_1",
+   "sahne": "Car",
+   "i": 1,
+   "bas": 90.4417,
+   "son": 98.7517,
+   "ara": 0,
+   "metin": "In 1936, Leonardo's biographer Girolamo Calvi printed the page under a playful caption: \"Leonardo's FIAT.\""
+  },
+  {
+   "id": "Car_2",
+   "sahne": "Car",
+   "i": 2,
+   "bas": 99.0517,
+   "son": 105.4217,
+   "ara": 0,
+   "metin": "In this reading, the big bent springs are the engine. Bend them back, let go, and they push the gears."
+  },
+  {
+   "id": "Car_3",
+   "sahne": "Car",
+   "i": 3,
+   "bas": 105.7217,
+   "son": 110.6817,
+   "ara": 0,
+   "metin": "But Semenza had doubts. He wrote that it could have moved forward only a few metres."
+  },
+  {
+   "id": "Car_4",
+   "sahne": "Car",
+   "i": 4,
+   "bas": 110.9817,
+   "son": 116.9817,
+   "ara": 0,
+   "metin": "He even weighed other answers: a device for measuring distance, or one for winding up springs."
+  },
+  {
+   "id": "Car_5",
+   "sahne": "Car",
+   "i": 5,
+   "bas": 117.2817,
+   "son": 122.8017,
+   "ara": 0,
+   "metin": "In 1939, for an exhibition in Milan, Giovanni Canestrini built a working model."
+  },
+  {
+   "id": "Car_6",
+   "sahne": "Car",
+   "i": 6,
+   "bas": 123.1017,
+   "son": 127.7717,
+   "ara": 0,
+   "metin": "And he reached a hard conclusion: as it was drawn, it cannot have worked."
+  },
+  {
+   "id": "Car_7",
+   "sahne": "Car",
+   "i": 7,
+   "bas": 128.0717,
+   "son": 132.3617,
+   "ara": 0,
+   "metin": "His model did not survive. It was destroyed in 1940."
+  },
+  {
+   "id": "Car_8",
+   "sahne": "Car",
+   "i": 8,
+   "bas": 132.6617,
+   "son": 139.3617,
+   "ara": 0,
+   "metin": "Copies followed anyway. Museums in Milan, in Vinci, and at Amboise in France made their own versions."
+  },
+  {
+   "id": "Car_9",
+   "sahne": "Car",
+   "i": 9,
+   "bas": 139.6617,
+   "son": 144.0717,
+   "ara": 0,
+   "metin": "For almost fifty years, the car reading shaped how people saw the sheet."
+  },
+  {
+   "id": "Car_10",
+   "sahne": "Car",
+   "i": 10,
+   "bas": 144.3717,
+   "son": 149.0917,
+   "ara": 0,
+   "metin": "But why would Leonardo draw so carefully a car that only lurches a few metres?"
+  },
+  {
+   "id": "Turn_0",
+   "sahne": "Turn",
+   "i": 0,
+   "bas": 149.9083,
+   "son": 155.2983,
+   "ara": 0,
+   "metin": "In 1975, the Leonardo scholar Carlo Pedretti proposed something different."
+  },
+  {
+   "id": "Turn_1",
+   "sahne": "Turn",
+   "i": 1,
+   "bas": 155.5983,
+   "son": 159.7883,
+   "ara": 0,
+   "metin": "The big springs are not the engine at all. They control the motion."
+  },
+  {
+   "id": "Turn_2",
+   "sahne": "Turn",
+   "i": 2,
+   "bas": 160.0883,
+   "son": 166.4583,
+   "ara": 0,
+   "metin": "The power, he argued, comes from coiled springs hidden inside drums, under the big toothed wheels."
+  },
+  {
+   "id": "Turn_3",
+   "sahne": "Turn",
+   "i": 3,
+   "bas": 166.7583,
+   "son": 168.9483,
+   "ara": 0,
+   "metin": "That faint round sketch on the sheet."
+  },
+  {
+   "id": "Turn_4",
+   "sahne": "Turn",
+   "i": 4,
+   "bas": 169.2483,
+   "son": 176.5183,
+   "ara": 0,
+   "metin": "Think of a wind-up toy. You turn the key, a coiled spring tightens, and as it unwinds, the toy runs."
+  },
+  {
+   "id": "Turn_5",
+   "sahne": "Turn",
+   "i": 5,
+   "bas": 176.8183,
+   "son": 184.0483,
+   "ara": 0,
+   "metin": "So what are the bent springs for? The Florence museum's project calls them a refined system for regulating the movement."
+  },
+  {
+   "id": "Turn_6",
+   "sahne": "Turn",
+   "i": 6,
+   "bas": 184.3483,
+   "son": 193.8683,
+   "ara": 0,
+   "metin": "Here is one way it could work. A wheel with pegs turns. A peg pushes a spring aside, the spring snaps back, and the wheel moves on one step."
+  },
+  {
+   "id": "Turn_7",
+   "sahne": "Turn",
+   "i": 7,
+   "bas": 194.1683,
+   "son": 199.4683,
+   "ara": 0,
+   "metin": "Clocks use the same trick, an escapement, to stop a spring from unwinding all at once."
+  },
+  {
+   "id": "Turn_8",
+   "sahne": "Turn",
+   "i": 8,
+   "bas": 199.7683,
+   "son": 203.7083,
+   "ara": 0,
+   "metin": "So the cart would not shoot forward. It would tick along."
+  },
+  {
+   "id": "Turn_9",
+   "sahne": "Turn",
+   "i": 9,
+   "bas": 204.0083,
+   "son": 211.2683,
+   "ara": 0,
+   "metin": "Pedretti also suggested its purpose: a cart for festivals, driven by springs, meant to travel short distances."
+  },
+  {
+   "id": "Robot_0",
+   "sahne": "Robot",
+   "i": 0,
+   "bas": 212.0417,
+   "son": 217.1317,
+   "ara": 0,
+   "metin": "In 2000, a robotics engineer, Mark Rosheim, took Pedretti's idea further."
+  },
+  {
+   "id": "Robot_1",
+   "sahne": "Robot",
+   "i": 1,
+   "bas": 217.4317,
+   "son": 222.7617,
+   "ara": 0,
+   "metin": "He looked at the tops of the big toothed wheels and saw small cams, shaped like petals."
+  },
+  {
+   "id": "Robot_2",
+   "sahne": "Robot",
+   "i": 2,
+   "bas": 223.0617,
+   "son": 227.8117,
+   "ara": 0,
+   "metin": "A cam is a bump on a turning wheel. As it passes, it pushes a lever."
+  },
+  {
+   "id": "Robot_3",
+   "sahne": "Robot",
+   "i": 3,
+   "bas": 228.1117,
+   "son": 233.9317,
+   "ara": 0,
+   "metin": "In his reading, the cams on one side steer the cart. The cams on the other side set its speed."
+  },
+  {
+   "id": "Robot_4",
+   "sahne": "Robot",
+   "i": 4,
+   "bas": 234.2317,
+   "son": 239.0817,
+   "ara": 0,
+   "metin": "Change how many cams there are, their shape, or where they sit, and you change the path."
+  },
+  {
+   "id": "Robot_5",
+   "sahne": "Robot",
+   "i": 5,
+   "bas": 239.3817,
+   "son": 244.0217,
+   "ara": 0,
+   "metin": "Rosheim compared each cam to one instruction, like a line in a program."
+  },
+  {
+   "id": "Robot_6",
+   "sahne": "Robot",
+   "i": 6,
+   "bas": 244.3217,
+   "son": 249.5817,
+   "ara": 0,
+   "metin": "That is why he called it a programmable cart. And that is where the word robot comes in."
+  },
+  {
+   "id": "Robot_7",
+   "sahne": "Robot",
+   "i": 7,
+   "bas": 249.8817,
+   "son": 255.9217,
+   "ara": 0,
+   "metin": "He also suggested that shafts rising from the cart could have worked doors or other effects on a stage."
+  },
+  {
+   "id": "Robot_8",
+   "sahne": "Robot",
+   "i": 8,
+   "bas": 256.2217,
+   "son": 262.7217,
+   "ara": 0,
+   "metin": "On the sheet itself, the petal cam is a small sketch. How all the cams fit together is reconstruction."
+  },
+  {
+   "id": "Robot_9",
+   "sahne": "Robot",
+   "i": 9,
+   "bas": 263.0217,
+   "son": 267.8617,
+   "ara": 0,
+   "metin": "And as the Florence museum notes, Rosheim's reading rests on Pedretti's insight."
+  },
+  {
+   "id": "Today_0",
+   "sahne": "Today",
+   "i": 0,
+   "bas": 268.6417,
+   "son": 274.2917,
+   "ara": 0,
+   "metin": "In 2004, the Institute and Museum of the History of Science in Florence took on the cart."
+  },
+  {
+   "id": "Today_1",
+   "sahne": "Today",
+   "i": 1,
+   "bas": 274.5917,
+   "son": 282.9717,
+   "ara": 0,
+   "metin": "A team made a new digital model, then built three physical ones: a large one, a small one for running tests, and one taken apart."
+  },
+  {
+   "id": "Today_2",
+   "sahne": "Today",
+   "i": 2,
+   "bas": 283.2717,
+   "son": 287.3617,
+   "ara": 0,
+   "metin": "Their first road tests ran on the computer, inside the digital model."
+  },
+  {
+   "id": "Today_3",
+   "sahne": "Today",
+   "i": 3,
+   "bas": 287.6617,
+   "son": 293.6217,
+   "ara": 0,
+   "metin": "They were shown in Florence in April 2004, and later in Rome, Berlin and other cities."
+  },
+  {
+   "id": "Today_4",
+   "sahne": "Today",
+   "i": 4,
+   "bas": 293.9217,
+   "son": 300.8017,
+   "ara": 0,
+   "metin": "The museum's director said they think Leonardo probably designed it to move along a pre-set course at a royal court."
+  },
+  {
+   "id": "Today_5",
+   "sahne": "Today",
+   "i": 5,
+   "bas": 301.1017,
+   "son": 303.8717,
+   "ara": 0,
+   "metin": "So did the small one drive a programmed path?"
+  },
+  {
+   "id": "Today_6",
+   "sahne": "Today",
+   "i": 6,
+   "bas": 304.1717,
+   "son": 311.9217,
+   "ara": 0,
+   "metin": "The project's own page for the road test says only \"In progress\", dated March 2004. We found no published result."
+  },
+  {
+   "id": "Today_7",
+   "sahne": "Today",
+   "i": 7,
+   "bas": 312.2217,
+   "son": 314.3917,
+   "ara": 0,
+   "metin": "And the story is still not settled."
+  },
+  {
+   "id": "Today_8",
+   "sahne": "Today",
+   "i": 8,
+   "bas": 314.6917,
+   "son": 323.9017,
+   "ara": 0,
+   "metin": "A later exhibition page from the same museum, now called Museo Galileo, describes the cart the old way: a leaf spring as the motor, and a steering lever."
+  },
+  {
+   "id": "Today_9",
+   "sahne": "Today",
+   "i": 9,
+   "bas": 324.2017,
+   "son": 332.6017,
+   "ara": 0,
+   "metin": "The Leonardo museum in Vinci shows a 2010 model with two coiled springs inside drums, wound up by pulling the cart backwards."
+  },
+  {
+   "id": "Today_10",
+   "sahne": "Today",
+   "i": 10,
+   "bas": 332.9017,
+   "son": 335.8117,
+   "ara": 0,
+   "metin": "It calls its own design a new interpretation."
+  },
+  {
+   "id": "Today_11",
+   "sahne": "Today",
+   "i": 11,
+   "bas": 336.1117,
+   "son": 346.3117,
+   "ara": 0,
+   "metin": "Even the size is open. Rosheim believed the drawing was full size, about half a metre across. The large 2004 model was about one and a half metres."
+  },
+  {
+   "id": "Lion_0",
+   "sahne": "Lion",
+   "i": 0,
+   "bas": 347.1083,
+   "son": 352.2583,
+   "ara": 0,
+   "metin": "So was it a stage prop? There is a clue, and it comes from a different machine."
+  },
+  {
+   "id": "Lion_1",
+   "sahne": "Lion",
+   "i": 1,
+   "bas": 352.5583,
+   "son": 357.2983,
+   "ara": 0,
+   "metin": "Decades after Leonardo's death, the writer Giorgio Vasari told this story."
+  },
+  {
+   "id": "Lion_2",
+   "sahne": "Lion",
+   "i": 2,
+   "bas": 357.5983,
+   "son": 363.5783,
+   "ara": 0,
+   "metin": "When the King of France came to Milan, Leonardo was asked to prepare something very extraordinary."
+  },
+  {
+   "id": "Lion_3",
+   "sahne": "Lion",
+   "i": 3,
+   "bas": 363.8783,
+   "son": 373.1183,
+   "ara": 0,
+   "metin": "So he built a lion. In Vasari's words, after making a few steps, it opened its breast, \"entirely filled full of lilies.\""
+  },
+  {
+   "id": "Lion_4",
+   "sahne": "Lion",
+   "i": 4,
+   "bas": 373.4183,
+   "son": 380.7983,
+   "ara": 0,
+   "metin": "Lilies were the emblem of the French kings. A walking lion that offered them was a gift built to amaze a royal guest."
+  },
+  {
+   "id": "Lion_5",
+   "sahne": "Lion",
+   "i": 5,
+   "bas": 381.0983,
+   "son": 389.0983,
+   "ara": 0,
+   "metin": "Another writer, Lomazzo, in 1584, says the lion walked from its place in a hall, in front of King Francis the First."
+  },
+  {
+   "id": "Lion_6",
+   "sahne": "Lion",
+   "i": 6,
+   "bas": 389.3983,
+   "son": 399.7583,
+   "ara": 0,
+   "metin": "But the accounts disagree on where it happened. Vasari says Milan. Others point to Lyon in 1515, or to a celebration at Argentan in 1517."
+  },
+  {
+   "id": "Lion_7",
+   "sahne": "Lion",
+   "i": 7,
+   "bas": 400.0583,
+   "son": 406.6183,
+   "ara": 0,
+   "metin": "Later retellings make the lion roar or walk long distances. Vasari says only a few steps."
+  },
+  {
+   "id": "Lion_8",
+   "sahne": "Lion",
+   "i": 8,
+   "bas": 406.9183,
+   "son": 413.5983,
+   "ara": 0,
+   "metin": "And here is the twist. For the lion, we have stories, but no drawing. No plan of it survives."
+  },
+  {
+   "id": "Lion_9",
+   "sahne": "Lion",
+   "i": 9,
+   "bas": 413.8983,
+   "son": 419.9883,
+   "ara": 0,
+   "metin": "For the cart, it is the opposite. We have the drawing, but we found no account of it ever being used."
+  },
+  {
+   "id": "Lion_10",
+   "sahne": "Lion",
+   "i": 10,
+   "bas": 420.2883,
+   "son": 430.7483,
+   "ara": 0,
+   "metin": "Modern builders made lions anyway: one for Clos Lucé in France in 2009, another in Milan in 2019. How they move is, again, the builders' choice."
+  },
+  {
+   "id": "Lion_11",
+   "sahne": "Lion",
+   "i": 11,
+   "bas": 431.0483,
+   "son": 438.9983,
+   "ara": 0,
+   "metin": "The lion does not prove what the cart was for. But the accounts show Leonardo was asked to build moving marvels for royal visits."
+  },
+  {
+   "id": "End_0",
+   "sahne": "End",
+   "i": 0,
+   "bas": 439.775,
+   "son": 442.215,
+   "ara": 0,
+   "metin": "So let's run all three side by side."
+  },
+  {
+   "id": "End_1",
+   "sahne": "End",
+   "i": 1,
+   "bas": 442.515,
+   "son": 449.815,
+   "ara": 0,
+   "metin": "The car: the big springs push. A short, jerky run. Canestrini said it could not work as drawn."
+  },
+  {
+   "id": "End_2",
+   "sahne": "End",
+   "i": 2,
+   "bas": 450.115,
+   "son": 459.075,
+   "ara": 0,
+   "metin": "The clockwork cart: hidden springs drive, the bent springs tick. This is the reading the Florence project and the Vinci museum follow."
+  },
+  {
+   "id": "End_3",
+   "sahne": "End",
+   "i": 3,
+   "bas": 459.375,
+   "son": 466.285,
+   "ara": 0,
+   "metin": "The programmed cart: the same clockwork, plus cams that steer. That is Rosheim's reading."
+  },
+  {
+   "id": "End_4",
+   "sahne": "End",
+   "i": 4,
+   "bas": 466.585,
+   "son": 472.865,
+   "ara": 0,
+   "metin": "What do we actually know? The sheet, its date around 1478, and the parts that are drawn."
+  },
+  {
+   "id": "End_5",
+   "sahne": "End",
+   "i": 5,
+   "bas": 473.165,
+   "son": 479.405,
+   "ara": 0,
+   "metin": "What is reconstruction? The hidden drums, what the springs do, and how the cams are laid out."
+  },
+  {
+   "id": "End_6",
+   "sahne": "End",
+   "i": 6,
+   "bas": 479.705,
+   "son": 486.755,
+   "ara": 0,
+   "metin": "And what is a guess? What Leonardo meant it for. A court festival or a stage effect, say the experts we read."
+  },
+  {
+   "id": "End_7",
+   "sahne": "End",
+   "i": 7,
+   "bas": 487.055,
+   "son": 496.875,
+   "ara": 0,
+   "metin": "Back to your guess. If you picked the big springs, you sided with the first experts. If you picked the faint sketch, you sided with Pedretti and the 2004 project."
+  },
+  {
+   "id": "End_8",
+   "sahne": "End",
+   "i": 8,
+   "bas": 497.175,
+   "son": 502.975,
+   "ara": 0,
+   "metin": "Either way, the answer is not written on the page. It is built, by whoever builds the model."
+  },
+  {
+   "id": "End_9",
+   "sahne": "End",
+   "i": 9,
+   "bas": 503.275,
+   "son": 510.135,
+   "ara": 0,
+   "metin": "So when someone says Leonardo invented the car, or the robot, ask one thing: whose model are they showing you?"
+  },
+  {
+   "id": "End_10",
+   "sahne": "End",
+   "i": 10,
+   "bas": 510.435,
+   "son": 512.765,
+   "ara": 0,
+   "metin": "Which machine do you think Leonardo drew?"
+  }
+ ]
+}
