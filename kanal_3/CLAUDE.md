@@ -101,54 +101,54 @@ Alan: O oyun/strateji, P para/ekonomi, S sayı/olasılık, D doğa, B bilgisayar
 |---|---|---|---|---|---|
 | 1 | O | When Does Nobody Want to Move Alone? | yolun sağı mı solu mu? Nash dengesi | Y | ✓ |
 | 2 | P | Where Does New Money Come From? | iki sütunlu banka defteri: kredi yazılınca mevduat doğar | Y | ✓ |
-| 3 | D | Why Does Your Phone Need Einstein? | uydu saati ile cep saati; günde yaklaşık 38 mikrosaniye | G | ✓ |
-| 4 | S | Better in Every Group, Worse Overall? | iki kutuda toplar; birleştirince sonuç ters döner | Y | ✓ |
-| 5 | B | How Do Strangers Share a Secret in Public? | boya karıştırma: karıştırmak kolay, ayırmak zor | G |  |
-| 6 | O | Why Does the Auction Winner Often Overpay? | bir kavanoz bozuk para ve tahminler | Y | ✓ |
-| 7 | P | Should the Best Chef Wash the Dishes? | iki kişi, iki iş: karşılaştırmalı üstünlük | M |  |
-| 8 | S | Why Does Doubling Fool Everyone? | gölü kaplayan nilüfer; yarısı hangi gün? | Y |  |
-| 9 | D | Why Does Coffee Never Reheat Itself? | iki kutuda zıplayan toplar: entropi | M |  |
-| 10 | B | How Does Your Map Find the Fastest Route? | küçük şehirde yayılan dalga (Dijkstra) | M |  |
-| 11 | O | How Do You Match Thousands Without Chaos? | teklif, beklet, reddet turları (Gale-Shapley) | M | ✓ |
-| 12 | P | Why Can Good Used Cars Vanish From a Market? | 10 araba; fiyat düştükçe iyiler çekilir | M |  |
-| 13 | S | Why Does Randomness Draw a Bell? | çivili tahtadan düşen bilyeler | M |  |
-| 14 | D | Can Two Chemicals Draw Zebra Stripes? | yayılan ve bastıran iki madde (Turing) | G |  |
-| 15 | B | How Does a Computer Fix Its Own Mistakes? | üç çemberli bit bulmacası (Hamming) | G |  |
-| 16 | O | When Is Being Random the Smartest Move? | penaltı: kaleci ile atıcı | M |  |
-| 17 | P | What Happens When Money Grows but Apples Don't? | on elmalı mini ekonomi; modelin sınırını söyle | M |  |
-| 18 | S | Why Does a Great Year Often Fade? | zar + yetenek: ortalamaya dönüş | Y |  |
-| 19 | D | Why Is the Sky Blue and the Sunset Red? | kısa dalga daha çok saçılır | M |  |
-| 20 | B | How Can a File Shrink and Lose Nothing? | sık harfe kısa kod (Huffman) | M |  |
-| 21 | O | How Can a New Road Make Traffic Worse? | 4000 arabalık oyuncak harita; yol ekle, herkes yavaşlasın | Y | ✓ |
-| 22 | P | Why Do Bond Prices Fall When Rates Rise? | tahterevalli ve iki kâğıt | M |  |
-| 23 | S | How Do You Count Fish You Cannot See? | yakala, işaretle, yeniden yakala | G |  |
-| 24 | D | How Can Vaccines Protect the Unvaccinated? | nokta kalabalığında kopan zincirler | M |  |
-| 25 | B | How Does a Machine Learn From Being Wrong? | sisli tepede aşağı adım: gradyan inişi | M |  |
-| 26 | O | Can Any Ranked Vote Be Perfectly Fair? | üç aday, döngü; Arrow'un koşullarını söyle | Y |  |
-| 27 | P | Who Really Pays a Tax? | alıcı ile satıcı arasında kayan yük | Y |  |
-| 28 | S | What Does Statistically Significant Mean? | hilesiz parayla "şanslı" deneyler | Y | ⚠ |
-| 29 | D | Why Does a Steel Ship Float? | taşan su tartılır | M |  |
-| 30 | B | Why Can't a Program Catch Every Endless Loop? | kendini soran program | G |  |
-| 31 | O | Why Would Anyone Waste Money to Be Believed? | pahalı işaret: tavus kuşu, diploma modeli | G |  |
-| 32 | P | How Can a Healthy Bank Suffer a Run? | kuyruktaki on mudi | M |  |
-| 33 | S | When Should You Stop Looking? | yaklaşık %37 kuralı ve koşulları | M |  |
-| 34 | D | How Can Design Appear Without a Designer? | renkli noktalar: değişim + seçilim | M |  |
-| 35 | B | How Do You Rank the Whole Web? | rastgele tıklayan gezgin (PageRank) | M |  |
-| 36 | O | Why Do Rival Shops Sit Side by Side? | sahilde iki dondurmacı (Hotelling) | M |  |
-| 37 | P | Why Is a Diamond Pricier Than Water? | çöldeki bardak: marjinal değer | G |  |
-| 38 | S | Drive 30 There and 60 Back: Why Not 45? | aynı yol, farklı süre: harmonik ortalama | Y |  |
-| 39 | D | How Does a Heavy Plane Stay Up? | havayı aşağı iten kanat; yaygın yanlış açıklama | Y | ⚠ |
-| 40 | B | Why Are Some Puzzles Easy to Check, Hard to Solve? | dolu sudoku ile boş sudoku (P ve NP) | M |  |
-| 41 | O | Why Don't Fighters Take Over Every Population? | şahin ve güvercin noktaları | M |  |
-| 42 | P | Why Does the Same Seat Have Many Prices? | dört yolcu, dört ödeme isteği | G |  |
-| 43 | S | Why Do So Many Numbers Start With 1? | büyüyen sayı şeridi (Benford); hangi veride geçmez | G |  |
-| 44 | D | How Does a Dead Tree Tell Time? | yarıya inen noktalar: radyokarbon | G |  |
-| 45 | B | How Can a Computer Pull Notes Out of Noise? | dönen çubuklardan dalga (Fourier) | M |  |
-| 46 | O | Can Two Losing Games Make a Winner? | iki para oyunu sırayla (Parrondo); koşulları söyle | G |  |
-| 47 | P | What Does GDP Count, and Miss? | küçük köyün hesap defteri | M |  |
-| 48 | S | Are Some Infinities Bigger Than Others? | listede olmayan sayıyı kur (Cantor) | G |  |
-| 49 | D | What Does a Single Photon Do at Two Slits? | nokta nokta beliren desen; yorum tartışmalı | G | ⚠ |
-| 50 | B | How Does a Chatbot Pick the Next Word? | küçük metinden sonraki sözcük sayımı; gerçek model farkı | M |  |
+| 3 | D | Why GPS Needs Einstein: Clocks Off by 38 Microseconds a Day | uydu saati ile cep saati; günde yaklaşık 38 mikrosaniye | G | ✓ |
+| 4 | S | Better in Both Boxes, Worse When Combined? Simpson's Paradox | iki kutuda toplar; birleştirince sonuç ters döner | Y | ✓ |
+| 5 | B | Share a Secret in Public Using Paint: Diffie-Hellman Explained | boya karıştırma: karıştırmak kolay, ayırmak zor | G |  |
+| 6 | O | The Winner's Curse: Why the Top Bid for a Jar of Coins Often Loses | bir kavanoz bozuk para ve tahminler | Y | ✓ |
+| 7 | P | The Best Chef Washes Faster, but Shouldn't: Comparative Advantage | iki kişi, iki iş: karşılaştırmalı üstünlük | M |  |
+| 8 | S | Lily Pads Double Every Day. When Is the Pond Half Covered? | gölü kaplayan nilüfer; yarısı hangi gün? | Y |  |
+| 9 | D | Cold Coffee Could Reheat Itself. Why Doesn't It? Entropy | iki kutuda zıplayan toplar: entropi | M |  |
+| 10 | B | Find the Fastest Route Like a Map App: Dijkstra's Spreading Wave | küçük şehirde yayılan dalga (Dijkstra) | M |  |
+| 11 | O | Pair Thousands So No Two Would Swap: The Matching Behind a Nobel | teklif, beklet, reddet turları (Gale-Shapley) | M | ✓ |
+| 12 | P | 10 Used Cars: Why the Good Ones Leave First (Market for Lemons) | 10 araba; fiyat düştükçe iyiler çekilir | M |  |
+| 13 | S | Drop Marbles Through Pins and a Bell Curve Appears. Why? | çivili tahtadan düşen bilyeler | M |  |
+| 14 | D | Alan Turing's Idea: Two Chemicals That Could Draw Zebra Stripes | yayılan ve bastıran iki madde (Turing) | G |  |
+| 15 | B | Three Circles Let a Computer Fix Its Own Errors: Hamming Code | üç çemberli bit bulmacası (Hamming) | G |  |
+| 16 | O | Game Theory of Penalty Kicks: Why Random Can Be Smartest | penaltı: kaleci ile atıcı | M |  |
+| 17 | P | More Money, Same Ten Apples: What Happens to Prices? | on elmalı mini ekonomi; modelin sınırını söyle | M |  |
+| 18 | S | Why Top Scorers Often Do Worse Next Time (Regression to the Mean) | zar + yetenek: ortalamaya dönüş | Y |  |
+| 19 | D | The Same Sunlight Makes a Blue Sky and a Red Sunset. Why? | kısa dalga daha çok saçılır | M |  |
+| 20 | B | Shrink a File Without Losing a Single Letter: Huffman Coding | sık harfe kısa kod (Huffman) | M |  |
+| 21 | O | Add a Road, and All 4,000 Drivers Get Slower? Braess's Paradox | 4000 arabalık oyuncak harita; yol ekle, herkes yavaşlasın | Y | ✓ |
+| 22 | P | Two Bonds, One Rate Rise: Why Your Old Bond Is Suddenly Worth Less | tahterevalli ve iki kâğıt | M |  |
+| 23 | S | How to Count Fish You Can't See: Catch, Mark, Recapture | yakala, işaretle, yeniden yakala | G |  |
+| 24 | D | How a Vaccine Shot Protects Someone Who Never Got One | nokta kalabalığında kopan zincirler | M |  |
+| 25 | B | Gradient Descent: How AI Learns by Walking Down a Foggy Hill | sisli tepede aşağı adım: gradyan inişi | M |  |
+| 26 | O | Can Any Ranked Vote With Three Candidates Be Fair? Arrow's Theorem | üç aday, döngü; Arrow'un koşullarını söyle | Y |  |
+| 27 | P | A Tax Charged to Sellers Can Land on Buyers. Who Really Pays? | alıcı ile satıcı arasında kayan yük | Y |  |
+| 28 | S | A Fair Coin Can Look 'Statistically Significant'. Here's How | hilesiz parayla "şanslı" deneyler | Y | ⚠ |
+| 29 | D | Steel Sinks, Steel Ships Float. Weigh the Spilled Water to See Why | taşan su tartılır | M |  |
+| 30 | B | No Program Can Catch Every Endless Loop: The Halting Problem | kendini soran program | G |  |
+| 31 | O | Why a Peacock's Tail and a Diploma Work the Same Way | pahalı işaret: tavus kuşu, diploma modeli | G |  |
+| 32 | P | Ten Savers in a Queue: How a Healthy Bank Can Still Fail | kuyruktaki on mudi | M |  |
+| 33 | S | Apartment Hunting? The 37% Rule Says When to Stop Looking | yaklaşık %37 kuralı ve koşulları | M |  |
+| 34 | D | Natural Selection in Colored Dots: Design With No Designer | renkli noktalar: değişim + seçilim | M |  |
+| 35 | B | How a Random Clicker Ranked the Whole Web: Google's PageRank | rastgele tıklayan gezgin (PageRank) | M |  |
+| 36 | O | Two Ice Cream Sellers, One Beach: Why Rivals Sit Side by Side | sahilde iki dondurmacı (Hotelling) | M |  |
+| 37 | P | Lost in a Desert, Would You Trade a Diamond for Water? | çöldeki bardak: marjinal değer | G |  |
+| 38 | S | Drive 30 mph There, 60 mph Back. Your Average Isn't 45 | aynı yol, farklı süre: harmonik ortalama | Y |  |
+| 39 | D | Wings Push Air Down: How a Heavy Plane Really Stays Up | havayı aşağı iten kanat; yaygın yanlış açıklama | Y | ⚠ |
+| 40 | B | Checking a Sudoku Is Easy, Solving It Is Hard: P vs NP | dolu sudoku ile boş sudoku (P ve NP) | M |  |
+| 41 | O | Why Aggressive Animals Don't Take Over: The Hawk-Dove Game | şahin ve güvercin noktaları | M |  |
+| 42 | P | Four Passengers, Same Seat, Four Prices. Why Airlines Do It | dört yolcu, dört ödeme isteği | G |  |
+| 43 | S | Benford's Law: Why So Many Numbers in Real Data Start With 1 | büyüyen sayı şeridi (Benford); hangi veride geçmez | G |  |
+| 44 | D | How a Dead Tree Tells Its Age: Radiocarbon Dating | yarıya inen noktalar: radyokarbon | G |  |
+| 45 | B | Fourier's Trick: Spinning Sticks That Pull Notes Out of Noise | dönen çubuklardan dalga (Fourier) | M |  |
+| 46 | O | Two Losing Coin Games That Can Win in Turns: Parrondo's Paradox | iki para oyunu sırayla (Parrondo); koşulları söyle | G |  |
+| 47 | P | A Tiny Village's Ledger Shows What GDP Counts, and What It Misses | küçük köyün hesap defteri | M |  |
+| 48 | S | Cantor Proved Some Infinities Are Bigger. A List Shows How | listede olmayan sayıyı kur (Cantor) | G |  |
+| 49 | D | One Photon at a Time, and Stripes Still Appear: Double Slit | nokta nokta beliren desen; yorum tartışmalı | G | ⚠ |
+| 50 | B | How Chatbots Pick the Next Word: Count It by Hand | küçük metinden sonraki sözcük sayımı; gerçek model farkı | M |  |
 
 Aramada görülen kaynaklar: [Braess](https://en.wikipedia.org/wiki/Braess%27s_paradox), [para yaratımı (Bank of England 2014)](https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy), [GPS ve görelilik](https://arxiv.org/pdf/gr-qc/0507121), [Simpson](https://plato.stanford.edu/Entries/paradox-simpson/), [açık artırma Nobel 2020](https://news.stanford.edu/?p=37318), [eşleştirme Nobel 2012](https://www.nber.org/news/alvin-e-roth-and-lloyd-s-shapley-won-nobel-prize-2012-developing-theory-stable-allocations-and).
 

@@ -13,6 +13,8 @@ Kanıt düzeyi ve kaynaklar: [references/arastirma.md](references/arastirma.md).
 
 **Narrator patterns** (Saltukhan Ayas, ShockVoice, Evrim Ağacı): read [references/narrator-patterns.md](references/narrator-patterns.md) before drafting the flow (step 2) and the narration text (step 4).
 
+**Titles:** score and write every title with the `video-basligi` skill ([../video-basligi/SKILL.md](../video-basligi/SKILL.md)); keep only titles scoring 90+.
+
 ## İş sırası (her adım bir öncekine dayanır, onaysız ilerleme yok)
 
 | # | Adım | Çıktı | Onay |

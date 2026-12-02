@@ -51,55 +51,55 @@ Risk: **H** sensitive (loss of life), **K** conspiracy load, **S** live politica
 | # | Year | Spine | Title | 3D scene | Risk |
 |---|---|---|---|---|---|
 | 1 | 1989 | M | How the Berlin Wall Worked, and How It Opened | border strip cutaway (Blender) | H |
-| 2 | 1962 | D | Thirteen Days: How Close Was Nuclear War? | Cuba and blockade map (Three) |  |
-| 3 | 1986 | M | Chernobyl: What Went Wrong That Night? | reactor cutaway (Blender) | H |
-| 4 | 1914 | Z | One Wrong Turn? The Sarajevo Assassination | route model (Three) | H |
+| 2 | 1962 | D | Cuban Missile Crisis: 13 Days. How Close Was Nuclear War? | Cuba and blockade map (Three) |  |
+| 3 | 1986 | M | What Went Wrong Inside Chernobyl's Reactor in 1986? | reactor cutaway (Blender) | H |
+| 4 | 1914 | Z | Sarajevo 1914: Did a Wrong Turn Make the Assassination Possible? | route model (Three) | H |
 | 5 | 1912 | M | Why Couldn't the Titanic Stay Afloat? | watertight compartments (Blender) | H |
-| 6 | 1963 | K | Dallas 1963: What Does the Evidence Show? | Dealey Plaza model, restrained (Blender) | H K G |
-| 7 | 1969 | M | How Did Humans Reach the Moon and Get Back? | mission trajectory (Three) | K |
+| 6 | 1963 | K | JFK in Dallas, 1963: What the Evidence Shows and What It Doesn't | Dealey Plaza model, restrained (Blender) | H K G |
+| 7 | 1969 | M | 1969: How Did Astronauts Reach the Moon and Get Back Alive? | mission trajectory (Three) | K |
 | 8 | 2001 | M | Why Did the Twin Towers Fall? | structural cutaway (Blender) | H K G |
-| 9 | 1972 | Z | Watergate: From a Taped Door to a Resignation | building model and event chain (Blender + Three) |  |
-| 10 | 1941 | D | Pearl Harbor: How Were the Warnings Missed? | island map, radar (Three) | H |
-| 11 | 1944 | M | D-Day: How Do You Fool an Army? | deception plan map (Three) | H |
-| 12 | 1940 | M | Dunkirk: How Did an Army Escape? | harbour and beach model (Blender) | H |
-| 13 | 1948 | M | The Berlin Airlift: Feeding a City From the Sky | air corridors (Three) |  |
-| 14 | 1903 | M | How Did the First Powered Airplane Fly? | aircraft model (Blender) |  |
+| 9 | 1972 | Z | Watergate 1972: How a Taped Door Led to a Resignation | building model and event chain (Blender + Three) |  |
+| 10 | 1941 | D | Pearl Harbor, 1941: There Were Warnings. Why Were They Missed? | island map, radar (Three) | H |
+| 11 | 1944 | M | Fooling an Army: The Deception Behind D-Day, 1944 | deception plan map (Three) | H |
+| 12 | 1940 | M | 1940: How Did a Trapped Army Escape From Dunkirk? | harbour and beach model (Blender) | H |
+| 13 | 1948 | M | Berlin Airlift, 1948: How Do You Feed a City From the Sky? | air corridors (Three) |  |
+| 14 | 1903 | M | How Did the First Powered Airplane Get Off the Ground in 1903? | aircraft model (Blender) |  |
 | 15 | 1917 | Z | How Did the Russian Revolution Happen? | Petrograd map (Three) | H S |
 | 16 | 1918 | M | How Did the 1918 Flu Cross the World? | spread map (Three) | H |
-| 17 | 1929 | M | The 1929 Crash: How Does a Market Collapse? | market mechanism model (Blender) |  |
-| 18 | 1933 | Z | How Did Germany's Democracy Become a Dictatorship? | parliament diagram, step by step (Three) | H |
-| 19 | 1942 | M | The Manhattan Project: A Secret Network of Cities | site map (Three) | H |
-| 20 | 1943 | M | How Did Codebreakers Read Enigma? | rotor mechanism (Blender) |  |
+| 17 | 1929 | M | How Does a Stock Market Collapse? Inside the 1929 Crash | market mechanism model (Blender) |  |
+| 18 | 1933 | Z | 1933: How Did Germany's Democracy Turn Into a Dictatorship? | parliament diagram, step by step (Three) | H |
+| 19 | 1942 | M | Why Did the Manhattan Project Need a Secret Network of Cities? | site map (Three) | H |
+| 20 | 1943 | M | How Did Codebreakers Read the Enigma Machine's Messages? | rotor mechanism (Blender) |  |
 | 21 | 1945 | D | Hiroshima: How Was the Decision Made? | decision chain, map; no blast dramatisation (**Blender**, user 2026-12-01; **very important video, 10-15 min, spectacular 3D**) | H S |
-| 22 | 1947 | Z | The Partition of India: How Do You Draw a Border? | border map (Three) | H S |
-| 23 | 1949 | Z | How Did China Become a Communist State? | civil war map (Three) | H S |
+| 22 | 1947 | Z | How Do You Draw a Border Across a Country? India's Partition, 1947 | border map (Three) | H S |
+| 23 | 1949 | Z | China's Civil War: How Did the Communists Win in 1949? | civil war map (Three) | H S |
 | 24 | 1950 | Z | Why Is Korea Still Divided? | front line map (Three) | H S |
 | 25 | 1953 | K | Iran 1953: What Do the Declassified Files Say? | Tehran map (Three) | S |
-| 26 | 1956 | Z | The Suez Crisis: A Canal That Shook Empires | canal model (Blender) | S |
+| 26 | 1956 | Z | How Did One Canal Shake Empires? The Suez Crisis of 1956 | canal model (Blender) | S |
 | 27 | 1957 | M | Sputnik: Why Did One Small Satellite Cause Alarm? | satellite and orbit (Blender) |  |
-| 28 | 1961 | M | Gagarin's Flight: How Did Vostok Work? | capsule cutaway (Blender) |  |
-| 29 | 1961 | Z | Bay of Pigs: How Did the Invasion Fail? | coast map (Three) | H S |
-| 30 | 1965 | Z | How Did the US Get Deep Into Vietnam? | troop build-up map (Three) | H S |
-| 31 | 1968 | D | Prague Spring: The Night the Tanks Arrived | Prague map (Three) | H G |
+| 28 | 1961 | M | Gagarin, 1961: How Did the Vostok Capsule Get Him to Space? | capsule cutaway (Blender) |  |
+| 29 | 1961 | Z | Why Did the 1961 Bay of Pigs Invasion Fail? | coast map (Three) | H S |
+| 30 | 1965 | Z | 1965: How Did the US Get So Deep Into Vietnam? | troop build-up map (Three) | H S |
+| 31 | 1968 | D | Prague, 1968: What Happened the Night the Tanks Arrived? | Prague map (Three) | H G |
 | 32 | 1970 | M | Apollo 13: How Do You Fix a Spacecraft in Flight? | module cutaway (Blender) |  |
-| 33 | 1973 | Z | The 1973 Oil Shock: Why Did Fuel Run Short? | oil flow map (Three) | S |
-| 34 | 1973 | K | Chile 1973: How Did the Government Fall? | capital map (Three) | H S |
-| 35 | 1975 | D | The Fall of Saigon: The Last Flights Out | evacuation model (Blender) | H G |
-| 36 | 1979 | Z | The Iranian Revolution: How Did the Shah Fall? | event chain map (Three) | H S |
-| 37 | 1979 | Z | Why Did the Soviet Union Enter Afghanistan? | terrain map (Three) | H S |
-| 38 | 1980 | Z | Solidarity: How Did a Strike Challenge a Regime? | shipyard model (Blender) |  |
-| 39 | 1983 | K | The Night a False Alarm Could Have Started a War | early warning system (Three) |  |
+| 33 | 1973 | Z | Why Did Fuel Run Short in 1973? Inside the Oil Shock | oil flow map (Three) | S |
+| 34 | 1973 | K | How Did Chile's Government Fall in 1973? What the Record Shows | capital map (Three) | H S |
+| 35 | 1975 | D | The Last Flights Out of Saigon, 1975: Hour by Hour | evacuation model (Blender) | H G |
+| 36 | 1979 | Z | The Shah of Iran Fell in 1979. How Did It Happen? | event chain map (Three) | H S |
+| 37 | 1979 | Z | Why Did the Soviet Union Enter Afghanistan in 1979? | terrain map (Three) | H S |
+| 38 | 1980 | Z | Solidarity, 1980: How Did a Shipyard Strike Challenge a Regime? | shipyard model (Blender) |  |
+| 39 | 1983 | K | 1983: The Night a False Alarm Could Have Started a War | early warning system (Three) |  |
 | 40 | 1986 | M | Challenger: Why Did a Small Seal Matter? | seal and joint cutaway (Blender) | H |
-| 41 | 1989 | K | Tiananmen 1989: What Is Known? | square map (Three) | H S G |
+| 41 | 1989 | K | Tiananmen Square, 1989: What Is Known, and What Is Still Unknown? | square map (Three) | H S G |
 | 42 | 1990 | Z | How Did South Africa End Apartheid? | timeline and map (Three) | S |
-| 43 | 1991 | Z | How Did the Soviet Union Disappear? | republics breaking away map (Three) | S |
-| 44 | 1994 | Z | Rwanda 1994: Why Wasn't It Stopped? | decision chain, map; no violence scenes (Three) | H S |
-| 45 | 2000 | M | The Kursk: What Happened Under the Sea? | submarine cutaway (Blender) | H G |
+| 43 | 1991 | Z | 1991: How Did the Soviet Union Disappear From the Map? | republics breaking away map (Three) | S |
+| 44 | 1994 | Z | Rwanda, 1994: Why Was the Genocide Not Stopped? | decision chain, map; no violence scenes (Three) | H S |
+| 45 | 2000 | M | What Happened Aboard the Submarine Kursk in 2000? | submarine cutaway (Blender) | H G |
 | 46 | 2003 | K | Iraq 2003: Where Did the Intelligence Fail? | claim and evidence file (Three) | H S |
 | 47 | 2008 | M | 2008: How Did Home Loans Shake the World? | credit chain model (Blender) | S |
 | 48 | 2011 | M | Fukushima: How Did a Wave Defeat a Power Plant? | plant cutaway (Blender) | H G |
-| 49 | 2011 | D | The bin Laden Raid: What Is Documented? | compound model (Blender) | H S G |
-| 50 | 2014 | K | MH370: What Do the Clues Actually Tell Us? | satellite signal arcs (Three) | H K |
+| 49 | 2011 | D | Inside the 2011 bin Laden Raid: What the Documents Show and Don't | compound model (Blender) | H S G |
+| 50 | 2014 | K | Flight MH370 Vanished in 2014. What Do the Clues Tell Us? | satellite signal arcs (Three) | H K |
 
 Order: the first 8 favour topics that looked strong in the demand sample and strong visual mechanisms (not measured); heavy files (JFK #6, 9/11 #8) come once the pipeline works. The rest is roughly chronological. Reorder after 8 videos using YouTube Studio data.
 Deliberately excluded (proposal): ongoing wars and fresh 2015-2026 political events (unsettled sources, ad and side-taking risk), so the list ends in 2014; add if the user wants.

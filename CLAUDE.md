@@ -22,7 +22,7 @@ uv venv -p 3.13 && uv pip install -r requirements.txt                  # bir kez
 ```
 Sonra Claude Code'u `t/` klasöründe aç ve yaz: ne istiyorsan (ses değiştirme adımları: `kanal/001-black-holes/SESLENDIRME.md`). Yeni video için sıra: bu dosya → `hikaye-senaryo` skill'i → `STIL_REHBERI.md`.
 
-## Yedi kanal
+## Sekiz kanal
 - **Kanal 1 = `kanal/`** (aşağıdaki "Kanal" bölümü, Chalk Orbit): kullanıcı buna bu bilgisayardaki oturumda devam ediyor.
 - **Kanal 2 = `kanal_2/`**: evde ayrı bir kanal için; talimatlar `kanal_2/CLAUDE.md`. 
 - **Kanal 3 = `kanal_3/`**: "zor sanılan, kolay fikirler" (oyun teorisi, ekonomi, bilim); 50 konu ve talimatlar `kanal_3/CLAUDE.md`.
@@ -30,6 +30,7 @@ Sonra Claude Code'u `t/` klasöründe aç ve yaz: ne istiyorsan (ses değiştirm
 - **Kanal 5 = `kanal_5/`**: tarihin zekice makineleri, Three.js ile 3D; 50 konu ve talimatlar `kanal_5/CLAUDE.md`.
 - **Kanal 6 = `kanal_6/`**: her gün gördüğün şeyler neden böyle (Vox tarzı kolaj, ElevenLabs, 8-15 min); onaylı 50 konu `kanal_6/CLAUDE.md`, video 1 görevi `kanal_6/VIDEO_1_PROMPT.md`.
 - **Kanal 7 = `kanal_7/`**: 1900-2026 büyük siyasi olaylar, "dosya masası" tarzı (tahta + gerçek belge kolajı + Three.js/Blender maket); 50 konu ve talimatlar `kanal_7/CLAUDE.md`.
+- **Kanal 8 = `kanal_8/`**: 1900 öncesi tarih (imparatorluklar, savaşlar, çöküşler), hareketli harita + Blender/Three.js + dönem sanatı kolajı; peer analizi ve 50 konu `kanal_8/CLAUDE.md`.
 - Klasörler birbirinin dosyasını değiştirmez.
 - **Katı kurallar (doğru bilgi, ses-görüntü uyumu, gömülü altyazı yok, haklar, onay):** her kanalın `CLAUDE.md` başında, kanal 1 için `kanal/CLAUDE.md`. Video işine başlamadan o dosyayı oku; istisnasız uygula.
 
@@ -84,48 +85,48 @@ Başlıklar taslak. 2, 5, 16, 25, 30, 35, 40, 41, 50 numaralardaki temel iddiala
 | 3 | N | What If the Moon Disappeared? | gelgit, gece, eksen: adım adım kayıplar |
 | 4 | B | How Do You Measure a Star You Can Never Reach? | parmak denemesiyle paralaks |
 | 5 | O | In 1859, a Solar Storm Made Telegraphs Spark | olayın ortasından: kıvılcım saçan telgraf |
-| 6 | Tur | Every Type of Star, and What Makes Them Different | renk ve sıcaklık merdiveni |
-| 7 | Ö | How Big Is the Solar System, Really? | Güneş küçülünce gezegenler nerede kalır? |
-| 8 | N | What If the Sun Vanished Right Now? | ilk 8 dakika hiçbir şey fark edilmez |
+| 6 | Tur | Why Are Some Stars Blue and Others Red? | renk ve sıcaklık merdiveni |
+| 7 | Ö | Shrink the Sun to a Ball. Where Do the Planets End Up? | Güneş küçülünce gezegenler nerede kalır? |
+| 8 | N | If the Sun Vanished, You Wouldn't Notice for 8 Minutes | ilk 8 dakika hiçbir şey fark edilmez |
 | 9 | B | How Did Someone Measure Earth With a Stick? | Eratosthenes'in gölgesi |
 | 10 | O | Sky Events You May Only See Once | nadirlik merdiveni |
-| 11 | O | The Last Seconds of a Dying Star | saniye saniye çöküş |
-| 12 | B | Why Is the Night Sky Dark? | "sonsuz yıldız varsa neden karanlık?" |
+| 11 | O | The Last Seconds Before a Giant Star Explodes as a Supernova | saniye saniye çöküş |
+| 12 | B | If Stars Are Everywhere, Why Is the Night Sky Dark? | "sonsuz yıldız varsa neden karanlık?" |
 | 13 | N | What If You Fell Into a Black Hole? | iki gözlemci, iki farklı hikâye |
-| 14 | B | What Is a Star Made Of? We Never Touched One | ışığın barkodu |
-| 15 | O | The Explosion That Flattened a Forest | Tunguska 1908 |
-| 16 | N | Will We Really Crash Into Andromeda? | yazı tura: 10 milyar yılda yaklaşık yarı yarıya (2025 çalışması) |
+| 14 | B | Starlight Hides a Barcode That Tells Us What Stars Are Made Of | ışığın barkodu |
+| 15 | O | What Flattened a Forest at Tunguska in 1908? | Tunguska 1908 |
+| 16 | N | Will We Crash Into Andromeda? It's Now a Coin Flip | yazı tura: 10 milyar yılda yaklaşık yarı yarıya (2025 çalışması) |
 | 17 | Ö | Can All the Planets Fit Between Earth and the Moon? | ortalama çaplarla sığar (~380.000 km); ekvator çapıyla sığmaz, söyle |
-| 18 | N | What If Earth Stopped Spinning? | atmosfer dönmeye devam eder |
+| 18 | N | If Earth Stopped Spinning, the Air Wouldn't | atmosfer dönmeye devam eder |
 | 19 | B | The Universe Has an Age. How Did We Find It? | filmi geriye sarmak |
 | 20 | O | The Signal That Made an Astronomer Write "Wow!" | tek satırlık kâğıt çıktısı |
-| 21 | B | Why Did Pluto Stop Being a Planet? | üç şart, biri eksik |
-| 22 | Ö | One Light-Year: A Trip Nobody Could Finish | video 2'ye geri bağ: bir ışık günü bile yaklaşık 49 yıl sürdü |
+| 21 | B | Why Did Pluto Fail One of the Three Tests for a Planet? | üç şart, biri eksik |
+| 22 | Ö | Voyager Took 49 Years to Go One Light-Day. How Far Is a Light-Year? | video 2'ye geri bağ: bir ışık günü bile yaklaşık 49 yıl sürdü |
 | 23 | N | What Would Your Sky Look Like If Earth Had Rings? | farklı şehirlerden gökyüzü |
-| 24 | B | How Do You Weigh a Planet? | Cavendish'in burulma düzeneği |
-| 25 | O | Three Visitors From Another Star | 1I, 2I, 3I (yayın öncesi sayıyı yeniden kontrol et) |
-| 26 | N | How Would We Stop an Asteroid? | bir çarpışma denemesi: DART |
+| 24 | B | How Do You Weigh a Planet? With a Wire That Barely Twists | Cavendish'in burulma düzeneği |
+| 25 | O | Three Objects Have Entered Our Solar System From Another Star | 1I, 2I, 3I (yayın öncesi sayıyı yeniden kontrol et) |
+| 26 | N | NASA Crashed Into an Asteroid. Could That Save Earth One Day? | bir çarpışma denemesi: DART |
 | 27 | Ö | Space Is Full of Stars. So Why Is It So Empty? | yıldızlar arası ölçek |
 | 28 | N | Does Jupiter Really Protect Earth? | kalkan mı, sapan mı? |
-| 29 | B | How Do We Know What's Inside Earth? | deprem dalgalarıyla röntgen |
+| 29 | B | How Do We Know What's Inside Earth? Earthquakes X-Ray It | deprem dalgalarıyla röntgen |
 | 30 | O | Billions of Planets May Be Drifting Without a Sun | tahminler trilyonlara çıkıyor, belirsizliği söyle |
-| 31 | N | What If a Star Exploded Near Earth? | uzaklığa göre sonuç halkaları |
+| 31 | N | How Close Would a Supernova Have to Be to Hurt Us? | uzaklığa göre sonuç halkaları |
 | 32 | Ö | If the Universe Were One Year Old, When Did You Appear? | takvim yaprakları |
-| 33 | N | Could Life Survive Under Two Suns? | kararlı yörünge şartı |
-| 34 | B | Galaxies Are Rushing Away. How Do We Know? | kızıla kayma |
+| 33 | N | Could Life Survive on a Planet With Two Suns? | kararlı yörünge şartı |
+| 34 | B | Why Is Light From Distant Galaxies Stretched Red? | kızıla kayma |
 | 35 | O | Betelgeuse Will Explode. Will We See It? | NASA: büyük olasılıkla ~100.000 yıl içinde |
 | 36 | Tur | The Strangest Planets We've Found | giderek tuhaflaşan sıra |
 | 37 | Ö | What Would a Teaspoon of Neutron Star Weigh? | terazide dağlar |
-| 38 | N | Could You Stand Up on an Earth Twice as Big? | yerçekimi ve beden |
-| 39 | B | How Do You Find a Planet You Can't See? | yıldız ışığındaki minik düşüş |
-| 40 | O | The Explosion So Bright It Overwhelmed Our Detectors | GRB 221009A |
-| 41 | B | Where Did the Gold in Your Ring Come From? | çarpışan nötron yıldızları; magnetar payı tartışmalı |
+| 38 | N | Double Earth's Size. Could Your Body Still Stand Up? | yerçekimi ve beden |
+| 39 | B | How a Tiny Dip in Starlight Reveals Planets We Can't See | yıldız ışığındaki minik düşüş |
+| 40 | O | The 2022 Gamma-Ray Burst So Bright It Blinded Our Detectors | GRB 221009A |
+| 41 | B | Did the Gold in Your Ring Come From Colliding Stars? | çarpışan nötron yıldızları; magnetar payı tartışmalı |
 | 42 | Ö | How Big Can a Star Get? | tahtaya sığmayan çember |
-| 43 | N | What If You Dug a Tunnel Through Earth? | düşüp geri gelen yolcu |
+| 43 | N | Jump Into a Hole Through Earth. Why Would You Come Back? | düşüp geri gelen yolcu |
 | 44 | B | Why Do Scientists Fire Lasers at the Moon? | Ay'daki aynalar |
 | 45 | O | In 2015, We Heard Two Black Holes Collide | "duyduk" benzetmesini açıkla |
-| 46 | B | Why Don't We Get an Eclipse Every Month? | eğik yörünge |
-| 47 | Ö | Does the Universe Have an Edge? | gözlenebilir sınır ile gerçek kenar farkı |
+| 46 | B | Why Doesn't the Moon Cause an Eclipse Every Month? | eğik yörünge |
+| 47 | Ö | The Universe Has a Visible Edge. Is There a Real One? | gözlenebilir sınır ile gerçek kenar farkı |
 | 48 | N | What Would You See Near Light Speed? | ışık hızına neden ulaşılamaz |
 | 49 | B | How Did We Photograph a Black Hole? | Dünya boyunda teleskop |
 | 50 | O | One Day, Total Solar Eclipses Will End | NASA: yaklaşık 600 milyon yıl sonra (tahminler değişiyor) |
@@ -253,11 +254,17 @@ Oturum şişmesin: aşama bitince, ağır aşama başlamadan veya konuşma uzay�
 ## Video length (user, 2026-12-01; all channels)
 Target **8-10 min** when the topic supports it; some videos may run **10-15 min**. Never pad to reach a length: if the topic honestly fills less, keep it shorter and say so. Overrides every older duration note (5-8, 5-10, 6-8 min, type table, old prompts). Why: mid-roll ads can only be turned on for videos of 8:00 or longer ([YouTube Help](https://support.google.com/youtube/answer/6175006)).
 
+## Video titles (user, 2026-12-02; all channels)
+Every new or changed title (topic list, `PAKET.md`, Test & Compare options) is written and scored with `.claude/skills/video-basligi/SKILL.md`; use only titles scoring **90+** that pass its honesty gate. List titles were audited 2026-12-02 (`<channel>/BASLIK_DENETIMI.md`): treat them as drafts, re-score against the video's verified research before approval, and finish rows still under 90 once research gives a checked detail. Never change a live YouTube title without the user.
+
 ## Skills: install and use (user, 2026-12-01; all channels)
 When a skill matters for the task, **open it before the work**; if a needed skill is not installed, install it and use it (no need to ask).
 - Relevant ones: `.claude/skills/` (`blender-kutuphanesi`, `hikaye-senaryo`, `still-image-editing`, `cizgi-karakter`), plugin `core-3d-animation:threejs-webgl`; channel 5 third-party list with commits: `kanal_5/KAYNAKLAR.md` (not in git).
 - Third-party: review files before use, telemetry off, never commit them (public repo), ask first if it costs money or sends data. Note source, commit and license.
 - Tell the user which skills were used; if one was skipped, say so.
+
+## Blender course library (user, 2026-12-02; this PC only)
+The user's Udemy Blender course files (311 .blend: rooms, props, rigged characters, trees, physics, materials, HDRIs, IES, add-on zips) are in `C:\Users\user\Desktop\my_documents\blender_files`, outside the repo. Catalog and usage recipe: `blender_files\KATALOG.md`. Before modelling a prop, material, light, effect or rig from scratch, check the catalog and reuse what fits (append, test one still first, never edit the originals). Never commit these files (public repo, licences unverified); skip IP items (Disney-style rooster, Incredibles Violet, car brands, Glock); record each used asset in the video's `HAKLAR.md`. If the folder is missing (other PC), ask the user.
 
 ## Prefer 3D (user, 2026-12; all channels)
 Favour visible, moving 3D in new videos: the user sees videos with 3D getting watched more (early signal: viewer praise on the channel 5 chess video; not measured). Render budget and GPU rules still apply. Compare views and retention when the user shares YouTube Studio numbers.

@@ -106,54 +106,54 @@ Durum: **✓** temel nokta 2026-11-29 aramasında özet düzeyinde görüldü; *
 |---|---|---|---|---|
 | 1 | İ | Stop Signs Weren't Always Red | sarı levha kırmızıya döner | ✓ ⚠ |
 | 2 | M | Was QWERTY Really Built to Slow You Down? | daktilo tuşları, telgrafçı belgeleri | ✓ ⚠ |
-| 3 | İ | The Strange Shape of Your Printer Paper | A4'ü katla: oran hiç değişmez | ✓ |
-| 4 | İ | Who Chose Those Black Lines on Your Food? | barkod, kuma çizilen çizgiler | ✓ |
-| 5 | M | Green Didn't Always Mean Go | demiryolu fenerleri | ✓ |
-| 6 | A | Why Do Shirt Buttons Switch Sides? | iki gömlek, üç teori | ✓ ⚠ |
-| 7 | İ | The Meeting That Painted School Buses Yellow | 1939 renk numuneleri | ✓ |
-| 8 | M | Why Are Manhole Covers Round? Not Just One Reason | kare kapak deliğe düşer | ✓ ⚠ |
+| 3 | İ | Fold A4 Paper in Half: Why the Shape Never Changes | A4'ü katla: oran hiç değişmez | ✓ |
+| 4 | İ | The Barcode Began as Lines Drawn in the Sand | barkod, kuma çizilen çizgiler | ✓ |
+| 5 | M | Green Traffic Lights Once Meant Caution, Not Go | demiryolu fenerleri | ✓ |
+| 6 | A | Men's and Women's Buttons Are on Opposite Sides. Why? | iki gömlek, üç teori | ✓ ⚠ |
+| 7 | İ | The 1939 Meeting That Turned School Buses Yellow | 1939 renk numuneleri | ✓ |
+| 8 | M | Manhole Covers Are Round So They Can't Fall In. Right? | kare kapak deliğe düşer | ✓ ⚠ |
 | 9 | M | Did Roman Chariots Set the Width of Railways? | ray açıklığı ve araba izi | ⚠ |
-| 10 | İ | Why Is There a Hole in That Pen Cap? | kalem kapağı yakın plan |  |
-| 11 | A | Who Decided Clocks Turn That Way? | gölge ve kadran | ⚠ |
-| 12 | İ | Why Does an Hour Have 60 Minutes? | kil tabletlerden saate | ⚠ |
-| 13 | M | The Real Reason February Is Short? | yırtılan takvim yaprakları | ⚠ |
-| 14 | A | Left or Right: How Did Roads Pick a Side? | haritada ikiye bölünen yollar | ⚠ |
-| 15 | İ | The Tiny Pocket on Your Jeans Had a Job | eski katalog sayfası |  |
-| 16 | İ | Those Metal Dots on Jeans Solved a Problem | perçin ve patent |  |
-| 17 | İ | Why Your Phone's Numbers Run Upside Down | telefon ve hesap makinesi yan yana |  |
-| 18 | İ | The Two Bumps on Your Keyboard | F ve J'ye parmak |  |
-| 19 | İ | Why Coins Have Ridges | kenarı kırpılan gümüş para |  |
-| 20 | İ | The Tiny Hole in Your Plane Window | pencere katmanları kesiti |  |
-| 21 | İ | Why Plane Windows Lost Their Corners | köşeden başlayan çatlak | ⚠ |
-| 22 | A | Why Are So Many Pencils Yellow? | reklam kupürleri | ⚠ |
+| 10 | İ | The Hole in a Ballpoint Pen Cap Is No Accident | kalem kapağı yakın plan |  |
+| 11 | A | Do Clock Hands Turn Clockwise Because of a Sundial? | gölge ve kadran | ⚠ |
+| 12 | İ | Why Does an Hour Have 60 Minutes, Not 100? | kil tabletlerden saate | ⚠ |
+| 13 | M | February Is Shorter Than Every Other Month. Why? | yırtılan takvim yaprakları | ⚠ |
+| 14 | A | Why the World Never Agreed Which Side of the Road to Drive On | haritada ikiye bölünen yollar | ⚠ |
+| 15 | İ | What Was the Tiny Jeans Pocket For? An Old Catalog Says | eski katalog sayfası |  |
+| 16 | İ | The Patent That Put Metal Rivets on Your Jeans | perçin ve patent |  |
+| 17 | İ | Phones Put 1 on Top, Calculators Put 7. Why? | telefon ve hesap makinesi yan yana |  |
+| 18 | İ | Feel the Bumps on F and J? They're There for a Reason | F ve J'ye parmak |  |
+| 19 | İ | Why Coins Have Ridges: People Were Clipping the Silver | kenarı kırpılan gümüş para |  |
+| 20 | İ | Plane Windows Are Layered. Why Does One Layer Have a Hole? | pencere katmanları kesiti |  |
+| 21 | İ | The Crack That Took the Corners Off Plane Windows | köşeden başlayan çatlak | ⚠ |
+| 22 | A | Why Are So Many Pencils Yellow? Old Ads Hold a Clue | reklam kupürleri | ⚠ |
 | 23 | M | Did a Norwegian Invent Your Paper Clip? | ataş şekilleri ve patentler | ⚠ |
-| 24 | İ | The Student Who Drew the Recycling Symbol | üç ok katlanır |  |
-| 25 | İ | The Running Figure on Every Exit Sign | tabela yarışması |  |
-| 26 | İ | Why an Email Needs That @ Sign | eski tuş takımı |  |
-| 27 | İ | The Square Code Made for Car Parts | QR'ın üç köşesi |  |
-| 28 | M | Why Is "Save" Still a Floppy Disk? | disket küçülüp simge olur |  |
-| 29 | A | When Did Pink Become "For Girls"? | eski dergi sayfaları | ⚠ |
+| 24 | İ | The Recycling Symbol's Three Arrows Were Drawn by a Student | üç ok katlanır |  |
+| 25 | İ | Exit Signs Show a Running Man. He Came From a Contest | tabela yarışması |  |
+| 26 | İ | Before Email, the @ Sign Was Already on the Keyboard. Why? | eski tuş takımı |  |
+| 27 | İ | The QR Code Was First Made for Car Parts | QR'ın üç köşesi |  |
+| 28 | M | The Save Icon Is Still a Floppy Disk. Why Did It Survive? | disket küçülüp simge olur |  |
+| 29 | A | When Did Pink Become "For Girls"? Check the Old Magazines | eski dergi sayfaları | ⚠ |
 | 30 | M | Did One Queen Make Wedding Dresses White? | 1840 gravürü | ⚠ |
-| 31 | A | Why Are So Many Barns Red? | boya tarifleri | ⚠ |
-| 32 | A | Why Is American Money Green? | mürekkep ve sahtecilik | ⚠ |
-| 33 | İ | Why Do Surgeons Wear Green? | beyazdan yeşile ameliyathane | ⚠ |
-| 34 | A | Why Are Fire Engines Red? | itfaiye renkleri | ⚠ |
-| 35 | M | The Week Has Seven Days. Who Said So? | gezegen adları ve takvim | ⚠ |
-| 36 | İ | Why Do Eggs Come in Dozens? | on ikilik sayma | ⚠ |
-| 37 | İ | The Dent Under Your Soda Can | kutu tabanı kesiti |  |
+| 31 | A | Why Are So Many Barns Red? The Clue Is in Old Paint Recipes | boya tarifleri | ⚠ |
+| 32 | A | Were US Dollars Printed Green to Beat Counterfeiters? | mürekkep ve sahtecilik | ⚠ |
+| 33 | İ | Surgeons Once Wore White. Why Did They Switch to Green? | beyazdan yeşile ameliyathane | ⚠ |
+| 34 | A | The Still-Debated Reason Fire Engines Are Red | itfaiye renkleri | ⚠ |
+| 35 | M | Seven Days a Week: Do the Planets Explain It? | gezegen adları ve takvim | ⚠ |
+| 36 | İ | Eggs Come in Twelves, Not Tens. Why? | on ikilik sayma | ⚠ |
+| 37 | İ | Flip a Soda Can: Why Is the Bottom Pushed In? | kutu tabanı kesiti |  |
 | 38 | İ | Why Is a Wine Bottle 750 Millilitres? | şişe ölçüleri | ⚠ |
-| 39 | İ | Why Pizza Comes in a Square Box | düz karton açılır |  |
-| 40 | M | Did Black Clothing Always Mean Mourning? | yas giysisi gravürleri | ⚠ |
-| 41 | İ | Why Do Dashed Road Lines Look So Short? | çizgiyi insanla ölç |  |
-| 42 | İ | Who Picked the Emergency Number? | eski çevirmeli kadran |  |
+| 39 | İ | Pizza Is Round. So Why Is the Box Square? | düz karton açılır |  |
+| 40 | M | Was Black Always the Color of Funerals? | yas giysisi gravürleri | ⚠ |
+| 41 | İ | Dashed Road Lines Are Much Longer Than They Look | çizgiyi insanla ölç |  |
+| 42 | İ | Who Picked Your Emergency Number? The Rotary Dial Had a Say | eski çevirmeli kadran |  |
 | 43 | A | Why Do Some Buildings Skip Floor 13? | asansör düğmeleri | ⚠ |
-| 44 | İ | Why Passports Come in So Few Colors | pasport yelpazesi | ⚠ |
-| 45 | İ | Why Don't Plugs Match Around the World? | dünya prizleri kolajı |  |
-| 46 | M | Why Do We Shake Hands? | antik kabartmalar, silah teorisi | ⚠ |
-| 47 | İ | Why a Necktie Hangs From Your Collar | asker atkısından kravata | ⚠ |
-| 48 | İ | Why Public Toilet Seats Have a Gap | oturak şeması ve yönetmelik |  |
-| 49 | İ | Why Your Tape Measure's Hook Is Loose | kancanın kayması |  |
-| 50 | İ | Why Do Golf Balls Have Dimples? | pürüzsüz top ve eski toplar |  |
+| 44 | İ | Passports Come in Just a Few Colors. Who Decided That? | pasport yelpazesi | ⚠ |
+| 45 | İ | Why Every Country Seems to Have Its Own Plug | dünya prizleri kolajı |  |
+| 46 | M | Did We Shake Hands to Prove We Had No Weapon? | antik kabartmalar, silah teorisi | ⚠ |
+| 47 | İ | How a Soldier's Scarf May Have Become Your Necktie | asker atkısından kravata | ⚠ |
+| 48 | İ | The Rulebook Behind the Gap in Public Toilet Seats | oturak şeması ve yönetmelik |  |
+| 49 | İ | Your Tape Measure's Loose Hook Isn't Broken | kancanın kayması |  |
+| 50 | İ | Golf Balls Used to Be Smooth. Why Did Dimples Win? | pürüzsüz top ve eski toplar |  |
 
 ### İlk 8 için aramada görülen kaynaklar ve uyarılar
 | # | Kaynak | Uyarı |

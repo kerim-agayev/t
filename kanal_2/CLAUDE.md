@@ -87,53 +87,53 @@ Durum: **✓** temel nokta 2026-11-27 taramasında arama özetlerinde görüldü
 |---|---|---|---|---|
 | 1 | D | Why Your First Number Traps You | çıpalama: önce ilgisiz bir sayı, sonra tahmin | ✓ |
 | 2 | G | The Planes That Never Came Back | kurşun delikleri nereye zırh ister? (Wald) |  |
-| 3 | P | Three Doors, One Car: Would You Switch? | izleyici seçer, kapı açılır |  |
-| 4 | F | Would You Pull the Lever? | tramvay; sonra senaryoyu çevir | ✓ |
-| 5 | D | Would You Deny Your Own Eyes? | Asch; 2023 tekrarı hata oranı yaklaşık %33 | ✓ |
-| 6 | S | How Mild Preferences Split a City | Schelling: kareli kâğıtta taşınan noktalar |  |
-| 7 | T | Why Losing Hurts More Than Winning | yazı tura bahsi | ⚠ |
-| 8 | D | Would You Miss a Gorilla in Plain Sight? | seçici dikkat; oranı kaynaktan al |  |
-| 9 | F | Replace Every Plank. Same Ship? | Theseus'un gemisi | ✓ |
-| 10 | G | 38 Witnesses Did Nothing? Check the Story | Genovese anlatısının sorunları |  |
-| 11 | T | Same Choice, Two Different Answers | çerçeveleme | ✓ |
-| 12 | S | Why Your Friends Have More Friends Than You | arkadaşlık paradoksu, küçük ağ çizimi |  |
-| 13 | P | The Four-Card Test Most People Miss | Wason: hangi kartı çevirirsin? |  |
-| 14 | F | Would You Plug Into a Perfect Dream? | deneyim makinesi (Nozick) | ✓ |
+| 3 | P | Three Doors, One Car: Should You Switch? (Monty Hall) | izleyici seçer, kapı açılır |  |
+| 4 | F | Trolley Problem: Would One Small Change Flip Your Answer? | tramvay; sonra senaryoyu çevir | ✓ |
+| 5 | D | Would You Deny Your Own Eyes? Asch's Line Test | Asch; 2023 tekrarı hata oranı yaklaşık %33 | ✓ |
+| 6 | S | Segregation Without Hate? Schelling's Dots on Grid Paper | Schelling: kareli kâğıtta taşınan noktalar |  |
+| 7 | T | Win or Lose a Coin Flip: Is Loss Aversion Real? | yazı tura bahsi | ⚠ |
+| 8 | D | Why Do So Many People Miss the Invisible Gorilla? | seçici dikkat; oranı kaynaktan al |  |
+| 9 | F | Ship of Theseus: Replace Every Plank. Same Ship? | Theseus'un gemisi | ✓ |
+| 10 | G | Did 38 Witnesses Really Do Nothing? The Kitty Genovese Story | Genovese anlatısının sorunları |  |
+| 11 | T | One Choice, Two Wordings, Two Answers: The Framing Effect | çerçeveleme | ✓ |
+| 12 | S | Why Your Friends Have More Friends Than You (Friendship Paradox) | arkadaşlık paradoksu, küçük ağ çizimi |  |
+| 13 | P | The Wason Four-Card Test Most People Get Wrong | Wason: hangi kartı çevirirsin? |  |
+| 14 | F | Nozick's Experience Machine: Plug Into a Perfect Dream? | deneyim makinesi (Nozick) | ✓ |
 | 15 | G | The Marshmallow Test Isn't What You Heard | aile koşulları devreye girince | ⚠ |
-| 16 | T | Five Reds in a Row. Bet Black? | kumarbaz yanılgısı |  |
-| 17 | S | Who Ruins a Shared Field? | ortak malların trajedisi ve Ostrom'un karşı örneği |  |
-| 18 | D | Would You Take One Dollar or Nothing? | ültimatom oyunu |  |
-| 19 | F | Design a World Before You Know Who You'll Be | bilgisizlik peçesi (Rawls) | ✓ |
-| 20 | T | Why Can Beginners Feel So Sure? | Dunning-Kruger ve istatistik tartışması | ⚠ |
-| 21 | P | Two Prisoners, One Terrible Choice | mahkûm ikilemi, tekrar edince ne değişir? |  |
-| 22 | G | The Prison Experiment That Came Apart | Stanford; yöntem eleştirileri | ✓ |
-| 23 | S | Six Handshakes to Anyone? Not So Fast | küçük dünya; zincirlerin çoğu tamamlanmadı | ✓ |
-| 24 | T | You Remember It. Did It Happen? | yanlış anı (Loftus) |  |
-| 25 | F | She Knew Everything About Red. Then She Saw It. | Mary'nin odası (Jackson) | ✓ |
-| 26 | P | The Birthday Bet You'd Probably Lose | 23 kişi |  |
-| 27 | S | Are Hit Songs Partly Luck? | MusicLab: aynı şarkılar, ayrı dünyalar |  |
-| 28 | T | Why Can't You Leave a Bad Movie? | batık maliyet |  |
-| 29 | G | Does Willpower Run Out? | ego tükenmesi; büyük tekrar sıfıra yakın buldu | ✓ |
-| 30 | F | A Beetle in a Box Nobody Else Can See | Wittgenstein: kelime neyi gösterir? |  |
-| 31 | P | You Tested Positive. How Worried Should You Be? | taban oranı, 1000 nokta çizimi |  |
-| 32 | S | Your Weakest Friend May Matter Most | zayıf bağlar (Granovetter) | ✓ |
-| 33 | T | Guess My Rule: 2, 4, 6 | doğrulama yanlılığı |  |
-| 34 | F | Can Achilles Ever Catch the Tortoise? | Zenon |  |
-| 35 | G | Sane People in Mental Hospitals? | Rosenhan çalışması ve sahtecilik iddiaları | ⚠ |
-| 36 | S | How One Person Starts a Riot | eşik modeli: domino insanlar |  |
-| 37 | D | How Far Would You Go If Told To? | Milgram ve arşiv eleştirileri | ⚠ |
-| 38 | T | Why Does the Ending Rewrite Everything? | doruk-son kuralı |  |
-| 39 | F | Does the Man in the Chinese Room Understand? | Searle; yapay zekâya bağ |  |
-| 40 | S | How Can Smart Groups Choose Badly? | grup düşüncesi; kanıtı tartışmalı | ⚠ |
-| 41 | P | Which Is More Likely? Most People Slip | Linda problemi |  |
-| 42 | D | Ask a Crowd to Weigh an Ox | Galton: kalabalığın tahmini ve ne zaman bozulur |  |
-| 43 | F | Two Boxes and a Perfect Predictor | Newcomb |  |
-| 44 | G | Do Broken Windows Breed Crime? | teori ve eleştirileri | ⚠ |
-| 45 | T | Did Everyone Really Notice? | spot ışığı etkisi |  |
-| 46 | S | Why Does Nobody Ask the Question Everyone Has? | çoğulcu bilgisizlik |  |
-| 47 | F | If a Machine Copies You, Which One Is You? | ışınlanma bulmacası (Parfit) |  |
-| 48 | D | Can More Choice Feel Worse? | reçel deneyi; meta analizler karışık | ⚠ |
-| 49 | G | Power Pose: What Survived? | hormon bulgusu tekrar edilemedi | ✓ |
+| 16 | T | Five Reds in a Row. Bet Black? The Gambler's Fallacy | kumarbaz yanılgısı |  |
+| 17 | S | Tragedy of the Commons: Must Every Shared Field Be Ruined? | ortak malların trajedisi ve Ostrom'un karşı örneği |  |
+| 18 | D | Would You Take One Dollar or Nothing? The Ultimatum Game | ültimatom oyunu |  |
+| 19 | F | Veil of Ignorance: You Might Be Born Poor. Design the World | bilgisizlik peçesi (Rawls) | ✓ |
+| 20 | T | Dunning-Kruger: Overconfident Beginners, or Just the Math? | Dunning-Kruger ve istatistik tartışması | ⚠ |
+| 21 | P | Betray or Stay Silent? The Prisoner's Dilemma, Played Again | mahkûm ikilemi, tekrar edince ne değişir? |  |
+| 22 | G | How the Stanford Prison Experiment Came Apart | Stanford; yöntem eleştirileri | ✓ |
+| 23 | S | Six Degrees of Separation? Most Chains Never Finished | küçük dünya; zincirlerin çoğu tamamlanmadı | ✓ |
+| 24 | T | Loftus's False Memories: Can You Recall What Never Happened? | yanlış anı (Loftus) |  |
+| 25 | F | She Knew Everything About Red. Then She Saw It. (Mary's Room) | Mary'nin odası (Jackson) | ✓ |
+| 26 | P | 23 People in a Room: The Birthday Bet You'd Probably Lose | 23 kişi |  |
+| 27 | S | Are Hit Songs Partly Luck? The MusicLab Experiment | MusicLab: aynı şarkılar, ayrı dünyalar |  |
+| 28 | T | Sunk Cost: Why Is It So Hard to Walk Out of a Bad Movie? | batık maliyet |  |
+| 29 | G | Does Willpower Run Out? A Big Retest Found Almost No Effect | ego tükenmesi; büyük tekrar sıfıra yakın buldu | ✓ |
+| 30 | F | Wittgenstein's Beetle in a Box: What Do Your Words Point To? | Wittgenstein: kelime neyi gösterir? |  |
+| 31 | P | You Tested Positive. How Worried Should You Be? (Base Rate Fallacy) | taban oranı, 1000 nokta çizimi |  |
+| 32 | S | Weak Ties: Why Your Weakest Friend May Matter Most | zayıf bağlar (Granovetter) | ✓ |
+| 33 | T | Can You Guess My Rule From 2, 4, 6? A Confirmation Bias Test | doğrulama yanlılığı |  |
+| 34 | F | Zeno's Paradox: Can Achilles Ever Catch the Tortoise? | Zenon |  |
+| 35 | G | Sane People in Mental Hospitals: Was Rosenhan's Study Real? | Rosenhan çalışması ve sahtecilik iddiaları | ⚠ |
+| 36 | S | Can One Person Start a Riot? The Threshold Model, in Dominoes | eşik modeli: domino insanlar |  |
+| 37 | D | Milgram's Shock Experiment: What Its Archives Revealed | Milgram ve arşiv eleştirileri | ⚠ |
+| 38 | T | Peak-End Rule: Why a Bad Ending Can Spoil a Good Memory | doruk-son kuralı |  |
+| 39 | F | The Chinese Room: Can a Machine Understand What It Says? | Searle; yapay zekâya bağ |  |
+| 40 | S | Groupthink: Can a Room Full of Smart People Choose Badly? | grup düşüncesi; kanıtı tartışmalı | ⚠ |
+| 41 | P | Bank Teller or Feminist Bank Teller? The Linda Problem | Linda problemi |  |
+| 42 | D | Wisdom of Crowds: Galton's Ox, and When the Crowd Gets It Wrong | Galton: kalabalığın tahmini ve ne zaman bozulur |  |
+| 43 | F | One Box or Two? Newcomb's Paradox and the Perfect Predictor | Newcomb |  |
+| 44 | G | Broken Windows Theory: Does Disorder Really Breed Crime? | teori ve eleştirileri | ⚠ |
+| 45 | T | Spotlight Effect: Is Everyone Really Watching You? | spot ışığı etkisi |  |
+| 46 | S | Everyone Is Confused, Nobody Raises a Hand: Pluralistic Ignorance | çoğulcu bilgisizlik |  |
+| 47 | F | The Teleporter Paradox: If a Machine Copies You, Which Is You? | ışınlanma bulmacası (Parfit) |  |
+| 48 | D | Did the Famous Jam Study Hold Up? The Paradox of Choice | reçel deneyi; meta analizler karışık | ⚠ |
+| 49 | G | Power Poses and Hormones: The Claim That Didn't Replicate | hormon bulgusu tekrar edilemedi | ✓ |
 | 50 | F | Was the World Made Five Minutes Ago? | Russell: kanıtlayabilir misin? |  |
 
 Taramada görülen kaynaklar: [çıpalama ve Many Labs](https://www.nature.com/articles/nature.2013.14232), [Asch 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10686423/), [küçük dünya](https://en.wikipedia.org/wiki/Small-world_experiment), [zayıf bağlar](https://www.cs.umd.edu/~golbeck/INST633o/granovetterTies.pdf), [düşünce deneyleri](https://bigthink.com/personal-growth/seven-thought-experiments-thatll-make-you-question-everything/), [Stanford](https://bigthink.com/21st-century-spirituality/why-everything-you-know-about-the-stanford-prison-experiment-might-be-wrong), [Rosenhan, Milgram eleştirileri](https://www.popsci.com/textbook-psychology-studies-troubling/), [Dunning-Kruger tartışması](https://bps.org.uk/psychologist/dunning-kruger-effect-and-its-discontents), [tekrar edilemeyen çalışmalar](https://atticusli.com/replication-crisis/) (blog; birincil kaynakla doğrula).

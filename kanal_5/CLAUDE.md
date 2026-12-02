@@ -112,53 +112,53 @@ Durum: **✓** temel nokta 2026-11-29 aramasında özet düzeyinde görüldü; *
 | 1 | G | The 2,000-Year-Old Computer From a Shipwreck | Antikythera: paslı parçalar dişli takımına dönüşür | ✓ ⚠ |
 | 2 | Ç | How Did Romans Lift Huge Stones Without Engines? | insan yürüten tekerlekli vinç ve makaralar | ✓ ⚠ |
 | 3 | H | The Chess Machine That Fooled Europe | Mekanik Türk: dolap açılır, saklı koltuk | ✓ |
-| 4 | Ç | How Can a Falling Weight Throw a Boulder? | karşı ağırlıklı mancınık | ✓ ⚠ |
-| 5 | Ç | How Did Roman Water Cross a Valley Without Pumps? | Gier su yolunda ters sifon, kurşun borular | ✓ |
+| 4 | Ç | The Trebuchet: How a Falling Weight Throws a Boulder | karşı ağırlıklı mancınık | ✓ ⚠ |
+| 5 | Ç | Roman Water Crossed a Valley in Lead Pipes. No Pumps. | Gier su yolunda ters sifon, kurşun borular | ✓ |
 | 6 | G | A Vending Machine, Almost 2,000 Years Ago? | Heron'un paralı kutsal su kabı | ✓ ⚠ |
-| 7 | H | The Clock That Solved Longitude | Harrison H4 | ✓ ⚠ |
-| 8 | Ç | The Loom That Read Punched Cards | Jacquard ve öncülleri | ✓ |
+| 7 | H | How Could Harrison's Clock Tell a Ship Where It Was? | Harrison H4 | ✓ ⚠ |
+| 8 | Ç | Jacquard's Loom Read Punched Cards. But How? | Jacquard ve öncülleri | ✓ |
 | 9 | G | Did Ancient Alexandria Have a Steam Engine? | Heron'un dönen buhar küresi | ⚠ |
-| 10 | G | Could Temple Doors Open by Themselves? | ateş, hava, su ve halat | ⚠ |
-| 11 | Ç | How Can a Screw Lift Water Uphill? | Arşimet vidası, kesit | ⚠ |
-| 12 | Ç | Water for Miles Underground, With No Pump | qanat kesiti |  |
-| 13 | H | One Machine Tried to Hear Distant Earthquakes | Zhang Heng, MS 132 | ⚠ |
+| 10 | G | Ancient Temple Doors That Opened When a Fire Was Lit? | ateş, hava, su ve halat | ⚠ |
+| 11 | Ç | Archimedes' Screw: How Turning a Spiral Lifts Water Uphill | Arşimet vidası, kesit | ⚠ |
+| 12 | Ç | How Did Qanats Carry Water Miles Underground With No Pump? | qanat kesiti |  |
+| 13 | H | In AD 132, a Machine Was Built to Sense Distant Earthquakes | Zhang Heng, MS 132 | ⚠ |
 | 14 | Ç | What Appeared Beneath the Colosseum Floor? | yer altı asansörleri |  |
-| 15 | Ç | How Did Brunelleschi Lift Stone Into a Dome? | geri vitesli vinç |  |
-| 16 | Ç | How Could a Clock Run on Water Alone? | Ktesibios su saati | ⚠ |
-| 17 | H | The Lock Nobody Could Pick, Until Someone Did | Bramah kilidi, 1851 | ⚠ |
-| 18 | Ç | How Did Romans Heat Their Floors? | hypocaust, sıcak hava yolu |  |
-| 19 | H | Babbage Never Finished It. Does It Work? | Fark Makinesi |  |
-| 20 | Ç | The Tiny Part That Made Clocks Tick | eşapman |  |
-| 21 | Ç | Sixteen Water Wheels on One Hillside | Barbegal değirmenleri | ⚠ |
-| 22 | Ç | A Roman Saw Powered by Water | Hierapolis kabartması, krank ve biyel | ⚠ |
-| 23 | Ç | The Elephant That Told the Time | el-Cezerî'nin fil saati |  |
-| 24 | H | The Duck That Seemed to Digest Food | Vaucanson ördeği ve hilesi | ⚠ |
+| 15 | Ç | Brunelleschi's Crane Had a Reverse Gear. Why? | geri vitesli vinç |  |
+| 16 | Ç | How Did an Ancient Clock Run on Water Alone? | Ktesibios su saati | ⚠ |
+| 17 | H | The Lock Nobody Could Pick, Until 1851 | Bramah kilidi, 1851 | ⚠ |
+| 18 | Ç | Where Did the Heat Under Roman Floors Come From? | hypocaust, sıcak hava yolu |  |
+| 19 | H | Babbage Never Finished His Difference Engine. Does It Work? | Fark Makinesi |  |
+| 20 | Ç | Why Does a Clock Tick? A Tiny Part Called the Escapement | eşapman |  |
+| 21 | Ç | Why Build Sixteen Water Wheels on One Hillside? | Barbegal değirmenleri | ⚠ |
+| 22 | Ç | A Roman Water-Powered Saw? A Carved Stone Holds the Clue | Hierapolis kabartması, krank ve biyel | ⚠ |
+| 23 | Ç | How Did al-Jazari's Elephant Clock Tell the Time? | el-Cezerî'nin fil saati |  |
+| 24 | H | Vaucanson's Duck Seemed to Digest Food. It Was a Trick | Vaucanson ördeği ve hilesi | ⚠ |
 | 25 | Ç | This 1770s Doll Can Really Write | Jaquet-Droz yazıcı otomatı |  |
-| 26 | Ç | How Did a Roman Cart Count Its Miles? | Vitruvius yol ölçeri | ⚠ |
-| 27 | Ç | The Chariot That Always Pointed South | diferansiyel yorumu | ⚠ |
-| 28 | Ç | How Did China Time the Sky With Water? | Su Song saat kulesi |  |
-| 29 | Ç | How Did a Trigger Hold a Crossbow's Force? | Han dönemi tetik mekanizması |  |
-| 30 | Ç | The Windmills That Spin Sideways | dikey eksenli İran değirmenleri | ⚠ |
-| 31 | Ç | Giant Wheels That Lift a River | Hama noriaları |  |
-| 32 | Ç | A Pump From Antiquity That Could Fight Fire | pistonlu basma pompa | ⚠ |
-| 33 | Ç | How Do You Play an Organ With Water? | hydraulis |  |
+| 26 | Ç | A Roman Odometer? The Cart That Counted Its Own Miles | Vitruvius yol ölçeri | ⚠ |
+| 27 | Ç | The Chariot That Kept Pointing South, However It Turned. How? | diferansiyel yorumu | ⚠ |
+| 28 | Ç | China Built a Water-Powered Clock Tower to Track the Sky. How? | Su Song saat kulesi |  |
+| 29 | Ç | Han China's Crossbow Trigger: How Did One Finger Release It? | Han dönemi tetik mekanizması |  |
+| 30 | Ç | Why Do Iran's Old Windmills Spin Sideways? | dikey eksenli İran değirmenleri | ⚠ |
+| 31 | Ç | Hama's Giant Water Wheels: How Does the River Lift Itself? | Hama noriaları |  |
+| 32 | Ç | An Ancient Piston Pump That Could Fight Fires. How? | pistonlu basma pompa | ⚠ |
+| 33 | Ç | Why Did an Ancient Organ Need Water? | hydraulis |  |
 | 34 | G | Did Archimedes Really Lift Ships? | Arşimet pençesi | ⚠ |
-| 35 | G | The Lamp That Refilled Itself | Benu Musa düzeneği | ⚠ |
-| 36 | Ç | What Can the Prague Clock Tell You? | astronomik kadran |  |
-| 37 | G | How Did One Press Change Printing? | Gutenberg presi ve harf dökümü | ⚠ |
+| 35 | G | A Lamp That Refilled Itself? The Banu Musa Design | Benu Musa düzeneği | ⚠ |
+| 36 | Ç | The Prague Astronomical Clock Shows Far More Than Time | astronomik kadran |  |
+| 37 | G | Gutenberg's Press: How Were Its Metal Letters Made? | Gutenberg presi ve harf dökümü | ⚠ |
 | 38 | G | Did Leonardo Design a Robot Cart? | yaylı araba yorumu | ⚠ |
-| 39 | Ç | How Do You Lift a Boat Up a Hill? | kanal havuzu ve kapılar |  |
-| 40 | H | The Giant Machine That Watered Versailles | Marly makinesi |  |
-| 41 | Ç | How Did a 1600s Machine Carry the One? | Pascaline |  |
-| 42 | H | Breathing Underwater in a Wooden Bell | Halley'in dalış çanı |  |
-| 43 | Ç | The Engine That Pumped Mines Dry | Newcomen 1712 |  |
-| 44 | Ç | Two Spinning Balls That Tamed Steam | santrifüj regülatör | ⚠ |
-| 45 | Ç | How Did a Lighthouse Throw Light So Far? | Fresnel merceği ve saat düzeneği |  |
-| 46 | H | The Iron Shield That Tunnelled Under the Thames | Brunel tünel kalkanı |  |
-| 47 | Ç | How Does a Machine Sew a Stitch? | kilit dikiş |  |
-| 48 | H | The Elevator Designed Not to Fall | Otis emniyet freni |  |
-| 49 | H | The Train With No Engine on Board | atmosferik demiryolu ve neden bırakıldı |  |
-| 50 | Ç | How Do You Float a Boat Into an Elevator? | Anderton tekne asansörü, 1875 |  |
+| 39 | Ç | A Boat Can Climb a Hill. Canal Locks Show How | kanal havuzu ve kapılar |  |
+| 40 | H | How Did the Giant Machine of Marly Water Versailles? | Marly makinesi |  |
+| 41 | Ç | Pascal's 1600s Calculator: How Did Gears Carry the One? | Pascaline |  |
+| 42 | H | How Did People Breathe Underwater in Halley's Wooden Bell? | Halley'in dalış çanı |  |
+| 43 | Ç | In 1712, Newcomen's Engine Began Pumping Mines Dry. How? | Newcomen 1712 |  |
+| 44 | Ç | Why Did Steam Engines Need Two Spinning Balls? | santrifüj regülatör | ⚠ |
+| 45 | Ç | Fresnel's Lens: Why Lighthouse Beams Reach So Far | Fresnel merceği ve saat düzeneği |  |
+| 46 | H | How Did Brunel's Iron Shield Dig Under the Thames? | Brunel tünel kalkanı |  |
+| 47 | Ç | Two Threads, One Needle: How a Sewing Machine Makes a Stitch | kilit dikiş |  |
+| 48 | H | Otis Built an Elevator That Would Not Fall. How? | Otis emniyet freni |  |
+| 49 | H | A Train With No Engine on Board? Why the Atmospheric Railway Failed | atmosferik demiryolu ve neden bırakıldı |  |
+| 50 | Ç | In 1875, Boats Began Floating Into an Elevator | Anderton tekne asansörü, 1875 |  |
 
 ### İlk 8 için aramada görülen kaynaklar ve uyarılar
 | # | Kaynak | Uyarı |
