@@ -11,7 +11,7 @@ Kanıt düzeyi ve kaynaklar: [references/arastirma.md](references/arastirma.md).
 
 **Videos built from still images:** use the `still-image-editing` skill for steps 5-6 (moves, transitions, annotations, sound).
 
-**Narrator patterns** (Saltukhan Ayas, ShockVoice): read [references/narrator-patterns.md](references/narrator-patterns.md) before drafting the flow (step 2) and the narration text (step 4).
+**Narrator patterns** (Saltukhan Ayas, ShockVoice, Evrim Ağacı): read [references/narrator-patterns.md](references/narrator-patterns.md) before drafting the flow (step 2) and the narration text (step 4).
 
 ## İş sırası (her adım bir öncekine dayanır, onaysız ilerleme yok)
 
