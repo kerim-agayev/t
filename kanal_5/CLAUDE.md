@@ -46,7 +46,7 @@ Talk to the user **only in Turkish** (short). Write **everything else in English
 
 ## Durum (2026-11-29)
 - **Niş seçildi (kullanıcı):** A, tarihin zekice makineleri 3D'de çalışırken (antik çağ - 1900).
-- 50 video listesi aşağıda. **Video 1 = #1 Antikythera**; görev metni **`VIDEO_1_PROMPT.md`**. Diğer sıra ve başlıklar taslak.
+- Topic list below (46 rows: 30 after the 2026-12-03 cut + 16 added the same day). **Video 1 = #1 Antikythera**; görev metni **`VIDEO_1_PROMPT.md`**. Diğer sıra ve başlıklar taslak.
 - **Görsel tarz seçildi (kullanıcı): A, atölye** (örnek: `stil-ornek/`, `?stil=atolye`).
 - Üretilen: 5 sn kurulum denemesi (`001-deneme/`) ve video 1.
 - **Video 2 (`002-roman-crane/`) produced 2026-12-01** (7:37, 1080p30, work PC); user to watch before publishing; handoff `DEVAM.md`.
@@ -104,7 +104,7 @@ Her videoda: ilk 30 saniyede izleyicinin tahmini; parçalar tek tek eklenir (ama
 - Denetimler `../kanal_4/araclar/` örnek alınarak.
 - **Ses:** seçilmedi; ilk videoda sor. Model `eleven_v4`. Yıl ve yabancı isim geçen cümlelerde okunuşu denetle (kanal 2'de motor bir cümlede Almancaya kaydı).
 
-## İlk 50 video (yayın sırası, başlıklar taslak)
+## Topic list (46 rows: 30 after 2026-12-03 cut + #51-66 added; numbers kept, gaps are removed rows; titles draft)
 Durum: **✓** temel nokta 2026-11-29 aramasında özet düzeyinde görüldü; **⚠** tartışmalı, efsane payı veya yeniden kurgu belirsiz (videoda söylenmeli); boş = **doğrulanmadı**. ✓ olanlar da yazılmadan önce birincil kaynaktan kontrol edilir.
 
 | # | Omurga | Başlık | Makine ve 3B kanca | Durum |
@@ -123,42 +123,86 @@ Durum: **✓** temel nokta 2026-11-29 aramasında özet düzeyinde görüldü; *
 | 12 | Ç | How Did Qanats Carry Water Miles Underground With No Pump? | qanat kesiti |  |
 | 13 | H | In AD 132, a Machine Was Built to Sense Distant Earthquakes | Zhang Heng, MS 132 | ⚠ |
 | 14 | Ç | What Appeared Beneath the Colosseum Floor? | yer altı asansörleri |  |
-| 15 | Ç | Brunelleschi's Crane Had a Reverse Gear. Why? | geri vitesli vinç |  |
-| 16 | Ç | How Did an Ancient Clock Run on Water Alone? | Ktesibios su saati | ⚠ |
 | 17 | H | The Lock Nobody Could Pick, Until 1851 | Bramah kilidi, 1851 | ⚠ |
-| 18 | Ç | Where Did the Heat Under Roman Floors Come From? | hypocaust, sıcak hava yolu |  |
 | 19 | H | Babbage Never Finished His Difference Engine. Does It Work? | Fark Makinesi |  |
 | 20 | Ç | Why Does a Clock Tick? A Tiny Part Called the Escapement | eşapman |  |
-| 21 | Ç | Why Build Sixteen Water Wheels on One Hillside? | Barbegal değirmenleri | ⚠ |
-| 22 | Ç | A Roman Water-Powered Saw? A Carved Stone Holds the Clue | Hierapolis kabartması, krank ve biyel | ⚠ |
 | 23 | Ç | How Did al-Jazari's Elephant Clock Tell the Time? | el-Cezerî'nin fil saati |  |
 | 24 | H | Vaucanson's Duck Seemed to Digest Food. It Was a Trick | Vaucanson ördeği ve hilesi | ⚠ |
 | 25 | Ç | This 1770s Doll Can Really Write | Jaquet-Droz yazıcı otomatı |  |
-| 26 | Ç | A Roman Odometer? The Cart That Counted Its Own Miles | Vitruvius yol ölçeri | ⚠ |
 | 27 | Ç | The Chariot That Kept Pointing South, However It Turned. How? | diferansiyel yorumu | ⚠ |
 | 28 | Ç | China Built a Water-Powered Clock Tower to Track the Sky. How? | Su Song saat kulesi |  |
-| 29 | Ç | Han China's Crossbow Trigger: How Did One Finger Release It? | Han dönemi tetik mekanizması |  |
-| 30 | Ç | Why Do Iran's Old Windmills Spin Sideways? | dikey eksenli İran değirmenleri | ⚠ |
-| 31 | Ç | Hama's Giant Water Wheels: How Does the River Lift Itself? | Hama noriaları |  |
-| 32 | Ç | An Ancient Piston Pump That Could Fight Fires. How? | pistonlu basma pompa | ⚠ |
-| 33 | Ç | Why Did an Ancient Organ Need Water? | hydraulis |  |
 | 34 | G | Did Archimedes Really Lift Ships? | Arşimet pençesi | ⚠ |
-| 35 | G | A Lamp That Refilled Itself? The Banu Musa Design | Benu Musa düzeneği | ⚠ |
 | 36 | Ç | The Prague Astronomical Clock Shows Far More Than Time | astronomik kadran |  |
 | 37 | G | Gutenberg's Press: How Were Its Metal Letters Made? | Gutenberg presi ve harf dökümü | ⚠ |
 | 38 | G | Did Leonardo Design a Robot Cart? | yaylı araba yorumu | ⚠ |
 | 39 | Ç | A Boat Can Climb a Hill. Canal Locks Show How | kanal havuzu ve kapılar |  |
-| 40 | H | How Did the Giant Machine of Marly Water Versailles? | Marly makinesi |  |
 | 41 | Ç | Pascal's 1600s Calculator: How Did Gears Carry the One? | Pascaline |  |
-| 42 | H | How Did People Breathe Underwater in Halley's Wooden Bell? | Halley'in dalış çanı |  |
-| 43 | Ç | In 1712, Newcomen's Engine Began Pumping Mines Dry. How? | Newcomen 1712 |  |
-| 44 | Ç | Why Did Steam Engines Need Two Spinning Balls? | santrifüj regülatör | ⚠ |
-| 45 | Ç | Fresnel's Lens: Why Lighthouse Beams Reach So Far | Fresnel merceği ve saat düzeneği |  |
-| 46 | H | How Did Brunel's Iron Shield Dig Under the Thames? | Brunel tünel kalkanı |  |
 | 47 | Ç | Two Threads, One Needle: How a Sewing Machine Makes a Stitch | kilit dikiş |  |
 | 48 | H | Otis Built an Elevator That Would Not Fall. How? | Otis emniyet freni |  |
-| 49 | H | A Train With No Engine on Board? Why the Atmospheric Railway Failed | atmosferik demiryolu ve neden bırakıldı |  |
-| 50 | Ç | In 1875, Boats Began Floating Into an Elevator | Anderton tekne asansörü, 1875 |  |
+| 51 | Ç | Big Ben Keeps Time With a Stack of Old Pennies. How? | giant pendulum and gravity escapement; one penny on the tray = +0.4 s/day | ✓ |
+| 52 | H | 907 Men, 75 Horses: How Rome Moved a Giant Obelisk in 1586 | Fontana's timber castle, capstans ring the square, obelisk lowered and raised | ✓ ⚠ |
+| 53 | H | Does a Galloping Horse Ever Fly? In 1878, Cameras Found Out | row of tripwire cameras fires as the horse passes; frames become motion | ✓ ⚠ |
+| 54 | Ç | A Swinging Ball in Paris Proved the Earth Turns. How? | 67 m Panthéon pendulum; Earth turns under the swing plane; latitude rule | ✓ |
+| 55 | H | In 1654, Teams of Horses Couldn't Pull Two Bowls Apart. Why? | Guericke's air pump empties the sphere; horse teams strain; air let in, it falls open | ✓ ⚠ |
+| 56 | H | In 1888, She Secretly Drove the First Car Over 100 km | Patent-Motorwagen engine and belt drive running; route map with pharmacy fuel stop | ✓ ⚠ |
+| 57 | H | In 1829, Only One Locomotive Finished the Race. Why Rocket? | Rocket cutaway: fire tubes, blastpipe, pistons driving wheels at Rainhill | ✓ ⚠ |
+| 58 | H | This 1860 Machine Recorded a Voice It Could Never Play Back | phonautograph horn, membrane, stylus scratching soot; 2008 scan plays it (CC BY audio) | ✓ |
+| 59 | Ç | Galileo's Two-Lens Tube Found Jupiter's Moons in 1610. How? | ray path through the two lenses; four moons shift night by night as in his notes | ✓ ⚠ |
+| 60 | G | 127 Mirrors vs a Wooden Ship: Was Archimedes' Heat Ray Real? | mirror array focuses sunlight on a hull; MIT and MythBusters tests compared | ⚠ |
+| 61 | H | The First Sub to Sink a Warship Vanished With Its Crew | Hunley cutaway, eight men at the hand crank, spar charge, wreck found and raised | ✓ |
+| 62 | Ç | Why Did 1870s Bicycles Have a Giant Front Wheel? | pedals on the hub: one turn = one wheel turn; chain drive on the safety bicycle | ✓ |
+| 63 | Ç | How Did Steam Lift Tower Bridge's Road in One Minute? | bascules rise to 86°; pumps, accumulators and counterweights in the piers | ✓ ⚠ |
+| 64 | Ç | This 1890 Railway Climbs a Cliff Using Only Water | two cars on one cable; top tank fills, bottom tank drains, gravity swaps them | ✓ |
+| 65 | H | Building the Brooklyn Bridge Gave Its Workers the Bends | caisson sinks into the riverbed under compressed air; airlock; why fast exit hurt | ✓ ⚠ |
+| 66 | Ç | This 1796 Pump Lifts Water Uphill With No Fuel at All | hydraulic ram: waste valve slams, water hammer pushes a slug up the pipe | ✓ |
+
+Rows #51+ added 2026-12-03 (score >= 90, researched: core fact seen in a credible source + demand check; still verify in `ARASTIRMA.md` before scripting). ⚠ notes: #52 capstans 40 vs Vatican's 44; #53 12 vs 24 cameras, Stanford's bet unproven; #55 horse counts 12-30 and date vary (avoid numbers); #56 distance 104-106 km; #57 Rocket's 30 mph poorly documented; #59 magnification 20-30x varies; #60 tests disagree, legend appears centuries later; #63 bascule weight and lift time vary by source; #65 death toll 14-40 by source.
+
+Sources for new rows:
+- #51: https://webtest.parliament.uk/business/news/news-by-year/2015/august/great-clock-adjustments, https://www.britannica.com/print/article/64921
+- #52: https://sterncenter.library.jhu.edu/?p=6444, https://www.vatican.va/content/vatican/fr/ra/obelisco.html, https://www.lindahall.org/about/news/scientist-of-the-day/domenico-fontana/
+- #53: https://en.wikipedia.org/wiki/The_Horse_in_Motion, https://spectrum.ieee.org/june-1878-muybridge-photographs-a-galloping-horse
+- #54: https://aps.org/apsnews/2007/02/foucault-earth-rotates, https://www.britannica.com/science/Foucault-pendulum
+- #55: https://en.wikipedia.org/wiki/Magdeburg_hemispheres, https://catalogue.museogalileo.it/indepth/MagdeburgHemispheres.html
+- #56: https://www.dpma.de/english/our_office/publications/ingeniouswomen/berthabenz_1/index.html, https://www.britannica.com/biography/Bertha-Benz
+- #57: https://collection.sciencemuseumgroup.org.uk/objects/co26704/rocket-locomotive, https://en.wikipedia.org/wiki/Rainhill_trials
+- #58: https://www.firstsounds.org/sounds/scott.php, https://www.firstsounds.org/rights/ (CC BY), https://blogs.loc.gov/now-see-hear/2021/08/from-the-recording-registry-phonautograms-c-1853-61/
+- #59: https://museogalileo.it/en/galileo/instruments-en.html, https://en.wikipedia.org/wiki/Sidereus_Nuncius
+- #60: https://web.mit.edu/2.009_gallery/www/2005_other/archimedes/10_ArchimedesResult.html, https://en.wikipedia.org/wiki/Archimedes%27_heat_ray
+- #61: https://www.history.navy.mil/browse-by-topic/ships/submarines/h--l--hunley.html, https://www.britannica.com/topic/H-L-Hunley
+- #62: https://en.wikipedia.org/wiki/Penny-farthing, https://gracesguide.co.uk/Penny-Farthing
+- #63: https://www.towerbridge.org.uk/stories/how-does-tower-bridge-work, https://www.towerbridge.org.uk/discover/history
+- #64: https://www.cliffrailwaylynton.co.uk/about/how-it-works/, https://en.wikipedia.org/wiki/Water_balance_railway
+- #65: https://www.history.com/articles/brooklyn-bridge-construction-deaths, https://www.engineersireland.ie/Engineers-Journal/Civil/brooklyn-bridge-construction-turning-tragedy-into-triumph
+- #66: https://en.wikipedia.org/wiki/Hydraulic_ram, https://engines.egr.uh.edu/episode/2116
+
+Considered 2026-12-03 but < 90 (not added): yakhchal desert ice house (89, ancient date unproven), Montgolfier animal balloon flight (89), Caselli's 1865 fax (89), Stirling engine (89), first escalator (88), Chappe telegraph hack (88), Tesla AC motor (88), Leonardo's self-supporting bridge (88), and 25+ lower ideas.
+
+Removed 2026-12-03 (scored < 80): #15 Brunelleschi's Crane Had a Reverse Gear. Why? (78), #16 How Did an Ancient Clock Run on Water Alone? (76), #18 Where Did the Heat Under Roman Floors Come From? (74), #21 Why Build Sixteen Water Wheels on One Hillside? (79), #22 A Roman Water-Powered Saw? A Carved Stone Holds the Clue (76), #26 A Roman Odometer? The Cart That Counted Its Own Miles (78), #29 Han China's Crossbow Trigger: How Did One Finger Release It? (77), #30 Why Do Iran's Old Windmills Spin Sideways? (77), #31 Hama's Giant Water Wheels: How Does the River Lift Itself? (75), #32 An Ancient Piston Pump That Could Fight Fires. How? (72), #33 Why Did an Ancient Organ Need Water? (74), #35 A Lamp That Refilled Itself? The Banu Musa Design (72), #40 How Did the Giant Machine of Marly Water Versailles? (76), #42 How Did People Breathe Underwater in Halley's Wooden Bell? (77), #43 In 1712, Newcomen's Engine Began Pumping Mines Dry. How? (79), #44 Why Did Steam Engines Need Two Spinning Balls? (76), #45 Fresnel's Lens: Why Lighthouse Beams Reach So Far (78), #46 How Did Brunel's Iron Shield Dig Under the Thames? (79), #49 A Train With No Engine on Board? Why the Atmospheric Railway Failed (76), #50 In 1875, Boats Began Floating Into an Elevator (77). Do not re-propose; replacements need 90+.
+
+## Production order (2026-12-03, re-ranked after adding #51-66)
+Produce next in this order. Made (skipped): #1, #2, #3, #38. Shared rubric (all channels): visual potential 35 (core idea shown as moving 3D, motion by 20-30 s), hook and early payoff 25 (striking 0-5 s visual, payoff by 45-60 s, per `izleyici-tutma`), surprising verifiable facts 20, demand 20; gate = feasible in Three.js atelier style within 1-2 h render, no rights problem. Old rows: judgement from memory; #51-66: core fact and demand checked by quick search (sources under the table). Facts still need `ARASTIRMA.md` before scripting. Ties ordered by visual score.
+
+| Rank | # | Title | Score | Hook (3D / visual) |
+|---|---|---|---|---|
+| 1 | 52 | 907 Men, 75 Horses: How Rome Moved a Giant Obelisk in 1586 | 92 | obelisk tilts down inside a timber castle while capstan crews circle the square; quiz: how do you stand it up? |
+| 2 | 53 | Does a Galloping Horse Ever Fly? In 1878, Cameras Found Out | 92 | horse gallops past a row of tripwire cameras; frames flash up, one shows all hooves in the air (answer by 45 s) |
+| 3 | 54 | A Swinging Ball in Paris Proved the Earth Turns. How? | 92 | giant pendulum swings while the floor slowly turns under it; zoom out to the spinning Earth |
+| 4 | 51 | Big Ben Keeps Time With a Stack of Old Pennies. How? | 92 | hand places a penny on the giant pendulum; clock gains 0.4 s a day; gravity escapement in motion |
+| 5 | 4 | The Trebuchet: How a Falling Weight Throws a Boulder | 91 | counterweight drops, arm whips, sling releases in slow motion at 0 s; viewer quiz on release point; physics only, no build recipe |
+| 6 | 57 | In 1829, Only One Locomotive Finished the Race. Why Rocket? | 91 | Rocket races at Rainhill, body goes transparent: fire tubes, blastpipe draft, pistons turning wheels |
+| 7 | 25 | This 1770s Doll Can Really Write | 91 | doll's hand writes a line, then the back opens on the cam stack and letter wheel that program it |
+| 8 | 56 | In 1888, She Secretly Drove the First Car Over 100 km | 91 | the Motorwagen's open engine and belt drive running; route map with the pharmacy fuel stop |
+| 9 | 55 | In 1654, Teams of Horses Couldn't Pull Two Bowls Apart. Why? | 91 | horse teams strain at a sealed sphere; cutaway shows the air pushing in; valve opens, it falls apart |
+| 10 | 59 | Galileo's Two-Lens Tube Found Jupiter's Moons in 1610. How? | 91 | light bends through two lenses; Jupiter's four moons hop night by night as in his notes |
+| 11 | 58 | This 1860 Machine Recorded a Voice It Could Never Play Back | 91 | stylus scratches a wave into soot; 148 years later the trace is scanned and the voice plays (CC BY, credit First Sounds) |
+| 12 | 14 | What Appeared Beneath the Colosseum Floor? | 90 | arena floor cut away, capstan-driven lift raises a cage through a trapdoor; flagged as reconstruction |
+| 13 | 63 | How Did Steam Lift Tower Bridge's Road in One Minute? | 90 | bascules rise to 86 degrees, piers cut open on accumulators, engines and counterweights |
+| 14 | 64 | This 1890 Railway Climbs a Cliff Using Only Water | 90 | top car's tank fills, bottom tank drains, the heavier car falls and pulls the other up the cliff |
+| 15 | 61 | The First Sub to Sink a Warship Vanished With Its Crew | 90 | Hunley cutaway with eight men at the crank; wreck found in 1995, raised in 2000; no gore |
+
+Next by score: #62, #66, #65, #60 (90), #47 (89), #19 (88), #48 (87), then the rest in table order.
+
 
 ### İlk 8 için aramada görülen kaynaklar ve uyarılar
 | # | Kaynak | Uyarı |
@@ -203,3 +247,6 @@ Overrides older notes, including any "bridge to the next video" line in story ru
 - Never say that a video was made, written, voiced or illustrated with AI (Claude, ElevenLabs, image models etc.): not in narration, on-screen text, subtitles, thumbnail, title, description, tags or pinned comment, and do not suggest it. Facts that are the topic itself (e.g. a model named in a news story) stay.
 - YouTube's altered/synthetic content disclosure is a Studio setting, not video text: keep it in the `PAKET.md` publish checklist and check the rule on publish day.
 - Do not re-render or trim finished videos unless the user asks.
+
+## Audience retention (user, 2026-12-03; all channels, mandatory)
+Every new script must follow `.claude/skills/izleyici-tutma/SKILL.md`: read it before writing the hook and first 2 minutes, and check the script against its rules before approval. Measured on our channel: about half the viewers leave in 0:15-0:50 when the hook is followed by background or chronology. Striking moving visual in 0-5 s, question and stakes by 30 s, first real payoff (answer, reveal or viewer quiz) by 45-60 s, a visual event every 45-60 s. After a video is 7+ days public, measure it with `analiz/youtube_stats.py` and update the skill.

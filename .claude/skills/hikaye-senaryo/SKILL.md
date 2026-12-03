@@ -49,6 +49,7 @@ Uyan yoksa biçimleri karıştır veya yenisini kur. "Yanlış inanç" yalnız k
 
 ## Her videoda aynı kalan teknikler
 - **Kanca:** selam ve kanal tanıtımıyla başlama; 3 taslak yaz, birini seç. İlk 30 saniyede görüntü, merak boşluğu ve vaat.
+- **Measured retention (2026-12-03):** read `.claude/skills/izleyici-tutma/SKILL.md` before writing the first 2 minutes: we lose ~half the viewers in 0:15-0:50 when the hook is followed by background; first real payoff by 45-60 s.
 - **Dürüst paket:** başlık ve kapağın sorusu ilk 30 saniyede karşılanır; videoda olmayanı vaat etme.
 - **Nedensellik:** sahneler "ve sonra" ile değil **"ama"** veya **"bu yüzden"** ile bağlanır (anlatısız atmosfer videosu hariç).
 - **Sahne:** soru → engel → sonuç → yeni soru. En fazla 2 açık döngü; hepsi kapanır.

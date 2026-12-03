@@ -1,0 +1,82 @@
+tam çözme: hatasız
+akışlar: [{'codec_name': 'h264', 'width': 1920, 'height': 1080, 'r_frame_rate': '30/1', 'duration': '624.466016', 'side_data_list': [{}]}, {'codec_name': 'aac', 'r_frame_rate': '0/0', 'duration': '624.448000'}]
+süre 624.47 sn (çizelge 624.47) · boyut 218.1 MB
+siyah bölüm: yok
+donuk bölüm (≥2 sn): [('28.233333', '2.4', 'Hook_3'), ('65.333333', '7.4', 'Silence_1'), ('73.666667', '4.033333', 'Silence_2'), ('93.9', '8.7', 'Silence_4'), ('103', '3.166667', 'Silence_5'), ('180.532682', '2.566667', 'Find_5'), ('183.899349', '2.366667', 'Fail_0'), ('186.466016', '2.133333', 'Fail_0'), ('201.732682', '2.033333', 'Fail_3'), ('204.066016', '2.566667', 'Fail_3'), ('206.632682', '3.3', 'Fail_3'), ('209.932682', '4.1', 'Fail_3'), ('214.032682', '3.033333', 'Fail_3'), ('228.266016', '5.566667', 'Fail_5'), ('267.299349', '2.8', 'Young_3'), ('271.066016', '5.566667', 'Young_3'), ('277.632682', '4.166667', 'Young_3'), ('300.699349', '5.833333', 'Young_4'), ('329.332682', '3.066667', 'Names_2'), ('333.066016', '4.3', 'Names_2'), ('348.566016', '9.566667', 'Names_4'), ('374.432682', '4.6', 'Names_7'), ('380.532682', '2.033333', 'Names_8'), ('382.799349', '2.233333', 'Names_8'), ('415.866016', '12.666667', 'Names_10'), ('475.366016', '2.5', 'Ramesses_4'), ('482.599349', '4.266667', 'Ramesses_5'), ('496.366016', '4.866667', 'Ramesses_6'), ('502.032682', '5.766667', 'Ramesses_7'), ('533.966016', '9.666667', 'End_0'), ('543.632682', '9.266667', 'End_1'), ('552.899349', '4.066667', 'End_2'), ('583.832682', '5.3', 'End_6'), ('590.799349', '5.433333', 'End_6')]
+1.3 sn'den uzun sessizlik: [(610.15, 14.3, 'End_8')]
+cümle içine düşen sessizlik (>0.7 sn): yok
+I:         -16.2 LUFS · LRA:         2.7 LU · Peak:       -1.3 dBFS
+KONTROL 7 @27.99-30.23 benzerlik 0.73 ilk-soz -0.05s
+   metin  : It took twenty-three more years.
+   duyulan: It took 23 more years.
+KONTROL 16 @69.79-74.06 benzerlik 0.60 ilk-soz -0.05s
+   metin  : The everyday script, demotic, lasted a little longer:
+   duyulan: Every day's script, Demotic, lasted a little longer. It's last...
+KONTROL 17 @74.06-77.69 benzerlik 0.59 ilk-soz -0.05s
+   metin  : its last known line at Philae dates from 452.
+   duyulan: known line at Filey dates from 4.52.
+KONTROL 22 @97.75-103.52 benzerlik 0.73 ilk-soz -0.05s
+   metin  : In late antiquity, a writer called Horapollo explained them as symbols.
+   duyulan: antiquity, a writer called Horapolo explained them as symbols, a goose...
+KONTROL 23 @103.52-105.97 benzerlik 0.60 ilk-soz -0.05s
+   metin  : A goose, he said, meant "son".
+   duyulan: He said, meant some.
+KONTROL 24 @106.27-112.13 benzerlik 0.83 ilk-soz -0.05s
+   metin  : In the 1600s, the Jesuit scholar Athanasius Kircher filled books with grand
+   duyulan: In the 1600s, the Jesuit scholar Athanasius Kierke filled books with granite.
+KONTROL 29 @129.41-133.56 benzerlik 0.82 ilk-soz -0.05s
+   metin  : It's a decree. On the twenty-seventh of March, 196 BC,
+   duyulan: It's a decree on the 27th of March, 196.
+KONTROL 30 @133.56-139.01 benzerlik 0.75 ilk-soz -0.05s
+   metin  : priests gathered at Memphis to honour the young king Ptolemy the Fifth.
+   duyulan: BC, priests gathered at Memphis to honor the young king, Ptolemy V.
+KONTROL 43 @194.07-197.23 benzerlik 0.83 ilk-soz -0.05s
+   metin  : Only fourteen lines of hieroglyphs survive,
+   duyulan: Only 14 lines of hieroglyphs survive.
+KONTROL 44 @197.23-201.20 benzerlik 0.67 ilk-soz -0.05s
+   metin  : against thirty-two of demotic and fifty-four of Greek.
+   duyulan: against 32 of Demotic and 54 of Greek.
+KONTROL 45 @201.50-207.25 benzerlik 0.60 ilk-soz -0.05s
+   metin  : Champollion later counted. The surviving hieroglyphs use one thousand four hundred
+   duyulan: Shompel-Yon later counted. The surviving hieroglyphs use 1,400-
+KONTROL 46 @207.25-213.06 benzerlik 0.64 ilk-soz -0.05s
+   metin  : and nineteen signs, for a passage of about four hundred and eighty-six Greek words.
+   duyulan: 19 signs for a passage of about 486 Greek words.
+KONTROL 63 @286.63-290.95 benzerlik 0.24 ilk-soz -0.05s
+   metin  : In 1809, Jean-François Champollion, eighteen years old,
+   duyulan: In 1809, John from Swash on Polion, a-
+KONTROL 64 @290.95-295.10 benzerlik 0.78 ilk-soz -0.05s
+   metin  : wrote to his brother about the stone's Egyptian text:
+   duyulan: 18 years old, wrote to his brother about the Stone's Egyptian tech.
+KONTROL 69 @316.16-318.83 benzerlik 0.83 ilk-soz -0.05s
+   metin  : It came from another stone. In 1815,
+   duyulan: It came from another stone.
+KONTROL 70 @318.83-323.22 benzerlik 0.61 ilk-soz -0.05s
+   metin  : the collector William Bankes acquired an obelisk at Philae.
+   duyulan: In 2015, the collector William Banks acquired an obelisk at 5.5.5.5.
+KONTROL 80 @373.26-378.92 benzerlik 0.57 ilk-soz -0.05s
+   metin  : A lion at rest. Champollion's own words: "lion en repos".
+   duyulan: Lion at rest, Chompelon's own words, Leon on ripple.
+KONTROL 85 @402.88-408.99 benzerlik 0.81 ilk-soz -0.05s
+   metin  : He wrote it up in a letter to the Academy's permanent secretary, Bon-Joseph Dacier,
+   duyulan: He wrote it up in a letter to the Academy's Permanent Secretary, Bonjosef Dassier, dated
+KONTROL 86 @408.99-412.07 benzerlik 0.67 ilk-soz -0.05s
+   metin  : dated the twenty-second of September 1822,
+   duyulan: the 22nd of September 1822.
+KONTROL 92 @439.85-445.88 benzerlik 0.85 ilk-soz -0.05s
+   metin  : In his 1822 letter, Champollion said the older monuments still resisted him,
+   duyulan: In his 1822 letter, Jean-Paul Jain said the older monuments still resisted him.
+KONTROL 96 @460.23-463.70 benzerlik 0.71 ilk-soz -0.05s
+   metin  : drawn by the architect Jean-Nicolas Huyot.
+   duyulan: drawn by the architect Jean-Nicola Guillot.
+KONTROL 100 @482.63-488.78 benzerlik 0.82 ilk-soz -0.05s
+   metin  : Ra-mes-su: "Ra is the one who bore him". Ramesses.
+   duyulan: Ra mess sue. Ra is the one who bore him. Ramesses.
+KONTROL 117 @564.08-572.63 benzerlik 0.75 ilk-soz -0.05s
+   metin  : Champollion finally saw Egypt in 1828. He died in Paris in 1832, aged forty-one.
+   duyulan: Jean-Paul Léon finally saw Egypt in 1828. He died in Paris in 1832, aged 41.
+KONTROL 119 @578.34-581.45 benzerlik 0.75 ilk-soz -0.05s
+   metin  : decree are known, twenty-one of them in Egypt.
+   duyulan: are known, 21 of them in Egypt.
+125 cümle denetlendi, sorunlu 24; son altyazı bitişi 610.24s, ses uzunluğu 624.45s
+-rw-r--r-- 1 user 197121 101479140 Dec  3 09:29 002-rosetta-stone/video_kucuk.mp4

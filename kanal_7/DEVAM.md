@@ -1,36 +1,34 @@
-# Channel 7 handoff (2026-12-02, 25th handoff): video 4, Iraq 2003 (#46): PRODUCED, user to watch
+# Channel 7 handoff (2026-12-03, 26th handoff): video 5, Titanic (#5): script APPROVED, next = stills
 
-## Produced (2026-12-02)
-User said continue after stills (Approval 1). Audio: ElevenLabs key 2, Daniel, 65 lines; transcription check: only number/spelling format diffs; S5_7 ([softly]) +4 dB. `zaman.json` final, 9:36. Blender sequences (12 rows, 983 frames) rendered with GPU under `video/gpu_guard.ps1` (user asked; max 63 C, no driver event). Final `video.mp4` (1920x1080, 115 MB) and `video_kucuk.mp4` (crf 24, 66 MB, for GitHub). Checks: technical (no black, freezes 2-5.6 s on page rows, -16.5 LUFS), 65 sentence-end frames viewed, interval frames viewed (low res), sync whisper OK (4 format diffs). Fixed row 51 late text, S4 re-rendered. Desktop `videolar/kanal 7` missing on this PC (home PC copies `video_kucuk.mp4` as `04 - iraq 2003.mp4`). User: 3D amount is enough (2026-12-02). Next: user watches/listens (PAKET listen list), publish; commit/push only on request.
+Language: talk to the user only in Turkish (short, few tokens); all files in English. No parallel agents unless asked.
 
-## Older notes (step 5)
+## Task
+User: research the Titanic topic (#5, rank 1 in production order), complete the gaps, write the script with the needed skills (done), then "onaylıyorum, resimlere geç" (2026-12-03): go to step 5, stills.
 
-Language: talk to the user only in Turkish (short, few tokens); all files in English. No parallel agents (user scolded); reviewer agent declined by user.
+## Decisions and approvals
+- **Approved (2026-12-03):** scope (flooding mechanism only; lifeboats/Californian/speed as one-line context), `005-titanic/SCRIPT.md` (62 lines, ~8:40 + 12 s outro), outline/title/thumbnail in `005-titanic/SENARYO.md`. Title recommended "The Holes That Sank the Titanic Added Up to 12 Square Feet" (94), Test & Compare "The Titanic Could Float With 4 Compartments Flooded. It Had 6" (92); thumbnail A "WALLS TOO SHORT" recommended (user did not pick explicitly: show A/B/C with the stills).
+- Independent reviewer subagent (strict rule 1): asked, user answered only "onaylıyorum" -> treated as declined like video 4; say so in the delivery notes.
+- Not approved yet: stills, thumbnails, PAKET (Approval 1). No ElevenLabs audio, no video before that.
 
-## State
-Script approved + own verification pass done (`004-iraq-2003/SCRIPT.md`, 65 lines, about 10.9 min estimated). **Step 5 done this session:**
-- Engine copied from 003 into `004-iraq-2003/video/` (`engine.js` without map/relief, `rows.js` = 65 rows + 3 thumbnail rows 66-68, `render.mjs`, `sheet.py`, `sheetl.py n n n` custom contact sheet). Placeholder `zaman.json` from `fake_zaman.py` (13.7 chars/s; replaced after audio).
-- Robb pages rendered by `prep_pages.py` -> `kaynak/png/pNNN.png` + `video/marks.json` (highlight boxes). **Page images viewed** for p3, 28, 65, 69, 93, 108 (quotes R1, R2, R7, R11, R13 match). R3 is the Commission charter text, now used on row 5.
-- Blender stills (`video/iq_models.py`, CPU, ~8 s each): b1 cut tube, b2c centrifuge housing + rotor, b2r rocket, b3 truck + rail car. Output `video/render/`.
-- Stills: `video/kareler/001..068.jpg` (`node render.mjs [rows]`), thumbnails `kapak_A/B/C.png` (A recommended), `PAKET.md`, `HAKLAR.md` written. Rejected/known flaws: rail car mostly hidden behind the truck in b3 (rows 37, 48); row 29 circle covers only "forged documents" (banner text "transparently forged documents"); models use generic placeholder sizes, labelled simplified.
-- Skills: `hikaye-senaryo` used earlier; `still-image-editing` and `blender-kutuphanesi` NOT opened this session (mentioned to user).
+## Read first
+`005-titanic/SCRIPT.md` (lines, screen codes B/3/D/Q/K/P, sources), `005-titanic/SENARYO.md`, `005-titanic/HAKLAR.md`. `ARASTIRMA.md` only when a fact needs checking (local source texts in `005-titanic/scratch/`: `bot*.txt` British report sections, `us*.txt` Senate report, `m1.txt` 1912 printed scan text, `BOTInq19Wilding03.txt`, `BOTInq06Scott01.txt`, `deseret.txt`, `pm.txt`, `nist.txt`, `noaa10.txt`).
 
-## Next
-1. User approves stills, thumbnails, PAKET (Approval 1). Fix what they ask.
-2. Then: credit query (two keys in `../.env`, query both; voice Daniel `onwK4e9ZLuTAKqWW03F9`), audio (`ses_hazirla.py` from 003 as pattern; DUYGU tags), audio transcription check (`../kanal_5/araclar/`), real `zaman.json`.
-3. Blender sequences (moving 3D, `seq` mode still to write in `iq_models.py`: rotation swing + camera orbit exist in `upd(u,t)`), render 3 in parallel, CPU only, 1-2 h budget. Rows with b1/b2c/b2r/b3 use `window.SEQ` after that.
-4. Draft, final, frame and sync checks, `altyazi.srt`, chapters in `PAKET.md`, copy to Desktop `videolar/kanal 7/04 - iraq 2003.mp4` (ask if the folder is missing).
+## Next steps
+1. Open skills `blender-kutuphanesi`, `still-image-editing`, `hareketli-sahne` (and check `C:\Users\user\Desktop\my_documents\blender_files\KATALOG.md` for a ship/water/material asset; record any use in HAKLAR.md).
+2. Copy the engine from `004-iraq-2003/video/` (`engine.js`, `render.mjs`, `rows.js` pattern, `sheet.py`, `sheetl.py`, `fake_zaman.py`, `index.html`) into `005-titanic/video/`; write `rows.js` for the 62 lines + outro + 3 thumbnail rows. Placeholder `zaman.json` via `fake_zaman.py`.
+3. Blender model script `005-titanic/video/ti_models.py` (CPU only): simplified hull cutaway with 16 compartments, 15 bulkheads with correct top decks (A->C, B->D, C..J->E, K..P->D; compartment lengths in BR WC table, `scratch/botRepWC.txt`), E-deck line, blue water volumes per compartment, six red slits; clearly a model, `reconstruction, simplified` label, no people. Stills for B1-B5 first; sequences only after approval.
+4. Three.js: hull schematic + 12 sq ft square, top-down turn, seabed map with bow/stern, four "what if" variants. Board (K) and document (D/Q) frames as in video 4.
+5. Documents: 1912 report pages (archive.org scan `losssteamshipti00titgoog`, pages: Time of damage, Observations, Final effect, Numbers saved; US report recommendation), Wilding Q20422, Scott Q5679-5681; confirm scan licence/source in HAKLAR.md. Photo: Commons `File:RMS_Titanic_3.jpg` (Stuart, PD). Avoid Francis Browne photos (EU copyright to 2031).
+6. Render all stills `video/kareler/NNN.jpg`, contact sheet, look at every frame (text overlap, bottom 15% free), thumbnails `kapak_A/B/C.png`, write `PAKET.md` (title, description with sources, chapters placeholder, rights, publish checklist incl. synthetic-content setting, end screen). Then Approval 1.
+7. After approval: credit query (two keys in `../.env`, query both; voice Daniel `onwK4e9ZLuTAKqWW03F9`), audio + transcription check, Blender sequences (moving 3D, 1-2 h budget), draft, freeze check, final, checks.
 
-## Rules to keep
-No accusations of lying; the Commission found no instance of analysts changing judgments under pressure and did not review how policymakers used intelligence. Scope excludes the al-Qaeda link, UK dossier, the war. No war or casualty images, no press/agency images. No ElevenLabs audio and no video before Approval 1. 3D early + alternating (channel 7 CLAUDE.md experiment).
+## Rules to keep (sensitive event)
+No people in any 3D or drawing of the sinking; no dramatised impact (collision as schematic only); casualties as plain numbers (1,490 BR / 1,517 US). 3D looks like a model with `reconstruction` label. Moving 3D within 0-5 s (line 1). No camera freezes >= 2 s.
 
 ## Not verified / limits
-Quotes verified from PDF text and (for the six pages above) page images. Not read: SSCI 2004 report (403), the October 2002 NIE, the Duelfer (ISG) report, the IAEA statement (all via the Commission's quotes), the Guardian 2011 article (via NPR), Butler, Chilcot, critics of the Commission. `scratch/robb.pdf` is local only (re-download from the govinfo URL if missing).
+SNAME 1997 panel paper and Hackett & Bedford not read (1996 sonar figures via Deseret News 1997, Professional Mariner, NIST page: attributed in narration). Wilding testimony checked on titanicinquiry.org only. BR "attained the perpendicular" vs modern break-up accounts not researched (narration says "by the inquiry's account"). Bow-stern distance not stated (sources differ).
 
 ## Channel (pending user)
-- Video 3 `003-hiroshima`: published; custom thumbnail needed phone verification. Home PC: copy `video_kucuk.mp4` to Desktop `videolar/kanal 7/03 - hiroshima.mp4`. Listen-check list in its `PAKET.md`.
-- YouTube stats: `analiz/youtube_stats.py` needs `~/.youtube_stats/client_secret.json`; user said "forget it for now". Alternative: Studio screenshots at 7 days (about 8 Dec).
-- Videos 1 and 2: `youtube_aciklama.txt` files untracked (not mine; leave).
-
-## Other
-Nothing running. Uncommitted: `004-iraq-2003/` (scratch/ and video/render, kareler are local work files; do not commit the PDF), this file. Commit only on request.
+- Video 4 `004-iraq-2003`: produced; user to watch/listen (PAKET listen list) and publish. Home PC copies `video_kucuk.mp4` as `videolar/kanal 7/04 - iraq 2003.mp4`.
+- Video 3: published. YouTube stats: retention check per `CLAUDE.md` experiment once 7+ days public.
+- Nothing running. Uncommitted: `005-titanic/` (scratch/ is local work), this file. Commit only on request.

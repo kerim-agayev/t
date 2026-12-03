@@ -1,0 +1,287 @@
+
+ TIP | United States Senate Inquiry | Report 
+ '+alt+' ');
+ newWindow.document.write(' ');
+ newWindow.document.write(' ');
+ newWindow.document.close();
+ newWindow.focus();
+}
+//-->
+ Home 
+ Senate Inquiry 
+ Wreck Commissioner's Inquiry 
+ Limitation of Liability Hearings 
+ Links 
+ Contact 
+ Original Version 
+ Numbered Version 
+ Witnesses 
+ Final Report 
+ United States Senate Inquiry
+ Mr. SMITH of Michigan, from the Committee on Commerce, submitted the following:
+ REPORT.
+ [Pursuant to S. Res. 283.]
+ The Committee on Commerce, which was authorized and directed to inquire into the loss of the British steamship Titanic, respectfully reports that that duty has been performed, in the committee has reached its conclusions thereon.
+ The resolution is his follows:
+ Resolved, that the Committee on Commerce, or a subcommittee thereof, is hereby authorized and directed to investigate the causes leading to the wreck of the White Star liner Titanic, with its attendant loss of life so shocking to the civilized world.
+ Resolved further, that said committee or a subcommittee thereof is hereby empowered to summon witnesses, send for persons and papers, to administer oaths, and take such testimony as may be necessary to determine the responsibility therefor, with a view to such legislation as may be necessary to prevent, as far as possible, any repetition of such a disaster.
+ Resolved further, that the committee shall inquire particularly into the number of lifeboats, life rafts, and life preserves, and other equipment for the protection of the passengers and crew; the number of persons aboard the Titanic, whether passenger or crew, and whether adequate inspections were made of such vessel, in view of the large number of American passengers traveling over a route commonly regarded as dangerous from icebergs; and whether it is feasible for Congress to take steps looking to an international agreement to secure the protection of sea traffic, including regulation of the size of ships and designation of routes.
+ Resolved further, that in the report of said committee it shall recommend such legislation as it shall deem expedient; and the expenses incurred by this investigation shall be paid from the contingent fund of the Senate upon vouchers to be approved by the chairman of said Committee.
+ Attest,
+ CHARLES G. BENNETT, Secretary. 
+By H. M. ROSE, Assistant Secretary. 
+ Accordingly the following Senators were pointed his members of the subcommittee: William Alden Smith , Michigan, chairman; George C. Perkins , California; Jonathan Bourne, Jr. , Oregon; Theodore E. Burton , Ohio; F. M. Simmons , North Carolina; Francis G. Newlands , Nevada; Duncan U. Fletcher , Florida.
+ WITNESSES EXAMINED.
+ We examined 82 witnesses upon various phases of this catastrophe, including the examination of 53 British subjects or residents of Great Britain and 29 citizens of United States or residents thereof.
+ We interrogated two general officers of the International Mercantile Marine Co., which owned the steamship Titanic - J. Bruce Ismay , of Liverpool, England, president, also a passenger on the ship on this voyage, and P. A. S. Franklin, of New York, vice president in the United States of the International Mercantile Marine Co.; all the surviving officers, 4 in number - Charles Herbert Lightoller , Second Officer, of Netley Abbey, Hampshire, England; Third Officer Herbert John Pitman , of Somerset, England; Fourth Officer Joseph Grove Boxhall , of Hull, England; and Fifth Officer Harold Godfrey Lowe , of North Wales; and 34 members of the crew, whose names are as follows:
+ Andrews, C. E. 
+ Assistant Steward
+ 145 Millbrook Road, Southampton
+ Index of Testimony 
+ Archer, Ernest 
+ Seaman
+ 59 Porchester Road, Southampton.
+ Index of Testimony 
+ Barrett, Frederick 
+ Leading Fireman
+ Southampton
+ Index of Testimony 
+ Brice, W. 
+ Seaman
+ 11 Lower Canal Walk, Southampton.
+ Index of Testimony 
+ Bride, H. S. 
+ Telegrapher
+ London, England.
+ Index of Testimony 
+ Bright, A. J. 
+ Quartermaster
+ 105 Firgrove Road, Southampton.
+ Index of Testimony 
+ Buley, E. J. 
+ Seaman
+ 10 Cliff Road, Woolston, Southampton.
+ Index of Testimony 
+ Burke, W. 
+ Saloon Steward
+ 57 Bridge Road, Southampton.
+ Index of Testimony 
+ Clench, F. 
+ Seaman
+ 10 The Flats Chantry Road, Southampton.
+ Index of Testimony 
+ Collins, J. 
+ Assistant Cook
+ 65 Ballycarry, Belfast.
+ Index of Testimony 
+ Crawford, A. 
+ Bedroom Steward
+ 22 Cranbury Avenue, Southampton.
+ Index of Testimony 
+ Crowe, G. F. 
+ Steward
+ 89 Milton Road, Southampton.
+ Index of Testimony 
+ Cunningham, A. 
+ Bedroom Steward
+ 62 Charlton Road, Southampton.
+ Index of Testimony 
+ Etches, H. S. 
+ Bedroom Steward
+ 23a Gordon Avenue, Southampton.
+ Index of Testimony 
+ Evans, F. O. 
+ Seaman
+ 14 Bond Street, Southampton.
+ Index of Testimony 
+ Fleet, F. 
+ Lookout (sailor)
+ No. 9 Norman Road, Southampton.
+ Index of Testimony 
+ Haines, Albert 
+ Boatswain's Mate
+ No. 52 Groves Street, Southampton.
+ Index of Testimony 
+ Hardy, J. 
+ Steward
+ Oakley Holyrood Avenue, Highfield, Southampton.
+ Index of Testimony 
+ Hemming, Samuel S. 
+ Lamp Trimmer
+ 31 Kingsley Road, Southampton.
+ Index of Testimony 
+ Hichens, Robert 
+ Quartermaster
+ 43 James Street, Southampton.
+ Index of Testimony 
+ Hogg, G. A. 
+ Lookout (sailor)
+ 44 High Street, Southampton.
+ Index of Testimony 
+ Jones, Thomas 
+ Seaman
+ 68 Wesfield, Liverpool.
+ Index of Testimony 
+ Moore, G. 
+ Seaman
+ 51 Graham Avenue, Southampton.
+ Index of Testimony 
+ Olliver, A. 
+ Quartermaster
+ 38 Anderson Road, Southampton.
+ Index of Testimony 
+ Osman, F. 
+ Seaman
+ 43 High Street, Itchen, Southampton.
+ Index of Testimony 
+ Perkis, W. A. 
+ Quartermaster
+ Victoria Road, Bitterne, Southampton.
+ Index of Testimony 
+ Ray, F. D. 
+ Saloon Steward
+ Palmer Park Avenue, Reading.
+ Index of Testimony 
+ Rowe, G. T. 
+ Quartermaster
+ 63 Henry Street, Gosport.
+ Index of Testimony 
+ Symons, G. 
+ Lookout (sailor)
+ 55 Franchise Street, Weymouth.
+ Index of Testimony 
+ Taylor, W. H. 
+ Fireman
+ No. 2 Broad Street, Southampton.
+ Index of Testimony 
+ Ward, W. 
+ Saloon Steward
+ Norwood House, Shireley, Southampton.
+ Index of Testimony 
+ Weikman, A. H. 
+ Barber
+ 9 Dyer Road, Ivybank.
+ Index of Testimony 
+ Wheelton, E. 
+ Steward
+ Norwood House, Shirley, Southampton.
+ Index of Testimony 
+ Widgery, J. 
+ Bath Steward
+ 25 Rokeby Avenue, Redland, Bristol.
+ Index of Testimony 
+ We took the testimony of 21 passengers of all classes (including President Ismay) and 23 other witnesses on subjects related to our inquiry (including vice president Franklin).
+ We held our sessions in New York and in Washington, and took testimony by deposition in other parts of the country and in the Dominion of Canada.
+ The results of our investigation may be stated as follows:
+ OWNERSHIP OF STEAMSHIP "TITANIC."
+ We find that the Titanic was a White Star steamer and was owned by the Oceanic Steam Navigation Co., of England, all of the stock of which company is in turn owned by the International Navigation Co. (Ltd.), of England, and the stock of that company, in turn, is owned by the International Mercantile Marine Co., an American corporation, organized under the laws of New Jersey.
+ INTERNATIONAL MERCANTILE MARINE CO. 
+ Mr. J. Bruce Ismay , of Liverpool, England, is president of the International Mercantile Marine Co., and Mr. P. A. S. Franklin, of New York City, is vice president of that company in United States.
+ The Board of Directors of the International Mercantile Marine Co. is composed of the following persons:
+ C. A. Griscom, Chairman. 
+E. C. Grenfell. 
+John F. Archbold. 
+John I. Waterbury. 
+The Right Hon. Lord Pirrie 
+George W. Perkins. 
+Charles Steele. 
+ J. Bruce Ismay, President. 
+Percy Chubb. 
+E. J. Berwind. 
+Harold A. Sanderson. 
+P. A. B. Widener. 
+Charles F. Torrey. 
+J. P. Morgan, Jr. 
+ The International Mercantile Marine Co., through its various ramifications and constituent companies, owns the White Star Line, the American Line, the Red Star Line, the Atlantic Transport Line, the National Line, and the majority of the stock of the Leyland Line.
+ This company is capitalized as follows (in round numbers):
+ $102,000,000 between preferred and 
+common shares.
+$ 52,000,000 of 4 1/2 percent bonds.
+$ 19,000,000 (about) of 5 percent bonds.
+$ 7,000,000 (about) of underlying bonds. 
+ The total stock and bonded liability is about $180,000,000.
+ This company owns and operates a fleet of about 125 vessels, with a total of about 1,150,000 tons register, doing a general transoceanic transportation business throughout the world.
+ American Inquiry
+ Witnesses 
+ Day 1 |
+ Day 2 |
+ Day 3 
+ Day 4 |
+ Day 5 |
+ Day 6 
+ Day 7 |
+ Day 8 |
+ Day 9 
+ Day 10 |
+ Day 11 |
+ Day 12 
+ Day 13 |
+ Day 14 |
+ Day 15 
+ Day 16 |
+ Day 17 |
+ Day 18 
+ Final Report 
+ British Inquiry
+ Expenses 
+ Index of Minutes 
+ Witnesses 
+ Day 1 |
+ Day 2 |
+ Day 3 
+ Day 4 |
+ Day 5 |
+ Day 6 
+ Day 7 |
+ Day 8 |
+ Day 9 
+ Day 10 |
+ Day 11 |
+ Day 12 
+ Day 13 |
+ Day 14 |
+ Day 15 
+ Day 16 |
+ Day 17 |
+ Day 18 
+ Day 19 |
+ Day 20 |
+ Day 21 
+ Day 22 |
+ Day 23 |
+ Day 24 
+ Day 25 |
+ Day 26 |
+ Day 27 
+ Day 28 |
+ Day 29 |
+ Day 30 
+ Day 31 |
+ Day 32 |
+ Day 33 
+ Day 34 |
+ Day 35 |
+ Day 36 
+ Final Report 
+ Limitation of Liability Hearings
+ - Main Page 
+ - Depositions 
+ - Claims 
+ - News 
+ Other Inquiries
+ - Lusitania Inquiry 
+ - Empress of Ireland 
+ Extras
+ » Downloads 
+ » Web Links 
+ » E-mail 
+ Search The Site
+ « Back 
+| Top of Page 
+| Home Page 
+| Contact 
+| What's New 
+| Sources 
+| Privacy Policy 
+ Copyright © 1998-2026: Titanic Inquiry Project 
+ 

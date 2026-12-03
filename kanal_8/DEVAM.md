@@ -21,11 +21,16 @@ Read: `002-rosetta-stone/SENARYO.md` (flow + full narration), `002-rosetta-stone
 - ElevenLabs audio `ses/` (Daniel, key 2; ~6,800 credits left on key 2 after this). Transcription check done: only number/name spellings differ; Silence_5 and Ramesses_1 regenerated via SESLE overrides at the end of `sahneler.py`. Champollion is heard as "Shom-pol-yon" (variously transcribed): user should listen.
 - Final timeline `zaman.json` + `altyazi.srt`: 10:24 incl. 12 s outro. Draft `taslak.mp4` done 18:31 (10:24, 20 MB); user has not watched it yet.
 
-### Tomorrow (in order, one heavy job at a time)
+### Done 2026-12-03 (session 6)
+- Final `video.mp4` (10:24, 1080p30, yuv420p tv, 218 MB) + `video_kucuk.mp4` (crf 24, 96.8 MiB, for GitHub). Logs: `final_log.txt`, `kontrol_log.txt`.
+- Checks: full decode clean, no black, loudness -16.2 LUFS, sync OK (24 flagged lines = number/name spellings; Names_1 "1815/Philae" and Silence_5 "son"="sun" re-checked with medium.en: fine).
+- Static stretches >=2 s found (longest: Names_10 12.7 s at 6:56, End_0 9.7 s, Names_4 9.6 s, End_1 9.3 s, Silence_4 8.7 s). User (2026-12-03): video 2 is DONE as is (no motion or hook fixes). New videos follow skills `izleyici-tutma` + `hareketli-sahne` (made from this video's mistakes). User still watches the final before publishing (PAKET.md checklist).
+
+### Tomorrow (old list, in order, one heavy job at a time)
 1. User watches `taslak.mp4` (done, 10:24) and gives notes.
 2. (done 18:34) `zaman.py` now splits long lines into cues of max 2 x 42 chars timed by character share: 125 cues, zaman.json unchanged. Video 1 gets the same split when its `zaman.py final` is rerun.
 3. Final: `../kanal/.venv/Scripts/python -u araclar/video.py 002-rosetta-stone final` (background), then `araclar/final_kontrol.py`, small copy if >100 MB (`ffmpeg -crf 24 -tune animation`).
-3b. `araclar/video.py` writes yuvj420p (full range): the user could not open `taslak.mp4` on Windows; `taslak_oynat.mp4` (yuv420p, tv range) works around it. Fix video.py output (`-vf scale=in_range=pc:out_range=tv,format=yuv420p`) before the final.
+3b. `araclar/video.py` writes yuvj420p (full range): the user could not open `taslak.mp4` on Windows; `taslak_oynat.mp4` (yuv420p, tv range) works around it. FIXED 2026-12-03 in `render.mjs` (`scale=out_range=tv,format=yuv420p`, `-color_range tv`); final render started 2026-12-03, log `002-rosetta-stone/final_log.txt`.
 4. Video 1 (`001-puppetry`) final is still unfinished (see below); do not run both at once.
 
 ### Next steps (old, for reference)

@@ -26,12 +26,12 @@ Sonra Claude Code'u `t/` klasöründe aç ve yaz: ne istiyorsan (ses değiştirm
 ## Sekiz kanal
 - **Kanal 1 = `kanal/`** (aşağıdaki "Kanal" bölümü, Chalk Orbit): kullanıcı buna bu bilgisayardaki oturumda devam ediyor.
 - **Kanal 2 = `kanal_2/`**: evde ayrı bir kanal için; talimatlar `kanal_2/CLAUDE.md`. 
-- **Kanal 3 = `kanal_3/`**: "zor sanılan, kolay fikirler" (oyun teorisi, ekonomi, bilim); 50 konu ve talimatlar `kanal_3/CLAUDE.md`.
+- **Kanal 3 = `kanal_3/`**: "zor sanılan, kolay fikirler" (oyun teorisi, ekonomi, bilim); 29 konu (2026-12-03 eleme, ekleme ve kanal 6 ile tekrar ayıklama sonrası) ve talimatlar `kanal_3/CLAUDE.md`.
 - **Kanal 4 = `kanal_4/`**: haftanın en önemli olayı, haftalık araştırma; ilk video Riemann hipotezi; talimatlar `kanal_4/CLAUDE.md`.
-- **Kanal 5 = `kanal_5/`**: tarihin zekice makineleri, Three.js ile 3D; 50 konu ve talimatlar `kanal_5/CLAUDE.md`.
-- **Kanal 6 = `kanal_6/`**: her gün gördüğün şeyler neden böyle (Vox tarzı kolaj, ElevenLabs, 8-15 min); onaylı 50 konu `kanal_6/CLAUDE.md`, video 1 görevi `kanal_6/VIDEO_1_PROMPT.md`.
-- **Kanal 7 = `kanal_7/`**: 1900-2026 büyük siyasi olaylar, "dosya masası" tarzı (tahta + gerçek belge kolajı + Three.js/Blender maket); 50 konu ve talimatlar `kanal_7/CLAUDE.md`.
-- **Kanal 8 = `kanal_8/`**: 1900 öncesi tarih (imparatorluklar, savaşlar, çöküşler), hareketli harita + Blender/Three.js + dönem sanatı kolajı; peer analizi ve 50 konu `kanal_8/CLAUDE.md`.
+- **Kanal 5 = `kanal_5/`**: tarihin zekice makineleri, Three.js ile 3D; 46 konu (eleme + 2026-12-03 eklemesi sonrası) ve talimatlar `kanal_5/CLAUDE.md`.
+- **Kanal 6 = `kanal_6/`**: her gün gördüğün şeyler neden böyle (Vox tarzı kolaj, ElevenLabs, 8-15 min); 29 konu (2026-12-03 eleme, ekleme ve tekrar ayıklama sonrası) `kanal_6/CLAUDE.md`, video 1 görevi `kanal_6/VIDEO_1_PROMPT.md`.
+- **Kanal 7 = `kanal_7/`**: 1900-2026 büyük siyasi olaylar, "dosya masası" tarzı (tahta + gerçek belge kolajı + Three.js/Blender maket); 50 konu (eleme ve 2026-12-03 eklemesi sonrası) ve talimatlar `kanal_7/CLAUDE.md`.
+- **Kanal 8 = `kanal_8/`**: 1900 öncesi tarih (imparatorluklar, savaşlar, çöküşler), hareketli harita + Blender/Three.js + dönem sanatı kolajı; peer analizi ve 50 konu (eleme ve ekleme sonrası) `kanal_8/CLAUDE.md`.
 - Klasörler birbirinin dosyasını değiştirmez.
 - **Katı kurallar (doğru bilgi, ses-görüntü uyumu, gömülü altyazı yok, haklar, onay):** her kanalın `CLAUDE.md` başında, kanal 1 için `kanal/CLAUDE.md`. Video işine başlamadan o dosyayı oku; istisnasız uygula.
 
@@ -76,8 +76,8 @@ Sonra Claude Code'u `t/` klasöründe aç ve yaz: ne istiyorsan (ses değiştirm
 | B | Nasıl biliyoruz? | 6-8 dk | dedektif: imkânsız görünen soru → yetmeyen fikir → zekice çözüm → sınama |
 | O | Olay ve nadirlikler | 8-10 dk | olayın ortasından sahne → ne gördüler → açıklama → bugün ne demek |
 
-### İlk 50 video (yayın sırası)
-Başlıklar taslak. 2, 5, 16, 25, 30, 35, 40, 41, 50 numaralardaki temel iddialar 2026-11-27'de arama özetlerinden kontrol edildi; 17'deki toplam, bilinen ortalama çaplardan hesaplandı. Diğerleri doğrulanmadı; her videodan önce birincil kaynaktan kontrol et. Talep tek tek ölçülmedi.
+### Video list (yayın sırası; 47 rows: 34 after 2026-12-03 cut + 13 added #51-63, numbers kept)
+Başlıklar taslak. 2, 5, 16, 25, 35, 41, 50 numaralardaki temel iddialar 2026-11-27'de arama özetlerinden kontrol edildi; 17'deki toplam, bilinen ortalama çaplardan hesaplandı. Diğerleri doğrulanmadı; her videodan önce birincil kaynaktan kontrol et. Talep tek tek ölçülmedi.
 
 | # | Tür | Başlık | Kanca / görsel fikir |
 |---|---|---|---|
@@ -90,19 +90,12 @@ Başlıklar taslak. 2, 5, 16, 25, 30, 35, 40, 41, 50 numaralardaki temel iddiala
 | 7 | Ö | Shrink the Sun to a Ball. Where Do the Planets End Up? | Güneş küçülünce gezegenler nerede kalır? |
 | 8 | N | If the Sun Vanished, You Wouldn't Notice for 8 Minutes | ilk 8 dakika hiçbir şey fark edilmez |
 | 9 | B | How Did Someone Measure Earth With a Stick? | Eratosthenes'in gölgesi |
-| 10 | O | Sky Events You May Only See Once | nadirlik merdiveni |
 | 11 | O | The Last Seconds Before a Giant Star Explodes as a Supernova | saniye saniye çöküş |
-| 12 | B | If Stars Are Everywhere, Why Is the Night Sky Dark? | "sonsuz yıldız varsa neden karanlık?" |
 | 13 | N | What If You Fell Into a Black Hole? | iki gözlemci, iki farklı hikâye |
-| 14 | B | Starlight Hides a Barcode That Tells Us What Stars Are Made Of | ışığın barkodu |
 | 15 | O | What Flattened a Forest at Tunguska in 1908? | Tunguska 1908 |
 | 16 | N | Will We Crash Into Andromeda? It's Now a Coin Flip | yazı tura: 10 milyar yılda yaklaşık yarı yarıya (2025 çalışması) |
 | 17 | Ö | Can All the Planets Fit Between Earth and the Moon? | ortalama çaplarla sığar (~380.000 km); ekvator çapıyla sığmaz, söyle |
 | 18 | N | If Earth Stopped Spinning, the Air Wouldn't | atmosfer dönmeye devam eder |
-| 19 | B | The Universe Has an Age. How Did We Find It? | filmi geriye sarmak |
-| 20 | O | The Signal That Made an Astronomer Write "Wow!" | tek satırlık kâğıt çıktısı |
-| 21 | B | Why Did Pluto Fail One of the Three Tests for a Planet? | üç şart, biri eksik |
-| 22 | Ö | Voyager Took 49 Years to Go One Light-Day. How Far Is a Light-Year? | video 2'ye geri bağ: bir ışık günü bile yaklaşık 49 yıl sürdü |
 | 23 | N | What Would Your Sky Look Like If Earth Had Rings? | farklı şehirlerden gökyüzü |
 | 24 | B | How Do You Weigh a Planet? With a Wire That Barely Twists | Cavendish'in burulma düzeneği |
 | 25 | O | Three Objects Have Entered Our Solar System From Another Star | 1I, 2I, 3I (yayın öncesi sayıyı yeniden kontrol et) |
@@ -110,29 +103,63 @@ Başlıklar taslak. 2, 5, 16, 25, 30, 35, 40, 41, 50 numaralardaki temel iddiala
 | 27 | Ö | Space Is Full of Stars. So Why Is It So Empty? | yıldızlar arası ölçek |
 | 28 | N | Does Jupiter Really Protect Earth? | kalkan mı, sapan mı? |
 | 29 | B | How Do We Know What's Inside Earth? Earthquakes X-Ray It | deprem dalgalarıyla röntgen |
-| 30 | O | Billions of Planets May Be Drifting Without a Sun | tahminler trilyonlara çıkıyor, belirsizliği söyle |
 | 31 | N | How Close Would a Supernova Have to Be to Hurt Us? | uzaklığa göre sonuç halkaları |
-| 32 | Ö | If the Universe Were One Year Old, When Did You Appear? | takvim yaprakları |
-| 33 | N | Could Life Survive on a Planet With Two Suns? | kararlı yörünge şartı |
-| 34 | B | Why Is Light From Distant Galaxies Stretched Red? | kızıla kayma |
 | 35 | O | Betelgeuse Will Explode. Will We See It? | NASA: büyük olasılıkla ~100.000 yıl içinde |
-| 36 | Tur | The Strangest Planets We've Found | giderek tuhaflaşan sıra |
 | 37 | Ö | What Would a Teaspoon of Neutron Star Weigh? | terazide dağlar |
-| 38 | N | Double Earth's Size. Could Your Body Still Stand Up? | yerçekimi ve beden |
-| 39 | B | How a Tiny Dip in Starlight Reveals Planets We Can't See | yıldız ışığındaki minik düşüş |
-| 40 | O | The 2022 Gamma-Ray Burst So Bright It Blinded Our Detectors | GRB 221009A |
 | 41 | B | Did the Gold in Your Ring Come From Colliding Stars? | çarpışan nötron yıldızları; magnetar payı tartışmalı |
 | 42 | Ö | How Big Can a Star Get? | tahtaya sığmayan çember |
 | 43 | N | Jump Into a Hole Through Earth. Why Would You Come Back? | düşüp geri gelen yolcu |
 | 44 | B | Why Do Scientists Fire Lasers at the Moon? | Ay'daki aynalar |
 | 45 | O | In 2015, We Heard Two Black Holes Collide | "duyduk" benzetmesini açıkla |
 | 46 | B | Why Doesn't the Moon Cause an Eclipse Every Month? | eğik yörünge |
-| 47 | Ö | The Universe Has a Visible Edge. Is There a Real One? | gözlenebilir sınır ile gerçek kenar farkı |
 | 48 | N | What Would You See Near Light Speed? | ışık hızına neden ulaşılamaz |
 | 49 | B | How Did We Photograph a Black Hole? | Dünya boyunda teleskop |
 | 50 | O | One Day, Total Solar Eclipses Will End | NASA: yaklaşık 600 milyon yıl sonra (tahminler değişiyor) |
+| 51 | O | The First Hour After the Dinosaur-Killing Asteroid Hit | score 93; 3D Chicxulub impact, ring tsunami ~1.5 km high 10 min in, into the Atlantic by ~1 h (model, say so) |
+| 52 | N | The ISS Has 90% of Earth's Gravity. So Why Do Astronauts Float? | score 92; Newton's cannon on a 3D Earth: faster and faster throws until the ball falls around the planet |
+| 53 | B | How Do You Land a Car-Sized Rover on Mars in 7 Minutes? | score 92; 3D entry: heat shield, supersonic parachute, sky crane; >12,000 mph to ~2 mph, no help from Earth (11 min delay) |
+| 54 | O | An Asteroid Will Pass Closer Than Our Satellites in 2029 | score 91; 3D Earth with the geostationary ring; Apophis passes inside it (~32,000 km up) on 13 Apr 2029; no impact risk |
+| 55 | O | Webb Had 344 Ways to Fail. How Did It Unfold in Space? | score 91; 3D sunshield and mirror unfolding step by step, failure-point counter ticking down |
+| 56 | O | Hubble Launched Blurry: Its Mirror Was Off by 1/50 of a Hair | score 91; 3D light rays missing one focus, then the 1993 corrective optics; before/after stars |
+| 57 | Ö | Sitting Still, You're Flying 800,000 km/h Around the Galaxy | score 91; 3D zoom-out stacking spin, orbit and galactic orbit into one helix path; estimates vary, frame-dependent (say so) |
+| 58 | O | A Meteor Nobody Saw Coming Exploded Over a City in 2013 | score 91; Chelyabinsk: 3D approach hidden in the Sun's glare, airburst, shock wave shattering windows (~1,500 hurt, mostly glass) |
+| 59 | N | Space Junk: How One Crash Could Trigger Thousands More | score 90; 3D orbital shells filling with fragments, one collision cascading (Kessler); ESA debris counts |
+| 60 | B | How Did Earth Get Its Moon? Probably a Mars-Sized Crash | score 90; 3D Theia impact, debris disk gathering into the Moon; leading hypothesis with open questions (say so) |
+| 61 | O | In 1994, a Comet Hit Jupiter and Left an Earth-Sized Scar | score 90; 3D string of comet fragments striking Jupiter one by one at ~60 km/s; dark rings the size of Earth |
+| 62 | O | The Unit Mix-Up That Cost NASA a $125 Million Probe | score 90; Mars Climate Orbiter: planned vs real arc, the probe dips too low into Mars' air; pound-force vs newtons |
+| 63 | Ö | Mars Has a Volcano as Wide as Arizona. How Did It Get So Big? | score 90; 3D flyover from Everest to Olympus Mons, slopes so gentle you walk up; height differs by datum (pick one, say so) |
 
-Kontrol kaynakları: [Carrington](https://www.history.com/articles/a-perfect-solar-superstorm-the-1859-carrington-event), [Voyager 1 ışık günü](https://svs.gsfc.nasa.gov/15120), [Andromeda 2025](https://esahubble.org/news/heic2508/), [yıldızlararası cisimler](https://arxiv.org/abs/2602.08956), [başıboş gezegenler](https://universetoday.com/162522/there-could-be-trillions-of-rogue-planets-wandering-the-milky-way), [Betelgeuse](https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-strange-volatile-star), [GRB 221009A](https://www.nasa.gov/universe/nasa-missions-study-what-may-be-a-1-in-10000-year-gamma-ray-burst), [altın ve magnetarlar](https://www.simonsfoundation.org/2025/04/29/flares-from-magnetized-stars-can-forge-planets-worth-of-gold-other-heavy-elements/), [son tam tutulma](https://www.space.com/37627-total-solar-eclipse-earth-moon-alignment-future.html).
+Rows #51-63 added 2026-12-03 (shared rubric score >= 90, core fact and interest checked by web search; only 13 of 16 freed slots reached 90). Titles scored 90+ with `video-basligi`; re-check facts per video from primary sources.
+
+Sources for new rows: #51: https://news.agu.org/press-release/end-cretaceous-asteroid-caused-massive-global-tsunami-peaking-at-a-mile-high, https://news.umich.edu/dinosaur-killing-asteroid-triggered-global-tsunami-that-scoured-seafloor-thousands-of-miles-from-impact-site · #52: https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/ · #53: https://www.jpl.nasa.gov/videos/7-minutes-to-mars-nasas-perseverance-rover-attempts-most-dangerous-landing-yet/, https://www.pbs.org/newshour/science/nasas-perseverance-rover-pulls-off-tricky-landing-on-mars · #54: https://www.esa.int/Space_Safety/Planetary_Defence/Apophis · #55: https://ntrs.nasa.gov/api/citations/20220011964/downloads/2022%2008%2015%20JWST%20Paper%20-Pre-final%20to%20RAMS-2023%20R2-jl-clean.docx.pdf, https://www.npr.org/2022/07/17/1111714756/james-webb-telescope-big-bang-galaxy-image-interview-project-manager-bill-ochs · #56: https://science.nasa.gov/mission/hubble/overview/hubbles-mirror-flaw, https://esahubble.org/about/history/aberration_problem/ · #57: https://www.britannica.com/story/what-is-earths-velocity, https://bigthink.com/starts-with-a-bang/fast-earth-move/ · #58: https://cneos.jpl.nasa.gov/news/fireball_130301.html, https://www.esa.int/media/chelyabinsk-a-decade-on-the-sun-s-invisible-asteroids · #59: https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2025 (1.2 million = 1-10 cm per DISCOS; check the 2026 report) · #60: https://source.washu.edu/2013/02/the-moons-fiery-birth/, https://www.space.com/astronomy/moon/did-a-giant-object-collide-with-earth-to-form-the-moon · #61: https://science.nasa.gov/missions/hubble/how-historic-jupiter-comet-impact-led-to-planetary-defense, https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/hst_sl9g_5.html · #62: https://www.jpl.nasa.gov/news/mars-climate-orbiter-team-finds-likely-cause-of-loss/, https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf · #63: https://www.jpl.nasa.gov/images/pia25223-olympus-mons, https://www.jpl.nasa.gov/images/pia01476-olympus-mons-1998-color
+Near misses (not added, 88-89): Venera 13 on Venus (127 min is the relay window, not a confirmed lifetime), Opportunity 90 days to 15 years, Verona Rupes 12-minute fall, Chimborazo farthest from Earth's centre, star S2 around Sgr A*, Olympus Mons "peak beyond the horizon" claim (Wikipedia only).
+
+Removed 2026-12-03 (scored < 80, do not re-propose): #10 Sky Events You May Only See Once (74), #12 If Stars Are Everywhere, Why Is the Night Sky Dark? (79), #14 Starlight Hides a Barcode That Tells Us What Stars Are Made Of (74), #19 The Universe Has an Age. How Did We Find It? (76), #20 The Signal That Made an Astronomer Write "Wow!" (78), #21 Why Did Pluto Fail One of the Three Tests for a Planet? (72), #22 Voyager Took 49 Years to Go One Light-Day. How Far Is a Light-Year? (76), #30 Billions of Planets May Be Drifting Without a Sun (77), #32 If the Universe Were One Year Old, When Did You Appear? (76), #33 Could Life Survive on a Planet With Two Suns? (79), #34 Why Is Light From Distant Galaxies Stretched Red? (74), #36 The Strangest Planets We've Found (78), #38 Double Earth's Size. Could Your Body Still Stand Up? (78), #39 How a Tiny Dip in Starlight Reveals Planets We Can't See (79), #40 The 2022 Gamma-Ray Burst So Bright It Blinded Our Detectors (78), #47 The Universe Has a Visible Edge. Is There a Real One? (78).
+
+Kontrol kaynakları: [Carrington](https://www.history.com/articles/a-perfect-solar-superstorm-the-1859-carrington-event), [Voyager 1 ışık günü](https://svs.gsfc.nasa.gov/15120), [Andromeda 2025](https://esahubble.org/news/heic2508/), [yıldızlararası cisimler](https://arxiv.org/abs/2602.08956), [Betelgeuse](https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-strange-volatile-star), [altın ve magnetarlar](https://www.simonsfoundation.org/2025/04/29/flares-from-magnetized-stars-can-forge-planets-worth-of-gold-other-heavy-elements/), [son tam tutulma](https://www.space.com/37627-total-solar-eclipse-earth-moon-alignment-future.html).
+
+## Production order (2026-12-03, by potential; re-ranked 2026-12-03 with new rows #51-63)
+Produce these next, in this order (rows 1-5 are done). Shared rubric for all channels: visual potential 35 (shown in motion, moving 3D by 20-30 s), hook and early payoff 25 (striking 0-5 s, payoff by 45-60 s; `izleyici-tutma` skill), surprising verifiable facts 20, demand 20; gate: feasible in channel tools within the 1-2 h render budget and no rights issue. Scores are judgement, not research; the table above keeps its numbers and titles, and facts are still verified per video.
+
+| Rank | # | Title | Score | Why (3D/visual hook) |
+|---|---|---|---|---|
+| 1 | 51 | The First Hour After the Dinosaur-Killing Asteroid Hit | 93 | 3D impact and ring tsunami in the first seconds; huge evergreen demand; payoff (wave height at 10 min) inside a minute |
+| 2 | 52 | The ISS Has 90% of Earth's Gravity. So Why Do Astronauts Float? | 92 | myth flip in 5 s; Newton's cannon on a 3D Earth answers it by 45 s |
+| 3 | 53 | How Do You Land a Car-Sized Rover on Mars in 7 Minutes? | 92 | 3D entry-descent-landing sequence, sky crane reveal; countdown structure |
+| 4 | 54 | An Asteroid Will Pass Closer Than Our Satellites in 2029 | 91 | 3D Apophis path threading inside the geostationary ring; dated, checkable event |
+| 5 | 55 | Webb Had 344 Ways to Fail. How Did It Unfold in Space? | 91 | 3D origami-like unfolding with a failure counter; tension every step |
+| 6 | 56 | Hubble Launched Blurry: Its Mirror Was Off by 1/50 of a Hair | 91 | 3D optics: light rays missing focus, then the fix; before/after reveal |
+| 7 | 57 | Sitting Still, You're Flying 800,000 km/h Around the Galaxy | 91 | 3D zoom-out stacking motions into one helix; instant number payoff |
+| 8 | 58 | A Meteor Nobody Saw Coming Exploded Over a City in 2013 | 91 | 3D approach from the Sun's glare, airburst, shock wave reaching the city |
+| 9 | 43 | Jump Into a Hole Through Earth. Why Would You Come Back? | 90 | 3D cutaway Earth, a falling traveller who oscillates; payoff (round-trip time) fits in the first minute |
+| 10 | 13 | What If You Fell Into a Black Hole? | 90 | 3D fall toward a lensed disk; two-observer split screen; huge demand |
+| 11 | 37 | What Would a Teaspoon of Neutron Star Weigh? | 90 | teaspoon on a scale outweighing stacked mountains; instant payoff, strong fact |
+| 12 | 59 | Space Junk: How One Crash Could Trigger Thousands More | 90 | 3D orbital shells filling with debris, one collision cascading |
+| 13 | 60 | How Did Earth Get Its Moon? Probably a Mars-Sized Crash | 90 | 3D Theia impact and debris disk becoming the Moon |
+| 14 | 61 | In 1994, a Comet Hit Jupiter and Left an Earth-Sized Scar | 90 | 3D fragment train striking Jupiter one by one |
+| 15 | 62 | The Unit Mix-Up That Cost NASA a $125 Million Probe | 90 | planned vs real 3D arc, probe dipping into Mars' air |
+
+Remaining unmade topics follow by score (#63 90; then #16, #17 89; #15, #42, #18, #23, #7 88; ...), ties in table order.
 
 ## Her yeni videonun iş sırası (önce `.claude/skills/hikaye-senaryo` skill'i)
 1. **Konu** seç: niş, izleyici, konsept, görsel tarz.
@@ -281,9 +308,18 @@ After the last narration line, add a calm **10-15 s closing shot** for YouTube e
 - **Burned-in captions are allowed in Shorts** (exception to the channels' "no burned-in subtitles" rule, which still holds for long videos): use whatever raises retention, e.g. large word-by-word captions in the centre third, clear of YouTube's Shorts UI (right edge and bottom). Skill `shorts` (claude-shorts) has caption styles; ignore its crop/face-tracking.
 - No next-video teasers, no AI notes; title scored with `video-basligi`; facts as in the long video.
 
+## No static stretches (user, 2026-12-03; all channels, mandatory)
+Follow `.claude/skills/hareketli-sahne/SKILL.md` when writing the shot list, building scenes and before every final: camera always drifting, a new beat every <= 3 s, no freeze >= 2 s (freezedetect on the draft, fixed before the final). Why: channel 8 video 2 shipped to final with 34 freezes up to 12.7 s.
+
 ## No next-video teasers, no AI notes (user, 2026-11-30; all channels)
 Overrides older notes, including any "bridge to the next video" line in story rules, skills or prompt files.
 - Never announce an upcoming video: no "Next time...", "In the next video...", next-topic card, silhouette or question in narration, on-screen text, subtitles, thumbnail, description or pinned comment. End on the main sentence and/or a question to the viewer. YouTube end screens linking already published videos are fine.
 - Never say that a video was made, written, voiced or illustrated with AI (Claude, ElevenLabs, image models etc.): not in narration, on-screen text, subtitles, thumbnail, title, description, tags or pinned comment, and do not suggest it. Facts that are the topic itself (e.g. a model named in a news story) stay.
 - YouTube's altered/synthetic content disclosure is a Studio setting, not video text: keep it in the `PAKET.md` publish checklist and check the rule on publish day.
 - Do not re-render or trim finished videos unless the user asks.
+
+## Audience retention (user, 2026-12-03; all channels, mandatory)
+Every new script must follow `.claude/skills/izleyici-tutma/SKILL.md`: read it before writing the hook and first 2 minutes, and check the script against its rules before approval. Measured on our channel: about half the viewers leave in 0:15-0:50 when the hook is followed by background or chronology. Striking moving visual in 0-5 s, question and stakes by 30 s, first real payoff (answer, reveal or viewer quiz) by 45-60 s, a visual event every 45-60 s. After a video is 7+ days public, measure it with `analiz/youtube_stats.py` and update the skill.
+
+## Overall production order (2026-12-03)
+Top 10 across all channels: **`URETIM_SIRASI.md`** (root). Produce those first.
