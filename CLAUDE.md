@@ -266,6 +266,8 @@ SVG + düz JS (`index.html`: oynatıcı, `?render` video modu) + `make_video.py`
 - Güçlü: diyagram, süreç, grafik, mekanik şema. Zayıf: sanatsal illüstrasyon, mizah/çok pozlu karakter, gerçekçi insan.
 - Bilgileri yayından önce kaynaktan doğrula. ElevenLabs ücretsiz planı ticari kullanım için uygun olmayabilir; edge-tts şartlarını da kontrol et.
 
+- ffmpeg 9.1 hangs forever encoding a **mono** WAV to AAC at 192k (stereo or default bitrate works); make narration WAVs stereo before muxing (found 2026-12-03, channel 7 Titanic).
+
 ## Ortam (üretimde kullanılan)
 Windows 11, i5-12400F, RTX 3060, Python 3.14, Node 26, ffmpeg 9.1, Edge 158, Blender 5.2.3 LTS (2026-12-02; old 5.1.1 still runs from `Blender 5.1/`), Unity 6. Gerekli olanlar: Python, Node, ffmpeg (PATH'te), Edge, internet (font ve ses). Video araçları için skill/MCP/yapay zekâ görsel modeli kullanılmadı (ses hariç).
 
@@ -309,7 +311,7 @@ After the last narration line, add a calm **10-15 s closing shot** for YouTube e
 - No next-video teasers, no AI notes; title scored with `video-basligi`; facts as in the long video.
 
 ## No static stretches (user, 2026-12-03; all channels, mandatory)
-Follow `.claude/skills/hareketli-sahne/SKILL.md` when writing the shot list, building scenes and before every final: camera always drifting, a new beat every <= 3 s, no freeze >= 2 s (freezedetect on the draft, fixed before the final). Why: channel 8 video 2 shipped to final with 34 freezes up to 12.7 s.
+Follow `.claude/skills/hareketli-sahne/SKILL.md` when writing the shot list, building scenes and before every final: camera always drifting, a new beat every <= 3 s, no freeze >= 2 s (freezedetect on the draft, fixed before the final). **Every video, every channel (user, 2026-12-03):** on the draft run both the freezedetect check and the `video-pacing-audit` skill, fix the hits, repeat both on the final, and report results (or any skipped check) to the user. Why: channel 8 video 2 shipped to final with 34 freezes up to 12.7 s.
 
 ## No next-video teasers, no AI notes (user, 2026-11-30; all channels)
 Overrides older notes, including any "bridge to the next video" line in story rules, skills or prompt files.

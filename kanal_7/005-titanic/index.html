@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><base href="video/"><script>addEventListener("DOMContentLoaded",()=>document.documentElement.style.zoom=innerWidth/1920)</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;font-family:Bahnschrift,sans-serif}
+.shot,.cam{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.shot{overflow:hidden;background:#14181a}
+.shot>*,.cam>*,.vp>*,.pg>*{position:absolute}
+.desk{background:radial-gradient(ellipse at 42% 32%,#3a5046 0,#22342c 45%,#0d1512 100%)}
+.board{background:#14181a}
+.black{background:radial-gradient(ellipse at 50% 50%,#17191a 0,#08090a 80%)}
+.card{background:#efe6cc;box-shadow:0 18px 44px #000a;color:#1d1b17;padding:34px 46px;z-index:4}
+.kick{font:700 24px Consolas;color:#a22a1a;letter-spacing:3px;text-transform:uppercase}
+.q{font:700 52px/1.45 'Courier New';margin-top:18px}
+.q mark{background:linear-gradient(#f2c14e,#f2c14e) no-repeat;background-size:0 100%;color:inherit}
+.src{font:21px/1.4 Consolas;color:#555;margin-top:20px}
+.ph{background:#f6f2e8;padding:16px 16px 12px;box-shadow:0 22px 48px #000c;z-index:2}
+.ph .win{overflow:hidden;position:relative}
+.ph img{display:block}
+.ph small{display:block;font:19px/1.35 Consolas;color:#333;margin-top:10px}
+.tape{width:180px;height:46px;background:#d9c98ecc;z-index:5}
+.lab{font:700 36px Bahnschrift;background:#efe6cc;color:#1d1b17;padding:5px 18px;white-space:nowrap;translate:-50% -50%;z-index:6;box-shadow:0 6px 16px #0008;text-align:center}
+.lab.red{background:#b8301f;color:#fff}
+.lab.dark{background:#10171be6;color:#f2efe4}
+.note{font:20px Consolas;color:#e8e4d6;background:#000b;border:2px solid #b5442f;padding:6px 14px;right:24px;top:20px;z-index:20}
+.clock{left:40px;top:34px;background:#efe6cc;color:#1d1b17;padding:6px 30px 10px;z-index:12;box-shadow:0 10px 24px #0009}
+.clock b{font:700 84px/1.05 Bahnschrift;display:block}
+.clock span{font:700 19px Consolas;color:#a22a1a;letter-spacing:3px}
+.stamp{font:700 52px Bahnschrift;color:#c4321f;border:7px solid #c4321f;padding:8px 24px;z-index:11;rotate:-7deg;white-space:nowrap;background:#efe6ccd9}
+.title{font:700 96px/1.12 'Courier New';color:#1d1b17;background:#efe6cc;padding:26px 52px;box-shadow:0 24px 60px #000e;z-index:10;white-space:nowrap}
+.big{font:700 150px/1 Bahnschrift;color:#f2efe4;white-space:nowrap;z-index:6}
+.small{font:400 34px/1.35 Bahnschrift;color:#cfc9b8;white-space:nowrap;z-index:6}
+.vp{overflow:hidden;z-index:1}
+.pg{transform-origin:0 0;box-shadow:0 30px 80px #000d;background:#fff}
+.pg img{left:0;top:0;width:1000px;filter:sepia(.28) brightness(.97) contrast(1.04)}
+.hl{background:#f6c445;mix-blend-mode:multiply;transform-origin:0 50%}
+.cite{left:24px;bottom:22px;font:20px Consolas;color:#e8e4d6;background:#000c;padding:6px 14px;z-index:15}
+svg{overflow:visible}
+text{font-family:'Ink Free';font-weight:700;fill:#f2efe4}
+.c{fill:none;stroke:#f2efe4;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.r{stroke:#e0503c}
+.y{stroke:#f2c14e}
+</style>
+<body><script src="render/labels.js"></script><script src="render/seq_all.js"></script><script type="module" src="rows.js"></script>

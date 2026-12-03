@@ -39,7 +39,7 @@ Built from our own YouTube Analytics on 2026-12-03 (`analiz/youtube_stats.py`, c
 - **Every 45-60 s a visual event** (a moving 3D model, a scale jump, a reveal); put the first one before 0:30 (see `kanal_7/CLAUDE.md` 3D-early experiment).
 - **Tours/lists:** each item ends on a "but"/"so" that opens the next one; drop items that add no new surprise.
 - Every line has a camera move and a beat every <= 3 s (`hareketli-sahne`); run its freeze check on the draft.
-- Run `video-pacing-audit` on the script timing if available, then re-read the first 60 s aloud against these rules.
+- Run the freezedetect check (`hareketli-sahne`) and the `video-pacing-audit` skill on every draft and final (mandatory, user 2026-12-03); then re-read the first 60 s aloud against these rules.
 
 ## Measure (after each video is 7+ days public)
 ```bash

@@ -209,3 +209,6 @@ Every new script must follow `.claude/skills/izleyici-tutma/SKILL.md`: read it b
 
 
 Dedup 2026-12-03: #52 phantom traffic jam, #59 toilet Coriolis, #65 plane boarding moved to channel 6 (kanal_6 #51, #57, #62); channel 6 dropped its copies of Tacoma, riderless bike, Greenland/Mercator and Millennium Bridge, which stay here (#54, #58, #51, #60).
+
+## Draft and final checks (user, 2026-12-03; every video, mandatory)
+On the draft run the freezedetect check (`../.claude/skills/hareketli-sahne`) and the `video-pacing-audit` skill, fix every hit, run both again on the final, and report results or skipped checks to the user.

@@ -38,7 +38,7 @@ No exceptions; they override older notes. Never hide a check you could not do; t
 ## Per-video steps (no progress without approval)
 1. Research -> `NNN-name/ARASTIRMA.md` and `HAKLAR.md` (if too few cleared images, say so, postpone or draw).
 2. `../.claude/skills/hikaye-senaryo`: outline, script, narration, scene stills, thumbnail, title, `PAKET.md`; both reviews. **Approval 1.**
-3. Credit query -> audio -> audio check -> draft -> final -> frame and sync checks.
+3. Credit query -> audio -> audio check -> draft -> freeze check + `video-pacing-audit` (fix hits) -> final (both again) -> frame and sync checks.
 
 Length: 8-10 min when the topic supports it, some videos 10-15 min, never padded (root `CLAUDE.md`, "Video length"). Voice and channel name not chosen; ask in video 1. Research: `NIS_ARASTIRMASI.md` (Turkish; its 8 candidates are outdated).
 

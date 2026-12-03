@@ -214,3 +214,6 @@ Every new script must follow `.claude/skills/izleyici-tutma/SKILL.md`: read it b
 
 
 Dedup 2026-12-03: #55 Tacoma, #56 riderless bike, #59 Greenland/Mercator, #65 Millennium Bridge removed; they stay in channel 3 (kanal_3 #54, #58, #51, #60). Channel 3 gave its traffic jam, toilet Coriolis and plane boarding rows to this channel (#51, #57, #62).
+
+## Draft and final checks (user, 2026-12-03; every video, mandatory)
+On the draft run the freezedetect check (`../.claude/skills/hareketli-sahne`) and the `video-pacing-audit` skill, fix every hit, run both again on the final, and report results or skipped checks to the user.

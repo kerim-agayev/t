@@ -1,6 +1,6 @@
 ---
 name: hareketli-sahne
-description: Use when writing a script or shot list, building scene code (shots.js, scenes, Blender/Manim/collage shots), checking stills or a draft, and before any final render, in every channel. Prevents static stretches (frozen picture for 2+ s) that the user rejects and viewers leave on. Also Turkish requests like "hareketsiz", "donuk", "durağan", "kıpırdamıyor".
+description: Use when writing a script or shot list, building scene code (shots.js, scenes, Blender/Manim/collage shots), checking stills or a draft, and before any final render, in every channel. Plans the `video-pacing-audit` targets (new picture every <= 5 s, 10+ in the first 20 s, readable motion, -14 LUFS) into the shot list and prevents static stretches (frozen picture for 2+ s) that the user rejects and viewers leave on. Also Turkish requests like "hareketsiz", "donuk", "durağan", "kıpırdamıyor".
 ---
 
 # No static stretches (user, 2026-12-03; all channels, mandatory)
@@ -22,13 +22,25 @@ The picture must never freeze. User rule: static scenes are a defect, not a styl
 - **The wordless end-screen outro moves too** (slow orbit, ambient motion), as the root rule says.
 - Applies to every pipeline: Three.js, Blender (animate camera, never a still camera), Manim (`wait()` over 2 s needs an updater or camera move), paper/still collage (use `still-image-editing` moves).
 
+## Plan for the pacing audit from the start (user, 2026-12-03: "why wasn't this planned from the beginning?")
+Channel 7 video 5 (Titanic) passed the freeze rules in its plan but failed `video-pacing-audit` on the draft (1 of 6: 82 % still, 7.5 new pictures/min, 3 in the first 20 s, 31 s without a new picture, -16.3 LUFS) and needed rework. The audit's targets are build targets, not after-the-fact checks:
+- **New picture every <= 5 s (>= 12 per minute):** a cut, a punch-in/re-frame (scale jump >= 15 %), or a new layout. Highlights and labels are beats, not new pictures. In the shot list, give every line over ~5 s a second picture at a named word.
+- **First 20 s: >= 10 new pictures.** Plan the hook as a montage of cuts/punch-ins, not one long shot.
+- **No 3D/doc/board stretch over ~15 s without a new picture**, even across lines (same board redrawn = same picture).
+- **Motion strong enough to read:** the audit counts a frame as still below mean diff 0.3 (gray, downscaled). Slow drifts (our Titanic median 0.13) count as still. Use the minimums above as a floor and favour cuts and punch-ins over ever-slower drifts.
+- **Eased moves must not settle:** a doc zoom that ends at 60 % of the line froze for the rest; multiply in a linear drift for the whole line.
+- **Loudness:** mix to -14 LUFS, true peak <= -1 dBTP (audit target -15 to -13).
+- Cheap tools: a hard punch-in helper (Titanic `rows.js` `punch([u, scale, x, y], ...)`, engine keeps note/clock/cite fixed), a second sequence or re-framed shot for the same line, cut-ins of the document detail.
+- **Before approval 1:** count planned new pictures per minute from the shot list and the first 20 s; fix the plan, not the draft.
+
 ## Check (before the final, not after)
-1. **Script / shot list:** for every line note the camera move and the beat every <= 3 s. Lines with no beat are rewritten before approval.
+1. **Script / shot list:** for every line note the camera move, the beat every <= 3 s and the new picture every <= 5 s (section above). Lines with no beat are rewritten before approval.
 2. **Draft:** run the freeze check on the draft video and fix every hit before the final render:
    ```bash
    ffmpeg -i taslak.mp4 -an -vf freezedetect=n=-60dB:d=2 -f null - 2>&1 | grep freeze_
    ```
    (channel 8: `python araclar/final_kontrol.py <folder> teknik taslak.mp4` reports "donuk bölüm" with the line id). Target: **no freeze >= 2 s** except the outro's quiet frames, if any.
-3. **Final:** the same check again; report any remaining freeze to the user with time and line id. Never hand over a final with an unfixed freeze without saying so.
+   Then run the `video-pacing-audit` skill on the draft (mandatory for every video, user 2026-12-03) and fix its "fix" items before the final.
+3. **Final:** the same freeze check and `video-pacing-audit` again; report any remaining freeze to the user with time and line id. Never hand over a final with an unfixed freeze without saying so.
 
 Related: `izleyici-tutma` (a visual event every 45-60 s, moving 3D early), root rule "Prefer 3D", memory "3D must move".

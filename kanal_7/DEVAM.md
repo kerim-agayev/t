@@ -1,34 +1,44 @@
-# Channel 7 handoff (2026-12-03, 26th handoff): video 5, Titanic (#5): script APPROVED, next = stills
+# Channel 7 handoff (2026-12-03, 28th handoff): video 5, Titanic (#5): FINAL DONE and checked, next = user watches and publishes
 
 Language: talk to the user only in Turkish (short, few tokens); all files in English. No parallel agents unless asked.
 
 ## Task
-User: research the Titanic topic (#5, rank 1 in production order), complete the gaps, write the script with the needed skills (done), then "onaylıyorum, resimlere geç" (2026-12-03): go to step 5, stills.
+User: Titanic video (#5). Script approved; stills approved with "onaylıyorum, kapak A, sese geç" (2026-12-03). Continue to draft, final and checks.
 
 ## Decisions and approvals
-- **Approved (2026-12-03):** scope (flooding mechanism only; lifeboats/Californian/speed as one-line context), `005-titanic/SCRIPT.md` (62 lines, ~8:40 + 12 s outro), outline/title/thumbnail in `005-titanic/SENARYO.md`. Title recommended "The Holes That Sank the Titanic Added Up to 12 Square Feet" (94), Test & Compare "The Titanic Could Float With 4 Compartments Flooded. It Had 6" (92); thumbnail A "WALLS TOO SHORT" recommended (user did not pick explicitly: show A/B/C with the stills).
-- Independent reviewer subagent (strict rule 1): asked, user answered only "onaylıyorum" -> treated as declined like video 4; say so in the delivery notes.
-- Not approved yet: stills, thumbnails, PAKET (Approval 1). No ElevenLabs audio, no video before that.
+- **Approved:** scope, `005-titanic/SCRIPT.md`, stills, PAKET, **thumbnail A** "WALLS TOO SHORT", title "The Holes That Sank the Titanic Added Up to 12 Square Feet" (Test & Compare: "The Titanic Could Float With 4 Compartments Flooded. It Had 6"). Audio and video are allowed (Approval 1 given).
+- Independent reviewer subagent was declined (user only said "onaylıyorum"): state it in the delivery notes.
+- Screen deviations from SCRIPT (shown to user with the stills): line 36 pumps = board; quotes on typeset cards; seabed = schematic.
 
 ## Read first
-`005-titanic/SCRIPT.md` (lines, screen codes B/3/D/Q/K/P, sources), `005-titanic/SENARYO.md`, `005-titanic/HAKLAR.md`. `ARASTIRMA.md` only when a fact needs checking (local source texts in `005-titanic/scratch/`: `bot*.txt` British report sections, `us*.txt` Senate report, `m1.txt` 1912 printed scan text, `BOTInq19Wilding03.txt`, `BOTInq06Scott01.txt`, `deseret.txt`, `pm.txt`, `nist.txt`, `noaa10.txt`).
+`005-titanic/SCRIPT.md`, `005-titanic/PAKET.md`, `005-titanic/video/rows.js` (rows 1-53 = lines 1-53, 54 = line 53b, 55-62 = lines 54-61, 63 = outro, 64-66 = thumbnails), `005-titanic/video/engine.js` `model()` (loop playback).
+
+## Done
+- Stills `video/kareler/001-066.jpg`, `kareler_sheet.jpg`, `kapak_A/B/C.png`, `PAKET.md`, `HAKLAR.md` (used assets: Stuart photo PD, archive.org 1912 report scan pages).
+- Audio: ElevenLabs key 2 (credits before: key 1 3,909, key 2 11,272), voice Daniel; `ses/S*_n.mp3` (62), `sahneler.py` (from `ses_hazirla.py`; ARA S7_7 = 12.5 s outro). Transcription check (small.en + medium.en): all lines match (only number spelling, "C deck"="sea deck").
+- `zaman.json` final 8:47.7 (527.7 s incl. outro), `altyazi.srt`, `media/anlatim.wav`; `video/outro.py` already added row 63 (rerun it after every `zaman.py`).
+- Root `005-titanic/index.html` (base video/) for the kanal_5 renderer.
+
+## Draft DONE (2026-12-03)
+- Blender loops all rendered (10 x 81 frames, `render/seq_all.js`). `005-titanic/taslak.mp4` 8:47.7.
+- `media/anlatim.wav` is now stereo (mono copy `anlatim_mono.wav`): ffmpeg 9.1 hangs on mono->AAC 192k.
+- Freeze fixes: `engine.js` doc() linear push all row; row 22 camera drift. freezedetect on the draft: **0 hits**.
+- Pacing audit (user chose option B: fix worst spots only): `punch()` hard punch-ins in rows 1-3, 13, 23, 48, 56, 57; row 55 now the b2s model (no new label). Audit after: 1 of 6 pass (still 78.7 %, 8.9 new pictures/min, first 20 s 7, longest no-new-picture 25.3 s at 7:32 = dark boards rows 56-57 where punch-ins stay under the audit's cut threshold 8; loudness -16.3 LUFS -> normalise to -14 in the final). `taslak.audit.json`.
+
+## FINAL DONE (2026-12-03)
+- `005-titanic/video.mp4` 8:47.7, 186 MB (loudnorm -14.1 LUFS, peak -1.9 dBTP); `video_kucuk.mp4` 78 MB (crf 24) for GitHub.
+- Checks done: freezedetect 0; full decode OK; no black; only silence = 14.8 s wordless outro; frame per line (63) and 8 transition frames viewed; sync (faster-whisper): first-word offset -0.05 s on all lines, 7 flags are number spelling / mishearings only ("forepeak"->"four-peak", "crossed"->"cross", "At over"->"and over", "were opened"->"were open"; same audio passed small.en+medium.en before). Pacing audit final: 2 of 6 (loudness, peak pass; still 77 %, 8.9 pics/min, first 20 s 7: user chose option B). Chapters in PAKET.
+- Not done: user must watch/listen the whole video (tone, tags, punch-in feel); independent reviewer subagent was declined.
 
 ## Next steps
-1. Open skills `blender-kutuphanesi`, `still-image-editing`, `hareketli-sahne` (and check `C:\Users\user\Desktop\my_documents\blender_files\KATALOG.md` for a ship/water/material asset; record any use in HAKLAR.md).
-2. Copy the engine from `004-iraq-2003/video/` (`engine.js`, `render.mjs`, `rows.js` pattern, `sheet.py`, `sheetl.py`, `fake_zaman.py`, `index.html`) into `005-titanic/video/`; write `rows.js` for the 62 lines + outro + 3 thumbnail rows. Placeholder `zaman.json` via `fake_zaman.py`.
-3. Blender model script `005-titanic/video/ti_models.py` (CPU only): simplified hull cutaway with 16 compartments, 15 bulkheads with correct top decks (A->C, B->D, C..J->E, K..P->D; compartment lengths in BR WC table, `scratch/botRepWC.txt`), E-deck line, blue water volumes per compartment, six red slits; clearly a model, `reconstruction, simplified` label, no people. Stills for B1-B5 first; sequences only after approval.
-4. Three.js: hull schematic + 12 sq ft square, top-down turn, seabed map with bow/stern, four "what if" variants. Board (K) and document (D/Q) frames as in video 4.
-5. Documents: 1912 report pages (archive.org scan `losssteamshipti00titgoog`, pages: Time of damage, Observations, Final effect, Numbers saved; US report recommendation), Wilding Q20422, Scott Q5679-5681; confirm scan licence/source in HAKLAR.md. Photo: Commons `File:RMS_Titanic_3.jpg` (Stuart, PD). Avoid Francis Browne photos (EU copyright to 2031).
-6. Render all stills `video/kareler/NNN.jpg`, contact sheet, look at every frame (text overlap, bottom 15% free), thumbnails `kapak_A/B/C.png`, write `PAKET.md` (title, description with sources, chapters placeholder, rights, publish checklist incl. synthetic-content setting, end screen). Then Approval 1.
-7. After approval: credit query (two keys in `../.env`, query both; voice Daniel `onwK4e9ZLuTAKqWW03F9`), audio + transcription check, Blender sequences (moving 3D, 1-2 h budget), draft, freeze check, final, checks.
+User watches, then publishes (PAKET checklist incl. altered/synthetic content rule on publish day). Commit/push only on request.
 
 ## Rules to keep (sensitive event)
-No people in any 3D or drawing of the sinking; no dramatised impact (collision as schematic only); casualties as plain numbers (1,490 BR / 1,517 US). 3D looks like a model with `reconstruction` label. Moving 3D within 0-5 s (line 1). No camera freezes >= 2 s.
+No people in any 3D or drawing of the sinking; no dramatised impact; casualties as plain numbers (1,490 BR / 1,517 US). 3D looks like a model with the `reconstruction` label. No freezes >= 2 s. One heavy job at a time (wait for Blender before the draft).
 
 ## Not verified / limits
-SNAME 1997 panel paper and Hackett & Bedford not read (1996 sonar figures via Deseret News 1997, Professional Mariner, NIST page: attributed in narration). Wilding testimony checked on titanicinquiry.org only. BR "attained the perpendicular" vs modern break-up accounts not researched (narration says "by the inquiry's account"). Bow-stern distance not stated (sources differ).
+SNAME 1997 paper and Hackett & Bedford not read (sonar figures via Deseret News 1997, Professional Mariner, NIST; attributed). Wilding and Scott testimony checked on titanicinquiry.org only. BR "attained the perpendicular" vs modern break-up accounts not researched ("by the inquiry's account"). Bow-stern distance not stated. The model uses compartment lengths summing to 850 ft while the screen says "882 ft ship" (US overall length); model is labelled simplified. Claude cannot listen: user checks tone and tags (PAKET listen list).
 
 ## Channel (pending user)
-- Video 4 `004-iraq-2003`: produced; user to watch/listen (PAKET listen list) and publish. Home PC copies `video_kucuk.mp4` as `videolar/kanal 7/04 - iraq 2003.mp4`.
-- Video 3: published. YouTube stats: retention check per `CLAUDE.md` experiment once 7+ days public.
-- Nothing running. Uncommitted: `005-titanic/` (scratch/ is local work), this file. Commit only on request.
+- Video 4 `004-iraq-2003`: produced; user to watch and publish. Video 3 published; retention check once 7+ days public.
+- Uncommitted: `005-titanic/` (scratch/ local work), this file. Commit only on request.

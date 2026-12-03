@@ -13,3 +13,11 @@ Candidates only; nothing downloaded or used yet. Check each file page again befo
 | Wreck photos, NOAA 2003/2004 | not checked | NOAA (US gov, PD) possibly; WHOI/RMS Titanic Inc. images are not PD | check per file |
 | Getty, Bridgeman, TopFoto, Mary Evans, RMG prints | | commercial | do not use |
 | Film stills (1958, 1997 films) | | copyrighted | never |
+
+## Used (stills, 2026-12-03)
+| Item | File | Source | Licence | Read |
+|---|---|---|---|---|
+| Titanic leaving Southampton, 10 Apr 1912 | `foto/titanic_1912.jpg` (downscaled 2000 px) | https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg | F. G. O. Stuart (d. 1923), public domain | 2026-12-03 (API extmetadata) |
+| 1912 report pages 42, 44, 45, 48 (PDF p. 44, 46, 47, 50) | `kaynak/png/p*.png` | https://archive.org/details/losssteamshipti00titgoog (Govt. Printing Office, Washington 1912; Harvard copy, Google scan) | archive.org: NOT_IN_COPYRIGHT; 1912 US gov printing of a 1912 Crown report (expired) | 2026-12-03 |
+| 3D ship, seabed, schematics, boards | `video/` | own work | own | |
+No Blender course assets used (catalog has no ship; ocean file not needed).
