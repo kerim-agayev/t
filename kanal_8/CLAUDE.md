@@ -1,5 +1,8 @@
 # Channel 8: history before 1900, "map table" (moving maps + 3D + period art)
 
+## Visual toolkit: boards + 3D in every video (user, 2026-12-03; mandatory, overrides older single-style notes)
+The channel started as whiteboard / darkboard sketch only. Now every video mixes tools: keep the channel's board/sketch look where it explains best (diagrams, numbers, steps), and add **moving 3D** (Blender, Three.js) for the key objects, events and the visual peak, plus other installed skills where they fit (`bang-motion`, `map-animation`, `still-image-editing`, `manim-*`, `earshot`, `hareketli-sahne`). Pick the tool per scene; plan at least one strong 3D moment in the first 30 s. Why: videos with 3D get watched more (user observation; check against Studio retention). Render budget, GPU guard and rights rules still apply.
+
 Independent channel; do not edit other channel folders. Shared preferences: `../CLAUDE.md` (titles: `video-basligi` skill, 90+). Videos in English, approval-gated steps, API keys only in `../.env`, commit/push only on request. Created 2026-12-02 from the peer analysis in `NIS_ARASTIRMASI.md` and `TARIH_KANALLARI.md` (DFT Tarih and 13 other history channels).
 
 ## Language (user, 2026-11-30)
