@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;overflow:hidden;background:#0d1d31}canvas{display:block;width:100vw;height:100vh}</style>
+<script src="../harita/node_modules/d3-array/dist/d3-array.min.js"></script>
+<script src="../harita/node_modules/d3-geo/dist/d3-geo.min.js"></script>
+<script src="../harita/node_modules/topojson-client/dist/topojson-client.min.js"></script>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// Serve with --root .. (the video folder) so ../harita/node_modules loads. Contract: window.seek(t), window.__ready, window.__duration.
+import * as M from './motor.js';
+import { scenes } from './sahneler.js';
+
+const main = document.getElementById('c').getContext('2d');
+await M.setup();
+const S = scenes();
+const J = await (await fetch('sahne.json')).json(), L = J.cumleler;
+const missing = L.filter((c) => !S[c.id]).map((c) => c.id);
+if (missing.length) throw new Error('sentences without a scene: ' + missing);
+const over = Object.assign(document.createElement('canvas'), { width: 1920, height: 1080 }), og = over.getContext('2d');
+const FADE = .3, OUTRO = L.at(-1).son + .8;
+
+// w(word): fraction of the sentence where `word` starts (by characters), for cue-word cuts
+const frac = (c) => (word) => { const i = c.metin.toLowerCase().indexOf(word.toLowerCase()); if (i < 0) throw new Error(c.id + ': no word ' + word); return i / c.metin.length; };
+function draw(g, i, u) {
+  M.use(g); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
+  const c = L[i], D = c.son - c.bas, t = Math.max(0, u), tq = Math.floor(t * 12) / 12;   // overlays step at 12 fps
+  M.K.t = t; M.K.D = D;
+  S[c.id]((a, b) => M.clamp((tq / D - a) / (b - a)), t, frac(c));
+}
+window.__duration = J.sure;
+window.seek = (t) => {
+  if (t >= OUTRO) { M.use(main); main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = 1; M.K.t = t - OUTRO; M.K.D = J.sure - OUTRO; S.outro(t - OUTRO); return; }
+  let i = 0; while (i < L.length - 1 && t >= L[i + 1].bas) i++;
+  const u = t - L[i].bas;
+  if (i > 0 && u >= 0 && u < FADE) {
+    draw(main, i - 1, t - L[i - 1].bas); draw(og, i, u);
+    main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = u / FADE; main.drawImage(over, 0, 0); main.restore();
+  } else draw(main, i, u);
+};
+window.seek(0); window.__ready = true;
+</script>

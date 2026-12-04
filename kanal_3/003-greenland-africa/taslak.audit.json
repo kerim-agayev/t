@@ -1,0 +1,120 @@
+{
+  "video": "taslak.mp4",
+  "type": "long",
+  "duration": "7:02",
+  "passed": "4 of 6",
+  "checks": [
+    {
+      "check": "Still frames",
+      "measured": "45.6%",
+      "target": "under 10%",
+      "result": "FIX"
+    },
+    {
+      "check": "Longest still stretch",
+      "measured": "3.8 s",
+      "target": "3 s or less",
+      "result": "FIX"
+    },
+    {
+      "check": "New pictures per minute",
+      "measured": "16.9",
+      "target": "12 or more",
+      "result": "PASS"
+    },
+    {
+      "check": "New pictures in the first 20 s",
+      "measured": "11",
+      "target": "10 or more",
+      "result": "PASS"
+    },
+    {
+      "check": "Loudness",
+      "measured": "-14.0 LUFS",
+      "target": "-15.0 to -13.0 LUFS",
+      "result": "PASS"
+    },
+    {
+      "check": "True peak",
+      "measured": "-3.0 dBTP",
+      "target": "-1.0 dBTP or lower",
+      "result": "PASS"
+    }
+  ],
+  "held_on_purpose": "last 13 s (not counted)",
+  "longest_stills": [
+    {
+      "from": "4:58",
+      "to": "5:02",
+      "secs": 3.8
+    },
+    {
+      "from": "5:05",
+      "to": "5:09",
+      "secs": 3.8
+    },
+    {
+      "from": "5:19",
+      "to": "5:23",
+      "secs": 3.8
+    },
+    {
+      "from": "3:58",
+      "to": "4:02",
+      "secs": 3.7
+    },
+    {
+      "from": "1:43",
+      "to": "1:47",
+      "secs": 3.7
+    },
+    {
+      "from": "5:27",
+      "to": "5:31",
+      "secs": 3.3
+    },
+    {
+      "from": "4:31",
+      "to": "4:34",
+      "secs": 3.3
+    },
+    {
+      "from": "4:24",
+      "to": "4:28",
+      "secs": 3.2
+    },
+    {
+      "from": "2:00",
+      "to": "2:03",
+      "secs": 3.2
+    },
+    {
+      "from": "0:21",
+      "to": "0:24",
+      "secs": 3.0
+    }
+  ],
+  "longest_stretches_without_a_new_picture": [
+    {
+      "from": "6:02",
+      "secs": 12.5
+    },
+    {
+      "from": "6:50",
+      "secs": 11.7
+    },
+    {
+      "from": "6:15",
+      "secs": 8.6
+    },
+    {
+      "from": "5:27",
+      "secs": 8.4
+    },
+    {
+      "from": "3:58",
+      "secs": 7.7
+    }
+  ],
+  "median_motion": 0.31
+}
